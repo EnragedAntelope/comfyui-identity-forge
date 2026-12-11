@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-10T23:31:09.973602",
+  "generated": "2026-12-10T23:44:03.273586",
   "version": "2.9.0",
   "releases": [
     "0.5.0",
@@ -136,8 +136,8 @@
     "2.7.0",
     "2.9.0"
   ],
-  "total_entries": 2197,
-  "entries_with_images": 2197,
+  "total_entries": 2198,
+  "entries_with_images": 2198,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -1620,6 +1620,14 @@
       "group": "Futurama",
       "added": "0.59.0",
       "image": "images/Bender.jpeg"
+    },
+    {
+      "name": "Benimaru Nikaido",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The King of Fighters",
+      "added": "2.9.0",
+      "image": "images/Benimaru Nikaido.jpeg"
     },
     {
       "name": "Betty Boop",
