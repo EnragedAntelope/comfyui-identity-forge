@@ -51,6 +51,19 @@ class NodeContractTests(unittest.TestCase):
                 value = cls.fingerprint_inputs(character="(random saved character)", seed=3)
                 self.assertFalse(isinstance(value, float) and math.isnan(value), name)
 
+    def test_retired_archetype_name_still_resolves(self):
+        """2.10.0: the accented name a saved workflow holds passes validation and
+        builds the renamed archetype; an unknown name is still refused."""
+        from nodes.identity_forge_archetype import build_archetype_json
+        old, new = "D\u00eda de los Muertos", "Dia de los Muertos"
+        node = self.classes["IdentityForgeArchetype"]
+        self.assertIs(node.validate_inputs(archetype=old), True)
+        self.assertIs(node.validate_inputs(archetype="Random"), True)
+        self.assertIs(node.validate_inputs(), True)  # a linked input: value unknown
+        self.assertIsInstance(node.validate_inputs(archetype="No Such Look"), str)
+        self.assertEqual(build_archetype_json(old, 5), build_archetype_json(new, 5))
+        self.assertIn(new, build_archetype_json(old, 5))
+
 
 if __name__ == "__main__":
     unittest.main()

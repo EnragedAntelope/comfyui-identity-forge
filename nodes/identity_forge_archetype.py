@@ -35,7 +35,8 @@ from typing import Any
 # Dual import: package-relative inside ComfyUI, absolute when run standalone.
 try:
     from ..data.templates import (
-        ARCHETYPES, BODY_IS_THE_LOOK, get_archetype_names, get_archetype_preset,
+        ARCHETYPE_ALIASES, ARCHETYPES, BODY_IS_THE_LOOK, get_archetype_names,
+        get_archetype_preset,
         fill_costume,
     )
     from ..data.fields import FIELD_DEFINITIONS
@@ -43,7 +44,8 @@ try:
     from .identity_forge import group_fields, merge_preset_documents
 except ImportError:  # pragma: no cover — standalone/test context
     from data.templates import (
-        ARCHETYPES, BODY_IS_THE_LOOK, get_archetype_names, get_archetype_preset,
+        ARCHETYPE_ALIASES, ARCHETYPES, BODY_IS_THE_LOOK, get_archetype_names,
+        get_archetype_preset,
         fill_costume,
     )
     from data.fields import FIELD_DEFINITIONS
@@ -149,6 +151,7 @@ def build_archetype_json(archetype: str, seed: int = 0, lock_level: str = _ESSEN
 
     if archetype == _RANDOM:
         archetype = rng.choice(get_archetype_names())
+    archetype = ARCHETYPE_ALIASES.get(archetype, archetype)
     if archetype == _NONE or archetype not in ARCHETYPES:
         return "{}"
 
@@ -274,6 +277,16 @@ if _COMFY_AVAILABLE:
                     tooltip="The preset as JSON. Wire into Identity Forge's 'archetype_json', or into another preset's 'upstream' to stack them.",
                 )],
             )
+
+        @classmethod
+        def validate_inputs(cls, archetype: Any = None) -> "bool | str":
+            # 2.10.0: naming the input skips ComfyUI's combo check, so a workflow saved
+            # with a retired name (ARCHETYPE_ALIASES) still queues; check the rest here.
+            # A linked input arrives as None (unknown until run); let it through.
+            if (archetype is None or archetype in (_NONE, _RANDOM) or archetype in ARCHETYPES
+                    or archetype in ARCHETYPE_ALIASES):
+                return True
+            return f"Unknown archetype: {archetype!r}"
 
         @classmethod
         def execute(cls, **kwargs: Any) -> "io.NodeOutput":

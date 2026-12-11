@@ -3,9 +3,9 @@
 
 # Creature reference
 
-**266 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
+**269 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
 
-## Mammals (55)
+## Mammals (57)
 
 - **aardvark** (dull pinkish grey)
 - **alpaca** (creamy fawn)
@@ -52,6 +52,7 @@
 - **rat** (dusty brown)
 - **red panda** (rusty red and cream)
 - **rhinoceros** (slate grey)
+- **saber-toothed cat** (tawny)
 - **saiga antelope** (sandy fawn)
 - **skunk** (glossy black)
 - **sloth** (grey-brown)
@@ -61,6 +62,7 @@
 - **tiger** (burnt orange)
 - **wolf** (slate-grey)
 - **wolverine** (dark chocolate)
+- **woolly mammoth** (russet brown)
 - **zebra** (black-and-white)
 
 ## Birds (31)
@@ -234,7 +236,7 @@
 - **radial alien** (pale coral)
 - **reptilian alien** (venom-green)
 
-## Mythic & Fantasy (41)
+## Mythic & Fantasy (42)
 
 - **banshee** (spectral pale grey)
 - **basilisk** (venomous green)
@@ -274,6 +276,7 @@
 - **tengu** (deep red)
 - **thunderbird** (storm-cloud grey)
 - **unicorn** (pearl-white)
+- **water elemental** (aquamarine)
 - **wendigo** (frost-pale grey)
 - **wyvern** (slate grey)
 - **yeti** (snow white)

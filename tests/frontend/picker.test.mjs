@@ -382,7 +382,7 @@ test("search matches from a word's start, quoted phrases, and the SEARCH_ALSO sy
   assert.ok(find("man").some((e) => e.name === "Batman"), "a name still matches anywhere");
   assert.deepEqual(__testing.tokenize('red "bow tie"'), ["red", "bow tie"]);
   for (const q of ["dia de los", "día", "DÍA"]) {
-    assert.ok(find(q).some((e) => e.name === "Día de los Muertos"), `"${q}" finds Día de los Muertos`);
+    assert.ok(find(q).some((e) => e.name === "Dia de los Muertos"), `"${q}" finds Dia de los Muertos`);
   }
   assert.equal(__testing.tokenize("Øyvind Straße")[1], "strasse");
   assert.ok(find('"bow tie"').length > 0 && find('"bow tie"').length < find("bow").length);

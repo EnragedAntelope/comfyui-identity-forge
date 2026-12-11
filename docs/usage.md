@@ -299,8 +299,8 @@ emits one view as resolved. Labels read `1-age-20` and so on. A ready-made workf
 - **Words match from their start.** `bow` finds a bow tie or a bowler hat, not "elbow" or
   "rainbow". A name still matches anywhere (`man` finds Batman). Several words must all match,
   in any order; put a phrase in quotes (`"bow tie"`) to match it as written.
-- **Accents are optional.** `dia` and `día` both find Día de los Muertos; `pokemon` finds
-  Pokémon. The same holds in the franchise box.
+- **Accents are optional.** Typing `día` still finds Dia de los Muertos, and `pokémon` finds
+  Pokemon. The same holds in the franchise box.
 - **Everything in an entry's description is searched:** name, franchise, costume, alternate
   costumes, back view, mask, prop, eyes, hair and body text.
 - **A few words also find their synonyms and compounds:** `pants` finds trousers, slacks and

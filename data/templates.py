@@ -3126,9 +3126,9 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     # Face-paint looks (calavera, clown, mime) describe the paint in the
     # costume text (Geisha precedent) — never as new makeup_style options,
     # which would leak stage paint into the global random makeup pool.
-    "Día de los Muertos": {
+    "Dia de los Muertos": {
         # Soft Female preference: La Catrina is the iconic image; the Male
-        # variant is her counterpart El Catrín (dapper calavera gentleman).
+        # variant is her counterpart El Catrin (dapper calavera gentleman).
         "gender": "Any",
         "variants": {
             "Female": {
@@ -3154,7 +3154,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                 "hair_style": "slicked back", "outfit_style": "evening formal",
                 "accessories": "no accessories",
                 "outfit_description": [
-                    "a sharp {dark_color} vintage Catrín suit with elegant sugar-skull calavera face paint, a marigold boutonniere, a wide-brimmed hat, and a {color} pocket square",
+                    "a sharp {dark_color} vintage Catrin suit with elegant sugar-skull calavera face paint, a marigold boutonniere, a wide-brimmed hat, and a {color} pocket square",
                     "an embroidered black charro-style jacket with silver detailing, refined calavera face paint, a marigold boutonniere, and a crisp white shirt",
                 ],
                 "expression": "calm and composed",
@@ -3302,7 +3302,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                 "hair_length": "very short", "outfit_style": "evening formal",
                 "accessories": "no accessories",
                 "outfit_description": [
-                    "a crisp white-tie ensemble with a black tailcoat, a white piqué waistcoat and bow tie, and patent leather shoes",
+                    "a crisp white-tie ensemble with a black tailcoat, a white pique waistcoat and bow tie, and patent leather shoes",
                     "a {dark_color} velvet tuxedo jacket with satin lapels over a wing-collar shirt, with a white silk scarf draped around the neck",
                 ],
                 "expression": "confident",
@@ -6084,6 +6084,78 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
             },
         },
     },
+    # --- 2.10.0 ---------------------------------------------------------------
+    "Shrine Maiden": {
+        # A Shinto miko: white kosode over red hakama, the hair tied back low with
+        # a paper ribbon. A role with no male counterpart in the same dress.
+        "gender": "Female", "ethnicity": "Japanese", "age": ["18", "20", "22", "25"],
+        "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
+        "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "earrings": "no earrings",
+        "bracelet": "none", "rings": "none", "nails": "natural short nails",
+        "hair_color": ["jet black", "raven black", "near black"], "hair_highlights": "none",
+        "hair_length": ["long", "waist length"], "hair_texture": "sleek straight",
+        "hair_style": "low ponytail", "makeup_style": "barely there natural makeup",
+        "outfit_style": "evening formal",
+        "outfit_description": [
+            "a white kosode robe with long wide sleeves, bright red pleated hakama trousers tied high at the waist, white tabi socks, wooden zori sandals, and a white paper ribbon tying back the hair",
+            "a sheer white chihaya over-robe printed with {pastel} cranes, worn over a white kosode and bright red pleated hakama trousers, white tabi socks, and a gold floral hair ornament above a white paper ribbon",
+        ],
+        "expression": ["serene", "calm and composed"],
+        "location": "Shinto shrine interior",
+        "lighting": ["soft morning light", "warm sunlight streaming through a window"],
+        "shot_type": "full body shot", "mood": ["tranquil", "hushed"],
+    },
+    "Ballroom Dancer": {
+        # Competition ballroom, Standard and Latin. Soft Female lean; the man gets
+        # the tailsuit or the Latin shirt, never the gown.
+        "gender": "Any",
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "expression": ["confident", "intense gaze", "bright smile"],
+        "location": ["dance studio with mirrors", "empty theater stage with the curtain up"],
+        "lighting": "stage spotlight from above",
+        "shot_type": "full body shot", "mood": ["radiant", "self-assured"],
+        "variants": {
+            "Female": {
+                "body_type": ["slender", "athletic", "toned"],
+                "hair_length": "long", "hair_texture": "sleek straight",
+                "hair_style": "sleek bun", "makeup_style": "full glam",
+                "outfit_style": "evening formal",
+                "outfit_description": [
+                    "a {jewel_tone} ballroom gown with a fitted rhinestone-studded bodice and a full floating skirt of layered {sheer_fabric}, and satin dance heels",
+                    "a short fringed {color} Latin dance dress with a rhinestone-studded halter neck and an open back, and strappy satin dance heels",
+                ],
+            },
+            "Male": {
+                "body_type": ["lean", "athletic"], "facial_hair": "clean shaven",
+                "hair_length": "very short", "hair_texture": "sleek straight",
+                "hair_style": "slicked back", "makeup_style": "no makeup",
+                "outfit_style": "evening formal",
+                "outfit_description": [
+                    "a black ballroom tailsuit with a white wing-collar shirt, a white bow tie and waistcoat, and black patent leather dance shoes",
+                    "fitted high-waisted black Latin dance trousers and a {color} satin shirt open at the collar with full sleeves, and black heeled dance shoes",
+                ],
+            },
+        },
+    },
+    "Circus Strongman": {
+        # The Victorian strongman: one-shoulder leotard, handlebar moustache, and
+        # a round-ended barbell. The Ringmaster's venue and light.
+        "gender": "Male", "body_type": "athletic", "height": "tall",
+        "fitness_level": "very fit", "facial_hair": "mustache",
+        "hair_length": "very short", "hair_style": "slicked back",
+        "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
+        "accessories": "no accessories", "necklace": "no necklace", "earrings": "no earrings",
+        "outfit_style": "athletic",
+        "outfit_description": [
+            "a {color} one-shoulder strongman leotard with a wide leather belt and laced leather boots, on a broad, barrel-chested strongman's frame, holding a round-ended black barbell",
+            "a leopard-print one-shoulder strongman leotard over {color} tights, a wide leather belt and laced leather boots, on a broad, barrel-chested strongman's frame, holding a round-ended black barbell",
+        ],
+        "expression": ["confident", "wide toothy grin"],
+        "location": ["empty theater stage with the curtain up", "outdoor amphitheater"],
+        "lighting": "stage spotlight from above",
+        "shot_type": "full body shot", "mood": ["triumphant", "exuberant"],
+    },
 }
 
 
@@ -6092,7 +6164,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
 #: underneath randomizes, which drew a "softly curved, narrow-shouldered" sumo wrestler
 #: under that sentence. For these the body is the look, so Essentials keeps it.
 BODY_IS_THE_LOOK: frozenset[str] = frozenset({
-    "Sumo Wrestler", "Dwarven Blacksmith", "Halfling Rogue",
+    "Sumo Wrestler", "Dwarven Blacksmith", "Halfling Rogue", "Circus Strongman",
 })
 
 
@@ -6403,6 +6475,13 @@ for _name, _costume in _COSTUMES.items():
             "own costume; move the costume into the variants or drop the _COSTUMES entry"
         )
         ARCHETYPES[_name]["outfit_description"] = _costume
+
+
+# Retired archetype names a saved workflow may still hold -> the current name.
+# 2.10.0: roster keys are ASCII so ComfyUI's dropdown search finds them by typing.
+ARCHETYPE_ALIASES: dict[str, str] = {
+    "D\u00eda de los Muertos": "Dia de los Muertos",
+}
 
 
 def get_archetype_names() -> list[str]:

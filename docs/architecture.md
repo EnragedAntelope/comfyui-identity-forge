@@ -593,6 +593,13 @@ list; the working principles at the top of this file also apply):
    images are keyed on the entry name, so a rename must also move the file on
    `gh-pages` and rename the key in `gallery/render_manifest.json`. The `entry_hash`
    covers the entry *dict*, not the key, so no re-render is needed.
+   **Keys are plain ASCII (2.10.0).** ComfyUI's native dropdown search matches characters
+   literally, so typing "dia" never found the accented archetype key; `validate_data.py`
+   rejects a non-ASCII cosplayer, archetype or creature name. A renamed archetype keeps
+   saved workflows working through `ARCHETYPE_ALIASES` (`data/templates.py`), which
+   `build_archetype_json` resolves and the Archetype node's `validate_inputs` accepts
+   (naming the input skips ComfyUI's combo check, so the node checks the rest itself).
+   The prune of the old gallery image is `publish.py --pages-only --prune-orphans`.
 7. **Ethnicity only in Full mode.** A natural human skin tone (anything in the `skin_tone`
    pool: fair, olive, tan, brown...) is ethnicity's proxy. It lives only in `physique` (Full
    character) -- never in `signature`, a `skin` key or costume prose, all of which render in
