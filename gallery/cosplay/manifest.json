@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-10T23:44:03.273586",
-  "version": "2.9.0",
+  "generated": "2026-12-11T16:21:18.866296",
+  "version": "2.10.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -134,10 +134,11 @@
     "2.2.0",
     "2.3.0",
     "2.7.0",
-    "2.9.0"
+    "2.9.0",
+    "2.10.0"
   ],
-  "total_entries": 2198,
-  "entries_with_images": 2198,
+  "total_entries": 2229,
+  "entries_with_images": 2229,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -966,6 +967,14 @@
       "image": "images/Arrietty Clock.jpeg"
     },
     {
+      "name": "Arsene Lupin III",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Lupin III",
+      "added": "2.10.0",
+      "image": "images/Arsene Lupin III.jpeg"
+    },
+    {
       "name": "Art the Clown",
       "has_image": true,
       "gender": "Male",
@@ -1108,6 +1117,14 @@
       "group": "Divinity: Original Sin",
       "added": "0.18.0",
       "image": "images/Astarte.jpeg"
+    },
+    {
+      "name": "Asterix",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Asterix",
+      "added": "2.10.0",
+      "image": "images/Asterix.jpeg"
     },
     {
       "name": "Asuka Kazama",
@@ -2398,6 +2415,14 @@
       "image": "images/Cammy White.jpeg"
     },
     {
+      "name": "Candyman",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Candyman",
+      "added": "2.10.0",
+      "image": "images/Candyman.jpeg"
+    },
+    {
       "name": "Cap'n Crunch",
       "has_image": true,
       "gender": "Male",
@@ -2444,6 +2469,14 @@
       "group": "F-Zero",
       "added": "0.19.0",
       "image": "images/Captain Falcon.jpeg"
+    },
+    {
+      "name": "Captain Haddock",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Adventures of Tintin",
+      "added": "2.10.0",
+      "image": "images/Captain Haddock.jpeg"
     },
     {
       "name": "Captain Hook",
@@ -2926,6 +2959,14 @@
       "image": "images/Chisato Nishikigi.jpeg"
     },
     {
+      "name": "Chizuru Kagura",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The King of Fighters",
+      "added": "2.10.0",
+      "image": "images/Chizuru Kagura.jpeg"
+    },
+    {
       "name": "Chizuru Mizuhara",
       "has_image": true,
       "gender": "Female",
@@ -3198,6 +3239,14 @@
       "image": "images/Cortana.jpeg"
     },
     {
+      "name": "Corvo Attano",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Dishonored",
+      "added": "2.10.0",
+      "image": "images/Corvo Attano.jpeg"
+    },
+    {
       "name": "Cosmic Boy",
       "has_image": true,
       "gender": "Male",
@@ -3420,6 +3469,14 @@
       "group": "Looney Tunes",
       "added": "0.19.0",
       "image": "images/Daffy Duck.jpeg"
+    },
+    {
+      "name": "Daisuke Jigen",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Lupin III",
+      "added": "2.10.0",
+      "image": "images/Daisuke Jigen.jpeg"
     },
     {
       "name": "Daisy",
@@ -3732,6 +3789,14 @@
       "group": "Team Fortress 2",
       "added": "0.88.0",
       "image": "images/Demoman (Team Fortress 2).jpeg"
+    },
+    {
+      "name": "Demona",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Gargoyles",
+      "added": "2.10.0",
+      "image": "images/Demona.jpeg"
     },
     {
       "name": "Dengar",
@@ -4910,6 +4975,14 @@
       "image": "images/Fern.jpeg"
     },
     {
+      "name": "Feyd-Rautha Harkonnen",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Dune",
+      "added": "2.10.0",
+      "image": "images/Feyd-Rautha Harkonnen.jpeg"
+    },
+    {
       "name": "Fievel Mousekewitz",
       "has_image": true,
       "gender": "Male",
@@ -5638,6 +5711,14 @@
       "image": "images/Godzilla.jpeg"
     },
     {
+      "name": "Goemon Ishikawa XIII",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Lupin III",
+      "added": "2.10.0",
+      "image": "images/Goemon Ishikawa XIII.jpeg"
+    },
+    {
       "name": "Gogo Yubari",
       "has_image": true,
       "gender": "Female",
@@ -6054,6 +6135,14 @@
       "image": "images/Hange Zoe.jpeg"
     },
     {
+      "name": "Hannibal Lecter",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Silence of the Lambs",
+      "added": "2.10.0",
+      "image": "images/Hannibal Lecter.jpeg"
+    },
+    {
       "name": "Hanzo",
       "has_image": true,
       "gender": "Male",
@@ -6284,6 +6373,14 @@
       "group": "Harry Potter",
       "added": "0.6.0",
       "image": "images/Hermione Granger.jpeg"
+    },
+    {
+      "name": "Hiei",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Yu Yu Hakusho",
+      "added": "2.10.0",
+      "image": "images/Hiei.jpeg"
     },
     {
       "name": "Hilda (Pokemon)",
@@ -7206,6 +7303,14 @@
       "image": "images/Jesse Quick.jpeg"
     },
     {
+      "name": "Jessica Albert",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Dragon Quest",
+      "added": "2.10.0",
+      "image": "images/Jessica Albert.jpeg"
+    },
+    {
       "name": "Jessica Cruz",
       "has_image": true,
       "gender": "Female",
@@ -7252,6 +7357,14 @@
       "group": "Pokemon",
       "added": "0.21.0",
       "image": "images/Jigglypuff.jpeg"
+    },
+    {
+      "name": "Jigsaw (Saw)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Saw",
+      "added": "2.10.0",
+      "image": "images/Jigsaw (Saw).jpeg"
     },
     {
       "name": "Jill Valentine",
@@ -8006,6 +8119,22 @@
       "image": "images/Kenshi.jpeg"
     },
     {
+      "name": "Kenshin Himura",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Rurouni Kenshin",
+      "added": "2.10.0",
+      "image": "images/Kenshin Himura.jpeg"
+    },
+    {
+      "name": "Kenshiro",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Fist of the North Star",
+      "added": "2.10.0",
+      "image": "images/Kenshiro.jpeg"
+    },
+    {
       "name": "Ki-Adi-Mundi",
       "has_image": true,
       "gender": "Male",
@@ -8116,6 +8245,14 @@
       "group": "Tekken",
       "added": "0.61.0",
       "image": "images/King.jpeg"
+    },
+    {
+      "name": "King (The King of Fighters)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The King of Fighters",
+      "added": "2.10.0",
+      "image": "images/King (The King of Fighters).jpeg"
     },
     {
       "name": "King Arthur",
@@ -8396,6 +8533,14 @@
       "group": "Tekken",
       "added": "2.9.0",
       "image": "images/Kunimitsu.jpeg"
+    },
+    {
+      "name": "Kurama (Yu Yu Hakusho)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Yu Yu Hakusho",
+      "added": "2.10.0",
+      "image": "images/Kurama (Yu Yu Hakusho).jpeg"
     },
     {
       "name": "Kurapika",
@@ -11262,6 +11407,14 @@
       "image": "images/Neville Longbottom.jpeg"
     },
     {
+      "name": "Neytiri",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Avatar",
+      "added": "2.10.0",
+      "image": "images/Neytiri.jpeg"
+    },
+    {
       "name": "Nezuko Kamado",
       "has_image": true,
       "gender": "Female",
@@ -11598,6 +11751,14 @@
       "image": "images/O-Ren Ishii.jpeg"
     },
     {
+      "name": "Obelix",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Asterix",
+      "added": "2.10.0",
+      "image": "images/Obelix.jpeg"
+    },
+    {
       "name": "Obi-Wan Kenobi",
       "has_image": true,
       "gender": "Male",
@@ -11804,6 +11965,14 @@
       "group": "Star Wars",
       "added": "0.21.0",
       "image": "images/Padme Amidala.jpeg"
+    },
+    {
+      "name": "Pai Chan",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Virtua Fighter",
+      "added": "2.10.0",
+      "image": "images/Pai Chan.jpeg"
     },
     {
       "name": "Pain (Nagato)",
@@ -13686,6 +13855,14 @@
       "image": "images/Sally.jpeg"
     },
     {
+      "name": "Sam Fisher",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Splinter Cell",
+      "added": "2.10.0",
+      "image": "images/Sam Fisher.jpeg"
+    },
+    {
       "name": "Sam Manson",
       "has_image": true,
       "gender": "Female",
@@ -13796,6 +13973,14 @@
       "group": "Witchblade",
       "added": "0.57.0",
       "image": "images/Sara Pezzini.jpeg"
+    },
+    {
+      "name": "Sarah Bryant",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Virtua Fighter",
+      "added": "2.10.0",
+      "image": "images/Sarah Bryant.jpeg"
     },
     {
       "name": "Sarah Connor",
@@ -14132,6 +14317,22 @@
       "group": "Inuyasha",
       "added": "1.8.0",
       "image": "images/Sesshomaru.jpeg"
+    },
+    {
+      "name": "Seto Kaiba",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Yu-Gi-Oh!",
+      "added": "2.10.0",
+      "image": "images/Seto Kaiba.jpeg"
+    },
+    {
+      "name": "Setsuka",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Soul Calibur",
+      "added": "2.10.0",
+      "image": "images/Setsuka.jpeg"
     },
     {
       "name": "Sett",
@@ -15590,6 +15791,14 @@
       "image": "images/Temari.jpeg"
     },
     {
+      "name": "Tengen Uzui",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Demon Slayer",
+      "added": "2.10.0",
+      "image": "images/Tengen Uzui.jpeg"
+    },
+    {
       "name": "Terra (Teen Titans)",
       "has_image": true,
       "gender": "Female",
@@ -15780,6 +15989,14 @@
       "group": "Hollow Knight",
       "added": "0.97.0",
       "image": "images/The Knight (Hollow Knight).jpeg"
+    },
+    {
+      "name": "The Lone Ranger",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Lone Ranger",
+      "added": "2.10.0",
+      "image": "images/The Lone Ranger.jpeg"
     },
     {
       "name": "The Lorax",
@@ -16118,6 +16335,14 @@
       "image": "images/Tinker Bell.jpeg"
     },
     {
+      "name": "Tintin",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Adventures of Tintin",
+      "added": "2.10.0",
+      "image": "images/Tintin.jpeg"
+    },
+    {
       "name": "Tiny Tina",
       "has_image": true,
       "gender": "Female",
@@ -16446,6 +16671,14 @@
       "image": "images/Uhura.jpeg"
     },
     {
+      "name": "Ulquiorra Cifer",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Bleach",
+      "added": "2.10.0",
+      "image": "images/Ulquiorra Cifer.jpeg"
+    },
+    {
       "name": "Ultraman",
       "has_image": true,
       "gender": "Male",
@@ -16540,6 +16773,14 @@
       "group": "V for Vendetta",
       "added": "0.19.0",
       "image": "images/V (V for Vendetta).jpeg"
+    },
+    {
+      "name": "Valak",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The Conjuring",
+      "added": "2.10.0",
+      "image": "images/Valak.jpeg"
     },
     {
       "name": "Valkyrie",
@@ -17612,6 +17853,14 @@
       "group": "Code Geass",
       "added": "0.76.0",
       "image": "images/Zero (Code Geass).jpeg"
+    },
+    {
+      "name": "Zero (Mega Man)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mega Man",
+      "added": "2.10.0",
+      "image": "images/Zero (Mega Man).jpeg"
     },
     {
       "name": "Zero Suit Samus",
