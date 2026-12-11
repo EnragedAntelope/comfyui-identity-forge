@@ -462,6 +462,15 @@ _MUSCLE_RE = re.compile(r"\bmuscul(?:ar|ed)\b", re.IGNORECASE)
 _CLEAN_SHAVEN_RE = re.compile(r"clean[ -]?shaven", re.IGNORECASE)
 _CLEAN_SHAVEN_SUPPRESS: dict[str, str] = {"facial_hair": "clean shaven"}
 
+#: 2.9.0: a blindfold hides the eyes, so a random eye colour, eye shape or eye makeup
+#: describes what the render must not show and invites the model to drop the cloth
+#: (2B and Gojo drew "emerald almond eyes" under theirs). Fills randomized gaps only.
+_BLINDFOLD_RE = re.compile(r"\bblindfold", re.IGNORECASE)
+_BLINDFOLD_SUPPRESS: dict[str, str] = {
+    "eye_color": "None", "eye_shape": "None", "eye_makeup": "None",
+    "eyeliner": "None", "lashes": "None",
+}
+
 #: 2.2.0: a costume that names its own earrings or necklace must not also get a random
 #: one in Costume only mode (Volcana's gold hoops came back beside random silver hoops).
 _COSTUME_JEWELRY_RES: dict[str, re.Pattern] = {
@@ -885,6 +894,8 @@ def build_cosplayer_json(
             _apply_suppress(document, _CLEAN_SHAVEN_SUPPRESS, override=False)
     if not feral and _CLEAN_SHAVEN_RE.search(costume):
         _apply_suppress(document, _CLEAN_SHAVEN_SUPPRESS, override=False)
+    if not feral and _BLINDFOLD_RE.search(costume):
+        _apply_suppress(document, _BLINDFOLD_SUPPRESS, override=False)
     if not feral:
         for field, pattern in _COSTUME_JEWELRY_RES.items():
             if pattern.search(costume):

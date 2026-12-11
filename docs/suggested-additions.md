@@ -30,6 +30,13 @@ tight-shot legwear, free-text `held_item` and expression-sheet rows in 1.10.0, s
 The gaze field and the noun-expression article both shipped in 2.0.0; the two items from the
 2.5.0 picker-search review (Queue random, plural search) shipped in 2.8.0. Nothing open here.
 
+**Fighting games, outfit not yet verified (2.9.0).** King and Chizuru Kagura (The King of
+Fighters), Setsuka (Soul Calibur), Pai Chan, Sarah Bryant and Kage-Maru
+(Virtua Fighter). Each has a distinct look, but the fandom wikis block fetching and the
+Danbooru tags were too thin to settle the outfit colours (King's vest, Chizuru's dress,
+Setsuka's kimono). Ship with a primary source or a reference image; Virtua Fighter would be a
+new franchise in `_CATEGORY_FRANCHISES`.
+
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
 abstract or mascot silhouette
@@ -162,6 +169,11 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Gill (Street Fighter) | His standard outfit is a loincloth, so there is no describable worn look (the Record of Ragnarok bar). The red/blue split body is the whole identity, and two competing descriptions of the same trait are the documented render failure -- the `Ming the Merciless` case. |
 | Dan Hibiki, Evil Ryu, Violent Ken, Shin Akuma (Street Fighter) | Recolours or powered-up states of the shipped `Ryu` / `Ken Masters` / `Akuma` gi silhouettes -- the Shadow Jago call. **Evil Ryu ships as a `costumes` alternate on `Ryu`** (torn black gi, red aura, glowing red eyes), which is the shape rule 2 asks for. |
 | Seth, Dee Jay, Necro, Hakan (Street Fighter) | Bare-chested fighters whose remaining garment is trousers; the body alone does not separate them from shipped fighters. |
+| Reina (Tekken) | **Declined at 2.9.0.** Her outfit is a hooded zip-up sports jacket: ordinary modern dress, the Jessica Jones bar. The purple-tipped black bob does not carry her without the name. |
+| Armor King (Tekken) | **Declined at 2.9.0.** The shipped `King` jaguar-mask wrestler in darker colours: same silhouette plus one accessory. |
+| Sektor, Rain (Mortal Kombat) | **Declined at 2.9.0.** Recolours of the shipped `Cyrax` and the hooded-ninja shape `Scorpion`, `Sub-Zero`, `Smoke` and `Noob Saibot` already carry: the Power Rangers case. |
+| Erron Black (Mortal Kombat) | **Declined at 2.9.0.** A duster, wide-brimmed hat and bandana: a generic gunslinger that needs the name to read. |
+| Eddy Gordo, Fei Long, Joe Higashi, Ryo Sakazaki, Akira Yuki | **Declined at 2.9.0.** Bare-chested or plain-gi fighters, the same bar as the Street Fighter rows above. |
 | Q, Twelve, JP, Rashid, Sodom (Street Fighter) | Q's trench coat, fedora and featureless mask duplicate the shipped `Rorschach`; Twelve has no worn look at all; JP is an older man in a long coat who needs the name; Rashid and Sodom are narrower cuts whose shapes the roster already carries. |
 | Bastion, Orisa, Echo (Overwatch) | Humanoid machines with no worn garments -- the Fulgore call. |
 | Wrecking Ball (Overwatch) | Re-decided at 2.1.0 on the feral route and still declined: a hamster pilot inside a ball mech is two subjects in one frame, and Overwatch is already one of the roster's largest game franchises. |
