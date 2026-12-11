@@ -1255,8 +1255,9 @@
         "rendered": "pre-existing"
       },
       "2B": {
-        "hash": "259cfee27f9eef27",
-        "rendered": "pre-existing"
+        "hash": "d6665549c1cf2192",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "4-LOM": {
         "hash": "c620515cb1f4a82d",
@@ -2034,6 +2035,11 @@
       "Bender": {
         "hash": "47f0b6bd3d8d60c2",
         "rendered": "pre-existing"
+      },
+      "Benimaru Nikaido": {
+        "hash": "256efc947d03a4f6",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "Betty Boop": {
         "hash": "4b2b278aa9581c1f",
@@ -2956,6 +2962,11 @@
         "hash": "657217e745d0d0a6",
         "published": true,
         "rendered": "2026-10-31"
+      },
+      "Cyrax": {
+        "hash": "90a23bd627bd515d",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "D'Vorah": {
         "hash": "9e706e105dcb0b76",
@@ -4018,6 +4029,11 @@
         "published": true,
         "rendered": "2026-10-31"
       },
+      "Geese Howard": {
+        "hash": "cfbeefd52ba69c19",
+        "published": true,
+        "rendered": "2026-12-10"
+      },
       "Geico Gecko": {
         "hash": "6043eac332fa1b77",
         "rendered": "pre-existing"
@@ -4163,9 +4179,9 @@
         "rendered": "pre-existing"
       },
       "Gojo Satoru": {
-        "hash": "259614e2b93c08e7",
+        "hash": "8b841ede3b45ccf7",
         "published": true,
-        "rendered": "2026-10-28"
+        "rendered": "2026-12-10"
       },
       "Goku": {
         "hash": "95268cdb424033bc",
@@ -4344,6 +4360,11 @@
       "Haku (dragon form)": {
         "hash": "e17380d3df48a203",
         "rendered": "2026-08-22"
+      },
+      "Hakumen": {
+        "hash": "0043ce87d4e2f50c",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "Hal Jordan": {
         "hash": "b3a1ea8df3e69b32",
@@ -4682,8 +4703,9 @@
         "rendered": "pre-existing"
       },
       "Illidan Stormrage": {
-        "hash": "839f9c9da73e3240",
-        "rendered": "pre-existing"
+        "hash": "82ac0f8109c2d7ae",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "Immortan Joe": {
         "hash": "42120cb7f4f29764",
@@ -4926,6 +4948,11 @@
         "hash": "edef6501dd287c97",
         "rendered": "pre-existing"
       },
+      "Jax Briggs": {
+        "hash": "1a21aa88dd58e517",
+        "published": true,
+        "rendered": "2026-12-10"
+      },
       "Jay Garrick": {
         "hash": "8305c1452f9abf43",
         "rendered": "pre-existing"
@@ -5009,6 +5036,11 @@
       "Jin Kazama": {
         "hash": "ca0e2c9256d359c9",
         "rendered": "pre-existing"
+      },
+      "Jin Kisaragi": {
+        "hash": "c815bd22cc4a616e",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "Jin Sakai": {
         "hash": "a78d21fdad504305",
@@ -5385,6 +5417,11 @@
         "published": true,
         "rendered": "2026-10-31"
       },
+      "Kenshi": {
+        "hash": "346ff3bde1453e48",
+        "published": true,
+        "rendered": "2026-12-10"
+      },
       "Ki-Adi-Mundi": {
         "hash": "75c571ca1bbb7027",
         "rendered": "pre-existing"
@@ -5591,6 +5628,11 @@
       "Kung Lao": {
         "hash": "1eb1588e0d5314bd",
         "rendered": "pre-existing"
+      },
+      "Kunimitsu": {
+        "hash": "88766b780a2ad596",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "Kurapika": {
         "hash": "36ba372b615934bc",
@@ -7164,6 +7206,11 @@
         "hash": "fba17cfa6a609c8b",
         "rendered": "pre-existing"
       },
+      "Nightmare (Soul Calibur)": {
+        "hash": "b1f62e562202716f",
+        "published": true,
+        "rendered": "2026-12-10"
+      },
       "Nightstar": {
         "hash": "cb54f2f5950d8e0a",
         "rendered": "pre-existing"
@@ -7183,6 +7230,11 @@
       "Nina Williams": {
         "hash": "5f5468057948ae9f",
         "rendered": "pre-existing"
+      },
+      "Nitara": {
+        "hash": "732f671fec9c63b1",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "Nite Owl": {
         "hash": "f7abc445f105bdc6",
@@ -7213,6 +7265,11 @@
       "Noelle Silva": {
         "hash": "68bee81aaa95c71f",
         "rendered": "2026-08-26"
+      },
+      "Noob Saibot": {
+        "hash": "ef62ddc7fef1e770",
+        "published": true,
+        "rendered": "2026-12-10"
       },
       "Noriaki Kakyoin": {
         "hash": "5a2cb26693af608b",
@@ -11784,7 +11841,7 @@
       }
     }
   },
-  "generated": "2026-11-18T22:38:00",
+  "generated": "2026-12-10T23:44:08",
   "render": {
     "cfg": 1,
     "enhancer_text_scale": 1.5,

@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2187 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `+N alt` = extra costumes, `prop` = signature held item.
+**2198 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `+N alt` = extra costumes, `prop` = signature held item.
 
 ## Anime & Manga (423)
 
@@ -2836,7 +2836,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (539)
+## Video Games (550)
 
 ### A Certain Scientific Railgun
 
@@ -2890,6 +2890,8 @@
 
 ### BlazBlue
 
+- **Hakumen** (M, masked, prop)
+- **Jin Kisaragi** (M, prop)
 - **Noel Vermillion** (F, prop)
 - **Ragna the Bloodedge** (M, prop)
 
@@ -3336,18 +3338,23 @@
 - **Baraka** (M, masked)
 - **Cassie Cage** (F)
 - **Cetrion** (F, giant)
+- **Cyrax** (M, masked)
 - **D'Vorah** (F)
 - **Ermac** (M, masked)
 - **Frost** (F)
 - **Goro** (M, giant)
 - **Jade (Mortal Kombat)** (F, prop)
+- **Jax Briggs** (M)
 - **Johnny Cage** (M)
 - **Kabal** (M, masked, prop)
 - **Kano** (M)
+- **Kenshi** (M, prop)
 - **Kitana** (F, prop)
 - **Kung Lao** (M)
 - **Liu Kang** (M)
 - **Mileena** (F, prop)
+- **Nitara** (F)
+- **Noob Saibot** (M, masked)
 - **Quan Chi** (M)
 - **Raiden** (M)
 - **Reptile** (M, masked)
@@ -3491,6 +3498,7 @@
 - **Kilik** (M, prop)
 - **Li Long** (M, prop)
 - **Maxi** (M, prop)
+- **Nightmare (Soul Calibur)** (M, masked, prop)
 - **Rock Adams** (M, prop)
 - **Seong Mi-na** (F, prop)
 - **Siegfried Schtauffen** (M, prop)
@@ -3604,10 +3612,11 @@
 - **Christie Monteiro** (F)
 - **Heihachi Mishima** (M)
 - **Hwoarang** (M)
-- **Jin Kazama** (M)
+- **Jin Kazama** (M, +1 alt)
 - **Jun Kazama** (F)
 - **Kazuya Mishima** (M)
 - **King** (M, masked)
+- **Kunimitsu** (F, masked, prop)
 - **Lili** (F)
 - **Ling Xiaoyu** (F)
 - **Nina Williams** (F)
@@ -3621,6 +3630,8 @@
 ### The King of Fighters
 
 - **Athena Asamiya** (F)
+- **Benimaru Nikaido** (M)
+- **Geese Howard** (M)
 - **Iori Yagami** (M)
 - **K'** (M)
 - **Kula Diamond** (F, prop)

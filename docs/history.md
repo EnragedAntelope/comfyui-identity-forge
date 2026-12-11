@@ -1882,3 +1882,26 @@ reaches "panther", and a word ending in "ss" gains nothing ("glasses" never beco
 trap the backlog named). **Queue random** sits beside Queue each and queues one run with one
 random matching entry, without the confirm prompt; it shows while filtering with two or more
 matches. Random characters unchanged.
+
+## 2.9.0 - fighting-game batch, Devil Jin, nothing voiced under a blindfold
+
+**Roster.** A pass over the fighting-game franchises for characters that are neither shipped
+nor already closed in `docs/suggested-additions.md`: Nightmare (Soul Calibur), Kunimitsu
+(Tekken), Geese Howard and Benimaru Nikaido (The King of Fighters, Benimaru in his XV
+look, checked against the official render), Jax Briggs, Kenshi, Cyrax, Noob Saibot and
+Nitara (Mortal Kombat), Hakumen and Jin Kisaragi (BlazBlue). **Devil Jin** ships as a
+`costumes` alternate on `Jin Kazama`, the Evil Ryu call (a powered-up state of a shipped
+look). Canon came from wiki summaries (the fandom wikis block fetching) and Danbooru tag
+counts; Wikipedia settled Nightmare's helmet and claw arm and Geese's uwagi and red hakama.
+The candidates this pass looked at and did not ship are recorded in the backlog, either
+closed with a reason or left under consideration where the outfit could not be verified.
+
+**A blindfold hides the eyes.** A costume naming a blindfold still drew a random eye colour,
+eye shape and eye makeup, so 2B, Gojo Satoru and Illidan Stormrage read "emerald almond eyes"
+and mascara under the cloth: the hidden-item class from the coherence checklist, which
+invites the model to drop the blindfold to show what the prompt describes. The Cosplayer
+node now locks those five fields absent when the costume names a blindfold, the same
+fill-the-gaps-only route `bald` and `clean-shaven` take, so an entry's own signature eye
+colour still stands. `tests/test_blindfold.py` covers it. The three affected gallery tiles
+were re-rendered. Random characters unchanged (the Cosplayer node's Random pick moves, as
+with any roster addition).

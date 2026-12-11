@@ -4816,6 +4816,15 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Male",
         "costume": "a hooded black jacket with flame patterns and gold trim over a bare "
                    "chest, and black trousers",
+        # 2.9.0: Devil Jin ships as an alternate, the Evil Ryu call.
+        "costumes": [
+            {"costume": "a pair of huge black feathered wings spreading from the back, two "
+                        "short curved horns at the temples, black demonic tribal markings "
+                        "across the bare chest and arms, and black trousers with flame "
+                        "patterns and gold trim",
+             "signature": {"hair_color": "near black", "hair_length": "very short"},
+             "eyes": "glowing yellow"},
+        ],
         "signature": {"hair_color": "near black", "hair_length": "very short",
                       "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light"},
@@ -27929,6 +27938,147 @@ COSPLAYERS: dict[str, dict] = {
                      "age": "18"},
         "prop": "a rusted steel lead pipe",
         "aliases": ["Silent Hill 3"],
+    },
+    # === 2.9.0 fighting-game batch =======================================
+    # Only casts whose look reads without the name: the gi/bare-chest fighters
+    # the backlog already declined stay out. Canon checked against wiki
+    # summaries and Danbooru tag counts.
+    "Nightmare (Soul Calibur)": {
+        # Wikipedia's design notes: a unicorn-modelled helmet, dragon-motif azure
+        # armour, and the mutated three-clawed right arm.
+        "franchise": "Soul Calibur",
+        "gender": "Male",
+        "covers_face": True,
+        "covers_body": True,
+        "costume": "a towering suit of dark azure plate armor wrought with draconic "
+                   "ridges and spikes, a tattered dark cape, and a monstrous mutated right "
+                   "arm swollen into a huge three-clawed organic claw that overgrows the "
+                   "shoulder",
+        "mask": "a dark azure full helmet crested with a single swept-back unicorn horn, "
+                "its visor a slit of shadow",
+        "physique": {"body_type": "stocky", "height": "very tall"},
+        "prop": "Soul Edge, a massive living zweihander veined in red flesh with a single "
+                "staring eye set in the hilt",
+    },
+    "Kunimitsu": {
+        # Classic Tekken look: red hair in two low ponytails with yellow ties and
+        # the kitsune mask (the Katana route: a face mask, the hair still shows).
+        "franchise": "Tekken",
+        "gender": "Female",
+        "covers_face": True,
+        "costume": "a fitted brown-and-purple kunoichi outfit with gold trim, a short "
+                   "wrapped tunic belted with a sash, armored forearm guards over gloves, "
+                   "fitted leggings and split-toe tabi boots, the hair tied in two low "
+                   "ponytails with bright yellow ties",
+        "mask": "a white kitsune fox mask with red markings covering the whole face",
+        "signature": {"hair_color": "bright red", "hair_length": "long",
+                      "hair_style": "low pigtails"},
+        "physique": {"body_type": "slim", "height": "average height", "skin_tone": "fair"},
+        "prop": "a short kunai dagger held in a reverse grip",
+    },
+    "Geese Howard": {
+        # Wikipedia: slicked short blond hair, a white uwagi with red hakama; in most
+        # games the uwagi hangs open or off the shoulders.
+        "franchise": "The King of Fighters",
+        "gender": "Male",
+        "costume": "a white karate uwagi jacket worn open over a bare chest, a black obi "
+                   "belt, and wide red hakama trousers, barefoot",
+        "signature": {"hair_color": "golden blonde", "hair_length": "very short",
+                      "hair_texture": "sleek straight", "hair_style": "slicked back",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light",
+                     "age": "45"},
+    },
+    "Jax Briggs": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a pair of chrome cybernetic arms replacing both arms from the "
+                   "shoulders down, a sleeveless olive-green tactical vest, camouflage "
+                   "combat trousers with a utility belt, and black combat boots",
+        "signature": {"hair_color": "jet black", "hair_length": "buzzed very short"},
+        "physique": {"body_type": "stocky", "height": "very tall",
+                     "skin_tone": "dark brown"},
+    },
+    "Kenshi": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a crimson blindfold tied over the eyes, a sleeveless black "
+                   "martial-arts tunic with red trim and a red sash, wrapped forearms, "
+                   "dark trousers and boots",
+        "signature": {"hair_color": "jet black", "hair_length": "long",
+                      "hair_style": "low ponytail", "facial_hair": "stubble"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light"},
+        "prop": "Sento, a long katana in a black scabbard",
+    },
+    "Cyrax": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "covers_face": True,
+        "covers_body": True,
+        "costume": "a yellow-and-black cybernetic ninja body of segmented armor plates, "
+                   "with a chest panel, robotic arms and legs, and a black sash at the waist",
+        "mask": "a fully enclosed yellow-and-black robotic helmet whose whole face is one "
+                "smooth glossy black faceplate, no eyes or skin showing",
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "Noob Saibot": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "covers_face": True,
+        "costume": "a pitch-black shadow ninja uniform with black wraps, the whole figure "
+                   "wreathed in rippling dark shadow",
+        "mask": "a solid black ninja mask and hood with two blank glowing white eyes",
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "Nitara": {
+        # Deception look per the MK wiki: pale skin, black eyes, long dark red hair,
+        # bat wings, a long maroon dress, silver arm and belly ornaments, black boots.
+        "franchise": "Mortal Kombat",
+        "gender": "Female",
+        "costume": "a long dark maroon dress with a high slit and a plunging neckline, "
+                   "silver bands on the arms and a silver belly chain, black knee-high "
+                   "boots, and a pair of large leathery bat wings spreading from the back",
+        "eyes": "solid black",
+        "signature": {"hair_color": "deep red", "hair_length": "long",
+                      "hair_style": "worn down"},
+        "physique": {"body_type": "slender", "height": "tall", "skin_tone": "very pale"},
+    },
+    "Hakumen": {
+        "franchise": "BlazBlue",
+        "gender": "Male",
+        "covers_face": True,
+        "covers_body": True,
+        "costume": "a towering suit of ornate white samurai plate armor with black and "
+                   "gold trim, broad layered pauldrons and armored skirt plates, and a long "
+                   "mane of white hair streaming from the back of the helmet",
+        "mask": "a fully enclosed white helmet whose face is a blank white mask plate "
+                "with no face showing, only two thin eye slits glowing red",
+        "physique": {"body_type": "athletic", "height": "very tall"},
+        "prop": "Ookami, an enormous nodachi longer than its wielder is tall",
+    },
+    "Jin Kisaragi": {
+        "franchise": "BlazBlue",
+        "gender": "Male",
+        "costume": "a long blue military-style coat with white trim and a high collar, "
+                   "white gloves, dark fitted trousers and black boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                      "hair_texture": "sleek straight", "hair_style": "worn down",
+                      "facial_hair": "clean shaven", "eye_color": "bright green"},
+        "physique": {"body_type": "slim", "height": "tall", "skin_tone": "fair",
+                     "age": "22"},
+        "prop": "Yukianesa, a slender katana with an icy blue-white blade",
+    },
+    "Benimaru Nikaido": {
+        "franchise": "The King of Fighters",
+        "gender": "Male",
+        "costume": "a fitted charcoal-black sleeveless top with a high collar and blue swirling "
+                   "embroidery, a red belt, pale grey jeans and black heeled boots, with blonde "
+                   "hair gelled into a tall stiff crest of spikes swept straight up off the "
+                   "forehead",
+        "signature": {"hair_color": "golden blonde", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "fair",
+                     "age": "22"},
     },
 }
 
