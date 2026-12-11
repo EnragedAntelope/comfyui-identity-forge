@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-11-18T22:37:56.212452",
-  "version": "2.7.0",
+  "generated": "2026-12-10T23:31:09.973602",
+  "version": "2.9.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -133,10 +133,11 @@
     "2.1.0",
     "2.2.0",
     "2.3.0",
-    "2.7.0"
+    "2.7.0",
+    "2.9.0"
   ],
-  "total_entries": 2187,
-  "entries_with_images": 2187,
+  "total_entries": 2197,
+  "entries_with_images": 2197,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -3365,6 +3366,14 @@
       "image": "images/Cynthia.jpeg"
     },
     {
+      "name": "Cyrax",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mortal Kombat",
+      "added": "2.9.0",
+      "image": "images/Cyrax.jpeg"
+    },
+    {
       "name": "D'Vorah",
       "has_image": true,
       "gender": "Female",
@@ -5349,6 +5358,14 @@
       "image": "images/Gaston.jpeg"
     },
     {
+      "name": "Geese Howard",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The King of Fighters",
+      "added": "2.9.0",
+      "image": "images/Geese Howard.jpeg"
+    },
+    {
       "name": "Geico Gecko",
       "has_image": true,
       "gender": "Male",
@@ -5971,6 +5988,14 @@
       "group": "Studio Ghibli",
       "added": "0.95.0",
       "image": "images/Haku (dragon form).jpeg"
+    },
+    {
+      "name": "Hakumen",
+      "has_image": true,
+      "gender": "Male",
+      "group": "BlazBlue",
+      "added": "2.9.0",
+      "image": "images/Hakumen.jpeg"
     },
     {
       "name": "Hal Jordan",
@@ -7077,6 +7102,14 @@
       "image": "images/Jax.jpeg"
     },
     {
+      "name": "Jax Briggs",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mortal Kombat",
+      "added": "2.9.0",
+      "image": "images/Jax Briggs.jpeg"
+    },
+    {
       "name": "Jay Garrick",
       "has_image": true,
       "gender": "Male",
@@ -7235,6 +7268,14 @@
       "group": "Tekken",
       "added": "0.16.0",
       "image": "images/Jin Kazama.jpeg"
+    },
+    {
+      "name": "Jin Kisaragi",
+      "has_image": true,
+      "gender": "Male",
+      "group": "BlazBlue",
+      "added": "2.9.0",
+      "image": "images/Jin Kisaragi.jpeg"
     },
     {
       "name": "Jin Sakai",
@@ -7949,6 +7990,14 @@
       "image": "images/Kenpachi Zaraki.jpeg"
     },
     {
+      "name": "Kenshi",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mortal Kombat",
+      "added": "2.9.0",
+      "image": "images/Kenshi.jpeg"
+    },
+    {
       "name": "Ki-Adi-Mundi",
       "has_image": true,
       "gender": "Male",
@@ -8331,6 +8380,14 @@
       "group": "Mortal Kombat",
       "added": "0.7.0",
       "image": "images/Kung Lao.jpeg"
+    },
+    {
+      "name": "Kunimitsu",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Tekken",
+      "added": "2.9.0",
+      "image": "images/Kunimitsu.jpeg"
     },
     {
       "name": "Kurapika",
@@ -11301,6 +11358,14 @@
       "image": "images/Nightcrawler.jpeg"
     },
     {
+      "name": "Nightmare (Soul Calibur)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Soul Calibur",
+      "added": "2.9.0",
+      "image": "images/Nightmare (Soul Calibur).jpeg"
+    },
+    {
       "name": "Nightstar",
       "has_image": true,
       "gender": "Female",
@@ -11339,6 +11404,14 @@
       "group": "Tekken",
       "added": "0.16.0",
       "image": "images/Nina Williams.jpeg"
+    },
+    {
+      "name": "Nitara",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Mortal Kombat",
+      "added": "2.9.0",
+      "image": "images/Nitara.jpeg"
     },
     {
       "name": "Nite Owl",
@@ -11395,6 +11468,14 @@
       "group": "Black Clover",
       "added": "1.0.0",
       "image": "images/Noelle Silva.jpeg"
+    },
+    {
+      "name": "Noob Saibot",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mortal Kombat",
+      "added": "2.9.0",
+      "image": "images/Noob Saibot.jpeg"
     },
     {
       "name": "Noriaki Kakyoin",
