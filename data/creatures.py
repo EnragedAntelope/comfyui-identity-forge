@@ -3401,6 +3401,50 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "seven pairs of jointed walking legs beneath the segmented shell",
         "tail": "a broad fan-shaped tail plate",
     },
+
+    # ======================================================================
+    # 2.10.0. Each one names the body the roster could not already render.
+    # ======================================================================
+    "woolly mammoth": {
+        # The elephant's body under a long shaggy coat, with a domed skull and
+        # spiral tusks; the elephant is bare wrinkled hide.
+        "class": "Mammals", "palette": "russet brown",
+        "palette_pool": ["russet brown", "dark chestnut", "golden tawny"],
+        "head": "a high-domed mammoth head with huge spiral tusks curving up and inward "
+                "and a long hairy trunk",
+        "eyes": "small dark eyes half hidden in shaggy hair",
+        "integument": "a thick coat of long shaggy hair over a dense woolly undercoat",
+        "arms": "massive shaggy arms",
+        "hands": "broad blunt-nailed hands",
+        "legs_feet": "pillar-like shaggy legs",
+        "extras": "a high sloping hump at the shoulders",
+    },
+    "saber-toothed cat": {
+        # The fangs: no big cat on the roster has the two long blades past the chin.
+        "class": "Mammals", "palette": "tawny",
+        "palette_pool": ["tawny", "sandy fawn", "dusky brown"],
+        "head": "a broad heavy-jawed big-cat head with two huge curved saber fangs "
+                "hanging well below the chin",
+        "eyes": "intense golden eyes",
+        "integument": "short coarse fur with faint dappled spots",
+        "arms": "massively muscled forelimbs",
+        "hands": "wide clawed paws",
+        "legs_feet": "powerful digitigrade legs",
+        "tail": "a short bobbed tail",
+    },
+    "water elemental": {
+        # A body of moving water: the crystalline alien is solid and the gaseous
+        # alien a cloud.
+        "class": "Mythic & Fantasy", "palette": "aquamarine",
+        "palette_pool": ["aquamarine", "deep ocean blue", "glacial teal"],
+        "head": "a smooth head of flowing water with a cresting wave sweeping back for hair",
+        "eyes": "two softly glowing points of light deep within the water",
+        "integument": "a translucent body of flowing, rippling water",
+        "arms": "arms of streaming water",
+        "hands": "dripping hands of water",
+        "legs_feet": "a swirling waterspout in place of legs",
+        "extras": "droplets and spray flung off the body",
+    },
 }
 
 

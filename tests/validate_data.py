@@ -1018,6 +1018,15 @@ def validate() -> list[str]:
             if hit:
                 errors.append(f"{path}: names {hit.group(0)!r} - no tobacco or drug items")
 
+    # --- 2.10.0: roster names are plain ASCII. ComfyUI's dropdown search matches
+    # characters literally, so "Dia" never found an accented key by typing.
+    for where, data in (("COSPLAYERS", COSPLAYERS), ("ARCHETYPES", ARCHETYPES),
+                        ("CREATURES", CREATURES)):
+        for name in data:
+            if not name.isascii():
+                errors.append(f"{where}[{name!r}]: roster names must be plain ASCII "
+                              "(retire an old name through ARCHETYPE_ALIASES)")
+
     return errors
 
 

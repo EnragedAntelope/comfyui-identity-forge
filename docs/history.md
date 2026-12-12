@@ -1905,3 +1905,37 @@ fill-the-gaps-only route `bald` and `clean-shaven` take, so an entry's own signa
 colour still stands. `tests/test_blindfold.py` covers it. The three affected gallery tiles
 were re-rendered. Random characters unchanged (the Cosplayer node's Random pick moves, as
 with any roster addition).
+
+## 2.10.0 - the parked fighters, a roster batch, and an ASCII Dia de los Muertos
+
+**Roster.** The fighters parked at 2.9.0 ship, settled from official art and reference
+images: King and Chizuru Kagura (The King of Fighters), Setsuka in her Soulcalibur VI look,
+and Pai Chan and Sarah Bryant (Virtua Fighter, a new franchise). Kage-Maru is declined (the
+hooded-ninja shape). Around them, a pass for missing franchises and thin ones: Jessica
+Albert (Dragon Quest), Kenshiro, Kenshin Himura, Lupin III's gang (Lupin, Jigen, Goemon),
+Tengen Uzui, Ulquiorra Cifer, Seto Kaiba, Hiei and Kurama, Zero (Mega Man), Corvo Attano,
+Sam Fisher, Neytiri, Demona, Candyman, Hannibal Lecter, Jigsaw, Valak, the Lone Ranger,
+Tintin and Captain Haddock, Asterix and Obelix. Jigen's hat brim shades the brow rather
+than covering the eyes, so the 2.9.0 blindfold rule did not need widening. Mugen is
+declined (generic without the sword).
+
+**Feyd-Rautha, retried.** Declined at 1.11.0 when the `bald` flag drew hair and the white
+skin was ignored. The 2.1.0 `subject` lead noun ("pale hairless Harkonnen man") now carries
+the look, with the white-skin marker and bleached eyebrows locked.
+
+**Archetypes and creatures.** Shrine Maiden, Ballroom Dancer (Standard and Latin, both
+genders) and Circus Strongman (its build stated in the costume, so it joins
+`BODY_IS_THE_LOOK`). Spartan Hoplite is declined as Roman Centurion again. Creatures:
+woolly mammoth, saber-toothed cat and water elemental, each a body the roster lacked; fire
+elemental (`djinn`) and Krampus (a cosplay entry) are declined.
+
+**Dia de los Muertos is plain ASCII.** ComfyUI's own dropdown search matches characters
+literally, so typing "dia" never found the accented name (the picker already folded
+accents). The key is now `Dia de los Muertos`; `ARCHETYPE_ALIASES` maps the old name, and
+the Archetype node's new `validate_inputs` lets a workflow saved with it queue (naming the
+input skips ComfyUI's combo check, so the node checks the rest itself, and a linked input,
+whose value is unknown at validation, passes). The costume's "Catrin" and Opera Singer's
+"pique" lost their accents too. `validate_data.py` now fails a non-ASCII roster name.
+
+Random characters unchanged (marginals match the baseline); the Random picks on the
+Cosplayer, Archetype and Creature nodes move, as with any roster addition.

@@ -28080,6 +28080,389 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "lean", "height": "tall", "skin_tone": "fair",
                      "age": "22"},
     },
+    # === 2.10.0 roster batch ================================================
+    # The fighters parked at 2.9.0, now settled from official art (King,
+    # Chizuru) and reference images checked against wiki summaries (Setsuka's
+    # Soulcalibur VI look, Pai, Sarah). Kage-Maru stays out: a masked ninja, the
+    # shape the Rain/Sektor row already closes.
+    "King (The King of Fighters)": {
+        # KOF official art: the burgundy bartender's tuxedo with a gold cummerbund.
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a fitted burgundy tuxedo jacket and matching wide-leg trousers over a "
+                   "white wing-collar shirt, a black bow tie, a gold satin cummerbund, "
+                   "and two-tone white-and-black spectator shoes",
+        "signature": {"hair_color": "golden blonde", "hair_length": "jaw length",
+                      "hair_texture": "sleek straight", "hair_style": "side-swept bangs"},
+        "physique": {"body_type": "slim", "height": "tall", "skin_tone": "fair",
+                     "age": "25"},
+    },
+    "Chizuru Kagura": {
+        # An arranged miko look (NamuWiki): high collar, Chinese button line, a
+        # sash, and plain suit trousers below.
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a long white high-collared tunic fastened with a line of gold buttons, "
+                   "trimmed in red along its asymmetric hem and wide sleeves, a broad red "
+                   "sash at the waist, slim black trousers, black strappy high heels, and "
+                   "a white hairband",
+        "signature": {"hair_color": "jet black", "hair_length": "waist length",
+                      "hair_texture": "sleek straight", "hair_style": "worn down"},
+        "physique": {"body_type": "slender", "height": "tall", "skin_tone": "fair",
+                     "age": "25"},
+    },
+    "Setsuka": {
+        # Soulcalibur VI colour 1: a sleeveless snow-pattern kimono fastened with a
+        # western corset; the parasol hides an iai blade.
+        "franchise": "Soul Calibur",
+        "gender": "Female",
+        "costume": "a sleeveless white kimono printed with pale blue snowflake patterns, "
+                   "cinched at the waist by a black western-style corset bound in purple "
+                   "cords, black fingerless arm guards embroidered with gold flowers, a "
+                   "long black hooded cape over the shoulders, black heeled geta, and a "
+                   "floral kanzashi pin in the hair",
+        "signature": {"hair_color": "golden blonde", "hair_length": "long",
+                      "hair_style": "half up half down", "eye_color": "bright blue"},
+        "physique": {"body_type": "slender", "height": "average height",
+                     "skin_tone": "fair", "age": "28"},
+        "prop": "an oil-paper umbrella with a black canopy painted with yellow flowers, "
+                "its handle hiding a slender blade",
+    },
+    "Pai Chan": {
+        "franchise": "Virtua Fighter",
+        "gender": "Female",
+        "costume": "a royal blue high-collared Chinese kung fu jacket with gold trim, a "
+                   "red sash at the waist, loose matching blue trousers and black kung fu "
+                   "slippers, the hair pinned into two small buns on top with the rest in "
+                   "two long braids tied with red ribbons",
+        "signature": {"hair_color": "jet black", "hair_length": "long",
+                      "hair_style": "braided pigtails", "eye_color": "dark brown"},
+        "physique": {"body_type": "slim", "height": "short", "skin_tone": "fair", "age": "20"},
+    },
+    "Sarah Bryant": {
+        "franchise": "Virtua Fighter",
+        "gender": "Female",
+        "costume": "a glossy dark blue sleeveless full-length catsuit covering the legs to "
+                   "the ankles, with a high collar and a zip down the front, a black belt, "
+                   "black fingerless grappling gloves, and black knee-high boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "mid back",
+                      "hair_style": "high ponytail"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair", "age": "22"},
+    },
+    "Jessica Albert": {
+        # Dragon Quest VIII default clothing, checked against the wiki and a
+        # reference image: purple off-shoulder blouse, yellow corset, red skirt.
+        "franchise": "Dragon Quest",
+        "gender": "Female",
+        "costume": "a purple off-the-shoulder long-sleeved blouse, a yellow lace-up corset "
+                   "at the waist with an orange belt and a small orange pouch at the hip, "
+                   "a long full red skirt with a white ruffled hem, and brown ankle boots",
+        "signature": {"hair_color": "copper", "hair_length": "long",
+                      "hair_style": "high pigtails"},
+        "physique": {"body_type": "curvy", "height": "average height",
+                     "skin_tone": "fair", "age": "20"},
+        "prop": "a long braided orange leather whip",
+    },
+    "Kenshiro": {
+        "franchise": "Fist of the North Star",
+        "gender": "Male",
+        "costume": "a dark blue sleeveless leather jacket with broad black shoulder pads, "
+                   "torn open over a bare muscular chest marked with seven round scars in "
+                   "the pattern of the Big Dipper, dark blue trousers, a black belt, and "
+                   "black boots",
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_texture": "thick and voluminous", "hair_style": "natural and unstyled",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "light", "age": "28"},
+    },
+    "Kenshin Himura": {
+        "franchise": "Rurouni Kenshin",
+        "gender": "Male",
+        "costume": "a faded magenta kimono top, wide white hakama trousers, white tabi "
+                   "socks and straw zori sandals, with a cross-shaped scar on the left "
+                   "cheek",
+        "eyes": "violet",
+        "signature": {"hair_color": "deep red", "hair_length": "long",
+                      "hair_style": "low ponytail", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "short", "skin_tone": "fair", "age": "28"},
+        "prop": "a sakabato, a reverse-edged katana in a plain black scabbard",
+    },
+    # Lupin III shipped only Fujiko; the gang's other three each read alone.
+    "Arsene Lupin III": {
+        "franchise": "Lupin III",
+        "gender": "Male",
+        "costume": "a red sport jacket over a black shirt with a loosely knotted yellow "
+                   "necktie, slim tan trousers, and brown loafers, with long sideburns",
+        "signature": {"hair_color": "dark brown", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "light", "age": "30"},
+        "prop": "a Walther P38 pistol",
+        "aliases": ["Lupin the Third"],
+    },
+    "Daisuke Jigen": {
+        # No cigarette (the pack's standing rule); the hat brim and beard carry him.
+        "franchise": "Lupin III",
+        "gender": "Male",
+        "costume": "a black fedora with its brim pulled low over the brow, a black suit "
+                   "jacket and trousers over a blue shirt with a thin black necktie, and "
+                   "black shoes",
+        "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                      "facial_hair": "full beard"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "light", "age": "35"},
+        "prop": "a Smith and Wesson Model 19 revolver",
+    },
+    "Goemon Ishikawa XIII": {
+        "franchise": "Lupin III",
+        "gender": "Male",
+        "costume": "a white kimono top with a small round family crest on each shoulder, "
+                   "dark grey hakama trousers, and straw zori sandals",
+        "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                      "hair_style": "side-swept bangs", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "light", "age": "30"},
+        "prop": "Zantetsuken, a katana in a plain white wooden sheath",
+    },
+    "Tengen Uzui": {
+        "franchise": "Demon Slayer",
+        "gender": "Male",
+        "costume": "a black Demon Slayer Corps uniform top with the sleeves torn off to "
+                   "bare the muscular arms, gold bands on both upper arms, black hakama "
+                   "trousers with white leg wraps, a forehead protector studded with large "
+                   "red, green and gold gems holding the hair back, and a red flower-shaped "
+                   "marking painted around the left eye",
+        "eyes": "pinkish-red",
+        "signature": {"hair_color": "white", "hair_length": "shoulder length",
+                      "hair_style": "slicked back", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair", "age": "25"},
+        "prop": "two huge cleaver-like nichirin blades joined by a chain",
+    },
+    "Ulquiorra Cifer": {
+        "franchise": "Bleach",
+        "gender": "Male",
+        "costume": "a white high-collared Arrancar coat with long tails, a black sash, and "
+                   "white hakama trousers, a broken white bone helmet with a single horn on "
+                   "the left side of the head, and two dark green tear-streak lines running "
+                   "down from the eyes across both cheeks",
+        "eyes": "bright green",
+        "signature": {"hair_color": "jet black", "hair_length": "jaw length", "hair_style": "worn down",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "average height",
+                     "skin_tone": "porcelain", "age": "22"},
+    },
+    "Seto Kaiba": {
+        # The Battle City look: the white flared coat over black, arm bands, Duel Disk.
+        "franchise": "Yu-Gi-Oh!",
+        "gender": "Male",
+        "costume": "a long white sleeveless coat with a high collar and flared tails over "
+                   "a fitted black long-sleeved top, black trousers, silver bands buckled "
+                   "around both arms, black boots, and a white Duel Disk strapped to the "
+                   "left forearm",
+        "signature": {"hair_color": "medium brown", "hair_length": "ear length",
+                      "eye_color": "deep blue", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "very tall", "skin_tone": "fair", "age": "20"},
+    },
+    "Hiei": {
+        "franchise": "Yu Yu Hakusho",
+        "gender": "Male",
+        "costume": "a long black cloak over black clothing, a white bandana tied across "
+                   "the forehead, and black boots, with black hair gelled into tall "
+                   "upright spikes and a white starburst streak at the front",
+        "eyes": "crimson",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "short", "skin_tone": "fair", "age": "20"},
+        "prop": "a katana",
+    },
+    "Kurama (Yu Yu Hakusho)": {
+        "franchise": "Yu Yu Hakusho",
+        "gender": "Male",
+        "costume": "a rose-pink high-collared school uniform jacket buttoned to the throat "
+                   "with matching trousers, and black shoes",
+        "signature": {"hair_color": "deep red", "hair_length": "mid back",
+                      "hair_style": "worn down", "eye_color": "bright green",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "tall", "skin_tone": "fair", "age": "20"},
+        "prop": "a single red rose",
+    },
+    "Zero (Mega Man)": {
+        "franchise": "Mega Man",
+        "gender": "Male",
+        "covers_body": True,
+        "costume": "sleek red armor plating over a black bodysuit, broad red shoulder "
+                   "guards, red armored boots and forearm cannons, a red helmet with white "
+                   "fins swept back from a jewel at the brow, and very long blonde hair "
+                   "flowing from beneath the helmet in one thick ponytail",
+        "signature": {"hair_color": "golden blonde", "hair_length": "waist length",
+                      "eye_color": "bright blue", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair", "age": "25"},
+        "prop": "the Z-Saber, a beam sword with a glowing green blade",
+    },
+    "Corvo Attano": {
+        "franchise": "Dishonored",
+        "gender": "Male",
+        "covers_face": True,
+        "costume": "a long dark grey high-collared coat with leather straps and buckles "
+                   "across the chest, dark trousers, black gloves, and tall black boots",
+        "mask": "a dull steel skull-shaped mask with a riveted jaw grille, brass fittings, "
+                "and two round brass-ringed lenses for eyes",
+        "physique": {"body_type": "athletic", "height": "tall", "age": "40"},
+        "prop": "a short folding sword",
+    },
+    "Sam Fisher": {
+        "franchise": "Splinter Cell",
+        "gender": "Male",
+        "covers_face": True,
+        "costume": "a black and dark grey stealth suit with a tactical harness and pouches, "
+                   "black gloves, and black boots",
+        "mask": "a black balaclava hood with a tri-lens night-vision goggle unit glowing "
+                "green over the eyes",
+        "physique": {"body_type": "athletic", "height": "tall", "age": "50"},
+    },
+    "Neytiri": {
+        "franchise": "Avatar",
+        "gender": "Female",
+        "subject": "blue-skinned Na'vi",
+        "covers_body": True,
+        "costume": "a lithe body covered in smooth, flawless cyan-blue skin with darker blue tiger-like stripes and "
+                   "faint glowing freckle dots across the face, large pointed ears, "
+                   "and a long blue tail, with a beaded tribal neckpiece over the "
+                   "chest, beaded arm bands, and a short beaded loincloth",
+        "eyes": "large golden yellow",
+        "signature": {"hair_color": "jet black", "hair_length": "waist length",
+                      "hair_style": "loose braids"},
+        "physique": {"body_type": "slender", "height": "very tall", "age": "25"},
+        "prop": "a long recurved wooden bow",
+    },
+    "Demona": {
+        "franchise": "Gargoyles",
+        "gender": "Female",
+        "covers_body": True,
+        "costume": "a lithe body covered in smooth, flawless lavender-blue skin, with large leathery bat-like wings "
+                   "folded at the back, a long tail, clawed hands and taloned feet, a gold "
+                   "tiara on the brow, a gold armored breastplate, and a short tattered "
+                   "loincloth",
+        "eyes": "glowing red",
+        "signature": {"hair_color": "bright red", "hair_length": "mid back",
+                      "hair_texture": "thick and voluminous"},
+        "physique": {"body_type": "athletic", "height": "tall", "age": "30"},
+    },
+    # Horror icons not yet on the roster. Character looks only, no performer named.
+    "Candyman": {
+        "franchise": "Candyman",
+        "gender": "Male",
+        "costume": "a large rusted steel hook jutting from the right sleeve in place of the "
+                   "hand, dozens of honeybees crawling over the face, neck and shoulders, a "
+                   "long heavy camel-brown wool overcoat with a thick shaggy fur collar, and "
+                   "a dark shirt and trousers",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "facial_hair": "stubble"},
+        "physique": {"body_type": "lean", "height": "very tall", "skin_tone": "dark brown",
+                     "age": "40"},
+    },
+    "Hannibal Lecter": {
+        "franchise": "The Silence of the Lambs",
+        "gender": "Male",
+        "costume": "a leather-and-steel muzzle mask worn over the mouth and nose, its mesh "
+                   "grille covering the lower face and its straps buckled behind the head, "
+                   "and a white prison jumpsuit buttoned to the collar",
+        "signature": {"hair_color": "ash brown", "hair_length": "very short",
+                      "hair_style": "slicked back", "eye_color": "pale blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "average height", "skin_tone": "fair",
+                     "age": "55"},
+    },
+    "Jigsaw": {
+        "franchise": "Saw",
+        "gender": "Male",
+        "covers_face": True,
+        "costume": "a long black hooded robe lined in deep red and closed to the neck, the "
+                   "hood raised over the pig mask",
+        "mask": "a grotesque rubber pig's head mask covering the whole head, with a long "
+                "pink snout, floppy ears, small dark eye holes, and coarse black bristles",
+        "physique": {"body_type": "lean", "height": "tall", "age": "60"},
+    },
+    "Valak": {
+        "franchise": "The Conjuring",
+        "gender": "Female",
+        "subject": "demonic nun",
+        "covers_hair": True,
+        "costume": "a black nun's habit with a long black veil and a white wimple framing "
+                   "the face, over smooth, flawless chalk-white skin, with dark sunken "
+                   "shadows around the eyes and sharp pointed teeth",
+        "eyes": "glowing yellow",
+        "physique": {"body_type": "slim", "height": "tall"},
+        "aliases": ["The Nun"],
+    },
+    "The Lone Ranger": {
+        "franchise": "The Lone Ranger",
+        "gender": "Male",
+        "costume": "a black cloth domino mask worn over the eyes, a white cowboy hat, a "
+                   "powder-blue western shirt and matching trousers, a dark neckerchief, "
+                   "black gloves, and a gun belt with two silver revolvers holstered at the "
+                   "hips",
+        "signature": {"hair_color": "dark brown", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light", "age": "35"},
+    },
+    # European comics: two pairs whose looks read without the name.
+    "Tintin": {
+        "franchise": "The Adventures of Tintin",
+        "gender": "Male",
+        "costume": "a pale blue crew-neck sweater over a white collared shirt, brown "
+                   "plus-four trousers gathered below the knee, white socks and brown "
+                   "shoes, with the ginger hair swept up in a single upright quiff",
+        "signature": {"hair_color": "copper", "hair_length": "very short",
+                      "hair_style": "quiff", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "average height", "skin_tone": "fair", "age": "22"},
+    },
+    "Captain Haddock": {
+        "franchise": "The Adventures of Tintin",
+        "gender": "Male",
+        "costume": "a navy blue turtleneck sweater with a black anchor emblem on the chest, "
+                   "a navy peaked captain's cap with a gold anchor badge, navy trousers, "
+                   "and black boots",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "facial_hair": "full beard"},
+        "physique": {"body_type": "stocky", "height": "average height",
+                     "skin_tone": "light", "age": "50"},
+    },
+    "Asterix": {
+        "franchise": "Asterix",
+        "gender": "Male",
+        "costume": "a silver helmet with two white feathered wings, a black long-sleeved "
+                   "tunic, baggy red trousers, a brown belt with a small potion gourd and "
+                   "a short sword in a scabbard, and brown leather shoes, with a huge "
+                   "drooping blond moustache, on a short, compact frame",
+        "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                      "facial_hair": "mustache"},
+        "physique": {"body_type": "stocky", "height": "short", "skin_tone": "fair", "age": "35"},
+    },
+    "Obelix": {
+        "franchise": "Asterix",
+        "gender": "Male",
+        "costume": "baggy blue-and-white vertically striped trousers held up by a wide "
+                   "green belt over a bare chest, and brown shoes, with copper-red hair in "
+                   "two long braids and a big bushy red moustache, on a huge, rotund, "
+                   "barrel-bellied frame",
+        "signature": {"hair_color": "copper", "hair_length": "long",
+                      "hair_style": "braided pigtails", "facial_hair": "mustache"},
+        "physique": {"body_type": "plus size", "height": "very tall", "skin_tone": "fair", "age": "35"},
+        "prop": "a huge grey standing stone, a menhir taller than a man",
+    },
+    "Feyd-Rautha Harkonnen": {
+        # Declined at 1.11.0 on the render bar (the bald flag drew hair, the white
+        # skin was ignored); retried with the 2.1.0 lead noun carrying the look.
+        "franchise": "Dune",
+        "gender": "Male",
+        "subject": "pale bald Harkonnen man",
+        "bald": True,
+        "costume": "a completely bald, shaved chalk-white head with no hair and no "
+                   "eyebrows, smooth, flawless chalk-white skin, black-stained teeth, and a "
+                   "fitted black ribbed armored bodysuit with a high collar",
+        "eyes": "dark",
+        "signature": {"eyebrows": "bleached", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "tall", "age": "25"},
+        "prop": "a short curved knife",
+    },
 }
 
 
@@ -28121,6 +28504,7 @@ _CATEGORY_FRANCHISES: dict[str, tuple[str, ...]] = {
         "Black Clover", "Dorohedoro", "Eureka Seven",
         "Dandadan", "Oh My Goddess!",
         "The Apothecary Diaries",  # 1.2.0
+        "Fist of the North Star", "Rurouni Kenshin",  # 2.10.0
     ),
     "Marvel": ("Marvel",),
     "DC": ("DC", "DC (Teen Titans)", "Watchmen", "The Sandman", "The Invisibles", "Fables",
@@ -28183,6 +28567,7 @@ _CATEGORY_FRANCHISES: dict[str, tuple[str, ...]] = {
         "Killer Instinct", "Gears of War",  # 1.3.0
         "Wing Commander", "Stellar Blade", "Goddess of Victory: NIKKE",  # 1.4.0
         "Zenless Zone Zero", "Wuthering Waves", "Black Myth: Wukong",  # 1.4.0
+        "Virtua Fighter", "Dragon Quest", "Dishonored", "Splinter Cell",  # 2.10.0
     ),
     "Fantasy & Literature": (
         "The Lord of the Rings", "Harry Potter", "Game of Thrones", "The Hunger Games",
@@ -28240,6 +28625,8 @@ _CATEGORY_FRANCHISES: dict[str, tuple[str, ...]] = {
         "Mars Attacks!", "Thunderbirds", "The Toxic Avenger",  # 1.1.0
         "Rocky", "Taroman",  # 1.3.0
         "Short Circuit", "Domo",  # 2.1.0
+        "Avatar", "Candyman", "The Silence of the Lambs", "Saw", "The Conjuring",
+        "The Lone Ranger",  # 2.10.0
     ),
     # NOTE: Food Wars / Amagi Brilliant Park / Prison School are registered under
     # "Anime & Manga" below, not here.
@@ -28275,6 +28662,7 @@ _CATEGORY_FRANCHISES: dict[str, tuple[str, ...]] = {
         "The Owl House",
         "The Venture Bros",  # 1.1.0
         "Felix the Cat", "Gargoyles", "The Shadow",  # 1.2.0
+        "The Adventures of Tintin", "Asterix",  # 2.10.0
     ),
 }
 _FRANCHISE_CATEGORY: dict[str, str] = {

@@ -3,7 +3,7 @@
 
 # Archetype reference
 
-**292 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
+**295 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
 
 - **1940s Factory Worker** [Female] -- vintage retro
 - **1940s Swing Dancer** [Any]
@@ -48,6 +48,7 @@
 - **Backyard Country Casual** [Any]
 - **Baker** -- casual
 - **Ballerina** [Female] -- athletic
+- **Ballroom Dancer** [Any]
 - **Barista** -- casual
 - **Bartender** -- smart casual
 - **Battle Bard** [Any]
@@ -75,6 +76,7 @@
 - **Chimney Sweep** [Any] -- casual
 - **Chinese Qipao** [Any] -- vintage retro
 - **Circus Clown** [Any]
+- **Circus Strongman** [Male] -- athletic
 - **Classic Hollywood Leading Man** [Male] -- evening formal
 - **Classic Hollywood Starlet** [Female] -- evening formal
 - **Coal Miner** -- casual
@@ -91,12 +93,12 @@
 - **Dark Sorceress** [Female] -- evening formal
 - **Deep Sea Diver** -- athletic
 - **Desert Nomad** -- bohemian
+- **Dia de los Muertos** [Any]
 - **Disco Diva** [Female] -- vintage retro
 - **Doctor** [Any] -- business casual
 - **Drag Performer** [Any] -- evening formal
 - **Dressage Rider** [Any] -- preppy
 - **Dwarven Blacksmith** [Male] -- edgy alternative
-- **Día de los Muertos** [Any]
 - **E-Girl / E-Boy**
 - **ER Nurse** -- loungewear
 - **Egyptian Pharaoh** -- evening formal
@@ -237,6 +239,7 @@
 - **Scuba Diver** [Any] -- athletic
 - **Sea Captain** [Any] -- vintage retro
 - **Shadow Monk** [Any] -- loungewear
+- **Shrine Maiden** [Female] -- evening formal
 - **Skateboarder** -- streetwear
 - **Snow Queen** [Female] -- evening formal
 - **Software Developer** -- casual

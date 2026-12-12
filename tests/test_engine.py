@@ -6154,24 +6154,24 @@ class RandomPoolTests(unittest.TestCase):
         # at 1.1.0 (Task 5 roster pass, 1977 -> 1994 cosplayers) and again at
         # 1.2.0 (1994 -> 1999), again at 1.3.0 (1999 -> 2023) and again at
         # 1.4.0 (2023 -> 2052), at 1.5.0 (2052 -> 2057) and at 1.5.1 (2057 -> 2073) and at 1.8.0 (new
-        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0 and at 2.9.0 to
+        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0 and at 2.10.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Raphael',
-            (_RANDOM_ANY, 1): 'Emilia',
-            (_RANDOM_ANY, 2): 'Bob Belcher',
-            (_RANDOM_ANY, 3): 'Katya Kazanova',
-            (_RANDOM_ANY, 4): 'Kassandra',
-            (_RANDOM_FEMALE, 0): 'Ramona Flowers',
-            (_RANDOM_FEMALE, 1): 'Faith Connors',
+            (_RANDOM_ANY, 0): 'R2-D2',
+            (_RANDOM_ANY, 1): 'Ellen Ripley',
+            (_RANDOM_ANY, 2): 'Bo-Katan Kryze',
+            (_RANDOM_ANY, 3): 'Kaori Miyazono',
+            (_RANDOM_ANY, 4): 'Kairi',
+            (_RANDOM_FEMALE, 0): 'Ragged Robin',
+            (_RANDOM_FEMALE, 1): 'Evil-Lyn',
             (_RANDOM_FEMALE, 2): 'Blake Belladonna',
-            (_RANDOM_FEMALE, 3): 'Lana Kane',
-            (_RANDOM_FEMALE, 4): 'Lady Supreme',
-            (_RANDOM_MALE, 0): 'Ray Gillette',
-            (_RANDOM_MALE, 1): 'Drogon',
-            (_RANDOM_MALE, 2): 'Bothan',
-            (_RANDOM_MALE, 3): 'Jhin',
-            (_RANDOM_MALE, 4): 'Jax Briggs',
+            (_RANDOM_FEMALE, 3): 'Lady Supreme',
+            (_RANDOM_FEMALE, 4): 'Lady Maria',
+            (_RANDOM_MALE, 0): 'Quasar',
+            (_RANDOM_MALE, 1): 'Dr. McCoy',
+            (_RANDOM_MALE, 2): 'Boromir',
+            (_RANDOM_MALE, 3): 'Jann Lee',
+            (_RANDOM_MALE, 4): 'Jake the Dog',
         }
         for (character, seed), name in expected.items():
             doc = json.loads(build_cosplayer_json(character, seed))

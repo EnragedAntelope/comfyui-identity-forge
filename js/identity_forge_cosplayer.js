@@ -148,6 +148,10 @@ const COSPLAYER_FRANCHISES = {
     "Ezio Auditore",
     "Kassandra"
   ],
+  "Asterix": [
+    "Asterix",
+    "Obelix"
+  ],
   "Atlantis: The Lost Empire": [
     "Kida"
   ],
@@ -163,6 +167,9 @@ const COSPLAYER_FRANCHISES = {
     "Historia Reiss",
     "Levi Ackerman",
     "Mikasa Ackerman"
+  ],
+  "Avatar": [
+    "Neytiri"
   ],
   "Avatar: The Last Airbender": [
     "Aang",
@@ -289,6 +296,7 @@ const COSPLAYER_FRANCHISES = {
     "Sosuke Aizen",
     "Tier Harribel",
     "Toshiro Hitsugaya",
+    "Ulquiorra Cifer",
     "Yoruichi"
   ],
   "BloodRayne": [
@@ -336,6 +344,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Buffy the Vampire Slayer": [
     "Buffy Summers"
+  ],
+  "Candyman": [
+    "Candyman"
   ],
   "Cap'n Crunch": [
     "Cap'n Crunch"
@@ -743,6 +754,7 @@ const COSPLAYER_FRANCHISES = {
     "Nezuko Kamado",
     "Shinobu Kocho",
     "Tanjiro Kamado",
+    "Tengen Uzui",
     "Zenitsu Agatsuma"
   ],
   "Despicable Me": [
@@ -758,6 +770,9 @@ const COSPLAYER_FRANCHISES = {
     "Nero",
     "Trish",
     "Vergil"
+  ],
+  "Dishonored": [
+    "Corvo Attano"
   ],
   "Divinity: Original Sin": [
     "Astarte"
@@ -824,6 +839,9 @@ const COSPLAYER_FRANCHISES = {
     "Videl",
     "Whis"
   ],
+  "Dragon Quest": [
+    "Jessica Albert"
+  ],
   "Dragon's Lair": [
     "Dirk the Daring",
     "Mordroc",
@@ -837,6 +855,7 @@ const COSPLAYER_FRANCHISES = {
     "Duke Nukem (video game)"
   ],
   "Dune": [
+    "Feyd-Rautha Harkonnen",
     "Lady Jessica",
     "Paul Atreides"
   ],
@@ -998,6 +1017,9 @@ const COSPLAYER_FRANCHISES = {
     "Jayne Cobb",
     "River Tam"
   ],
+  "Fist of the North Star": [
+    "Kenshiro"
+  ],
   "Flash Gordon": [
     "Flash Gordon",
     "General Kala",
@@ -1082,6 +1104,7 @@ const COSPLAYER_FRANCHISES = {
     "The Night King"
   ],
   "Gargoyles": [
+    "Demona",
     "Goliath"
   ],
   "Gears of War": [
@@ -1545,7 +1568,10 @@ const COSPLAYER_FRANCHISES = {
     "Yosemite Sam"
   ],
   "Lupin III": [
-    "Fujiko Mine"
+    "Arsene Lupin III",
+    "Daisuke Jigen",
+    "Fujiko Mine",
+    "Goemon Ishikawa XIII"
   ],
   "Lycoris Recoil": [
     "Chisato Nishikigi"
@@ -1811,7 +1837,8 @@ const COSPLAYER_FRANCHISES = {
     "Medaka Kurokami"
   ],
   "Mega Man": [
-    "Mega Man"
+    "Mega Man",
+    "Zero (Mega Man)"
   ],
   "Megamind": [
     "Megamind"
@@ -2284,6 +2311,9 @@ const COSPLAYER_FRANCHISES = {
   "Rugrats": [
     "Reptar"
   ],
+  "Rurouni Kenshin": [
+    "Kenshin Himura"
+  ],
   "Saga": [
     "Prince Robot IV"
   ],
@@ -2313,6 +2343,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Savage Dragon": [
     "Savage Dragon"
+  ],
+  "Saw": [
+    "Jigsaw"
   ],
   "Scooby-Doo": [
     "Daphne Blake",
@@ -2393,6 +2426,7 @@ const COSPLAYER_FRANCHISES = {
     "Nightmare (Soul Calibur)",
     "Rock Adams",
     "Seong Mi-na",
+    "Setsuka",
     "Siegfried Schtauffen",
     "Sophitia Alexandra",
     "Taki",
@@ -2420,6 +2454,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Spice and Wolf": [
     "Holo"
+  ],
+  "Splinter Cell": [
+    "Sam Fisher"
   ],
   "Spy x Family": [
     "Loid Forger",
@@ -2764,6 +2801,10 @@ const COSPLAYER_FRANCHISES = {
     "Uncle Fester",
     "Wednesday Addams"
   ],
+  "The Adventures of Tintin": [
+    "Captain Haddock",
+    "Tintin"
+  ],
   "The Apothecary Diaries": [
     "Maomao"
   ],
@@ -2792,6 +2833,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "The Citadel": [
     "The Martyr"
+  ],
+  "The Conjuring": [
+    "Valak"
   ],
   "The Craft": [
     "Nancy Downs"
@@ -2856,9 +2900,11 @@ const COSPLAYER_FRANCHISES = {
   "The King of Fighters": [
     "Athena Asamiya",
     "Benimaru Nikaido",
+    "Chizuru Kagura",
     "Geese Howard",
     "Iori Yagami",
     "K'",
+    "King (The King of Fighters)",
     "Kula Diamond",
     "Kyo Kusanagi",
     "Leona Heidern",
@@ -2887,6 +2933,9 @@ const COSPLAYER_FRANCHISES = {
     "Ariel",
     "Prince Eric",
     "Ursula"
+  ],
+  "The Lone Ranger": [
+    "The Lone Ranger"
   ],
   "The Lord of the Rings": [
     "Aragorn",
@@ -2982,6 +3031,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "The Shadow": [
     "The Shadow"
+  ],
+  "The Silence of the Lambs": [
+    "Hannibal Lecter"
   ],
   "The Simpsons": [
     "Bart Simpson",
@@ -3139,6 +3191,10 @@ const COSPLAYER_FRANCHISES = {
   "Violet Evergarden": [
     "Violet Evergarden"
   ],
+  "Virtua Fighter": [
+    "Pai Chan",
+    "Sarah Bryant"
+  ],
   "Vocaloid": [
     "Hatsune Miku",
     "Kagamine Rin",
@@ -3231,11 +3287,14 @@ const COSPLAYER_FRANCHISES = {
     "Kaori Miyazono"
   ],
   "Yu Yu Hakusho": [
+    "Hiei",
+    "Kurama (Yu Yu Hakusho)",
     "Yusuke Urameshi"
   ],
   "Yu-Gi-Oh!": [
     "Dark Magician",
     "Dark Magician Girl",
+    "Seto Kaiba",
     "Yami Yugi"
   ],
   "Zenless Zone Zero": [

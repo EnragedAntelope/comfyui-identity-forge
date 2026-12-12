@@ -3,9 +3,9 @@
 
 # Cosplayer reference
 
-**2198 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `+N alt` = extra costumes, `prop` = signature held item.
+**2229 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `+N alt` = extra costumes, `prop` = signature held item.
 
-## Anime & Manga (423)
+## Anime & Manga (433)
 
 ### Akame ga Kill
 
@@ -78,6 +78,7 @@
 - **Sosuke Aizen** (M)
 - **Tier Harribel** (F, prop)
 - **Toshiro Hitsugaya** (M, prop)
+- **Ulquiorra Cifer** (M)
 - **Yoruichi** (F)
 
 ### Bocchi the Rock!
@@ -163,6 +164,7 @@
 - **Nezuko Kamado** (F)
 - **Shinobu Kocho** (F)
 - **Tanjiro Kamado** (M, prop)
+- **Tengen Uzui** (M, prop)
 - **Zenitsu Agatsuma** (M)
 
 ### Doraemon
@@ -234,6 +236,10 @@
 - **Gilgamesh** (M)
 - **Rin Tohsaka** (F)
 - **Saber** (F, prop)
+
+### Fist of the North Star
+
+- **Kenshiro** (M)
 
 ### Food Wars
 
@@ -373,7 +379,10 @@
 
 ### Lupin III
 
+- **Arsene Lupin III** (M, prop)
+- **Daisuke Jigen** (M, prop)
 - **Fujiko Mine** (F)
+- **Goemon Ishikawa XIII** (M, prop)
 
 ### Lycoris Recoil
 
@@ -617,6 +626,10 @@
 
 - **Moka Akashiya** (F, +1 alt)
 
+### Rurouni Kenshin
+
+- **Kenshin Himura** (M, prop)
+
 ### Sailor Moon
 
 - **Luna (Sailor Moon)** (F, tiny, beast)
@@ -737,15 +750,18 @@
 
 ### Yu Yu Hakusho
 
+- **Hiei** (M, prop)
+- **Kurama (Yu Yu Hakusho)** (M, prop)
 - **Yusuke Urameshi** (M)
 
 ### Yu-Gi-Oh!
 
 - **Dark Magician** (M, prop)
 - **Dark Magician Girl** (F, prop)
+- **Seto Kaiba** (M)
 - **Yami Yugi** (M)
 
-## Comics & Cartoons (282)
+## Comics & Cartoons (287)
 
 ### Adventure Time
 
@@ -779,6 +795,11 @@
 - **Betty Cooper** (F)
 - **Sabrina Spellman** (F)
 - **Veronica Lodge** (F)
+
+### Asterix
+
+- **Asterix** (M)
+- **Obelix** (M, prop)
 
 ### Avatar: The Last Airbender
 
@@ -912,6 +933,7 @@
 
 ### Gargoyles
 
+- **Demona** (F)
 - **Goliath** (M)
 
 ### Gen13
@@ -1163,6 +1185,11 @@
 ### Tank Girl
 
 - **Tank Girl** (F)
+
+### The Adventures of Tintin
+
+- **Captain Haddock** (M)
+- **Tintin** (M)
 
 ### The Flintstones
 
@@ -1747,7 +1774,7 @@
 - **Judy Hopps** (F)
 - **Nick Wilde** (M, masked)
 
-## Fantasy & Literature (92)
+## Fantasy & Literature (93)
 
 ### Anne of Green Gables
 
@@ -1780,6 +1807,7 @@
 
 ### Dune
 
+- **Feyd-Rautha Harkonnen** (M, prop)
 - **Lady Jessica** (F)
 - **Paul Atreides** (M, prop)
 
@@ -2118,7 +2146,7 @@
 - **Yondu** (M, prop)
 - **Zuras** (M)
 
-## Movies & TV (243)
+## Movies & TV (249)
 
 ### A Nightmare on Elm Street
 
@@ -2145,6 +2173,10 @@
 ### Attack of the 50 Foot Woman
 
 - **The 50 Foot Woman** (F, giant)
+
+### Avatar
+
+- **Neytiri** (F, prop)
 
 ### Back to the Future
 
@@ -2193,6 +2225,10 @@
 ### Buffy the Vampire Slayer
 
 - **Buffy Summers** (F, prop)
+
+### Candyman
+
+- **Candyman** (M)
 
 ### Cap'n Crunch
 
@@ -2488,6 +2524,10 @@
 
 - **Rocky Balboa** (M)
 
+### Saw
+
+- **Jigsaw** (M, masked)
+
 ### Scooby-Doo
 
 - **Daphne Blake** (F)
@@ -2596,6 +2636,10 @@
 
 - **Marcia Brady** (F)
 
+### The Conjuring
+
+- **Valak** (F)
+
 ### The Craft
 
 - **Nancy Downs** (F)
@@ -2618,6 +2662,10 @@
 ### The Iron Giant
 
 - **The Iron Giant** (M, giant, masked)
+
+### The Lone Ranger
+
+- **The Lone Ranger** (M)
 
 ### The Matrix
 
@@ -2655,6 +2703,10 @@
 - **Dr. Frank-N-Furter** (M)
 - **Magenta** (F)
 - **Riff Raff** (M)
+
+### The Silence of the Lambs
+
+- **Hannibal Lecter** (M)
 
 ### The Terminator
 
@@ -2836,7 +2888,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (550)
+## Video Games (559)
 
 ### A Certain Scientific Railgun
 
@@ -3029,6 +3081,10 @@
 - **Trish** (F)
 - **Vergil** (M, prop)
 
+### Dishonored
+
+- **Corvo Attano** (M, masked, prop)
+
 ### Divinity: Original Sin
 
 - **Astarte** (F)
@@ -3045,6 +3101,10 @@
 
 - **Isabela** (F, prop)
 - **Morrigan (Dragon Age)** (F)
+
+### Dragon Quest
+
+- **Jessica Albert** (F, prop)
 
 ### Dragon's Lair
 
@@ -3316,6 +3376,7 @@
 ### Mega Man
 
 - **Mega Man** (M)
+- **Zero (Mega Man)** (M, prop)
 
 ### Metal Gear
 
@@ -3501,6 +3562,7 @@
 - **Nightmare (Soul Calibur)** (M, masked, prop)
 - **Rock Adams** (M, prop)
 - **Seong Mi-na** (F, prop)
+- **Setsuka** (F, prop)
 - **Siegfried Schtauffen** (M, prop)
 - **Sophitia Alexandra** (F, prop)
 - **Taki** (F, prop)
@@ -3514,6 +3576,10 @@
 - **Commander Borf** (M, prop)
 - **Kimberly (Space Ace)** (F)
 - **Space Ace** (M, prop)
+
+### Splinter Cell
+
+- **Sam Fisher** (M, masked)
 
 ### Spyro
 
@@ -3631,9 +3697,11 @@
 
 - **Athena Asamiya** (F)
 - **Benimaru Nikaido** (M)
+- **Chizuru Kagura** (F)
 - **Geese Howard** (M)
 - **Iori Yagami** (M)
 - **K'** (M)
+- **King (The King of Fighters)** (F)
 - **Kula Diamond** (F, prop)
 - **Kyo Kusanagi** (M)
 - **Leona Heidern** (F)
@@ -3688,6 +3756,11 @@
 ### Valkyria Chronicles
 
 - **Selvaria Bles** (F)
+
+### Virtua Fighter
+
+- **Pai Chan** (F)
+- **Sarah Bryant** (F)
 
 ### Warhammer 40,000
 

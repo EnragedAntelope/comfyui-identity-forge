@@ -161,7 +161,7 @@ const SEARCH_ALSO = {
 };
 
 // Accents and special letters fold to their plain-keyboard form on both sides,
-// so "dia", "día" and "Día" all find Día de los Muertos, "pokemon" finds Pokémon.
+// so a typed "día" or "DÍA" still finds Dia de los Muertos, and "pokémon" finds Pokemon.
 const FOLD_EXTRA = { "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i" };
 
 function fold(text) {

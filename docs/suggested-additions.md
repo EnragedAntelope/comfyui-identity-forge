@@ -30,12 +30,8 @@ tight-shot legwear, free-text `held_item` and expression-sheet rows in 1.10.0, s
 The gaze field and the noun-expression article both shipped in 2.0.0; the two items from the
 2.5.0 picker-search review (Queue random, plural search) shipped in 2.8.0. Nothing open here.
 
-**Fighting games, outfit not yet verified (2.9.0).** King and Chizuru Kagura (The King of
-Fighters), Setsuka (Soul Calibur), Pai Chan, Sarah Bryant and Kage-Maru
-(Virtua Fighter). Each has a distinct look, but the fandom wikis block fetching and the
-Danbooru tags were too thin to settle the outfit colours (King's vest, Chizuru's dress,
-Setsuka's kimono). Ship with a primary source or a reference image; Virtua Fighter would be a
-new franchise in `_CATEGORY_FRANCHISES`.
+The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
+Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
@@ -174,6 +170,8 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Sektor, Rain (Mortal Kombat) | **Declined at 2.9.0.** Recolours of the shipped `Cyrax` and the hooded-ninja shape `Scorpion`, `Sub-Zero`, `Smoke` and `Noob Saibot` already carry: the Power Rangers case. |
 | Erron Black (Mortal Kombat) | **Declined at 2.9.0.** A duster, wide-brimmed hat and bandana: a generic gunslinger that needs the name to read. |
 | Eddy Gordo, Fei Long, Joe Higashi, Ryo Sakazaki, Akira Yuki | **Declined at 2.9.0.** Bare-chested or plain-gi fighters, the same bar as the Street Fighter rows above. |
+| Kage-Maru (Virtua Fighter) | **Declined at 2.10.0.** A masked ninja in a dark gi: the hooded-ninja shape the Sektor/Rain row already closes. |
+| Mugen (Samurai Champloo) | **Declined at 2.10.0.** A red short-sleeved jacket over grey shorts with geta; without the sword on his back, the look reads as a generic samurai. |
 | Q, Twelve, JP, Rashid, Sodom (Street Fighter) | Q's trench coat, fedora and featureless mask duplicate the shipped `Rorschach`; Twelve has no worn look at all; JP is an older man in a long coat who needs the name; Rashid and Sodom are narrower cuts whose shapes the roster already carries. |
 | Bastion, Orisa, Echo (Overwatch) | Humanoid machines with no worn garments -- the Fulgore call. |
 | Wrecking Ball (Overwatch) | Re-decided at 2.1.0 on the feral route and still declined: a hamster pilot inside a ball mech is two subjects in one frame, and Overwatch is already one of the roster's largest game franchises. |
@@ -244,7 +242,9 @@ orb-weaver / widow spiders** (tarantula), **luna moth** (moth, and it is a palet
 and pufferfish own the spine-ball), **swordfish / marlin / sailfish** and **betta**
 (thinner differentiators than lionfish, which took the fish slot), **wombat / wallaby**
 (koala, kangaroo), **opossum** (raccoon, rat), **gibbon** (orangutan shipped instead),
-**dog** (wolf), **thorny devil** (horned lizard already owns the spiny desert lizard).
+**dog** (wolf), **thorny devil** (horned lizard already owns the spiny desert lizard),
+**fire elemental** (2.10.0: `djinn` already renders a body of smoke over ember-lit skin),
+**Krampus** (2.10.0: ships as a cosplay entry).
 
 **The insect list (0.94.0)** resolved into twelve anatomies, and the ~390 names spent
 themselves on ten the class already owns. Its rejection patterns, on top of the ones
@@ -364,6 +364,7 @@ From the third-party wildcard packs mined at 1.6.0. What shipped is in docs/hist
 | Edo, Victorian and Regency period looks (2.3.0 plan) | **Already ship** as `Samurai`, `Geisha`, `Stealth Ninja`, `Victorian Lady`, `Victorian Dandy` and `Regency Aristocrat`. `Aztec Noble` shipped from the same list. |
 | Silk Road merchant (2.3.0 plan) | A blend of `Mongolian Deel`, `Ottoman Court` and `Hanfu` with no silhouette of its own; the name would be doing the work. |
 | Mughal noblewoman, Belle Epoque gown, "cinematic period costume" (2.2.0 historical list) | Mughal court dress overlaps `Lehenga & Sherwani`; a Belle Epoque gown sits between `Victorian Lady` and `Gibson Girl`; "cinematic period costume" is a style, not a look. |
+| Spartan Hoplite (2.10.0 plan) | The bronze breastplate, red cloak and crested helm are `Roman Centurion` and `Gladiator` again; only the round shield would differ. |
 | Rockabilly (1.11.0 plan) | Sits between two shipped entries: `1950s Greaser` carries the cuffed jeans, leather jacket and pompadour, and `Pin-up Model` the halter dress, victory rolls and red lip. A third entry would be a blend of the two, not a new look. |
 
 ---
