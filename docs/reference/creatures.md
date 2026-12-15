@@ -3,7 +3,7 @@
 
 # Creature reference
 
-**269 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
+**272 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
 
 ## Mammals (57)
 
@@ -65,7 +65,7 @@
 - **woolly mammoth** (russet brown)
 - **zebra** (black-and-white)
 
-## Birds (31)
+## Birds (32)
 
 - **albatross** (chalk white)
 - **cardinal** (vivid crimson)
@@ -73,6 +73,7 @@
 - **cockatoo** (white with a sulphur crest)
 - **crane** (pure white)
 - **crow** (glossy black)
+- **dodo** (dove grey)
 - **dove** (soft dove grey)
 - **eagle** (umber and white)
 - **emu** (dusty grey-brown)
@@ -99,9 +100,10 @@
 - **toucan** (black and white)
 - **vulture** (sooty brown)
 
-## Reptiles & Amphibians (26)
+## Reptiles & Amphibians (27)
 
 - **alligator** (dark olive)
+- **ankylosaurus** (sandy olive)
 - **axolotl** (pale pink)
 - **chameleon** (shifting teal)
 - **cobra** (olive and gold)
@@ -236,13 +238,14 @@
 - **radial alien** (pale coral)
 - **reptilian alien** (venom-green)
 
-## Mythic & Fantasy (42)
+## Mythic & Fantasy (43)
 
 - **banshee** (spectral pale grey)
 - **basilisk** (venomous green)
 - **centaur** (chestnut)
 - **cerberus** (charcoal black)
 - **chimera** (tawny and ash)
+- **chupacabra** (grey-green)
 - **cyclops** (ruddy tan)
 - **djinn** (smokeless blue flame)
 - **dragon** (crimson)

@@ -3,7 +3,7 @@
 
 # Archetype reference
 
-**295 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
+**297 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
 
 - **1940s Factory Worker** [Female] -- vintage retro
 - **1940s Swing Dancer** [Any]
@@ -118,6 +118,7 @@
 - **Flight Attendant** [Any] -- business casual
 - **Florist** -- casual
 - **Fly-Fishing Angler** [Any] -- utility workwear
+- **Folklorico Dancer** [Female] -- cocktail semi-formal
 - **Forest Druid** -- bohemian
 - **Fortune Teller** [Any]
 - **French Maid** [Female] -- smart casual
@@ -143,6 +144,7 @@
 - **Highwayman** [Male] -- vintage retro
 - **Hockey Goalie** -- athletic
 - **Holy Paladin** [Any] -- business formal
+- **Hula Dancer** [Female] -- resort vacation
 - **Human Knight** [Any] -- business formal
 - **Indie Sleaze** -- edgy alternative
 - **Irish Step Dancer** [Any] -- cocktail semi-formal

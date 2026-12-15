@@ -2312,6 +2312,21 @@ CREATURES: dict[str, dict] = {
         "wings": "vast dark moth-like wings",
         "extras": "a faint dusting of scales shed from the wings",
     },
+    "chupacabra": {
+        # 2.11.0. The 1990s Puerto Rican cryptid: a hunched, hairless reptilian biped
+        # with a ridge of quills down the spine and fangs. Not the later mangy-dog
+        # sightings, which the wolf and hyena already render.
+        "class": "Mythic & Fantasy", "palette": "grey-green",
+        "palette_pool": ["grey-green", "ashen grey", "dusky olive"],
+        "head": "a narrow hairless reptilian head with a lipless fanged mouth and a "
+                "forked tongue",
+        "eyes": "large slanted glowing red eyes",
+        "integument": "leathery pebbled hairless skin",
+        "arms": "thin sinewy arms",
+        "hands": "long three-clawed hands",
+        "legs_feet": "powerful digitigrade kangaroo-like hind legs",
+        "extras": "a ridge of long sharp quills running down the spine",
+    },
     "kelpie": {
         "class": "Mythic & Fantasy", "palette": "waterlogged black",
         "palette_pool": ["waterlogged black", "kelp green", "storm grey"],
@@ -2706,6 +2721,20 @@ CREATURES: dict[str, dict] = {
         "arms": "short shaggy feathered arms",
         "hands": "small three-clawed hands",
         "legs_feet": "short powerful splayed legs with heavy clawed toes",
+    },
+    "dodo": {
+        # 2.11.0. The massive hooked bill and the bare face are the anatomy no other
+        # bird here carries; plump flightless body, stub wings and a curled tail tuft.
+        "class": "Birds", "palette": "dove grey",
+        "palette_pool": ["dove grey", "ash brown", "slate grey"],
+        "head": "a large round head with bare wrinkled skin around the eyes and a huge "
+                "heavy hooked bill",
+        "eyes": "small pale yellow eyes",
+        "integument": "soft loose downy plumage over a round plump body",
+        "arms": "short stubby feathered arms with small vestigial wing tufts",
+        "hands": "small three-fingered hands",
+        "legs_feet": "short thick yellow legs with heavy clawed toes",
+        "tail": "a small curled tuft of pale tail plumes",
     },
     "emu": {
         "class": "Birds",
@@ -3342,6 +3371,35 @@ CREATURES: dict[str, dict] = {
             "hands": "broad blunt-clawed hands",
             "legs_feet": "sturdy scaly legs",
             "tail": "a short tail ending in four bony spikes",
+        },
+    },
+    "ankylosaurus": {
+        # 2.11.0. The armoured dinosaur: a broad low body under a fused shell of bony
+        # plates and a heavy club at the tail tip. Stegosaurus carries upright plates
+        # and tail spikes; triceratops the frill and horns. Anthro block from the
+        # start, after the 2.4.0 stegosaurus render (a whole dinosaur beside a person).
+        "class": "Reptiles & Amphibians", "palette": "sandy olive",
+        "palette_pool": ["sandy olive", "earthy brown", "slate grey-green"],
+        "head": "a broad low wedge-shaped dinosaur head with a short beak and small "
+                "horns jutting from the back corners of the skull",
+        "eyes": "small dark eyes set deep under bony brows",
+        "integument": "a broad shell of fused bony armour plates and studs across the "
+                      "back over thick pebbled hide",
+        "arms": "short massive forelegs",
+        "hands": "broad hoof-like forefeet",
+        "legs_feet": "short thick column-like hind legs",
+        "tail": "a heavy stiff tail ending in a huge round bony club",
+        "extras": "rows of short blunt spikes along the flanks",
+        "anthro": {
+            "subject": "scaly reptilian humanoid",
+            "head": "an ankylosaurus-like dinosaur head with a short beak and small horns "
+                    "at the back corners of the skull",
+            "integument": "a shell of fused bony armour plates and studs across the back "
+                          "and shoulders over thick pebbled hide",
+            "arms": "thick armoured scaly arms",
+            "hands": "broad blunt-clawed hands",
+            "legs_feet": "sturdy scaly legs",
+            "tail": "a short heavy tail ending in a round bony club",
         },
     },
 
