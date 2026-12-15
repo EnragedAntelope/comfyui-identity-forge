@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "archetypes",
-  "generated": "2026-12-11T16:22:05.339932",
-  "version": "2.10.0",
+  "generated": "2026-12-15T11:16:52.053231",
+  "version": "2.11.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -135,10 +135,11 @@
     "2.3.0",
     "2.7.0",
     "2.9.0",
-    "2.10.0"
+    "2.10.0",
+    "2.11.0"
   ],
-  "total_entries": 295,
-  "entries_with_images": 295,
+  "total_entries": 297,
+  "entries_with_images": 297,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -1047,6 +1048,14 @@
       "image": "images/Fly-Fishing Angler.jpeg"
     },
     {
+      "name": "Folklorico Dancer",
+      "has_image": true,
+      "gender": "Female",
+      "group": "cocktail semi-formal",
+      "added": "2.11.0",
+      "image": "images/Folklorico Dancer.jpeg"
+    },
+    {
       "name": "Forest Druid",
       "has_image": true,
       "gender": "any",
@@ -1245,6 +1254,14 @@
       "group": "business formal",
       "added": "0.5.0",
       "image": "images/Holy Paladin.jpeg"
+    },
+    {
+      "name": "Hula Dancer",
+      "has_image": true,
+      "gender": "Female",
+      "group": "resort vacation",
+      "added": "2.11.0",
+      "image": "images/Hula Dancer.jpeg"
     },
     {
       "name": "Human Knight",
