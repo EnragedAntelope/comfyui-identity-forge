@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "creatures",
-  "generated": "2026-12-11T16:21:36.592970",
-  "version": "2.10.0",
+  "generated": "2026-12-15T11:17:11.816630",
+  "version": "2.11.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -135,10 +135,11 @@
     "2.3.0",
     "2.7.0",
     "2.9.0",
-    "2.10.0"
+    "2.10.0",
+    "2.11.0"
   ],
-  "total_entries": 269,
-  "entries_with_images": 269,
+  "total_entries": 272,
+  "entries_with_images": 272,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -189,6 +190,14 @@
       "group": "Marine Life",
       "added": "0.14.0",
       "image": "images/anglerfish.jpeg"
+    },
+    {
+      "name": "ankylosaurus",
+      "has_image": true,
+      "gender": "any",
+      "group": "Reptiles & Amphibians",
+      "added": "2.11.0",
+      "image": "images/ankylosaurus.jpeg"
     },
     {
       "name": "ant",
@@ -471,6 +480,14 @@
       "image": "images/chrome-flesh cyborg.jpeg"
     },
     {
+      "name": "chupacabra",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mythic & Fantasy",
+      "added": "2.11.0",
+      "image": "images/chupacabra.jpeg"
+    },
+    {
       "name": "cicada",
       "has_image": true,
       "gender": "any",
@@ -589,6 +606,14 @@
       "group": "Mythic & Fantasy",
       "added": "0.29.0",
       "image": "images/djinn.jpeg"
+    },
+    {
+      "name": "dodo",
+      "has_image": true,
+      "gender": "any",
+      "group": "Birds",
+      "added": "2.11.0",
+      "image": "images/dodo.jpeg"
     },
     {
       "name": "dolphin",
