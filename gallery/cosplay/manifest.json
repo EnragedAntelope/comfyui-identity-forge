@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-11T17:01:15.054468",
-  "version": "2.10.0",
+  "generated": "2026-12-15T11:17:01.889124",
+  "version": "2.11.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -135,10 +135,11 @@
     "2.3.0",
     "2.7.0",
     "2.9.0",
-    "2.10.0"
+    "2.10.0",
+    "2.11.0"
   ],
-  "total_entries": 2229,
-  "entries_with_images": 2229,
+  "total_entries": 2236,
+  "entries_with_images": 2236,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -6383,6 +6384,14 @@
       "image": "images/Hiei.jpeg"
     },
     {
+      "name": "Hild",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Oh My Goddess!",
+      "added": "2.11.0",
+      "image": "images/Hild.jpeg"
+    },
+    {
       "name": "Hilda (Pokemon)",
       "has_image": true,
       "gender": "Female",
@@ -7855,6 +7864,14 @@
       "image": "images/Kai'Sa.jpeg"
     },
     {
+      "name": "Kaiju No. 8",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Kaiju No. 8",
+      "added": "2.11.0",
+      "image": "images/Kaiju No. 8.jpeg"
+    },
+    {
       "name": "Kain Highwind",
       "has_image": true,
       "gender": "Male",
@@ -9095,6 +9112,14 @@
       "image": "images/Lily.jpeg"
     },
     {
+      "name": "Lind",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Oh My Goddess!",
+      "added": "2.11.0",
+      "image": "images/Lind.jpeg"
+    },
+    {
       "name": "Linda Belcher",
       "has_image": true,
       "gender": "Female",
@@ -9341,6 +9366,14 @@
       "group": "Pokemon",
       "added": "0.21.0",
       "image": "images/Lucario.jpeg"
+    },
+    {
+      "name": "Lucifer Morningstar",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Hazbin Hotel",
+      "added": "2.11.0",
+      "image": "images/Lucifer Morningstar.jpeg"
     },
     {
       "name": "Lucina",
@@ -9845,6 +9878,14 @@
       "group": "The Apothecary Diaries",
       "added": "0.98.0",
       "image": "images/Maomao.jpeg"
+    },
+    {
+      "name": "Mara (Oh My Goddess!)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Oh My Goddess!",
+      "added": "2.11.0",
+      "image": "images/Mara (Oh My Goddess!).jpeg"
     },
     {
       "name": "Mara Jade",
@@ -10549,6 +10590,14 @@
       "group": "My Hero Academia",
       "added": "2.7.0",
       "image": "images/Mina Ashido.jpeg"
+    },
+    {
+      "name": "Mina Ashiro",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Kaiju No. 8",
+      "added": "2.11.0",
+      "image": "images/Mina Ashiro.jpeg"
     },
     {
       "name": "Minato Namikaze",
@@ -12133,6 +12182,14 @@
       "group": "IT",
       "added": "0.16.0",
       "image": "images/Pennywise.jpeg"
+    },
+    {
+      "name": "Peorth",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Oh My Goddess!",
+      "added": "2.11.0",
+      "image": "images/Peorth.jpeg"
     },
     {
       "name": "Peridot",
