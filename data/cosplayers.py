@@ -1482,6 +1482,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a form-fitting dark purple-and-black batsuit with a yellow bat symbol "
                    "on the chest, a yellow utility belt, a pointed bat-eared cowl, and a "
                    "scalloped cape",
+        "costume_back": "a scalloped cape falling down the back over a form-fitting "
+                        "dark purple-and-black batsuit, a yellow utility belt, and a "
+                        "pointed bat-eared cowl",
         "signature": {"hair_color": "bright red", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
@@ -1501,6 +1504,8 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Female",
         "costume": "a dark blue hooded cloak over a blue bodysuit with a mystical symbol "
                    "belt, and dark blue boots",
+        "costume_back": "a dark blue hooded cloak falling down the back over a blue "
+                        "bodysuit with a mystical symbol belt, and dark blue boots",
         "eyes": "violet",
         "signature": {"hair_color": "deep purple", "hair_length": "chin length bob",
                       "hair_style": "blunt bangs"},
@@ -2046,6 +2051,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a fitted black bodysuit with a bold red bat symbol across the chest, "
                    "a long black cape lined bright red, red gloves, a red utility belt, "
                    "red boots, and a sleek black mask",
+        "costume_back": "a long black cape lined bright red falling down the back over "
+                        "a fitted black bodysuit, red gloves, a red utility belt, and "
+                        "red boots",
         "signature": {"hair_color": "bright red", "hair_length": "long",
                       "hair_style": "worn down"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
@@ -2799,6 +2807,8 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a Golden Age hero outfit of a red tunic with a green lantern emblem, "
                    "a high-collared green cape lined with purple, a black-and-green "
                    "domino mask, and a glowing green magic power ring worn on the finger",
+        "costume_back": "a high-collared green cape lined with purple falling down the "
+                        "back over a red tunic",
         "signature": {"hair_color": "dark brown", "hair_length": "very short",
                       "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
@@ -2978,6 +2988,8 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Male",
         "costume": "a black bodysuit with a golden lightning-bolt emblem on the chest, a "
                    "golden hood and sash, a flowing black cape, and golden bracers",
+        "costume_back": "a flowing black cape falling down the back over a black "
+                        "bodysuit, a golden hood and sash, and golden bracers",
         "signature": {"hair_color": "jet black", "hair_length": "very short",
                       "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
@@ -3303,6 +3315,9 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Male",
         "costume": "a red military uniform with broad shoulder pads, a black cape, a wide "
                    "belt, and a peaked military cap with an emblem",
+        "costume_back": "a black cape falling down the back over a red military uniform "
+                        "with broad shoulder pads, a wide belt, and a peaked military "
+                        "cap",
         "physique": {"body_type": "athletic", "height": "tall"},
     },
     "Guile": {
@@ -3780,6 +3795,8 @@ COSPLAYERS: dict[str, dict] = {
         "covers_face": True,
         "costume": "a living pitch-black suit with a white spider-like chest symbol, an "
                    "enormous tattered red cape, and wrapped chains and spikes",
+        "costume_back": "an enormous tattered red cape falling down the back over a "
+                        "living pitch-black suit, with wrapped chains and spikes",
         "mask": "a living black hood and mask with glowing white eyes",
         "physique": {"body_type": "athletic", "height": "tall"},
     },
@@ -5817,6 +5834,7 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Male",
         "costume": "a white bodysuit with a red cape and a stylized chest emblem, with "
                    "a thick grey-streaked mustache",
+        "costume_back": "a red cape falling down the back over a white bodysuit",
         "signature": {"hair_color": "jet black", "hair_length": "very short",
                       "facial_hair": "mustache", "eye_color": "dark brown"},
         "physique": {"body_type": "stocky", "height": "very tall", "skin_tone": "fair"},
@@ -6623,6 +6641,8 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Female",
         "costume": "a dark purple-and-black bodysuit with a cross emblem, a flowing purple "
                    "cape, and a black domino mask",
+        "costume_back": "a flowing purple cape falling down the back over a dark "
+                        "purple-and-black bodysuit",
         "signature": {"hair_color": "jet black", "hair_length": "very long",
                       "hair_style": "high ponytail", "eye_color": "blue-gray"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light medium"},
@@ -7428,6 +7448,8 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Female",
         "costume": "a red costume with a short flared skirt, a bold gold lightning-bolt "
                    "emblem on the chest, gold trim and a sash, and a white cape with gold accents",
+        "costume_back": "a white cape with gold accents falling down the back over a "
+                        "red costume with a short flared skirt, gold trim and a sash",
         "signature": {"hair_color": "dark brown", "hair_length": "shoulder length",
                       "hair_texture": "wavy", "eye_color": "medium brown"},
         "physique": {"body_type": "petite and slim", "height": "petite", "skin_tone": "fair"},
@@ -8436,6 +8458,8 @@ COSPLAYERS: dict[str, dict] = {
         "covers_face": True,
         "costume": "a hooded pure-white cloak and bodysuit with a crescent-moon emblem "
                    "on the chest",
+        "costume_back": "a hooded pure-white cloak falling down the back over a white "
+                        "bodysuit",
         "mask": "a full-head white cloth mask wrapping the whole face under the hood, "
                 "featureless except for two blank glowing white eyes, with no skin showing",
         "physique": {"body_type": "athletic", "height": "tall"},
@@ -18349,6 +18373,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a seamless black armored bodysuit with a yellow bat emblem "
                    "across the chest, a yellow utility belt, and a long black cape "
                    "with a scalloped hem",
+        "costume_back": "a long black cape with a scalloped hem falling down the back "
+                        "over a seamless black armored bodysuit and a yellow utility "
+                        "belt",
         "mask": "a full black face mask stitched down the middle with blank white "
                 "eye lenses and two short bat ears",
         "physique": {"body_type": "lean", "height": "average height"},
@@ -21958,6 +21985,42 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_style": "textured crop", "facial_hair": "clean shaven"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
     },
+    "Kaiju No. 8": {
+        "franchise": "Kaiju No. 8",
+        "gender": "Male",
+        # 2.11.0. Kafka Hibino's kaiju form, on the mascot-suit route (covers_face +
+        # covers_body + mask): a bone-white skull face with a fanged jaw and glowing
+        # cyan eyes, over a hulking charcoal plated body split by glowing cyan seams.
+        "aliases": ["Kafka Hibino"],
+        "subject": "humanoid kaiju",
+        "covers_face": True,
+        "covers_body": True,
+        "costume": "an even, all-over coat of charcoal-black armored plating over a "
+                   "hulking muscular humanoid body, split by glowing cyan seams and "
+                   "veins, with jagged bony spikes along the shoulders and spine and "
+                   "clawed plated hands",
+        "mask": "a full-head bone-white skull mask with a long fanged jaw of bared "
+                "teeth, short horn spikes at the crown, and glowing cyan eyes",
+        "physique": {"body_type": "athletic", "height": "very tall"},
+    },
+    "Mina Ashiro": {
+        "franchise": "Kaiju No. 8",
+        "gender": "Female",
+        # 2.11.0. Captain of the Defense Force's 3rd Division: the black combat
+        # bodysuit with olive-green panels and pale armor plates, the high ponytail,
+        # the beauty mark under the eye, and the artillery-scale anti-kaiju cannon.
+        "costume": "a black Defense Force combat bodysuit zipped up the front with "
+                   "olive-green chest panels, pale grey armored plates at the shoulders "
+                   "and knees, a black respirator mask hung at the throat, olive-green "
+                   "ammunition pouches at the hips, and a small beauty mark under one eye",
+        "eyes": "red",
+        "signature": {"hair_color": "raven black", "hair_length": "long",
+                      "hair_texture": "sleek straight", "hair_style": "high ponytail",
+                      "expression": "stern"},
+        "physique": {"body_type": "athletic", "height": "average height",
+                     "skin_tone": "fair"},
+        "prop": "a massive black anti-kaiju artillery cannon braced against the shoulder",
+    },
 
     # --- Doctor Who -------------------------------------------------------
     "The Fourth Doctor": {
@@ -24549,6 +24612,83 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_style": "low ponytail", "eye_color": "bright blue"},
         "physique": {"body_type": "hourglass", "height": "average height", "skin_tone": "fair"},
     },
+    "Peorth": {
+        "franchise": "Oh My Goddess!",
+        "gender": "Female",
+        # 2.11.0. Goddess First Class and Belldandy's rival; her rose-themed magic
+        # and the leather look are what separate her from the Norns. The anime's
+        # outfit (the one she keeps for the rest of the manga): a long tan leather
+        # coat slipped off the shoulders and strapped at the hips over a black
+        # cut-out top and briefs. Goddess markings are blue, as on Belldandy.
+        "costume": "a long tan leather coat worn slipped down off both shoulders and "
+                   "strapped across the hips with buckled leather belts, a black crop top "
+                   "with a keyhole cut-out over high-cut black briefs, a brown leather "
+                   "collar, brown fingerless leather gloves, stacked silver bangles, "
+                   "purple drop earrings, and slouched brown leather ankle boots, with a "
+                   "blue diamond mark centered on the forehead and short blue vertical "
+                   "markings on both cheeks",
+        "signature": {"hair_color": "dark brown", "hair_length": "hip length",
+                      "hair_texture": "loosely wavy", "hair_style": "low ponytail",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "hourglass", "height": "tall", "skin_tone": "fair"},
+        "prop": "a single long-stemmed red rose",
+    },
+    "Lind": {
+        "franchise": "Oh My Goddess!",
+        "gender": "Female",
+        # 2.11.0. Heaven's Valkyrie ("One-Winged Lind"): the white Valkyrie uniform
+        # piped in navy, three blue dots in a triangle on the forehead, the single
+        # white wing of her angel, and a long-hafted battle-axe. Her hair is a pale
+        # sky blue with no pool match; electric blue is the nearest honest option
+        # (the Magus precedent), so do not 'fix' it to teal or silver.
+        "costume": "a white high-collared Valkyrie uniform coat piped in navy blue down "
+                   "the front, long navy-blue sash ribbons trailing from the shoulders, "
+                   "white gloves, white trousers and white boots, a single great white "
+                   "feathered wing rising from one shoulder, and three small blue dots in "
+                   "a triangle on the forehead with a blue mark on each cheek",
+        "signature": {"hair_color": "electric blue", "hair_length": "very long", "hair_texture": "pin straight",
+                      "hair_style": "worn down", "eye_color": "bright blue",
+                      "expression": "stern"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "golden tan"},
+        "prop": "a great battle-axe with a broad crescent steel head on a long dark haft "
+                "wrapped in orange cord",
+    },
+    "Hild": {
+        "franchise": "Oh My Goddess!",
+        "gender": "Female",
+        # 2.11.0. Daimakaicho, ruler of Hell and Urd's mother: the same bronze skin and
+        # silver-white hair Urd inherited, purple eyes, and red STAR markings (demons
+        # wear red) on the forehead and both cheeks. Her outfits change from arc to
+        # arc, all of them revealing; this is the black-and-gold gown read, with the
+        # dark tiara and the beaded necklace that recur across them.
+        "costume": "a strapless black gown trimmed in gold with a high slit, long black "
+                   "opera gloves, a dark scalloped tiara, a necklace of large dark beads, "
+                   "ruby drop earrings, gold ball ties at the ends of the hair, and black "
+                   "heels, with a red star marking on the forehead and a red star on each "
+                   "cheek",
+        "eyes": "purple",
+        "signature": {"hair_color": "platinum white", "hair_length": "hip length",
+                      "hair_texture": "thick and voluminous", "hair_style": "high ponytail"},
+        "physique": {"body_type": "voluptuous", "height": "tall", "skin_tone": "bronze"},
+    },
+    "Mara (Oh My Goddess!)": {
+        "franchise": "Oh My Goddess!",
+        "gender": "Female",
+        # 2.11.0. Demon First Class, Urd's childhood friend (also romanised Marller).
+        # The TV-series design: a dark navy high-collared coat trimmed in gold over
+        # dark trousers, a long cape lined in maroon, brown gloves and boots. Red
+        # demon markings on the face; curly blonde hair and red eyes. Keyed with the
+        # franchise so it never collides with the shipped Mara Jade / Mara Sov.
+        "aliases": ["Marller", "Marla"],
+        "costume": "a dark navy high-collared fitted coat trimmed in gold, dark navy "
+                   "trousers, a long dark cape lined in maroon falling from the "
+                   "shoulders, brown leather gloves, and cuffed brown knee boots, with "
+                   "red demon markings on the forehead and both cheeks",
+        "eyes": "red",
+        "signature": {"hair_color": "golden blonde", "hair_length": "mid back",
+                      "hair_texture": "curly", "hair_style": "worn down"},
+        "physique": {"body_type": "slim", "height": "tall", "skin_tone": "light"},
+    },
     "Panty Anarchy": {
         "franchise": "Panty & Stocking with Garterbelt",
         "gender": "Female",
@@ -26825,6 +26965,10 @@ COSPLAYERS: dict[str, dict] = {
                    "long black cape, a gold lightning-bolt emblem on the chest, and black "
                    "gloves and boots, over smooth, flawless bright blue skin, with an "
                    "enormous bald domed head",
+        "costume_back": "a long black cape falling down the back over a black bodysuit "
+                        "with a tall spiked collar rising behind the head, and black "
+                        "gloves and boots, over smooth, flawless bright blue skin, with "
+                        "an enormous bald domed head",
         "eyes": "bright emerald green",
         "signature": {"facial_hair": "goatee"},
         "physique": {"body_type": "lean", "height": "tall"},
@@ -27246,6 +27390,27 @@ COSPLAYERS: dict[str, dict] = {
                    "all-over coat of white fur with pink spots",
         "physique": {"body_type": "slender", "height": "very tall"},
     },
+    "Lucifer Morningstar": {
+        "franchise": "Hazbin Hotel",
+        "gender": "Male",
+        # 2.11.0. King of Hell and Charlie's father; the same chalk-white skin with
+        # flat rosy cheek circles as her entry (Ragged Robin wording). The white suit,
+        # the red striped waistcoat, the black bow tie and gloves, and the white top
+        # hat with its apple-and-serpent band are the look (Danbooru tag counts).
+        "costume": "a white three-piece suit with a red vertically striped waistcoat "
+                   "over a white shirt, a black bow tie, black gloves, white trousers, "
+                   "and a tall white top hat banded in red with a small coiled green "
+                   "serpent and a red apple ornament, over smooth, flawless chalk-white "
+                   "skin with two round flat rosy red circles on the cheeks",
+        "skin": "chalk white",
+        "eyes": "golden yellow irises on red sclera",
+        "signature": {"hair_color": "golden blonde", "hair_length": "very short",
+                      "hair_texture": "wavy", "hair_style": "textured crop",
+                      "facial_hair": "clean shaven",
+                      "blush": "no blush"},
+        "physique": {"body_type": "slim", "height": "short"},
+        "prop": "a white walking cane topped with a polished red apple",
+    },
     # --- McDonald's ---------------------------------------------------------
     "Birdie the Early Bird": {
         "franchise": "McDonald's",
@@ -27397,6 +27562,10 @@ COSPLAYERS: dict[str, dict] = {
                    "stockings, black combat boots, a belt with a silver rose emblem, a "
                    "long red hooded cloak pinned at the shoulders with silver cross pins, and "
                    "short black hair fading to red at the tips",
+        "costume_back": "a long red hooded cloak falling down the back over a black "
+                        "corset-laced blouse, a short black skirt with red trim, black "
+                        "stockings, black combat boots, and short black hair fading to "
+                        "red at the tips",
         "eyes": "silver",
         "signature": {"hair_color": "black with colored tips", "hair_length": "chin length bob"},
         "physique": {"body_type": "petite and slim", "height": "short", "skin_tone": "fair",
@@ -28505,6 +28674,7 @@ _CATEGORY_FRANCHISES: dict[str, tuple[str, ...]] = {
         "Dandadan", "Oh My Goddess!",
         "The Apothecary Diaries",  # 1.2.0
         "Fist of the North Star", "Rurouni Kenshin",  # 2.10.0
+        "Kaiju No. 8",  # 2.11.0
     ),
     "Marvel": ("Marvel",),
     "DC": ("DC", "DC (Teen Titans)", "Watchmen", "The Sandman", "The Invisibles", "Fables",

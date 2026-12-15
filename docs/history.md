@@ -1939,3 +1939,27 @@ whose value is unknown at validation, passes). The costume's "Catrin" and Opera 
 
 Random characters unchanged (marginals match the baseline); the Random picks on the
 Cosplayer, Archetype and Creature nodes move, as with any roster addition.
+
+## 2.11.0 - the rest of Oh My Goddess!, Kaiju No. 8, and more capes from behind
+
+**Roster.** Oh My Goddess! had Belldandy and Urd; it gains Peorth (the leather coat off
+the shoulders, the rose), Lind (the white Valkyrie uniform, the single wing, the battle-axe),
+Hild (white hair on dark skin, red star marks, a black-and-gold gown) and Mara (the TV
+navy coat and maroon-lined cape), each settled from Danbooru reference images and tag
+counts. Skuld (child-bodied) and Keiichi (ordinary dress) are declined. Lucifer Morningstar
+joins Hazbin Hotel. Kaiju No. 8 is a new franchise: the kaiju form on the mascot route
+(skull mask, black plating, cyan seams; `Kafka Hibino` is an alias) and Mina Ashiro.
+
+**Archetypes and creatures.** Hula Dancer (both genders, on the beach at golden hour) and
+Folklorico Dancer (the Jalisco dress). Casino Dealer is declined as `Bartender` again;
+Golfer and Baseball Player wait for a venue release. Creatures: dodo, ankylosaurus (with an
+`anthro` block) and chupacabra.
+
+**`costume_back` for the rest of the capes.** The caped or cloaked entries (Batgirl,
+Batwoman, Black Adam, Omni-Man, Spawn, Mary Marvel, Moon Knight, Raven, M. Bison,
+Megamind, Huntress, Ruby Rose, Cassandra Cain, Alan Scott) get a back text, so a Turnaround
+back view draws the cape rather than the chest emblem. Back text is outside the gallery
+prose hash, so no tile went stale.
+
+Random characters unchanged; the Random picks on the Cosplayer, Archetype and Creature
+nodes move, as with any roster addition.

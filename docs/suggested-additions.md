@@ -33,6 +33,10 @@ The gaze field and the noun-expression article both shipped in 2.0.0; the two it
 The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
+**Golfer and Baseball Player archetypes (2.11.0 plan)** each need a venue the `location`
+pool lacks (a golf course, a ballpark). A new location moves random characters, so they wait
+for a release that adds venues on purpose, batched with any others.
+
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
 abstract or mascot silhouette
@@ -191,6 +195,8 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | The Corinthian (The Sandman) | **Declined at 1.11.0 on the render bar.** The mouths in his eye sockets ([Netflix's cast reference](https://www.netflix.com/tudum/galleries/the-sandman-cast-gallery)) are the only thing that separates him from a man in a cream suit, and the model would not draw them. An anatomy note left the random eye colour and shape in the prose, so the retry used an `eyes` override ("two small gaping mouths lined with sharp white teeth for eyes"), which drew ordinary eyes, and the platinum hair aged him past seventy despite a pinned age of 33. Without the sockets the look is ordinary modern dress. |
 | Feyd-Rautha (Dune: Part Two) | **Declined at 1.11.0 on the render bar.** The chalk-white hairless head is the whole look; the black armour alone is any villain. Two wordings failed: the `bald` flag drew hair, and a "smooth shaved bald head" costume clause drew a dark-skinned man with the white skin ignored. |
 | Verso (Clair Obscur: Expedition 33) | Long dark hair, a full beard and a heavy dark fur-trimmed coat with a sword: a near-duplicate of the shipped `Gustave` from the same game. Nothing in the look separates the two at silhouette scale. |
+| Skuld, Keiichi Morisato (Oh My Goddess!) | **Declined at 2.11.0.** Skuld is child-bodied (the Anya Forger rule); Keiichi wears ordinary modern dress. Belldandy, Urd, Peorth, Lind, Hild and Mara carry the franchise. |
+| Loona, Vaggie (Helluva Boss / Hazbin Hotel) | **Declined at 2.11.0.** Loona is a funny-animal hellhound (the furry class the Creature node's anthro route already covers); Vaggie's look could not be settled from a reference worth trusting. Lucifer joined Charlie, Alastor and Angel Dust. |
 | Proxima the Broodseeker, and the Mortal Shell / Mortal Shell 2 shells | Full-plate knights under closed or horned helmets -- the armoured silhouette the "Researched and skipped" list closes against -- from a niche soulslike series. |
 
 ### Whole classes
@@ -364,6 +370,7 @@ From the third-party wildcard packs mined at 1.6.0. What shipped is in docs/hist
 | Edo, Victorian and Regency period looks (2.3.0 plan) | **Already ship** as `Samurai`, `Geisha`, `Stealth Ninja`, `Victorian Lady`, `Victorian Dandy` and `Regency Aristocrat`. `Aztec Noble` shipped from the same list. |
 | Silk Road merchant (2.3.0 plan) | A blend of `Mongolian Deel`, `Ottoman Court` and `Hanfu` with no silhouette of its own; the name would be doing the work. |
 | Mughal noblewoman, Belle Epoque gown, "cinematic period costume" (2.2.0 historical list) | Mughal court dress overlaps `Lehenga & Sherwani`; a Belle Epoque gown sits between `Victorian Lady` and `Gibson Girl`; "cinematic period costume" is a style, not a look. |
+| Casino Dealer (2.11.0 plan) | The waistcoat, white shirt and bow tie are `Bartender` again; the card table is the place, not the look. |
 | Spartan Hoplite (2.10.0 plan) | The bronze breastplate, red cloak and crested helm are `Roman Centurion` and `Gladiator` again; only the round shield would differ. |
 | Rockabilly (1.11.0 plan) | Sits between two shipped entries: `1950s Greaser` carries the cuffed jeans, leather jacket and pompadour, and `Pin-up Model` the halter dress, victory rolls and red lip. A third entry would be a blend of the two, not a new look. |
 

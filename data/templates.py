@@ -6156,6 +6156,62 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "lighting": "stage spotlight from above",
         "shot_type": "full body shot", "mood": ["triumphant", "exuberant"],
     },
+    # --- 2.11.0 ---------------------------------------------------------------
+    "Hula Dancer": {
+        # Hawaiian hula, both schools: the modern 'auana pa'u skirt and the kahiko
+        # ti-leaf skirt, with the lei, the haku crown and the kupe'e bands. Danced
+        # barefoot on the sand. The lei is the necklace, so the random one is off.
+        "gender": "Female", "ethnicity": ["Hawaiian", "Samoan", "Filipino"],
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none",
+        "hair_color": ["jet black", "raven black", "dark brown"], "hair_highlights": "none",
+        "nails": "natural short nails",
+        "outfit_style": "resort vacation", "footwear": "bare feet",
+        "expression": ["warm smile", "serene", "beaming"],
+        "location": "wide sandy beach",
+        "lighting": ["golden hour sunlight", "rim lighting from setting sun"],
+        "shot_type": "full body shot", "mood": ["joyful", "tranquil", "radiant"],
+        "variants": {
+            "Female": {
+                "hair_length": ["waist length", "hip length"], "hair_texture": "loosely wavy",
+                "hair_style": "worn down", "makeup_style": "barely there natural makeup",
+                "outfit_description": [
+                    "a long {color} floral-print pa'u skirt gathered full at the waist with a matching fitted top, layered fresh flower leis around the neck, a haku crown of woven ferns and flowers, and flower kupe'e bands at the wrists and ankles",
+                    "a full skirt of long glossy green ti leaves over a {color} kapa-print wrap top, a maile vine lei, a haku crown of ferns, and fern kupe'e bands at the wrists and ankles",
+                ],
+            },
+            "Male": {
+                "hair_length": ["shoulder length", "long"], "hair_style": "worn down",
+                "makeup_style": "no makeup", "facial_hair": ["clean shaven", "short beard"],
+                "outfit_description": [
+                    "a {color} kapa-print malo wrap at the waist and a kihei cloth knotted over one shoulder on a bare chest, a maile vine lei, a haku crown of ferns, and fern kupe'e bands at the wrists and ankles",
+                    "a full skirt of long glossy green ti leaves over a {color} kapa-print wrap at the waist on a bare chest, a lei of kukui nuts, a haku crown of ferns, and ti-leaf kupe'e bands at the wrists and ankles",
+                ],
+            },
+        },
+    },
+    "Folklorico Dancer": {
+        # Ballet folklorico, the Jalisco dress: a huge circle skirt banded in
+        # ribbon, flipped wide in the dance, with braids woven with ribbon and
+        # flowers. The men's charro side is the Mariachi Charro archetype already.
+        "gender": "Female", "ethnicity": "Mexican", "age": ["20", "22", "25", "28", "30"],
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none",
+        "hair_color": ["jet black", "near black", "dark brown"], "hair_highlights": "none",
+        "hair_length": ["long", "waist length"], "hair_texture": "sleek straight",
+        "hair_style": ["crown braid", "braided bun"],
+        "makeup_style": "bold glam", "lips_makeup": "classic red",
+        "outfit_style": "cocktail semi-formal", "footwear": "heels",
+        "outfit_description": [
+            "a {jewel_tone} Jalisco folklorico dress with a ruffled high-necked bodice and a huge full circle skirt banded in rows of contrasting satin ribbon, held out wide at both sides, large silk flowers and ribbons woven into the hair, gold hoop earrings, and heeled leather dance shoes",
+            "a white folklorico blouse with puffed sleeves and an embroidered yoke over a huge full {color} circle skirt flounced in layered ruffles and lace and held out wide at both sides, a bright rebozo shawl draped over one arm, ribbons braided through the hair, and heeled leather dance shoes",
+        ],
+        "earrings": "no earrings",
+        "expression": ["beaming", "bright smile"],
+        "location": "cobblestone old-town street",
+        "lighting": ["warm string lights bokeh background", "late afternoon warm sunlight"],
+        "shot_type": "full body shot", "mood": ["joyful", "exuberant"],
+    },
 }
 
 

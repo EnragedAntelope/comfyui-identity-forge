@@ -482,6 +482,11 @@
         "hash": "70179221d5396e25",
         "rendered": "2026-10-10"
       },
+      "Folklorico Dancer": {
+        "hash": "8a3ae96957aabde3",
+        "published": true,
+        "rendered": "2026-12-15"
+      },
       "Forest Druid": {
         "hash": "07e1123389522aeb",
         "rendered": "2026-09-28"
@@ -587,6 +592,11 @@
       "Holy Paladin": {
         "hash": "9819b13e74d68b9e",
         "rendered": "2026-09-28"
+      },
+      "Hula Dancer": {
+        "hash": "87fbb5c096e6e7e6",
+        "published": true,
+        "rendered": "2026-12-15"
       },
       "Human Knight": {
         "hash": "5cec6aee12d0b865",
@@ -4592,6 +4602,12 @@
         "published": true,
         "rendered": "2026-12-11"
       },
+      "Hild": {
+        "hash": "e9d514c652e1afe9",
+        "published": true,
+        "rendered": "2026-12-15",
+        "seed": 929565229870217919
+      },
       "Hilda (Pokemon)": {
         "hash": "fd0119a39068b2fb",
         "published": true,
@@ -5370,6 +5386,11 @@
         "hash": "85044aed2b74721c",
         "rendered": "pre-existing"
       },
+      "Kaiju No. 8": {
+        "hash": "94a35e51ca454356",
+        "published": true,
+        "rendered": "2026-12-15"
+      },
       "Kain Highwind": {
         "hash": "ab2577681013cd88",
         "rendered": "pre-existing"
@@ -6033,6 +6054,11 @@
         "hash": "ef614ecd4a307f9a",
         "rendered": "pre-existing"
       },
+      "Lind": {
+        "hash": "370e98c4b8f5ab4f",
+        "published": true,
+        "rendered": "2026-12-15"
+      },
       "Linda Belcher": {
         "hash": "dc2225132152d807",
         "rendered": "pre-existing"
@@ -6159,6 +6185,11 @@
       "Lucario": {
         "hash": "3eb28611049618c3",
         "rendered": "pre-existing"
+      },
+      "Lucifer Morningstar": {
+        "hash": "f1155126931b3f62",
+        "published": true,
+        "rendered": "2026-12-15"
       },
       "Lucina": {
         "hash": "ab8d173f0d343a14",
@@ -6425,6 +6456,11 @@
       "Maomao": {
         "hash": "9603fb2c33036639",
         "rendered": "2026-08-24"
+      },
+      "Mara (Oh My Goddess!)": {
+        "hash": "90dd0a76a9a235b2",
+        "published": true,
+        "rendered": "2026-12-15"
       },
       "Mara Jade": {
         "hash": "452175c8f66ff619",
@@ -6801,6 +6837,11 @@
         "hash": "389b36c5364a56f6",
         "published": true,
         "rendered": "2026-11-18"
+      },
+      "Mina Ashiro": {
+        "hash": "1d16e27913a3ab57",
+        "published": true,
+        "rendered": "2026-12-15"
       },
       "Minato Namikaze": {
         "hash": "0da55ac3e3fb6334",
@@ -7642,6 +7683,11 @@
       "Pennywise": {
         "hash": "f2ba5d8d97b19992",
         "rendered": "pre-existing"
+      },
+      "Peorth": {
+        "hash": "b6cfadb8cd02ffc0",
+        "published": true,
+        "rendered": "2026-12-15"
       },
       "Peridot": {
         "hash": "26796be74e50ebe5",
@@ -10775,6 +10821,11 @@
         "hash": "9e2a14289afe8c70",
         "rendered": "pre-existing"
       },
+      "ankylosaurus": {
+        "hash": "a1a82518dc4995a9",
+        "published": true,
+        "rendered": "2026-12-15"
+      },
       "ant": {
         "hash": "415e1ce057489862",
         "rendered": "pre-existing"
@@ -10922,6 +10973,11 @@
         "published": true,
         "rendered": "2026-10-28"
       },
+      "chupacabra": {
+        "hash": "fb32bb3b0ead181e",
+        "published": true,
+        "rendered": "2026-12-15"
+      },
       "cicada": {
         "hash": "4e4011d69e297354",
         "published": true,
@@ -10985,6 +11041,11 @@
       "djinn": {
         "hash": "313bcf8036c5589d",
         "rendered": "pre-existing"
+      },
+      "dodo": {
+        "hash": "b06f25985dba1b67",
+        "published": true,
+        "rendered": "2026-12-15"
       },
       "dolphin": {
         "hash": "8e035ec1e4d118ad",
@@ -12027,7 +12088,7 @@
       }
     }
   },
-  "generated": "2026-12-11T17:00:51",
+  "generated": "2026-12-15T12:25:53",
   "render": {
     "cfg": 1,
     "enhancer_text_scale": 1.5,

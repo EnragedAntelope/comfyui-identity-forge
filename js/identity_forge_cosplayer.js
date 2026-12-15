@@ -1228,7 +1228,8 @@ const COSPLAYER_FRANCHISES = {
   "Hazbin Hotel": [
     "Alastor",
     "Angel Dust",
-    "Charlie Morningstar"
+    "Charlie Morningstar",
+    "Lucifer Morningstar"
   ],
   "Heavy Metal": [
     "Julie",
@@ -1394,6 +1395,10 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Kabuki": [
     "Kabuki"
+  ],
+  "Kaiju No. 8": [
+    "Kaiju No. 8",
+    "Mina Ashiro"
   ],
   "Kakegurui": [
     "Yumeko Jabami"
@@ -2029,6 +2034,10 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Oh My Goddess!": [
     "Belldandy",
+    "Hild",
+    "Lind",
+    "Mara (Oh My Goddess!)",
+    "Peorth",
     "Urd"
   ],
   "One Piece": [

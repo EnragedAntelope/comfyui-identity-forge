@@ -3,9 +3,9 @@
 
 # Cosplayer reference
 
-**2229 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `+N alt` = extra costumes, `prop` = signature held item.
+**2236 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `+N alt` = extra costumes, `prop` = signature held item.
 
-## Anime & Manga (433)
+## Anime & Manga (439)
 
 ### Akame ga Kill
 
@@ -353,6 +353,11 @@
 - **Sukuna** (M)
 - **Yuji Itadori** (M)
 
+### Kaiju No. 8
+
+- **Kaiju No. 8** (M, masked)
+- **Mina Ashiro** (F, prop)
+
 ### Kakegurui
 
 - **Yumeko Jabami** (F)
@@ -490,6 +495,10 @@
 ### Oh My Goddess!
 
 - **Belldandy** (F)
+- **Hild** (F)
+- **Lind** (F, prop)
+- **Mara (Oh My Goddess!)** (F)
+- **Peorth** (F, prop)
 - **Urd** (F)
 
 ### One Piece
@@ -761,7 +770,7 @@
 - **Seto Kaiba** (M)
 - **Yami Yugi** (M)
 
-## Comics & Cartoons (287)
+## Comics & Cartoons (288)
 
 ### Adventure Time
 
@@ -949,6 +958,7 @@
 - **Alastor** (M, prop)
 - **Angel Dust** (M, masked)
 - **Charlie Morningstar** (F)
+- **Lucifer Morningstar** (M, prop)
 
 ### Heavy Metal
 
