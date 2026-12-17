@@ -272,10 +272,9 @@ for a ready-to-run workflow.
 
 - **A `NoneType` error (or a missing/blank widget) after updating.** A node's fields are built when
   it is created, so a node on a saved graph can hold a stale widget after an update changes the
-  options. Right-click the node and choose **Fix node (recreate)** and the error clears — every
-  widget value and every link is preserved (this pack ships its own working recreate; ComfyUI-
-  Manager's own version of that menu entry can fail on the current frontend — see
-  [docs/architecture.md](docs/architecture.md#a-working-fix-node-recreate)).
+  options. Right-click the node and choose **Fix node (recreate)** (a ComfyUI-Manager menu entry) and
+  the error clears. Links are kept, but every widget goes back to its default, so note any values
+  you set first. Update ComfyUI-Manager if the fix leaves a second copy of the node behind.
 - **Background lettering (signage, a costume's printed text, tattoo script) shows up more
   than you'd like.** The pack authors canonical text where a character's design calls for
   it and emits no negative prompt of its own, so if you'd rather not see incidental
@@ -316,7 +315,7 @@ python -m unittest discover -s tests -t . -v  # engine + integration tests
 or the gender-divergent pools; CI's `--check` catches a stale commit.
 
 A jsdom suite exercises the real, unmodified frontend files outside a browser (wiring,
-collapse/expand, gender pool swaps, the vault dialog, "Fix node (recreate)") — see
+collapse/expand, gender pool swaps, the vault dialog, the roster picker) - see
 [docs/architecture.md](docs/architecture.md) for what it does and doesn't catch.
 
 ```bash

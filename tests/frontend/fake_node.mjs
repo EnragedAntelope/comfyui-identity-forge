@@ -4,10 +4,8 @@
  * and drives an extension's registration lifecycle against it.
  *
  * Stylebook's own harness drove `ext.nodeCreated(fakeNode)` directly, because
- * every one of its extensions used that hook. Three of this pack's four
- * extensions (identity_forge.ui, identity_forge.creature.ui,
- * identity_forge.vault) hook `beforeRegisterNodeDef` instead — only
- * identity_forge.recreate uses `nodeCreated`. `beforeRegisterNodeDef` is
+ * every one of its extensions used that hook. This pack's extensions hook
+ * `beforeRegisterNodeDef` instead. `beforeRegisterNodeDef` is
  * `async` and receives `(nodeType, nodeData)`; each extension reads
  * `nodeData.name`, and (if it matches) wraps `nodeType.prototype.onNodeCreated`.
  * So driving these requires a fake *class* with a real `.prototype` object,

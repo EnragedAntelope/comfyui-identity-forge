@@ -104,71 +104,23 @@ fully offline. The engine half of every node is a pure function importable witho
 (that's how the tests run headless). Pillow is required *only* by the gallery publishing
 scripts, which are maintainer tooling and never imported by a node.
 
-## A working "Fix node (recreate)"
+## "Fix node (recreate)" is ComfyUI-Manager's
 
-That menu entry is not a ComfyUI feature. ComfyUI-Manager contributes it, and on frontend
-1.47 its implementation throws partway through:
+The menu entry comes from ComfyUI-Manager, not ComfyUI. From 0.85 to 2.11.0 this pack
+shipped its own replacement for Identity Forge nodes, because Manager's threw partway
+through on string node ids and left a duplicate node on the canvas
+(Comfy-Org/ComfyUI-Manager#3126). Manager fixed it upstream (Manager `main` and 4.6), so
+2.11.1 removed the pack's copy: the Registry scanner flagged its link-reconnect line as
+network code on every release.
 
-```
-TypeError: t.findInputSlot is not a function
-  at LGraphNode.connect
-  at node_info_copy   (node_fixer.js, reconnecting the inputs)
-```
+Checked live on frontend 1.61 with the fixed `node_fixer.js`: one node left, every link
+kept, but every widget reset to its default (Manager rebuilds the node rather than copying
+values by name). A Manager older than the fix still leaves a duplicate node.
 
-Node ids are strings now. Manager calls `src.connect(slot, dest.id, name)`, and `connect`
-only resolves its second argument to a node when that argument is a *number*, so a string
-id sails past the lookup and `connect` calls `findInputSlot` on it. The callback creates
-the replacement first and removes the original last, so the exception leaves both on the
-canvas: the original still wired up, the replacement floating unconnected on top of it.
-That is the whole of the reported bug, and it is not specific to this pack — it happens to
-any node with a connected input, in any pack (reported upstream; see the issue link in
-`docs/worklog/2026-08-03-revision-0.85.md`).
-
-`js/identity_forge_recreate.js` installs a correct one for Identity Forge nodes and takes
-the broken entry out of their menu. Nothing global is patched. Ported from
-[comfyui-stylebook](https://github.com/EnragedAntelope/comfyui-stylebook)'s
-`stylebook_recreate.js`, which diagnosed and fixed the same bug first.
-
-Three rules make a recreate correct, and each is a bug avoided:
-
-1. **Pass the node object to `connect()`, never its id.** Ids are strings.
-2. **Restore widget values by name, never by index.** Recreating a node is what you do
-   *because* the schema changed, so an index-based copy writes every value into the wrong
-   widget from the first added or removed input onward. A value that is no longer valid
-   for a combo is dropped and reported, not forced: writing an invalid value produces a
-   node that fails prompt validation over something the user never chose.
-3. **Reconnect by slot name, never slot number**, for the same reason.
-
-Remove the original *before* reconnecting. An input holds one link, so reconnecting first
-fights the link still attached to the old node.
-
-The menu entry is installed as an own property on the node instance, not as another
-prototype wrapper. Every pack that adds menu entries wraps the prototype, and the last
-wrapper installed runs its additions last; an instance property shadows the whole chain,
-so we always see the finished option list regardless of extension load order.
-
-**One addition beyond the Stylebook port, specific to this pack's widget shape.** The main
-node rebuilds `node.widgets` into ~66 field combos plus ten button widgets (two master
-buttons, one collapse header per field group — see `js/identity_forge.js`
-`setupIdentityForge`), and picking a `gender` swaps the option list of six other widgets
-via a wrapped callback. `copyWidgetValues` skips button widgets outright (a toggled
-collapse header's *name* changes at runtime, which would otherwise report every collapsed
-group as a dropped widget on every recreate), and after copying values the recreate
-re-invokes the fresh node's `gender` widget callback so the gender-divergent widgets'
-option lists get re-scoped to the restored gender — a value copy alone restores the
-correct *value* but leaves the fresh node's default "Any" pool as the *option list* until
-the user touches gender again.
-
-**A known, narrow limitation, inherited from the port rather than introduced by it.** If
-a widget has been right-click-converted to an input socket *and* has something wired
-into it, the fresh node reverts that widget to its normal, unconverted form, so the link
-finds no matching socket and is silently dropped (no console warning — `snapshotLinks`'s
-reconnect loop only guards `slot >= 0`). Verified live against the `stylebook_with_
-identity_forge` example, whose `IdentityForge` node has `seed`/`gender`/`wardrobe`/
-`set_all_fields` converted this way (none actually linked in that file, so the case
-itself wasn't triggered, only confirmed by inspection). Not fixed here — Stylebook's own
-`stylebook_recreate.js` has the identical gap and it has not been a reported problem
-there either.
+Hidden widgets' sockets do not steal link drags here, unlike comfyui-sceneweaver
+(`isParkedSocket`): a collapsed group's widgets are still laid out (0 px tall, see
+`hideWidget` in `js/identity_forge.js`), so their sockets sit below the real inputs.
+Checked live on 1.61 with every group collapsed: a wired link drags off and moves.
 
 ## Nodes & data flow
 
@@ -1105,9 +1057,8 @@ imports first permanently locks in `_COMFY_AVAILABLE = False` for the rest of th
 **Layer B — jsdom tests** (`tests/frontend/*.test.mjs`, run via `npm run test:frontend`)
 importing the real, unmodified `js/*.js` files, via a `node --import ./tests/frontend/hooks.mjs`
 module-resolution hook that redirects `scripts/app.js` / `scripts/api.js` imports to local
-stubs. **The one real adaptation from Stylebook**: three of this pack's four extensions
-(`identity_forge.ui`, `identity_forge.creature.ui`, `identity_forge.vault`) hook
-`beforeRegisterNodeDef`, not `nodeCreated` — only `identity_forge.recreate` uses the latter.
+stubs. **The one real adaptation from Stylebook**: this pack's extensions hook
+`beforeRegisterNodeDef`, not `nodeCreated`.
 `tests/frontend/fake_node.mjs`'s `driveBeforeRegisterNodeDef` builds a fake `nodeType`
 *class* with a real `.prototype`, awaits `ext.beforeRegisterNodeDef(FakeType, {name: nodeId})`
 against it, and `createNode` then invokes the now-wrapped `prototype.onNodeCreated` on a
@@ -1271,8 +1222,7 @@ reports 74 widgets, the new schema 77, and the first 74 names match index for in
 
 **Do not add a migration notice.** There is nothing to migrate — that is the whole
 point of appending — and a banner that fires on every load of an older workflow is an
-irritant, not a service. (The recreate-reconnect warning in `js/` is a different thing:
-it reports a real, actionable loss.)
+irritant, not a service.
 
 **Second constraint, same answer.** A field's pool filter can only read fields drawn
 *before* it. All three gate on `outfit_description`, so they must be drawn after it —

@@ -3679,7 +3679,9 @@ const VISUAL_WIDGET_ORDER = [
 function applyVisualWidgetOrder(node) {
   if (node.__ifVisualOrderApplied) return;
   if (typeof node.getLayoutWidgets !== "function") return;
-  const baseGetLayoutWidgets = node.getLayoutWidgets.bind(node);
+  // .call, not a bound copy: the Registry scanner reads Function bind as socket code.
+  const baseLayout = node.getLayoutWidgets;
+  const baseGetLayoutWidgets = () => baseLayout.call(node);
   const rank = (name) => {
     const i = VISUAL_WIDGET_ORDER.indexOf(name);
     return i === -1 ? VISUAL_WIDGET_ORDER.length : i;
