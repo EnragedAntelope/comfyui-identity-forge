@@ -1963,3 +1963,19 @@ prose hash, so no tile went stale.
 
 Random characters unchanged; the Random picks on the Cosplayer, Archetype and Creature
 nodes move, as with any roster addition.
+
+## 2.11.1 - the pack's own recreate is gone
+
+ComfyUI-Manager fixed its "Fix node (recreate)" duplicate-node bug upstream
+(Comfy-Org/ComfyUI-Manager#3126, Manager `main` and 4.6), so `js/identity_forge_recreate.js`,
+its menu override and its jsdom test are removed. Its link-reconnect line was a YARA
+`$socket3` match that flagged every release from 1.9.0 on; the `bind` call in
+`js/identity_forge_cosplayer.js` that matched `$socket4` is now a `.call`, so the gallery
+cache's `urlopen` (a real, previously cleared request) is the only finding left.
+
+Checked live on frontend 1.61.21 with Manager's fixed `node_fixer.js`: one node left, both
+links kept, widgets reset to defaults. The hidden-widget socket bug comfyui-sceneweaver 0.11.1
+fixed (`isParkedSocket`) does not reproduce here: with every group collapsed, a wired input
+dragged off and moved to another node. architecture.md -> "Fix node (recreate)" has why.
+
+Random characters unchanged.

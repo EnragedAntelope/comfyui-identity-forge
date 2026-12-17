@@ -62,8 +62,8 @@ async function fetchCharacters() {
 
 /* ComfyUI has carried a combo's option list on `options.values` throughout, but
    in some builds it is a FUNCTION rather than an array. Assigning straight over it
-   works on the common build and breaks on those -- the Cosplayer and Recreate files
-   already route through a helper for exactly this, and the vault was the odd one
+   works on the common build and breaks on those -- the Cosplayer file
+   already routes through a helper for exactly this, and the vault was the odd one
    out. Assigning an array is correct in both cases; reading needs the call. */
 function setComboValues(widget, values) {
   if (!widget.options) widget.options = {};
