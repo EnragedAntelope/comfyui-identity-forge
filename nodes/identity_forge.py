@@ -1144,12 +1144,20 @@ _ITEM_TAIL_RE = re.compile(
 
 #: A free-text ``eyes`` override (a cosplayer's non-standard eye description) may
 #: already name the eye part it describes -- "green with vertical cat-slit pupils",
-#: "red on black sclera", "warm brown behind thick round goggle lenses". The prose
-#: normally appends " eyes" to the colour, which turns those into "...pupils eyes".
-#: When the value already ends in an eye part, the noun is dropped. Mirrors the
-#: material-noun guard the skin_tone anchor uses ("dark blue scaled-skin").
-_EYE_PART_RE = re.compile(r"\b(?:eyes?|pupils?|irises|iris|sclerae?|lenses|lens)$",
+#: "red on black sclera", "warm brown behind thick round goggle lenses". The noun goes
+#: after the colour, not at the end ("...pupils eyes") and not nowhere ("He has yellow
+#: with vertical pupils"); a value that already names its eyes is left alone.
+_EYE_PART_RE = re.compile(r"\beyes?\b|\b(?:pupils?|irises|iris|sclerae?|lenses|lens)$",
                           re.IGNORECASE)
+_EYE_DETAIL_RE = re.compile(r"\s+(?=(?:with|on|behind|in)\s)", re.IGNORECASE)
+
+
+def _eye_phrase(desc: str) -> str:
+    """*desc* as a noun phrase: "yellow with slit pupils" -> "yellow eyes with slit pupils"."""
+    colour, *detail = _EYE_DETAIL_RE.split(desc, maxsplit=1)
+    if not _EYE_PART_RE.search(colour):
+        colour += " eyes"
+    return " ".join([colour, *detail])
 
 
 def _article_if_singular(value: str) -> str:
@@ -3356,12 +3364,7 @@ def _format_prose(
     # --- Eyes / nose / lips / brows ------------------------------------
     features = []
     if g("eye_color") or g("eye_shape"):
-        # Normally "{colour} {shape} eyes". A free-text ``eyes`` override may already
-        # end in the eye part it describes ("green with vertical cat-slit pupils",
-        # "red on black sclera") -- appending the noun there gives "...pupils eyes".
-        # Same guard, and same reasoning, as the skin_tone material-noun check above.
-        eye_desc = _words(g("eye_color"), g("eye_shape"))
-        features.append(eye_desc if _EYE_PART_RE.search(eye_desc) else f"{eye_desc} eyes")
+        features.append(_eye_phrase(_words(g("eye_color"), g("eye_shape"))))
     if g("nose"):
         # "wide with flared nostrils" -> "a wide nose with flared nostrils", not "...nostrils nose".
         shape, sep, rest = g("nose").partition(" with ")

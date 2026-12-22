@@ -238,8 +238,11 @@ Luthor, Dhalsim), state the bald head in `costume` (e.g. `"…, and a clean-shav
 head"`) and do **not** give the entry a `hair_length` / `hair_style` signature —
 locking a short cut like `"buzzed very short"` makes the character render *with* hair
 (a buzz cut). The costume text carries the baldness; the unlocked hair fields under it
-simply randomize and read as absent. A clean-shaven `facial_hair` lock is fine and
-keeps the male randomizer from adding a beard.
+simply randomize and read as absent.
+
+For a **bearded man**, lock `facial_hair` in the `signature` (any value in its male pool).
+`Full character` renders a man with no `facial_hair` lock clean-shaven; `Costume only` still
+rolls the wearer's own.
 
 For a **non-natural skin colour** (green, blue, chrome, …), word it skin-native:
 `"smooth, flawless <colour> skin"` — never as "body paint" or "dye". Live A/B

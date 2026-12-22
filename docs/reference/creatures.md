@@ -3,9 +3,9 @@
 
 # Creature reference
 
-**272 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
+**279 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
 
-## Mammals (57)
+## Mammals (58)
 
 - **aardvark** (dull pinkish grey)
 - **alpaca** (creamy fawn)
@@ -59,6 +59,7 @@
 - **squirrel** (russet-brown)
 - **stag** (chestnut)
 - **star-nosed mole** (dusky brown)
+- **tapir** (black with a white saddle)
 - **tiger** (burnt orange)
 - **wolf** (slate-grey)
 - **wolverine** (dark chocolate)
@@ -160,7 +161,7 @@
 - **tardigrade** (translucent amber)
 - **wasp** (black and yellow)
 
-## Marine Life (31)
+## Marine Life (32)
 
 - **anglerfish** (abyssal black)
 - **clownfish** (bright orange)
@@ -185,6 +186,7 @@
 - **ocean sunfish** (mottled silver-grey)
 - **octopus** (mottled coral-red)
 - **orca** (black and white)
+- **piranha** (silver with a red belly)
 - **pufferfish** (sandy beige)
 - **seahorse** (sunny yellow)
 - **seal** (silver-grey)
@@ -194,7 +196,7 @@
 - **walrus** (ruddy brown)
 - **whale** (slate blue-grey)
 
-## Monsters (21)
+## Monsters (22)
 
 - **demon** (ember-red)
 - **dullahan** (grave-pale)
@@ -206,6 +208,7 @@
 - **hag** (sallow grey-green)
 - **jiangshi** (pale greenish-white)
 - **lich** (bone-white and sickly green)
+- **mimic** (weathered oak and iron)
 - **mummy** (dusty bandage-beige)
 - **ogre** (mottled green-grey)
 - **orc** (moss green)
@@ -238,7 +241,7 @@
 - **radial alien** (pale coral)
 - **reptilian alien** (venom-green)
 
-## Mythic & Fantasy (43)
+## Mythic & Fantasy (47)
 
 - **banshee** (spectral pale grey)
 - **basilisk** (venomous green)
@@ -246,6 +249,7 @@
 - **cerberus** (charcoal black)
 - **chimera** (tawny and ash)
 - **chupacabra** (grey-green)
+- **cockatrice** (bronze-green)
 - **cyclops** (ruddy tan)
 - **djinn** (smokeless blue flame)
 - **dragon** (crimson)
@@ -255,7 +259,9 @@
 - **gorgon** (ashen grey-green)
 - **gryphon** (gold and brown)
 - **harpy** (dusky brown)
+- **hippocampus** (pearl and sea-green)
 - **hydra** (bog-green)
+- **imp** (brick red)
 - **jackalope** (sandy brown)
 - **kappa** (mossy green)
 - **kelpie** (waterlogged black)
@@ -274,6 +280,7 @@
 - **qilin** (burnished gold)
 - **quetzalcoatl** (emerald green)
 - **satyr** (earthy brown)
+- **sea serpent** (deep teal)
 - **selkie** (wet seal grey)
 - **sphinx** (sandstone-gold)
 - **tengu** (deep red)

@@ -1218,7 +1218,7 @@ class CosplayerTests(unittest.TestCase):
     def test_covers_face_suppresses_face_hair_and_makeup(self):
         # A full-mask character: the randomized face/hair/makeup are dropped from
         # both prose and JSON so only the costume (with its mask) is described.
-        flat = _parse_archetype_json(build_cosplayer_json("Spider-Man", 0))
+        flat = _parse_archetype_json(build_cosplayer_json("Deadpool", 0))
         covers = bool(flat.pop(_COVERS_FACE_KEY, None))
         self.assertTrue(covers)
         locked = {k: v for k, v in flat.items() if k not in _CONTROL_FIELDS}
@@ -1231,11 +1231,22 @@ class CosplayerTests(unittest.TestCase):
             self.assertNotIn("His hair", prose)
             # The costume is present; the mask rides in _meta from 0.90.0 (see
             # test_unmask_drops_mask_and_reveals_face) rather than being appended.
-            entry = COSPLAYERS["Spider-Man"]
+            entry = COSPLAYERS["Deadpool"]
             self.assertEqual(
                 doc["Clothing"]["outfit_description"],
                 entry["costume"],
             )
+
+    def test_full_character_adds_no_random_beard_or_tattoo(self):
+        # 2.12.0: Goku drew a beard and one canon character in seven was inked. The
+        # signature still wins, and Costume only keeps randomizing the wearer.
+        full = json.loads(build_cosplayer_json("Goku", 0, look_level="Full character"))
+        self.assertEqual(full["Hair"]["facial_hair"], "clean shaven")
+        self.assertEqual(full["Body"]["tattoos"], "no tattoos")
+        worf = json.loads(build_cosplayer_json("Worf", 0, look_level="Full character"))
+        self.assertEqual(worf["Hair"]["facial_hair"], "full beard")
+        worn = json.loads(build_cosplayer_json("Goku", 0, look_level="Costume only"))
+        self.assertNotIn("facial_hair", worn.get("Hair", {}))
 
     def test_unmasked_character_keeps_face_and_hair(self):
         # Without covers_face the face/hair are described as usual.
@@ -1248,9 +1259,9 @@ class CosplayerTests(unittest.TestCase):
     def test_unmask_drops_mask_and_reveals_face(self):
         # 'Unmask' clears covers_face and omits the mask text so the randomized
         # head/hair show under the suit; 'Default' keeps the mask and suppresses.
-        entry = COSPLAYERS["Spider-Man"]
-        default = json.loads(build_cosplayer_json("Spider-Man", 0, mask_mode=_MASK_DEFAULT))
-        unmasked = json.loads(build_cosplayer_json("Spider-Man", 0, mask_mode=_MASK_OFF))
+        entry = COSPLAYERS["Deadpool"]
+        default = json.loads(build_cosplayer_json("Deadpool", 0, mask_mode=_MASK_DEFAULT))
+        unmasked = json.loads(build_cosplayer_json("Deadpool", 0, mask_mode=_MASK_OFF))
 
         # 0.90.0: the mask travels in _meta, NOT glued onto outfit_description.
         # Appended, it arrived as the last item of a "He wears ..." garment list and
@@ -6154,24 +6165,24 @@ class RandomPoolTests(unittest.TestCase):
         # at 1.1.0 (Task 5 roster pass, 1977 -> 1994 cosplayers) and again at
         # 1.2.0 (1994 -> 1999), again at 1.3.0 (1999 -> 2023) and again at
         # 1.4.0 (2023 -> 2052), at 1.5.0 (2052 -> 2057) and at 1.5.1 (2057 -> 2073) and at 1.8.0 (new
-        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0 and at 2.11.0 to
+        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0 and at 2.12.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Queen Maeve',
-            (_RANDOM_ANY, 1): 'Ellen Ripley',
-            (_RANDOM_ANY, 2): 'Bo-Katan Kryze',
-            (_RANDOM_ANY, 3): 'Kang the Conqueror',
-            (_RANDOM_ANY, 4): 'Kain Highwind',
-            (_RANDOM_FEMALE, 0): 'Quiet',
-            (_RANDOM_FEMALE, 1): 'Evil-Lyn',
-            (_RANDOM_FEMALE, 2): 'Blake Belladonna',
-            (_RANDOM_FEMALE, 3): 'Lady Sif',
-            (_RANDOM_FEMALE, 4): 'Lady Jessica',
-            (_RANDOM_MALE, 0): 'Pyron',
-            (_RANDOM_MALE, 1): 'Dr. McCoy',
+            (_RANDOM_ANY, 0): 'Psycho (Borderlands)',
+            (_RANDOM_ANY, 1): 'Eleven',
+            (_RANDOM_ANY, 2): 'Blue Beetle (Ted Kord)',
+            (_RANDOM_ANY, 3): 'Kagome Higurashi',
+            (_RANDOM_ANY, 4): 'K-2SO',
+            (_RANDOM_FEMALE, 0): 'Psylocke',
+            (_RANDOM_FEMALE, 1): 'Esdeath',
+            (_RANDOM_FEMALE, 2): 'Black Widow',
+            (_RANDOM_FEMALE, 3): 'Lady Death',
+            (_RANDOM_FEMALE, 4): 'Kurumi Tokisaki',
+            (_RANDOM_MALE, 0): 'Professor X',
+            (_RANDOM_MALE, 1): 'Dr. Jekyll',
             (_RANDOM_MALE, 2): 'Boromir',
-            (_RANDOM_MALE, 3): 'Jann Lee',
-            (_RANDOM_MALE, 4): 'Jake the Dog',
+            (_RANDOM_MALE, 3): 'Jack Sparrow',
+            (_RANDOM_MALE, 4): 'Jabba the Hutt',
         }
         for (character, seed), name in expected.items():
             doc = json.loads(build_cosplayer_json(character, seed))
@@ -6955,8 +6966,13 @@ class EyePartPhrasingTests(unittest.TestCase):
         prose = _format_prose(
             {"gender": "Female", "eye_color": "green with vertical cat-slit pupils"},
             "Female")
-        self.assertIn("green with vertical cat-slit pupils", prose)
+        self.assertIn("green eyes with vertical cat-slit pupils", prose)
         self.assertNotIn("pupils eyes", prose)
+        for own in ("one pale blue eye and one darkly dilated eye", "large black lenses",
+                    "eyes hidden behind a gold VISOR"):
+            prose = _format_prose({"gender": "Female", "eye_color": own}, "Female")
+            self.assertIn(f"has {own}", prose)
+            self.assertNotIn(f"{own} eyes", prose)
 
     def test_ordinary_colours_still_get_the_noun(self):
         prose = _format_prose({"gender": "Female", "eye_color": "deep blue"}, "Female")
@@ -7481,10 +7497,10 @@ class ChainedPresetPrecedenceTests(unittest.TestCase):
     def test_downstream_costume_drops_upstream_mask_and_flags(self):
         merged = json.loads(merge_preset_documents(
             build_cosplayer_json("Iron Man", 0),
-            build_cosplayer_json("Hermione Granger", 0)))
+            build_cosplayer_json("Ginny Weasley", 0)))
         meta = merged["_meta"]
-        self.assertEqual(meta["cosplay_of"], "Hermione Granger")
-        self.assertNotIn("mask", meta, "Iron Man's faceplate survived onto Hermione")
+        self.assertEqual(meta["cosplay_of"], "Ginny Weasley")
+        self.assertNotIn("mask", meta, "Iron Man's faceplate survived onto Ginny")
         self.assertFalse(meta["covers_face"])
         self.assertIn("Hogwarts", merged["Clothing"]["outfit_description"])
 
@@ -7493,7 +7509,7 @@ class ChainedPresetPrecedenceTests(unittest.TestCase):
         # so dropping the tier has to drop the phrase with it.
         merged = json.loads(merge_preset_documents(
             build_cosplayer_json("Godzilla", 0),
-            build_cosplayer_json("Hermione Granger", 0)))
+            build_cosplayer_json("Ginny Weasley", 0)))
         self.assertNotIn("size_scale", merged["_meta"])
         self.assertNotIn("height", merged.get("Body", {}))
 
@@ -7520,7 +7536,7 @@ class ChainedPresetPrecedenceTests(unittest.TestCase):
         # variant overriding its own archetype's base value is the whole point of the
         # feature (Regency Aristocrat sets `bag` in both), and only a field the
         # downstream node actually claims is off limits.
-        downstream = build_cosplayer_json("Hermione Granger", 0)
+        downstream = build_cosplayer_json("Ginny Weasley", 0)
         own_fields = {
             field for group, fields in json.loads(downstream).items()
             if group != "_meta" and isinstance(fields, dict) for field in fields
@@ -7549,7 +7565,7 @@ class ChainedPresetPrecedenceTests(unittest.TestCase):
         # End-to-end: the label, the costume and the head must all agree.
         flat = _parse_archetype_json(merge_preset_documents(
             build_cosplayer_json("Iron Man", 0),
-            build_cosplayer_json("Hermione Granger", 0)))
+            build_cosplayer_json("Ginny Weasley", 0)))
         self.assertNotIn(_MASK_KEY, flat)
         self.assertNotIn(_COVERS_FACE_KEY, flat)
         locked = {k: v for k, v in flat.items()
@@ -8141,7 +8157,7 @@ class FeralBodyPlanTests(unittest.TestCase):
         for pool in pools:
             for pose in pool:
                 self.assertRegex(
-                    pose, r"^(standing|sitting|lying|moving|at rest|sprawled|propped|"
+                    pose, r"^(standing|sitting|running|raising|peering|lying|moving|at rest|sprawled|propped|"
                           r"perched|coiled|hovering|gliding|flying|swimming|walking|"
                           r"crouched|curled|settled|rearing|padding|prowling|floating|"
                           r"drifting|resting|rolling|plodding)\b",

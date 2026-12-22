@@ -731,7 +731,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variants": {
             "Male": {
                 "facial_hair": "full beard",
-                "outfit_description": "{fur} hides and a leather harness with {metal} bracers over a bare muscular chest",
+                "outfit_description": "a draped {fur} and a leather harness with {metal} bracers over a bare muscular chest",
             },
             "Female": {
                 "outfit_description": "a {fur} mantle over a laced leather jerkin, a leather harness with {metal} bracers, and a wide belt",
@@ -6212,6 +6212,165 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "lighting": ["warm string lights bokeh background", "late afternoon warm sunlight"],
         "shot_type": "full body shot", "mood": ["joyful", "exuberant"],
     },
+    # --- 2.12.0 ---------------------------------------------------------------
+    "Swiss Guard": {
+        # The Vatican gala uniform: striped doublet and breeches, ruff and morion.
+        # The Guard is all male, and the stripes are fixed, so nothing here is slotted.
+        "gender": "Male", "ethnicity": ["German", "French", "Italian"], "age": ["20", "22", "25", "28", "30"],
+        "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
+        "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "hair_length": "very short", "makeup_style": "no makeup", "facial_hair": "clean shaven",
+        "outfit_style": "utility workwear",
+        "outfit_description": "a Renaissance doublet and full knee breeches in bold vertical stripes of blue, red, and yellow, a white pleated ruff collar, a polished steel morion helmet topped with a red ostrich plume, white gloves, striped gaiters, and black shoes",
+        "held_item": "a tall steel-headed halberd on a wooden shaft",
+        "expression": ["stern", "serious"],
+        "location": ["castle courtyard", "grand cathedral interior"],
+        "shot_type": "full body shot", "mood": ["commanding", "tranquil"],
+    },
+    "Peking Opera Performer": {
+        # Jingju: the dan's jewelled headdress and water sleeves, and the armoured
+        # wusheng general with back flags and pheasant plumes. The painted face is
+        # part of the costume, so it sits in the outfit text.
+        "gender": "Any", "ethnicity": "Chinese",
+        "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
+        "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "hair_color": "jet black", "hair_highlights": "none",
+        "outfit_style": "evening formal",
+        "location": "empty theater stage with the curtain up",
+        "lighting": "stage spotlight from above",
+        "shot_type": "full body shot",
+        "variants": {
+            "Female": {
+                "hair_length": "long", "hair_style": "updo",
+                "outfit_description": "an embroidered {jewel_tone} silk opera robe with extra-long flowing white water sleeves and a pleated skirt, a towering phoenix headdress of blue enamel, pearls, and trembling pompoms, and opera face paint of white with deep pink shading around winged eyes",
+                "expression": ["coy", "serene", "gentle smile"],
+                "mood": ["enigmatic", "dreamy"],
+            },
+            "Male": {
+                "hair_length": "very short", "facial_hair": "clean shaven",
+                "outfit_description": "a padded {jewel_tone} opera general's armor robe embroidered with gold dragons, four triangular flags fanned out behind the shoulders, a jeweled helmet with two very long pheasant plumes, thick white-soled boots, and a bold red, black, and white painted opera face",
+                "expression": ["steely", "intense gaze"],
+                "mood": ["commanding", "fierce"],
+            },
+        },
+    },
+    "Byzantine Court": {
+        # After the Ravenna mosaics: Theodora's jewelled collar and pendilia, and
+        # Justinian's purple chlamys with the gold tablion.
+        "gender": "Any", "ethnicity": "Greek",
+        "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
+        "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "hair_color": ["near black", "dark brown"], "hair_highlights": "none",
+        "outfit_style": "evening formal",
+        "expression": ["solemn", "serene", "confident"],
+        "location": "grand cathedral interior", "lighting": "warm candlelight",
+        "shot_type": "full body shot", "mood": ["commanding", "hushed"],
+        "variants": {
+            "Female": {
+                "hair_length": "long", "hair_style": "updo", "makeup_style": "soft natural makeup",
+                "outfit_description": "a deep purple silk mantle with a gold-embroidered hem over a long white and gold dalmatica, a broad collar of gold set with pearls and {gem} stones, and a high jeweled gold crown with long strings of pearls hanging beside the face",
+            },
+            "Male": {
+                "hair_length": "ear length", "makeup_style": "no makeup",
+                "facial_hair": ["short beard", "full beard"],
+                "outfit_description": "a long deep purple silk cloak pinned at the right shoulder with a {gem} and pearl brooch and set with a gold embroidered panel at the chest, over a white knee-length tunic banded in gold, a domed jeweled gold crown with hanging pearls, and soft red shoes",
+            },
+        },
+    },
+    "Winged Hussar": {
+        # Polish-Lithuanian heavy cavalry, 17th century: the feathered back frames and
+        # the animal pelt over half armour are what no other knight here carries.
+        "gender": "Any", "ethnicity": "Polish",
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "makeup_style": "no makeup", "outfit_style": "utility workwear",
+        "outfit_description": "a polished steel cuirass and shoulder guards trimmed in brass over a {jewel_tone} coat, a spotted leopard pelt draped across one shoulder, two tall curved wooden frames lined with eagle feathers rising behind the back, a steel zischagge helmet with a brim and cheek guards, and tall yellow leather boots",
+        "held_item": "a long red-and-white pennoned cavalry lance",
+        "expression": ["steely", "determined"],
+        "location": ["open meadow", "misty moor", "castle courtyard"],
+        "shot_type": "full body shot", "mood": ["triumphant", "fierce"],
+        "variants": {
+            "Female": {"hair_length": "long", "hair_style": "French braid"},
+            "Male": {"hair_length": "very short", "facial_hair": "mustache"},
+        },
+    },
+    "Conquistador": {
+        # Early 16th-century Spain: the crested morion, the peascod breastplate and
+        # paned breeches.
+        "gender": "Male", "ethnicity": "Spanish",
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "hair_color": ["near black", "dark brown"], "hair_highlights": "none",
+        "hair_length": "ear length", "makeup_style": "no makeup",
+        "facial_hair": ["van dyke", "short beard"],
+        "outfit_style": "utility workwear",
+        "outfit_description": "a high-crested steel morion helmet, a polished steel breastplate over a {dark_color} quilted doublet with a small white ruff, puffed breeches slashed in red and yellow, a wide leather sword belt with a basket-hilted rapier, and tall brown leather boots",
+        "expression": ["stern", "determined"],
+        "location": ["moss-draped rainforest trail", "wide sandy beach", "crumbling stone ruin"],
+        "shot_type": "full body shot", "mood": ["intense", "foreboding"],
+    },
+    "Puritan Settler": {
+        # 17th-century New England dress as the period shows it: sad colours, broad white
+        # collar, coif or tall felt hat.
+        "gender": "Any", "ethnicity": "English",
+        "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
+        "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "makeup_style": "no makeup", "hair_highlights": "none",
+        "outfit_style": "vintage retro",
+        "expression": ["solemn", "stern", "serious"],
+        "location": ["rustic log cabin interior", "autumn park with falling leaves", "country dirt road"],
+        "shot_type": "full body shot", "mood": ["somber", "hushed"],
+        "variants": {
+            "Female": {
+                "hair_length": "long", "hair_style": "sleek bun",
+                "outfit_description": "a long plain {dark_color} wool dress with a fitted bodice, a broad white linen collar and turned-back white cuffs, a long white apron, a white linen coif covering most of the hair, and black leather shoes",
+            },
+            "Male": {
+                "hair_length": "ear length", "facial_hair": ["clean shaven", "short beard"],
+                "outfit_description": "a plain {dark_color} wool doublet with a broad flat white linen collar and white cuffs, matching knee breeches, grey wool stockings, a tall black felt hat with a flat crown and a buckled band, a short dark cape, and black buckled shoes",
+            },
+        },
+    },
+    "Suffragette": {
+        # The 1910s march: white dress, tricolour sash, picture hat. Purple, white and
+        # green were the WSPU colours.
+        "gender": "Female", "ethnicity": ["English", "Irish", "Scottish"],
+        "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
+        "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "hair_length": "long", "hair_style": ["updo", "chignon"], "hair_highlights": "none",
+        "makeup_style": "barely there natural makeup",
+        "outfit_style": "vintage retro",
+        "outfit_description": [
+            "an ankle-length white Edwardian lace dress with a high collar and long sleeves, a broad purple, white, and green silk sash across the chest, a wide-brimmed white hat trimmed with flowers, white gloves, and laced ankle boots",
+            "a long tailored {dark_color} Edwardian walking suit with a nipped waist over a white high-collared blouse, a broad purple, white, and green silk sash across the chest, a wide-brimmed feathered hat, and laced ankle boots",
+        ],
+        "held_item": "a wooden pole with a purple, white, and green banner",
+        "expression": ["determined", "defiant", "hopeful"],
+        "location": ["cobblestone old-town street", "Trafalgar Square"],
+        "shot_type": "full body shot", "mood": ["triumphant", "self-assured"],
+    },
+    "Biplane Ace": {
+        # First World War aviator: the leather and silk of an open cockpit, not the airline
+        # captain (Pilot) or the pressure suit (Fighter Pilot).
+        "gender": "Any",
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none", "earrings": "no earrings",
+        "makeup_style": "no makeup", "outfit_style": "vintage retro",
+        "outfit_description": "a long double-breasted brown leather flying coat with a shaggy fur collar, a snug leather flying helmet with round brass-rimmed goggles pushed up on the brow, a long white silk scarf, khaki breeches, leather gauntlets, and tall laced leather boots",
+        "expression": ["confident", "smirking", "determined"],
+        "location": ["open meadow", "country dirt road"],
+        "lighting": ["golden hour sunlight", "soft morning light", "overcast diffused daylight"],
+        "shot_type": ["full body shot", "cowboy shot from mid-thigh up"], "mood": ["triumphant", "self-assured", "nostalgic"],
+        "variants": {
+            "Female": {"hair_length": "chin length bob", "hair_style": "worn down"},
+            "Male": {"hair_length": "very short", "facial_hair": ["mustache", "clean shaven"]},
+        },
+    },
 }
 
 
@@ -6364,7 +6523,7 @@ _COSTUMES: dict[str, str | list[str]] = {
     "1990s Goth": "layered black {fabric} clothing with torn fishnet sleeves, a studded leather choker, silver rings, and heavy buckled boots",
     "1980s Preppy": "a pastel polo shirt with a {color} sweater tied over the shoulders, pleated chinos, and leather boat shoes",
     "Victorian Lady": "a high-collared {jewel_tone} bustle gown of {fabric} with lace trim, puffed sleeves, buttoned boots, and a cameo brooch",
-    "Prehistoric Hunter": "rugged {fur} hide garments with bone-and-tooth jewelry, leather wraps, and a stone-tipped spear",
+    "Prehistoric Hunter": "rugged {fur} garments with bone-and-tooth jewelry, leather wraps, and a stone-tipped spear",
     "Tennis Player": "a {color} athletic tennis polo with matching shorts, a sweatband, wristbands, and court shoes",
     "Gymnast": "a sleek {jewel_tone} long-sleeved competition leotard with metallic trim and grip wristbands",
     "Baker": "a flour-dusted white apron over a {color} shirt with rolled sleeves and a soft baker's cap",

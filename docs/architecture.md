@@ -766,6 +766,10 @@ Conventions (keep the data coherent):
   stray hairs, a beard) still wins. See `_BALD_RE` / `_BALD_SUPPRESS`.
 - **Clean-shaven faces:** `"clean-shaven"`/`"clean shaven"` in `costume` **auto-locks**
   `facial_hair` absent so a random beard can't sprout on a bare face. See `_CLEAN_SHAVEN_RE`.
+  Since 2.12.0 `Full character` applies the same lock to every man whose face shows, and adds no
+  random tattoo, so **pin `facial_hair` in the `signature` when the character has a beard**. The
+  lock covers only men with a visible face on purpose: a lock skips a draw, which moves every
+  later pick (pose, light, place) for that seed.
 - **Gloved hands:** a costume that covers the hands (`glove`/`gauntlet`/`mitten`) makes the
   engine force the finger fields (`nails`, `rings`) absent — otherwise a randomized polish/ring
   renders *on top of* the glove. (`other_jewelry` now holds only body pieces — anklet, arm cuff,
@@ -2638,20 +2642,19 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
 - **A free-text `eyes` override may name its own eye part (0.74.0).** The prose builds
   `"{colour} {shape} eyes"`, so the ten overrides that already end in an eye part rendered
   "...has green with vertical cat-slit **pupils eyes**" (Cheetah, Sephiroth, Geralt, Hu Tao,
-  Lobo, Voldemort, Maz Kanata, Nightstar, Power, and Nia Teppelin, who surfaced it). `_EYE_PART_RE`
-  drops the noun when the value already ends in `eyes/pupils/irises/sclera/lenses` — the same
-  guard, for the same reason, as the `skin_tone` material-noun check ("dark blue scaled-skin").
-  Fixed in the **engine**, not by rewording ten values: the data phrasing is good prose and the
-  next entry describing a pupil would have hit it again. `EyePartPhrasingTests` sweeps every
-  shipped override.
-- **…so an `eyes` override must be a *noun phrase*, not a clause (0.76.0).** `_EYE_PART_RE`
-  only looks at the **end** of the string, and the value is dropped into a feature list:
-  `"She has {eyes}, a wide nose, thin lips…"`. A multi-clause value therefore reads badly
-  whichever branch it takes — `"glowing cyan, the left one sealed shut beneath an azure sigil
-  eyes"` (noun appended to the wrong clause) or `"pink with a slitted pupil, a wide nose"`
-  (noun suppressed, so the phrase never resolves as eyes). Two shapes are safe:
-  a short colour phrase (`"molten gold"`, `"glacial ice blue"`) or a phrase whose **last word**
-  is the eye part (`"one pale blue eye and one darkly dilated eye"`). **Anything asymmetric or
+  Lobo, Voldemort, Maz Kanata, Nightstar, Power, and Nia Teppelin, who surfaced it). Since 2.12.0
+  `_eye_phrase` puts the noun after the colour, before a `with` / `on` / `behind` / `in` detail
+  ("green **eyes** with vertical cat-slit pupils"), and leaves a value alone when it already names
+  its eyes or ends in `pupils/irises/sclera/lenses`. Fixed in the **engine**, not by rewording the
+  values: the data phrasing is good prose and the next entry describing a pupil would have hit it
+  again. `EyePartPhrasingTests` sweeps every shipped override.
+- **...so an `eyes` override must be a *noun phrase*, not a clause (0.76.0).** The value is
+  dropped into a feature list: `"She has {eyes}, a wide nose, thin lips..."`, so a multi-clause
+  value reads badly: `"glowing cyan, the left one sealed shut beneath an azure sigil eyes"`
+  (noun appended to the wrong clause). Three shapes are safe: a short colour phrase
+  (`"molten gold"`, `"glacial ice blue"`), a colour plus one detail (`"pink with a slitted
+  pupil"`), or a phrase that names the eyes itself (`"one pale blue eye and one darkly dilated
+  eye"`). **Anything asymmetric or
   conditional — a sealed eye, a sigil, an eyepatch — belongs in the costume prose**, which is
   free-form, alongside markings and tattoos. Two long-standing values were reworded in place
   under this rule (Delirium, Victor von Gerdenheim).

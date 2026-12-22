@@ -152,6 +152,10 @@ test("a failed refresh keeps the current pick", async () => {
   await flush();
   assert.deepEqual(charW.options.values, ["(vault unavailable — press Refresh)"]);
   assert.equal(charW.value, SAMPLE_CHARACTERS[1].name);
+  charW.value = "(random saved character)";
+  node.widgets.find((w) => w.name === "🔄 Refresh").callback();
+  await flush();
+  assert.equal(charW.value, "(random saved character)");
 });
 
 test("renaming the current pick follows it; deleting it moves to the first entry", async () => {

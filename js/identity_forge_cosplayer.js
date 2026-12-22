@@ -56,7 +56,8 @@ const COSPLAYER_FRANCHISES = {
     "Twintelle"
   ],
   "Ace Attorney": [
-    "Maya Fey"
+    "Maya Fey",
+    "Phoenix Wright"
   ],
   "Adventure Time": [
     "Finn the Human",
@@ -185,6 +186,10 @@ const COSPLAYER_FRANCHISES = {
     "Ty Lee",
     "Zuko"
   ],
+  "Babylon 5": [
+    "Delenn",
+    "G'Kar"
+  ],
   "Back to the Future": [
     "Doc Brown",
     "Marty McFly"
@@ -270,6 +275,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Black Rock Shooter": [
     "Black Rock Shooter"
+  ],
+  "Black Swan": [
+    "Black Swan"
   ],
   "Blade Runner": [
     "Pris",
@@ -421,6 +429,9 @@ const COSPLAYER_FRANCHISES = {
     "Lune",
     "Maelle",
     "Sciel"
+  ],
+  "Claymore": [
+    "Clare (Claymore)"
   ],
   "Clue": [
     "Yvette the Maid"
@@ -707,6 +718,9 @@ const COSPLAYER_FRANCHISES = {
     "Yoshino",
     "Yuzuru Yamai"
   ],
+  "Dead Space": [
+    "Isaac Clarke"
+  ],
   "Dead or Alive": [
     "Ayane",
     "Bass Armstrong",
@@ -865,11 +879,23 @@ const COSPLAYER_FRANCHISES = {
   "Durarara!!": [
     "Celty Sturluson"
   ],
+  "E.T. the Extra-Terrestrial": [
+    "E.T. the Extra-Terrestrial"
+  ],
   "East of West": [
     "Crow (East of West)"
   ],
   "Edward Scissorhands": [
     "Edward Scissorhands"
+  ],
+  "El Hazard": [
+    "Afura Mann",
+    "Galus",
+    "Ifurita",
+    "Miz Mishtal",
+    "Queen Diva",
+    "Rune Venus",
+    "Shayla-Shayla"
   ],
   "Elden Ring": [
     "Blaidd the Half-Wolf",
@@ -1093,6 +1119,9 @@ const COSPLAYER_FRANCHISES = {
     "Snake Eyes",
     "Storm Shadow"
   ],
+  "Galaxy Express 999": [
+    "Maetel"
+  ],
   "Game of Thrones": [
     "Brienne of Tarth",
     "Cersei Lannister",
@@ -1171,6 +1200,9 @@ const COSPLAYER_FRANCHISES = {
   "Green Giant": [
     "Jolly Green Giant"
   ],
+  "Gremlins": [
+    "Gizmo"
+  ],
   "Guilty Gear": [
     "Baiken",
     "Bridget",
@@ -1191,7 +1223,8 @@ const COSPLAYER_FRANCHISES = {
     "Yoko Littner"
   ],
   "Hades": [
-    "Megaera"
+    "Megaera",
+    "Zagreus"
   ],
   "Half-Life": [
     "Alyx Vance"
@@ -1851,6 +1884,7 @@ const COSPLAYER_FRANCHISES = {
   "Metal Gear": [
     "EVA (Metal Gear)",
     "Quiet",
+    "Raiden (Metal Gear)",
     "Solid Snake",
     "The Boss"
   ],
@@ -2040,6 +2074,9 @@ const COSPLAYER_FRANCHISES = {
     "Peorth",
     "Urd"
   ],
+  "Okami": [
+    "Amaterasu (Okami)"
+  ],
   "One Piece": [
     "Boa Hancock",
     "Brook",
@@ -2112,6 +2149,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Pac-Man": [
     "Pac-Man"
+  ],
+  "Pan's Labyrinth": [
+    "Pale Man"
   ],
   "Panty & Stocking with Garterbelt": [
     "Panty Anarchy",
@@ -2263,6 +2303,9 @@ const COSPLAYER_FRANCHISES = {
     "Rem",
     "Subaru Natsuki"
   ],
+  "Record of Lodoss War": [
+    "Deedlit"
+  ],
   "Record of Ragnarok": [
     "Aphrodite (Record of Ragnarok)",
     "Brunhilde",
@@ -2296,6 +2339,9 @@ const COSPLAYER_FRANCHISES = {
     "Lady Dimitrescu",
     "Leon S. Kennedy",
     "Nemesis"
+  ],
+  "Revolutionary Girl Utena": [
+    "Utena Tenjou"
   ],
   "Rick and Morty": [
     "Morty Smith",
@@ -2405,6 +2451,9 @@ const COSPLAYER_FRANCHISES = {
     "Cerebella",
     "Parasoul"
   ],
+  "Slayers": [
+    "Lina Inverse"
+  ],
   "Sleeping Beauty": [
     "Aurora",
     "Maleficent"
@@ -2457,6 +2506,9 @@ const COSPLAYER_FRANCHISES = {
     "Commander Borf",
     "Kimberly (Space Ace)",
     "Space Ace"
+  ],
+  "Space Pirate Captain Harlock": [
+    "Captain Harlock"
   ],
   "Speed Racer": [
     "Speed Racer"
@@ -2791,6 +2843,9 @@ const COSPLAYER_FRANCHISES = {
     "Nina Williams",
     "Paul Phoenix",
     "Zafina"
+  ],
+  "Tenchi Muyo!": [
+    "Ryoko"
   ],
   "Terrifier": [
     "Art the Clown"
@@ -3193,6 +3248,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Valkyria Chronicles": [
     "Selvaria Bles"
+  ],
+  "Vampire Hunter D": [
+    "D (Vampire Hunter D)"
   ],
   "Vampirella": [
     "Vampirella"
