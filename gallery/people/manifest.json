@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "people",
-  "generated": "2026-11-18T22:05:48.149621",
-  "version": "2.7.0",
+  "generated": "2026-12-22T17:34:42.909308",
+  "version": "2.14.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -133,7 +133,12 @@
     "2.1.0",
     "2.2.0",
     "2.3.0",
-    "2.7.0"
+    "2.7.0",
+    "2.9.0",
+    "2.10.0",
+    "2.11.0",
+    "2.12.0",
+    "2.14.0"
   ],
   "total_entries": 24,
   "entries_with_images": 24,
@@ -181,7 +186,7 @@
       "has_image": true,
       "seed": 7,
       "settings": "seed 7, gender Female",
-      "prompt": "A very tall 30-year-old Dominican woman with a slender build and light skin. She has a moderately fit physique with average shoulders, a small bust, a defined waist, narrow hips, an elegant neck, and relaxed posture. Her face is rectangular with a low and broad forehead, very high and prominent cheekbones, a strong jawline, and a slightly cleft chin. She has light brown wide-set eyes, a broad nose, very thin lips, thin and arched eyebrows, and a closed mouth. Her skin shows a peaches and cream complexion and small scar on chin. Her hair is shoulder length curly jet black, with blunt bangs. She has sombre highlights and decorative hair pins. She wears fresh-faced dewy look, neutral matte eyeshadow, natural mascara lashes, classic red lip colour, warm terra cotta blush, softly brushed-up brows, nose contour, and sun-kissed glow finish. She has clip-on pearl earrings, a collar necklace, a simple band ring, a cuff bracelet, and french manicure nails. She wears a wrap coat over a crisp white subtly textured three-piece trouser suit with a navy fine-knit shell, carrying a leather tote in black, accessorized with a silk pocket square. She is leaning forward slightly, looking directly into the camera. Her expression is calm and composed, set in the India Gate lawns in Delhi, under soft morning light, during winter, the framing is medium shot from waist up, composed with leading lines drawing the eye to the subject, and with a cheerful mood.",
+      "prompt": "A very tall 30-year-old Dominican woman with a slender build and light skin. She has a lightly active physique with narrow shoulders, a small bust, a defined waist, narrow hips, a short neck, and rigid posture. Her face is rectangular with a low and broad forehead, very high and prominent cheekbones, a strong jawline, and a slightly cleft chin. She has light brown wide-set eyes, a broad nose, very thin lips, thin and arched eyebrows, and a closed mouth. Her skin shows a peaches and cream complexion and small scar on chin. Her hair is shoulder length curly jet black, with blunt bangs. She has decorative hair pins. She wears fresh-faced dewy look, neutral matte eyeshadow, natural mascara lashes, classic red lip colour, softly brushed-up brows, nose contour, and sun-kissed glow finish. She has clip-on pearl earrings, a subtle chain, a vintage leather watch, and french manicure nails. She wears a trench coat over a heather-grey plaid belted wool suit dress with sharp shoulders, carrying a saddlebag in cognac. She is standing naturally, looking off past the camera. Her expression is calm and composed, set in the Tower Bridge walkway in London, under warm lantern light, during autumn, the framing is medium close-up from chest up, composed with the subject filling most of the frame, and with a peaceful mood.",
       "added": "",
       "image": "images/Sample 05.jpeg"
     },
@@ -208,7 +213,7 @@
       "has_image": true,
       "seed": 76,
       "settings": "seed 76, gender Male",
-      "prompt": "A tall 33-year-old Korean man with a slim build and light skin. He has a lightly active physique with narrow shoulders, a slightly defined chest, a defined waist, narrow hips, a short neck, and confident posture. His face is oblong with a narrow forehead, prominent cheekbones, a narrow jawline, and a receding chin. He has warm hazel large and expressive eyes, a narrow and refined nose, very thin lips, barely there eyebrows, and a closed mouth. His skin shows a rosy complexion. He has a floral illustrative tattoo on the inner wrist. His hair is jaw length curly raven black, natural and unstyled. He has a center part and visible stubble. He has square nails. He wears a taupe subtly textured sports jersey with charcoal basketball shorts, in hiking boots. He is wrapping both arms around the body, lifting the chin slightly. His expression is winking, set in an aquarium tunnel, under soft window light from the side, the framing is three-quarter angle facing right, composed with the subject on a rule-of-thirds line, and with a tranquil mood.",
+      "prompt": "A tall 33-year-old Korean man with a slim build and light skin. He has a lightly active physique with narrow shoulders, a slightly defined chest, a defined waist, narrow hips, a short neck, and confident posture. His face is oblong with a narrow forehead, prominent cheekbones, a narrow jawline, and a receding chin. He has warm hazel large and expressive eyes, a narrow and refined nose, very thin lips, barely there eyebrows, and a closed mouth. His skin shows a rosy complexion. He has a floral illustrative tattoo on the inner wrist. His hair is jaw length curly raven black, natural and unstyled. He has a center part and visible stubble. He has square nails. He wears a taupe subtly textured sports jersey with charcoal basketball shorts, in hiking boots. He is wrapping both arms around the body, lifting the chin slightly. His expression is winking, set in an elementary school classroom, under soft window light from the side, the framing is three-quarter angle facing right, composed with the subject on a rule-of-thirds line, and with a tranquil mood.",
       "added": "",
       "image": "images/Sample 08.jpeg"
     },
@@ -262,7 +267,7 @@
       "has_image": true,
       "seed": 30,
       "settings": "seed 30, gender Male",
-      "prompt": "A 40-year-old Indian man with a fit build, average height, and dark brown skin. He has a moderately fit physique with broad shoulders, a flat chest, an average waist, average hips, a long neck, and rigid posture. His face is narrow and angular with a low and broad forehead, high and defined cheekbones, a prominent jawline, and a receding chin. He has steel blue hooded eyes, a small and button nose, thin lips, natural full eyebrows, and a soft smile. His skin shows a sallow complexion. His hair is jaw length softly curled white, worn in a quiff. He has a deep side part and a visible five o'clock shadow. He has a signet ring, a vintage leather watch, and neat short nails. He wears an all-black crinkled linen duster over a gauze tank with wide drawstring trousers, in clogs. He is in a confident power pose, looking off past the camera. His expression is a nervous smile, set in a university library reading room, under backlit silhouette against bright window, the framing is low angle looking up, composed with leading lines drawing the eye to the subject, and with a moody mood.",
+      "prompt": "A 40-year-old Indian man with a fit build, average height, and dark brown skin. He has a moderately fit physique with broad shoulders, a flat chest, an average waist, average hips, a long neck, and rigid posture. His face is narrow and angular with a low and broad forehead, high and defined cheekbones, a prominent jawline, and a receding chin. He has steel blue hooded eyes, a small and button nose, thin lips, natural full eyebrows, and a soft smile. His skin shows a sallow complexion. His hair is jaw length softly curled white, worn in a quiff. He has a deep side part and a visible five o'clock shadow. He has a signet ring, a vintage leather watch, and neat short nails. He wears an all-black crinkled linen duster over a gauze tank with wide drawstring trousers, in clogs. He is in a confident power pose, looking off past the camera. His expression is a nervous smile, set in a museum gallery with white walls, under backlit silhouette against bright window, the framing is low angle looking up, composed with leading lines drawing the eye to the subject, and with a moody mood.",
       "added": "",
       "image": "images/Sample 14.jpeg"
     },
