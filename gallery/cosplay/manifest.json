@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-15T12:25:45.824038",
-  "version": "2.11.0",
+  "generated": "2026-12-22T02:24:40.063476",
+  "version": "2.12.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -136,10 +136,11 @@
     "2.7.0",
     "2.9.0",
     "2.10.0",
-    "2.11.0"
+    "2.11.0",
+    "2.12.0"
   ],
-  "total_entries": 2236,
-  "entries_with_images": 2236,
+  "total_entries": 2262,
+  "entries_with_images": 2262,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -294,6 +295,14 @@
       "group": "Farscape",
       "added": "0.79.0",
       "image": "images/Aeryn Sun.jpeg"
+    },
+    {
+      "name": "Afura Mann",
+      "has_image": true,
+      "gender": "Female",
+      "group": "El Hazard",
+      "added": "2.12.0",
+      "image": "images/Afura Mann.jpeg"
     },
     {
       "name": "Agatha Harkness",
@@ -574,6 +583,14 @@
       "group": "Borderlands",
       "added": "0.98.0",
       "image": "images/Amara.jpeg"
+    },
+    {
+      "name": "Amaterasu (Okami)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Okami",
+      "added": "2.12.0",
+      "image": "images/Amaterasu (Okami).jpeg"
     },
     {
       "name": "Ambessa",
@@ -1864,6 +1881,14 @@
       "image": "images/Black Rock Shooter.jpeg"
     },
     {
+      "name": "Black Swan",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Black Swan",
+      "added": "2.12.0",
+      "image": "images/Black Swan.jpeg"
+    },
+    {
       "name": "Black Widow",
       "has_image": true,
       "gender": "Female",
@@ -2478,6 +2503,14 @@
       "group": "The Adventures of Tintin",
       "added": "2.10.0",
       "image": "images/Captain Haddock.jpeg"
+    },
+    {
+      "name": "Captain Harlock",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Space Pirate Captain Harlock",
+      "added": "2.12.0",
+      "image": "images/Captain Harlock.jpeg"
     },
     {
       "name": "Captain Hook",
@@ -3104,6 +3137,14 @@
       "image": "images/Claptrap.jpeg"
     },
     {
+      "name": "Clare (Claymore)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Claymore",
+      "added": "2.12.0",
+      "image": "images/Clare (Claymore).jpeg"
+    },
+    {
       "name": "Cloud Strife",
       "has_image": true,
       "gender": "Male",
@@ -3432,6 +3473,14 @@
       "image": "images/Cyrax.jpeg"
     },
     {
+      "name": "D (Vampire Hunter D)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Vampire Hunter D",
+      "added": "2.12.0",
+      "image": "images/D (Vampire Hunter D).jpeg"
+    },
+    {
       "name": "D'Vorah",
       "has_image": true,
       "gender": "Female",
@@ -3752,6 +3801,14 @@
       "image": "images/Dee Dee.jpeg"
     },
     {
+      "name": "Deedlit",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Record of Lodoss War",
+      "added": "2.12.0",
+      "image": "images/Deedlit.jpeg"
+    },
+    {
       "name": "Dejah Thoris",
       "has_image": true,
       "gender": "Female",
@@ -3766,6 +3823,14 @@
       "group": "My Hero Academia",
       "added": "0.7.0",
       "image": "images/Deku.jpeg"
+    },
+    {
+      "name": "Delenn",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Babylon 5",
+      "added": "2.12.0",
+      "image": "images/Delenn.jpeg"
     },
     {
       "name": "Delirium",
@@ -4342,6 +4407,14 @@
       "group": "Street Fighter",
       "added": "0.58.0",
       "image": "images/E. Honda.jpeg"
+    },
+    {
+      "name": "E.T. the Extra-Terrestrial",
+      "has_image": true,
+      "gender": "Male",
+      "group": "E.T. the Extra-Terrestrial",
+      "added": "2.12.0",
+      "image": "images/E.T. the Extra-Terrestrial.jpeg"
     },
     {
       "name": "EVA (Metal Gear)",
@@ -5272,6 +5345,14 @@
       "image": "images/Future Trunks.jpeg"
     },
     {
+      "name": "G'Kar",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Babylon 5",
+      "added": "2.12.0",
+      "image": "images/G'Kar.jpeg"
+    },
+    {
       "name": "GLaDOS",
       "has_image": true,
       "gender": "Female",
@@ -5334,6 +5415,14 @@
       "group": "DC",
       "added": "0.69.0",
       "image": "images/Galatea.jpeg"
+    },
+    {
+      "name": "Galus",
+      "has_image": true,
+      "gender": "Male",
+      "group": "El Hazard",
+      "added": "2.12.0",
+      "image": "images/Galus.jpeg"
     },
     {
       "name": "Gambit",
@@ -5662,6 +5751,14 @@
       "group": "Demon Slayer",
       "added": "0.16.0",
       "image": "images/Giyu Tomioka.jpeg"
+    },
+    {
+      "name": "Gizmo",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Gremlins",
+      "added": "2.12.0",
+      "image": "images/Gizmo.jpeg"
     },
     {
       "name": "Glacius",
@@ -6728,6 +6825,14 @@
       "image": "images/Ichigo Kurosaki.jpeg"
     },
     {
+      "name": "Ifurita",
+      "has_image": true,
+      "gender": "Female",
+      "group": "El Hazard",
+      "added": "2.12.0",
+      "image": "images/Ifurita.jpeg"
+    },
+    {
       "name": "Ikaris",
       "has_image": true,
       "gender": "Male",
@@ -6926,6 +7031,14 @@
       "group": "Marvel",
       "added": "0.7.0",
       "image": "images/Iron Man.jpeg"
+    },
+    {
+      "name": "Isaac Clarke",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Dead Space",
+      "added": "2.12.0",
+      "image": "images/Isaac Clarke.jpeg"
     },
     {
       "name": "Isabela",
@@ -9112,6 +9225,14 @@
       "image": "images/Lily.jpeg"
     },
     {
+      "name": "Lina Inverse",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Slayers",
+      "added": "2.12.0",
+      "image": "images/Lina Inverse.jpeg"
+    },
+    {
       "name": "Lind",
       "has_image": true,
       "gender": "Female",
@@ -9646,6 +9767,14 @@
       "group": "Clair Obscur: Expedition 33",
       "added": "1.0.0",
       "image": "images/Maelle.jpeg"
+    },
+    {
+      "name": "Maetel",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Galaxy Express 999",
+      "added": "2.12.0",
+      "image": "images/Maetel.jpeg"
     },
     {
       "name": "Magenta",
@@ -10798,6 +10927,14 @@
       "group": "Persona",
       "added": "0.88.0",
       "image": "images/Mitsuru Kirijo.jpeg"
+    },
+    {
+      "name": "Miz Mishtal",
+      "has_image": true,
+      "gender": "Female",
+      "group": "El Hazard",
+      "added": "2.12.0",
+      "image": "images/Miz Mishtal.jpeg"
     },
     {
       "name": "Mizora",
@@ -12032,6 +12169,14 @@
       "image": "images/Pain (Nagato).jpeg"
     },
     {
+      "name": "Pale Man",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Pan's Labyrinth",
+      "added": "2.12.0",
+      "image": "images/Pale Man.jpeg"
+    },
+    {
       "name": "Palutena",
       "has_image": true,
       "gender": "Female",
@@ -12238,6 +12383,14 @@
       "group": "Overwatch",
       "added": "0.6.0",
       "image": "images/Pharah.jpeg"
+    },
+    {
+      "name": "Phoenix Wright",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Ace Attorney",
+      "added": "2.12.0",
+      "image": "images/Phoenix Wright.jpeg"
     },
     {
       "name": "Photon (Monica Rambeau)",
@@ -12760,6 +12913,14 @@
       "image": "images/Queen Beryl.jpeg"
     },
     {
+      "name": "Queen Diva",
+      "has_image": true,
+      "gender": "Female",
+      "group": "El Hazard",
+      "added": "2.12.0",
+      "image": "images/Queen Diva.jpeg"
+    },
+    {
       "name": "Queen Maeve",
       "has_image": true,
       "gender": "Female",
@@ -12894,6 +13055,14 @@
       "group": "Mortal Kombat",
       "added": "0.7.0",
       "image": "images/Raiden.jpeg"
+    },
+    {
+      "name": "Raiden (Metal Gear)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Metal Gear",
+      "added": "2.12.0",
+      "image": "images/Raiden (Metal Gear).jpeg"
     },
     {
       "name": "Raiden Shogun",
@@ -13632,6 +13801,14 @@
       "image": "images/Rumi.jpeg"
     },
     {
+      "name": "Rune Venus",
+      "has_image": true,
+      "gender": "Female",
+      "group": "El Hazard",
+      "added": "2.12.0",
+      "image": "images/Rune Venus.jpeg"
+    },
+    {
       "name": "Rydia",
       "has_image": true,
       "gender": "Female",
@@ -13646,6 +13823,14 @@
       "group": "Farscape",
       "added": "0.79.0",
       "image": "images/Rygel XVI.jpeg"
+    },
+    {
+      "name": "Ryoko",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Tenchi Muyo!",
+      "added": "2.12.0",
+      "image": "images/Ryoko.jpeg"
     },
     {
       "name": "Ryu",
@@ -14494,6 +14679,14 @@
       "group": "Marvel",
       "added": "0.69.0",
       "image": "images/Sharon Carter.jpeg"
+    },
+    {
+      "name": "Shayla-Shayla",
+      "has_image": true,
+      "gender": "Female",
+      "group": "El Hazard",
+      "added": "2.12.0",
+      "image": "images/Shayla-Shayla.jpeg"
     },
     {
       "name": "Shazam",
@@ -16824,6 +17017,14 @@
       "image": "images/Usopp.jpeg"
     },
     {
+      "name": "Utena Tenjou",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Revolutionary Girl Utena",
+      "added": "2.12.0",
+      "image": "images/Utena Tenjou.jpeg"
+    },
+    {
       "name": "V (V for Vendetta)",
       "has_image": true,
       "gender": "Male",
@@ -17790,6 +17991,14 @@
       "group": "Tekken",
       "added": "0.74.0",
       "image": "images/Zafina.jpeg"
+    },
+    {
+      "name": "Zagreus",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Hades",
+      "added": "2.12.0",
+      "image": "images/Zagreus.jpeg"
     },
     {
       "name": "Zangief",
