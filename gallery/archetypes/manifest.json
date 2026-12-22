@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "archetypes",
-  "generated": "2026-12-15T11:16:52.053231",
-  "version": "2.11.0",
+  "generated": "2026-12-22T02:22:53.399401",
+  "version": "2.12.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -136,10 +136,11 @@
     "2.7.0",
     "2.9.0",
     "2.10.0",
-    "2.11.0"
+    "2.11.0",
+    "2.12.0"
   ],
-  "total_entries": 297,
-  "entries_with_images": 297,
+  "total_entries": 305,
+  "entries_with_images": 305,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -568,6 +569,14 @@
       "image": "images/Biker.jpeg"
     },
     {
+      "name": "Biplane Ace",
+      "has_image": true,
+      "gender": "Any",
+      "group": "vintage retro",
+      "added": "2.12.0",
+      "image": "images/Biplane Ace.jpeg"
+    },
+    {
       "name": "Bollywood Heroine",
       "has_image": true,
       "gender": "Female",
@@ -622,6 +631,14 @@
       "group": "business formal",
       "added": "0.67.0",
       "image": "images/Butler.jpeg"
+    },
+    {
+      "name": "Byzantine Court",
+      "has_image": true,
+      "gender": "Any",
+      "group": "evening formal",
+      "added": "2.12.0",
+      "image": "images/Byzantine Court.jpeg"
     },
     {
       "name": "Cabaret Witch",
@@ -742,6 +759,14 @@
       "group": "casual",
       "added": "0.67.0",
       "image": "images/Coal Miner.jpeg"
+    },
+    {
+      "name": "Conquistador",
+      "has_image": true,
+      "gender": "Male",
+      "group": "utility workwear",
+      "added": "2.12.0",
+      "image": "images/Conquistador.jpeg"
     },
     {
       "name": "Construction Worker",
@@ -1712,6 +1737,14 @@
       "image": "images/Park Ranger.jpeg"
     },
     {
+      "name": "Peking Opera Performer",
+      "has_image": true,
+      "gender": "Any",
+      "group": "evening formal",
+      "added": "2.12.0",
+      "image": "images/Peking Opera Performer.jpeg"
+    },
+    {
       "name": "Personal Trainer",
       "has_image": true,
       "gender": "Any",
@@ -1806,6 +1839,14 @@
       "group": "edgy alternative",
       "added": "0.5.0",
       "image": "images/Punk Rocker.jpeg"
+    },
+    {
+      "name": "Puritan Settler",
+      "has_image": true,
+      "gender": "Any",
+      "group": "vintage retro",
+      "added": "2.12.0",
+      "image": "images/Puritan Settler.jpeg"
     },
     {
       "name": "RCMP Mountie",
@@ -2144,6 +2185,14 @@
       "image": "images/Streamer.jpeg"
     },
     {
+      "name": "Suffragette",
+      "has_image": true,
+      "gender": "Female",
+      "group": "vintage retro",
+      "added": "2.12.0",
+      "image": "images/Suffragette.jpeg"
+    },
+    {
       "name": "Sumo Wrestler",
       "has_image": true,
       "gender": "Any",
@@ -2198,6 +2247,14 @@
       "group": "athletic",
       "added": "0.24.0",
       "image": "images/Swim Instructor.jpeg"
+    },
+    {
+      "name": "Swiss Guard",
+      "has_image": true,
+      "gender": "Male",
+      "group": "utility workwear",
+      "added": "2.12.0",
+      "image": "images/Swiss Guard.jpeg"
     },
     {
       "name": "Tailor",
@@ -2470,6 +2527,14 @@
       "group": "casual",
       "added": "0.29.0",
       "image": "images/Winemaker.jpeg"
+    },
+    {
+      "name": "Winged Hussar",
+      "has_image": true,
+      "gender": "Any",
+      "group": "utility workwear",
+      "added": "2.12.0",
+      "image": "images/Winged Hussar.jpeg"
     },
     {
       "name": "Witch Hunter",
