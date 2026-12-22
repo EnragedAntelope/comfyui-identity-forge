@@ -74,7 +74,7 @@ from data.fields import OUTDOOR_LOCATIONS, STUDIO_BACKDROPS
 from nodes.identity_forge_archetype import build_archetype_json
 from nodes.identity_forge_cosplayer import (
     build_cosplayer_json, _MASK_DEFAULT, _MASK_OFF,
-    _pick_look, _resolve_character, _SPECIAL_SCOPES,
+    _looks_by_character, _pick_look, _resolve_character, _SPECIAL_SCOPES,
     _FRANCHISE_SCOPES, _PREDICATE_SCOPES, _FRANCHISE_SCOPE_MINIMUM,
     _FRANCHISE_SCOPE_PREFIX, _FERAL, _FERAL_POSES,
     _POOL_ALL, _POOL_PEOPLE, _POOL_MASCOT,
@@ -2698,9 +2698,10 @@ class UserPresetExtensionTests(unittest.TestCase):
                     "costumes": ["a blue suit", {"costume": "a gold suit", "mask": "a gold helm",
                                                  "signature": {"hair_color": "white", "n": 1}},
                                  {"mask": "no costume key"}, ""],
+                    "costume_names": ["Sailor", " Pirate "],
                     "costume_weights": [2, 1, 1], "subject": " A pig-headed alien. "},
             "Bad Weights": {"costume": "a robe", "costumes": ["a cloak"],
-                            "costume_weights": [1]},
+                            "costume_weights": [1], "costume_names": ["one", "two"]},
         }})
         with self.assertLogs("data.user_options", "WARNING"):
             apply_user_cosplayers(store, path=f)
@@ -2710,6 +2711,8 @@ class UserPresetExtensionTests(unittest.TestCase):
         self.assertEqual(alt["costumes"], ["a blue suit", {
             "costume": "a gold suit", "mask": "a gold helm", "signature": {"hair_color": "white"}}])
         self.assertEqual(alt["costume_weights"], [2, 1, 1])
+        self.assertEqual(alt["costume_names"], ["Sailor", "Pirate"])
+        self.assertNotIn("costume_names", store["Bad Weights"])
         self.assertNotIn("costume_weights", store["Bad Weights"])
         self.assertEqual(store["Bad Weights"]["costumes"], ["a cloak"])
 
@@ -6009,6 +6012,56 @@ class AltCostumeTests(unittest.TestCase):
                 break
         else:
             self.fail("overlay costume was never selected across 30 seeds")
+
+    def test_a_named_look_is_worn_on_every_seed(self):
+        """2.13.0: ``look`` picks the outfit; it consumes no RNG the roll did not."""
+        entry = dict(self._BASE, costumes=["look B", {"costume": "look C"}],
+                     costume_names=["Bee", "Sea"], costume_weights=[9, 1, 1],
+                     prop_costume="the primary look, no prop")
+        for name, worn in (("Main look", "the primary look"), ("Bee", "look B"),
+                           ("Sea", "look C"), ("gone since", "the primary look")):
+            for seed in range(5):
+                look = _pick_look(entry, random.Random(seed), name)
+                self.assertEqual(look["costume"], worn)
+                # prop_costume restates the main costume, so it goes with that one only.
+                self.assertEqual("prop_costume" in look, worn == "the primary look")
+        unnamed = dict(self._BASE, costumes=["look B", "look C"])
+        self.assertEqual(_pick_look(unnamed, random.Random(1), "Look 3")["costume"], "look C")
+
+    def test_every_offered_look_reaches_the_document(self):
+        looks = _looks_by_character()
+        self.assertTrue(looks)
+        for character, names in looks.items():
+            entry = COSPLAYERS[character]
+            docs = [build_cosplayer_json(character, 3, look=n) for n in ["Main look", *names]]
+            self.assertEqual(len(set(docs)), len(docs), f"{character}: two looks read the same")
+            self.assertEqual(len(names), len(entry["costumes"]), character)
+
+    def test_random_characters_and_old_callers_keep_the_per_seed_roll(self):
+        for seed in range(40):
+            self.assertEqual(build_cosplayer_json("Random \u2014 any", seed),
+                             build_cosplayer_json("Random \u2014 any", seed, look="Main look"))
+        rolled = {build_cosplayer_json("Joker", s) for s in range(40)}
+        self.assertGreater(len(rolled), 3)
+
+    def test_costume_input_defaults_to_the_main_look_and_accepts_a_stale_name(self):
+        import nodes.identity_forge_cosplayer as cosplayer_node
+        node = cosplayer_node.IdentityForgeCosplayer
+        inp = node.define_schema().inputs[-1]
+        self.assertEqual((inp.id, inp.default, inp.optional), ("costume", "Main look", True))
+        looks = _looks_by_character()
+        self.assertEqual(set(inp.options),
+                         {"Main look", "Random look (by seed)"}.union(*looks.values()))
+        self.assertEqual(inp.extra_dict["if_looks"], looks)
+        self.assertTrue(node.validate_inputs(costume="gone since"))
+
+        def run(**kw):
+            return node.execute(character="Joker", seed=5, look_level="Costume only", **kw).args[0]
+        with self.assertLogs(cosplayer_node._LOG, "WARNING"):
+            stale = run(costume="gone since")
+        self.assertEqual(stale, run(costume="Main look"))
+        # An API prompt from before 2.13.0 has no costume key: still rolled by seed.
+        self.assertEqual(run(), run(costume="Random look (by seed)"))
 
     def test_end_to_end_giant_alt_costume_keeps_scale(self):
         """A real build over an entry with alternates must keep the giant scale_prose

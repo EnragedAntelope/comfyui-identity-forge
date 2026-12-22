@@ -99,7 +99,9 @@ for (const [nodeId, extName] of NODES) {
     const dflt = byName(fresh, lastName).value;
     fresh.configure({ widgets_values: short, properties: saved.properties });
 
-    assert.equal(byName(fresh, lastName).value, dflt, `${lastName} keeps its default`);
+    // `costume` is the exception: older saves rolled their look by seed (2.13.0).
+    const expected = lastName === "costume" ? "Random look (by seed)" : dflt;
+    assert.equal(byName(fresh, lastName).value, expected, `${lastName} keeps its default`);
     for (const name of names.slice(0, -1)) {
       assert.equal(byName(fresh, name).value, `saved-${name}`, `${name} restored`);
     }

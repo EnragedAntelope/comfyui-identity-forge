@@ -253,8 +253,8 @@ for a ready-to-run workflow.
   combo). Full mechanics and pool values:
   [docs/cosplayer-notes.md](docs/cosplayer-notes.md#filtering-the-pool-random_pool-110).
 - **Alternate costumes.** Characters with more than one iconic look (Harley Quinn, Catwoman,
-  Poison Ivy, …) rotate between them by seed, so the same character yields a different signature
-  costume each roll.
+  Poison Ivy, …) show a `costume` dropdown under `character`. It starts on the best-known look;
+  pick another by name, or *Random look (by seed)* to rotate through them.
 - **Non-human skin colour skips ethnicity too.** When a character's colour covers the whole
   body (She-Hulk's green, Lobo's chalk-white), the wearer's ethnicity is dropped along with the
   human skin tone — naming one only fought the colour and left the face rendering as an

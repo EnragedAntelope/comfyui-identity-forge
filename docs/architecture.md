@@ -3685,6 +3685,28 @@ best-known look can lead (Orion: the TOS dancer 2, Gaila's cadet uniform 1). An 
 without the key keeps the one `rng.choice` call it always made, so no existing seed
 moves. validate_data.py checks the length against the look count.
 
+### Choosing a look: the `costume` input and `costume_names` (2.13.0)
+
+The Cosplayer node's `costume` combo is *Main look*, *Random look (by seed)* or an alternate's
+name from `costume_names` (one per `costumes` item). `_pick_look(entry, rng, look)` draws from
+`rng` only for the random look; nothing after it draws, so choosing a look moves no other pick.
+
+- **Two defaults on purpose.** A new node starts on *Main look*. Everything older keeps the
+  roll: `build_cosplayer_json` and an API prompt without the key default to the random look, and
+  `valueWhenUnsaved` in `js/identity_forge_cosplayer.js` gives it to a workflow saved without
+  the slot. Never merge the two; that would change every saved workflow's outfit.
+- **The combo's options are the union of every look name**; the per-character lists travel in
+  the input's `extra_dict` as `if_looks`, so the frontend also sees `user_options.json`
+  characters and needs no generated block. `syncCostume` narrows the list and sets
+  `widget.hidden`, which both renderers honour live. While hidden the widget rests on its
+  default.
+- **`validate_inputs` accepts any name.** A look renamed or removed later falls back to the
+  main look with a log warning, like a retired archetype name.
+- **The widget is moved under `character` in the array itself**, which 1.8.0's schema-order
+  save made safe; the schema still appends it last.
+- validate_data.py requires the names (short, ASCII, unique) and rejects a look listed twice.
+- Gallery tiles pin *Main look* (`COSPLAYER_WIDGETS`), so a tile shows the default pick.
+
 ## Release history
 
 Per-release investigation notes (measured numbers, what was tried, what was declined)

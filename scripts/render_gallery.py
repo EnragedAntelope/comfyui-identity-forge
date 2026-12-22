@@ -101,6 +101,7 @@ PEOPLE: dict[str, dict[str, Any]] = {
 #: with. Every one is checked against the node's own option list before use, so
 #: a renamed option fails loudly instead of silently changing what is drawn.
 COSPLAYER_WIDGETS = {
+    "costume": "Main look",
     "random_scope": "Any",
     "look_level": "Full character",
     "mask": "Default",

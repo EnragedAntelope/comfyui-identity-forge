@@ -3381,6 +3381,9 @@ const COSPLAYER_FRANCHISES = {
 const FILTER_WIDGET = "franchise_filter";
 const CHARACTER_WIDGET = "character";
 const ANY = "Any";
+const COSTUME_WIDGET = "costume";
+const MAIN_LOOK = "Main look";
+const RANDOM_LOOK = "Random look (by seed)";
 
 /** Every built-in character name that has a franchise, for sentinel detection. */
 const KNOWN_NAMES = new Set(Object.values(COSPLAYER_FRANCHISES).flat());
@@ -3446,8 +3449,45 @@ function expandSchemaOrderValues(node, info) {
   // A widget the save does not reach (a field appended in a later release) keeps its default.
   return (node.widgets || []).map((w) => {
     const i = schema.indexOf(w);
-    return i > -1 && i < values.length ? values[i] : w.value;
+    return i > -1 && i < values.length ? values[i] : valueWhenUnsaved(w);
   });
+}
+
+/**
+ * What a widget the save predates should hold. `costume` (2.13.0) defaults to the main
+ * look on a new node, but every older workflow rolled its look by seed and must keep to it.
+ */
+function valueWhenUnsaved(widget) {
+  return widget?.name === COSTUME_WIDGET ? RANDOM_LOOK : widget?.value;
+}
+
+/**
+ * Show `costume` only while a character with alternate looks is picked, listing just
+ * that character's (2.13.0). `node.__ifLooks` is `{character: [look names]}`, read from
+ * the node definition so a user_options.json character is covered too. While hidden it
+ * rests on its default, so the next character starts on the main look. With `character`
+ * wired in, the name is unknown here: the row stays up with the two general choices.
+ */
+function syncCostume(node) {
+  const costume = (node.widgets || []).find((w) => w.name === COSTUME_WIDGET);
+  const character = (node.widgets || []).find((w) => w.name === CHARACTER_WIDGET);
+  const looks = node.__ifLooks;
+  if (!costume || !character || !looks) return;
+
+  const wired = (node.inputs || []).some((i) => i.name === CHARACTER_WIDGET && i.link != null);
+  const names = !wired && Object.hasOwn(looks, character.value) ? looks[character.value] : [];
+  const values = [MAIN_LOOK, RANDOM_LOOK, ...names];
+  setComboValues(costume, values);
+  const hidden = !names.length && !wired;
+  if (hidden || !values.includes(costume.value)) costume.value = MAIN_LOOK;
+
+  if (Boolean(costume.hidden) === hidden) return;
+  const height = () => node.computeSize?.()[1] ?? 0;
+  const snug = node.size[1] <= height() + 1; // not stretched by the user
+  costume.hidden = hidden;
+  if ("_widgetSlotsDirty" in node) node._widgetSlotsDirty = true;
+  node.setSize([node.size[0], snug ? height() : Math.max(node.size[1], height())]);
+  node.setDirtyCanvas(true, true);
 }
 
 function setupCosplayer(node) {
@@ -3494,6 +3534,20 @@ function setupCosplayer(node) {
     node.widgets.splice(current, 1);
     node.widgets.splice(node.widgets.indexOf(character) + 1, 0, filter);
   }
+
+  // `costume` joins them: array order is display order in Nodes 2.0, and since 1.8.0
+  // the save is written from __ifSchemaWidgets, so moving it here moves nothing saved.
+  const costume = node.widgets.find((w) => w.name === COSTUME_WIDGET);
+  if (!costume) return;
+  node.widgets.splice(node.widgets.indexOf(costume), 1);
+  node.widgets.splice(node.widgets.indexOf(character) + 1, 0, costume);
+  const onCharacter = character.callback;
+  character.callback = function () {
+    const result = onCharacter?.apply(this, arguments);
+    syncCostume(node);
+    return result;
+  };
+  syncCostume(node);
 }
 
 /**
@@ -3524,6 +3578,7 @@ function setupCosplayer(node) {
  * here, a Python-appended input there).
  */
 const WIDGETS_ADDED_BY_RELEASE = [
+  [COSTUME_WIDGET], // 2.13.0
   ["random_pool"], // 1.1.0
   [FILTER_WIDGET], // 0.89.0
 ];
@@ -3553,7 +3608,7 @@ function padLegacyCosplayerValues(node, values) {
     if (slots.includes(-1)) break;
     const padded = values.slice();
     for (const slot of slots.sort((a, b) => a - b)) {
-      padded.splice(slot, 0, widgets[slot]?.value ?? ANY);
+      padded.splice(slot, 0, valueWhenUnsaved(widgets[slot]) ?? ANY);
     }
     return padded;
   }
@@ -3641,6 +3696,7 @@ function dodgeUpstreamMigrationBug(node, values) {
  */
 const VISUAL_WIDGET_ORDER = [
   CHARACTER_WIDGET,
+  COSTUME_WIDGET,
   FILTER_WIDGET,
   "random_scope",
   "random_pool",
@@ -3761,9 +3817,11 @@ app.registerExtension({
   name: "identity_forge.cosplayer.ui",
   async beforeRegisterNodeDef(nodeType, nodeData) {
     if (nodeData?.name !== "IdentityForgeCosplayer") return;
+    const looks = nodeData.input?.optional?.[COSTUME_WIDGET]?.[1]?.if_looks;
     const onCreated = nodeType.prototype.onNodeCreated;
     nodeType.prototype.onNodeCreated = function () {
       const result = onCreated?.apply(this, arguments);
+      this.__ifLooks = looks;
       try {
         setupCosplayer(this);
       } catch (err) {
@@ -3773,6 +3831,17 @@ app.registerExtension({
         applyVisualWidgetOrder(this);
       } catch (err) {
         console.error("[IdentityForgeCosplayer] visual widget reorder failed", err);
+      }
+      return result;
+    };
+
+    const onConnectionsChange = nodeType.prototype.onConnectionsChange;
+    nodeType.prototype.onConnectionsChange = function () {
+      const result = onConnectionsChange?.apply(this, arguments);
+      try {
+        syncCostume(this);
+      } catch (err) {
+        console.error("[IdentityForgeCosplayer] costume list update failed", err);
       }
       return result;
     };
@@ -3811,7 +3880,13 @@ app.registerExtension({
       } catch (err) {
         console.error("[IdentityForgeCosplayer] legacy widget mapping failed", err);
       }
-      return configure ? configure.apply(this, [info]) : undefined;
+      const result = configure ? configure.apply(this, [info]) : undefined;
+      try {
+        syncCostume(this);
+      } catch (err) {
+        console.error("[IdentityForgeCosplayer] costume list update failed", err);
+      }
+      return result;
     };
   },
 });

@@ -443,6 +443,13 @@ def apply_user_cosplayers(cosplayers: dict[str, dict], path: Path | None = None)
             elif weights is not None:
                 _LOG.warning("Cosplayer %r: ignored costume_weights (needs one positive "
                              "number per look: the costume, then each alternate).", name)
+            names = entry.get("costume_names")
+            if (isinstance(names, list) and len(names) == len(looks) == len(set(map(str, names)))
+                    and all(isinstance(n, str) and n.strip() for n in names)):
+                record["costume_names"] = [n.strip() for n in names]
+            elif names is not None:
+                _LOG.warning("Cosplayer %r: ignored costume_names (needs one different "
+                             "name per alternate in costumes).", name)
         # Advanced bool flags, likewise omitted unless explicitly true so user
         # records mirror the built-in shape (built-ins never carry a False flag).
         for flag in ("covers_body", "covers_hair", "bald", "body_paint"):

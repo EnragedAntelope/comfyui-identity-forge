@@ -111,6 +111,11 @@ _MASK_OFF = "Unmask (show face)"
 _PROP_OFF = "No prop"
 _PROP_ON = "Include signature prop"
 
+#: The `costume` widget (2.13.0): the canonical look, a per-seed roll, or an
+#: alternate by its own name. Stored by name, so reordering a pool is harmless.
+_LOOK_MAIN = "Main look"
+_LOOK_RANDOM = "Random look (by seed)"
+
 #: Random-scope sentinel: no franchise/category limit on the Random picks.
 _SCOPE_ANY = "Any"
 
@@ -501,13 +506,30 @@ _LOOK_OVERRIDE_KEYS = (
 )
 
 
-def _pick_look(entry: dict, rng: random.Random) -> dict:
+def _look_names(entry: dict) -> list[str]:
+    """Dropdown names of the alternates, in pool order.
+
+    Every built-in names its own (``costume_names``); a ``user_options.json`` entry
+    without them gets "Look 2", "Look 3" and so on (the main look is the first).
+    """
+    return entry.get("costume_names") or [
+        f"Look {i}" for i, _ in enumerate(entry.get("costumes") or (), start=2)]
+
+
+def _looks_by_character() -> dict[str, list[str]]:
+    """``{character: alternate look names}`` for every entry that has alternates."""
+    return {name: _look_names(entry) for name, entry in COSPLAYERS.items()
+            if entry.get("costumes")}
+
+
+def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dict:
     """Return ``entry`` with one costume from its ``costumes`` pool applied.
 
     An entry may carry an optional ``costumes`` list of *alternate looks*, each a
     plain costume string or a dict overlay of :data:`_LOOK_OVERRIDE_KEYS`. The pool is
-    the canonical ``costume`` followed by those alternates; one is ``rng``-picked per
-    seed, so a specific OR Random character rotates looks deterministically. Shared
+    the canonical ``costume`` followed by those alternates. ``look`` names the one to
+    wear, or asks for an ``rng`` pick per seed (the default, and what every release
+    before 2.13.0 always did); a name this entry lacks gives the main look. Shared
     keys (size_scale, physique, franchise, gender) are never per-look, so scale and
     the person underneath are stable across costumes.
 
@@ -523,7 +545,11 @@ def _pick_look(entry: dict, rng: random.Random) -> dict:
     # roll toward the best-known look. Unweighted entries keep rng.choice, so their
     # seeds do not move.
     weights = entry.get("costume_weights")
-    chosen = rng.choices(pool, weights=weights)[0] if weights else rng.choice(pool)
+    if look == _LOOK_RANDOM:
+        chosen = rng.choices(pool, weights=weights)[0] if weights else rng.choice(pool)
+    else:
+        names = _look_names(entry)
+        chosen = pool[1 + names.index(look)] if look in names else pool[0]
     merged = dict(entry)
     merged.pop("costumes", None)
     # Overlay only the keys the chosen look actually sets; absent keys fall back to the
@@ -538,7 +564,7 @@ def _pick_look(entry: dict, rng: random.Random) -> dict:
     # only ever valid for the costume it ships with. An alternate that changes the
     # costume without supplying its own drops it rather than pairing the base
     # entry's prop-less look with a different alternate's costume.
-    if "costume" in chosen and "prop_costume" not in chosen:
+    if chosen is not pool[0] and "prop_costume" not in chosen:
         merged.pop("prop_costume", None)
     return merged
 
@@ -692,6 +718,7 @@ def build_cosplayer_json(
     include_prop: bool = False,
     random_scope: str = _SCOPE_ANY,
     random_pool: str = _POOL_ALL,
+    look: str = _LOOK_RANDOM,
 ) -> str:
     """Return the cosplay preset as a grouped JSON string.
 
@@ -723,16 +750,21 @@ def build_cosplayer_json(
     complements of each other over any fixed scope. It is ignored when a specific
     character is selected. "All characters" applies no filter and reproduces
     pre-1.1.0 output seed-for-seed.
+
+    ``look`` picks which costume a specific character wears: ``"Main look"``, an
+    alternate's name, or ``"Random look (by seed)"`` (the default here, so a caller
+    that predates 2.13.0 keeps its output). A Random character always rolls.
     """
     rng = random.Random(seed)
     name = _resolve_character(character, rng, random_scope, random_pool)
     if name is None:
         return "{}"
 
-    # Resolve the character, then roll one of its costumes (a no-op for the common
+    # Resolve the character, then pick one of its costumes (a no-op for the common
     # single-costume entry). Rebinding ``entry`` to the merged look means every read
     # below transparently sees the chosen costume and its per-look overrides.
-    entry = _pick_look(get_cosplayer(name), rng)
+    entry = _pick_look(get_cosplayer(name), rng,
+                       _LOOK_RANDOM if character in _RANDOM_POOLS else look)
 
     covers = bool(entry.get("covers_face", False))
     # A full hard suit / armour / robot shell / exoskeleton hides the body's skin,
@@ -961,8 +993,8 @@ if _COMFY_AVAILABLE:
                                 "below). Type to filter the list.\n"
                                 "Many characters ship several canonical outfits (Leia's "
                                 "white gown / Hoth / Boushh, Harley's classic and Arkham "
-                                "looks). One is chosen per seed, so re-rolling the seed "
-                                "on a fixed character cycles their wardrobe.",
+                                "looks). Pick one of those and a 'costume' choice appears; "
+                                "the Random entries roll the outfit too.",
                     ),
                     io.Combo.Input(
                         "random_scope",
@@ -1049,6 +1081,24 @@ if _COMFY_AVAILABLE:
                                 "'All characters' applies no filter. No effect when "
                                 "a specific character is picked.",
                     ),
+                    # Optional, so an API prompt saved before 2.13.0 still validates;
+                    # ``execute`` then keeps the old per-seed roll. The frontend shows
+                    # it only for a character listed in ``if_looks``, and narrows the
+                    # list to that character's own looks.
+                    io.Combo.Input(
+                        "costume",
+                        options=[_LOOK_MAIN, _LOOK_RANDOM] + sorted(
+                            {look for looks in _looks_by_character().values()
+                             for look in looks}),
+                        default=_LOOK_MAIN,
+                        optional=True,
+                        extra_dict={"if_looks": _looks_by_character()},
+                        tooltip="Which of this character's outfits to wear. 'Main look' "
+                                "is the best-known one; 'Random look (by seed)' changes "
+                                "outfit with the seed. Shown only for a character with "
+                                "more than one. The Random characters always "
+                                "roll their outfit by seed.",
+                    ),
                 ],
                 outputs=[io.String.Output(
                     display_name="character_json",
@@ -1057,15 +1107,29 @@ if _COMFY_AVAILABLE:
             )
 
         @classmethod
+        def validate_inputs(cls, costume: Any = None) -> "bool | str":
+            # Naming the input skips ComfyUI's combo check: a look renamed or removed
+            # since the workflow was saved falls back to the main look instead of
+            # failing the whole queue.
+            return True
+
+        @classmethod
         def execute(cls, **kwargs: Any) -> "io.NodeOutput":
+            character = kwargs.get("character", _NONE)
+            look = kwargs.get("costume") or _LOOK_RANDOM
+            looks = _looks_by_character().get(character, [])
+            if looks and look not in (_LOOK_MAIN, _LOOK_RANDOM, *looks):
+                _LOG.warning("%s has no costume named %r; using the main look.",
+                             character, look)
             own = build_cosplayer_json(
-                kwargs.get("character", _NONE),
+                character,
                 int(kwargs.get("seed", 0)),
                 kwargs.get("look_level", _COSTUME_ONLY),
                 kwargs.get("mask", _MASK_DEFAULT),
                 kwargs.get("props", _PROP_OFF) == _PROP_ON,
                 kwargs.get("random_scope", _SCOPE_ANY),
                 kwargs.get("random_pool", _POOL_ALL),
+                look,
             )
             character_json = merge_preset_documents(kwargs.get("upstream", ""), own)
             return io.NodeOutput(character_json)

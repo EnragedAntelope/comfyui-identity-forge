@@ -868,6 +868,26 @@ def validate() -> list[str]:
                 errors.append(f"cosplayer '{name}': 'costume_weights' needs one positive "
                               f"number per look ({looks}: the canonical costume, then "
                               f"each 'costumes' alternate)")
+        # --- costume_names (2.13.0) --------------------------------------
+        # What the Cosplayer node's `costume` dropdown calls each alternate.
+        alternates = entry.get("costumes") or []
+        names = entry.get("costume_names")
+        if alternates or names is not None:
+            if (not isinstance(names, list) or len(names) != len(alternates)
+                    or not all(isinstance(n, str) and n.strip() == n and n and n.isascii()
+                               and len(n) <= 32 for n in names)
+                    or len({n.lower() for n in names}
+                           | {"main look", "random look (by seed)"}) != len(names) + 2):
+                errors.append(f"cosplayer '{name}': 'costume_names' needs one short, unique "
+                              f"ASCII name per 'costumes' alternate ({len(alternates)})")
+        # The same look twice reads as two identical choices; lean the roll with
+        # 'costume_weights' instead.
+        looks_seen = [({"costume": entry.get("costume"), "mask": entry.get("mask")}
+                       | ({"costume": alt} if isinstance(alt, str) else alt))
+                      for alt in [{}, *alternates] if isinstance(alt, (str, dict))]
+        if any(look in looks_seen[:i] for i, look in enumerate(looks_seen)):
+            errors.append(f"cosplayer '{name}': 'costumes' repeats a look; use "
+                          f"'costume_weights' to make one likelier")
         anatomy = entry.get("anatomy")
         if anatomy is not None:
             if not isinstance(anatomy, dict) or not anatomy:

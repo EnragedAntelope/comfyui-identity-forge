@@ -40,10 +40,13 @@ for a release that adds venues on purpose, batched with any others.
 **Dirty Pair (Kei and Yuri)** (2.12.0 survey): one shared silver uniform, so the case is one
 entry with the two of them as looks, not two entries. Needs reference images first.
 
-**Canon ages (2.12.0 review).** `Full character` leaves `age` random unless the entry pins it, so
-Draco Malfoy or Ash Ketchum can draw sixty. Newer entries pin an age; most older ones do not. A
-pin moves that entry's later picks and restales its tile, so do it as one curated pass (young
-characters first, never below the age pool's own floor), not piecemeal.
+**Canon ages (2.12.0 review, rescoped 2.13.0).** `Full character` leaves `age` random unless the
+entry pins it, and most entries do not, so Wonder Woman can draw seventy-five and Dumbledore
+nineteen. Pinning them all by hand is the wrong shape: a pin skips a draw, so it moves that
+entry's later picks. Better: an age range carried in `_meta` that moves an out-of-range draw to
+the nearest allowed age after it is made, with a default adult range plus hand-set ranges for
+the young and the old. It still restales every tile whose drawn age changes (several hours of
+rendering), so it is a release of its own.
 
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,

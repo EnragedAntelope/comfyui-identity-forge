@@ -2031,3 +2031,37 @@ Random characters unchanged on the plain node. On the Cosplayer node the Random 
 any roster addition. A `Full character` seed keeps the person, costume, place and light but can
 draw a different pose or gaze (they are drawn after tattoos, whose draw is now skipped); a man who
 gained the clean-shaven lock moves more, place and light included.
+
+## 2.13.0 - choosing the costume
+
+**The `costume` dropdown.** Characters with several outfits rolled one per seed, and the only way
+to get a given one was to re-roll until it came up. Every alternate now has a name and the
+Cosplayer node lists them under `character`, only while such a character is picked. The default
+for a new node is the main look: someone who picks Princess Leia Organa expects the white gown,
+and a random outfit is one click away. Saved workflows and API prompts keep the per-seed roll, so
+nothing already made changes. Design in architecture.md -> "Choosing a look".
+
+Naming them turned up two entries (Pebbles Flintstone, Bamm-Bamm Rubble) that listed their main
+outfit twice as a makeshift weight; they use `costume_weights` now (so a random look on those two
+can move) and the validator rejects a repeated look.
+
+Titania's main look named orange-toned skin; she is human in the comics, so the clause is gone.
+The error only showed once every tile rendered the main look.
+
+**Picker.** Cards show how many other looks a character has, a filter lists those characters, and
+a search that names one look picks the character wearing it. Fixed: Enter on a focused tab,
+button, list or checkbox in the picker chose the highlighted character instead of working the
+control, and arrow keys in the search box moved the grid instead of the text cursor. Arrows from
+the search box now hand the keyboard to the results.
+
+**`costume_back`.** Back emblems (Naruto's spiral, the Uchiha fan, Edward's serpent cross, Terry's
+star, the Survey Corps wings), the ninja turtles' shells, the remaining famous capes, and a plain
+back for the best-known chest emblems (Fantastic Four, Green Lanterns, the Incredibles), so a
+Turnaround back view stops repeating the front.
+
+**Checked live** on frontend 1.62.3 in both renderers: the row appears and disappears with the
+character, the choice survives a save and reload, and a pre-2.13.0 save loads on the random look.
+
+**Gallery.** Tiles now pin the main look; those that had rolled an alternate were re-rendered.
+
+Random characters unchanged, on every node.
