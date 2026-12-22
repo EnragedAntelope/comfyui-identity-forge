@@ -129,7 +129,7 @@ test("legacy widgets_values regression: attaching the button never shifts widget
   // identity_forge_cosplayer.js's own extension is not applied in this test)
   // must be exactly what the picker leaves behind: it must not append itself,
   // or anything else, to node.widgets.
-  assert.equal(node.widgets.length, 8, "the button must not appear in node.widgets at all");
+  assert.equal(node.widgets.length, 9, "the button must not appear in node.widgets at all");
 });
 
 // --- search: substring, multi-token AND, cross-tab --------------------------
@@ -748,6 +748,7 @@ test("preview images load from the server's cache route, path segments encoded",
 test("trait facets mirror the six _SPECIAL_SCOPES values plus Task 2's three random_pool values", () => {
   const expected = [
     "All characters",
+    "Has alternate looks", // picker only (2.13.0), no backend scope
     "Giant characters",
     "Tiny characters",
     "Non-human / colored",
@@ -1029,6 +1030,87 @@ test("closing and reopening keeps the search, facet and tab, and the controls sh
     assert.equal(picker.activeTab, "__all__");
     assert.deepEqual(picker.visible.map((e) => e.name), narrowed,
       "the grid must be the same filtered view the controls describe");
+    picker.close();
+  } finally {
+    stub.restore();
+  }
+});
+
+test("a card names its alternate looks, and the facet and search find them (2.13.0)", async () => {
+  resetDom();
+  __testing.__resetForTests();
+  const stub = installFetchStub(rosterOkHandler);
+  try {
+    const picker = newCosplayerPicker();
+    picker.open();
+    await flush();
+    picker.facet = "Has alternate looks";
+    picker.renderGrid();
+    assert.ok(picker.visible.length > 1 && picker.visible.every((e) => e.looks.length));
+    picker.query = "red hood";
+    picker.renderGrid();
+    assert.ok(picker.visible.some((e) => e.name === "Joker"), "look names are searchable");
+    const card = picker.grid.querySelector('[data-if-name="Joker"]');
+    const chip = [...card.querySelectorAll(".if-picker-chip")].find((c) => /looks?$/.test(c.textContent));
+    assert.match(chip.title, /Red Hood/);
+    picker.close();
+  } finally {
+    stub.restore();
+  }
+});
+
+test("a search that names one outfit picks that outfit with the character (2.13.0)", () => {
+  const { lookNamedBy } = __testing;
+  const leia = REAL_ROSTER.find((e) => e.name === "Princess Leia Organa");
+  const joker = REAL_ROSTER.find((e) => e.name === "Joker");
+  assert.equal(lookNamedBy("hoth snowsuit", leia), "Hoth snowsuit");
+  assert.equal(lookNamedBy("arkham", joker), "Arkham");
+  assert.equal(lookNamedBy("joker", joker), null, "the character's own name asks for no look");
+  assert.equal(lookNamedBy("the killing joke", joker), null, "two looks fit, so neither is assumed");
+  assert.equal(lookNamedBy("purple", joker), null);
+  assert.equal(lookNamedBy("", joker), null);
+  assert.equal(lookNamedBy("hood", { name: "No looks" }), null);
+});
+
+test("header controls keep their own keys; the search box hands arrows to the grid (2.13.0)", async () => {
+  resetDom();
+  __testing.__resetForTests();
+  const stub = installFetchStub(rosterOkHandler);
+  try {
+    const picker = newCosplayerPicker();
+    let selected = 0;
+    picker.select = () => { selected += 1; };
+    picker.open();
+    await flush();
+    const press = (el, key) => {
+      const event = new window.KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+      el.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    const controls = [picker.facetSelect, picker.genderSelect, picker.franchiseInput,
+      picker.starredCheckbox, picker.overlay.querySelector(".if-picker-close"),
+      picker.overlay.querySelector("a")];
+    for (const el of controls) {
+      for (const key of ["Enter", "ArrowDown", "Home"]) {
+        assert.equal(press(el, key), false, `${el.tagName} must keep ${key}`);
+      }
+    }
+    const tab = picker.tabs.querySelector('[data-tab="creature"]');
+    press(tab, "Enter");
+    assert.equal(picker.activeTab, "creature", "Enter on a tab switches to it");
+    assert.equal(selected, 0, "and never picks a character");
+    assert.equal(picker.focusIndex, 0);
+
+    picker.searchInput.value = "a";
+    assert.equal(press(picker.searchInput, "ArrowLeft"), false, "moves the text cursor");
+    assert.equal(press(picker.searchInput, "ArrowDown"), true);
+    assert.equal(document.activeElement, picker.grid);
+    const at = picker.focusIndex;
+    assert.ok(at > 0);
+    assert.equal(press(picker.grid, "ArrowRight"), true);
+    assert.equal(picker.focusIndex, at + 1);
+    press(picker.searchInput, "Enter");
+    assert.equal(selected, 1, "Enter in the search box still picks");
     picker.close();
   } finally {
     stub.restore();

@@ -149,6 +149,9 @@ full gender pool and says so loudly. Each franchise's category lives in `_FRANCH
 in `data/cosplayers.py`; an unmapped franchise falls back to a default so a new entry still
 scopes sensibly.
 
+A Random pick also rolls which outfit the character wears; the `costume` dropdown applies to a
+character picked by name ([usage.md](usage.md#choosing-a-costume)).
+
 ### Filtering the pool: `random_pool` (1.1.0)
 
 **`random_pool`** is a *positive attribute filter* over the same Random draw, and composes

@@ -119,9 +119,11 @@ optional sections:
   bare skin, suppresses jewellery/nails), `"covers_hair": true` (hood/cowl hides the hair while
   the face shows), `"bald": true` (fully hairless head), `"body_paint": true` (the skin itself is
   the costume colour; add `"skin": "warm green"` to name the colour when it isn't obvious from
-  the costume text). Four more keys match the built-ins: `"costumes"` (a list of alternate
+  the costume text). Five more keys match the built-ins: `"costumes"` (a list of alternate
   looks, each a costume string or an object with its own `"costume"` plus per-look keys such
-  as `"mask"` or `"signature"`; one look is picked per seed), `"costume_weights"` (one
+  as `"mask"` or `"signature"`), `"costume_names"` (what the node's `costume` dropdown calls
+  each alternate; without it they read "Look 2", "Look 3"), `"costume_weights"` (how likely
+  each look is on a random roll: one
   positive number per look, the main costume first), `"costume_back"` (the costume seen from
   behind, used by the Turnaround's back views) and `"subject"` (a lead noun for a non-human
   head, such as `"pig-headed alien"`). Word a full-body colour skin-native - `"smooth, flawless <colour> skin"` -
@@ -293,6 +295,24 @@ and pepper, then silver from 70. A grey-haired character shown younger gets a na
 Dyed or vivid scopes, cosplay hair and covered hair are left alone. A face-covering character
 emits one view as resolved. Labels read `1-age-20` and so on. A ready-made workflow is
 `example_workflows/Identity Forge - Age Progression.json`.
+
+## Choosing a costume
+
+Pick a character with more than one outfit on the Cosplayer node and a **`costume`** dropdown
+appears under `character` (2.13.0). It lists only that character's looks:
+
+- **Main look** - the best-known one, and the default.
+- **Random look (by seed)** - a different outfit as the seed changes, which is what every
+  release before 2.13.0 always did. Workflows saved before then load on it, so their output
+  does not change.
+- **Each alternate by name** - *Hoth snowsuit*, *Arkham*, *Movie supersuit*.
+
+The dropdown is hidden for a character with one outfit and for the `Random` entries, which
+always roll the outfit too. With `character` wired in from another node it offers just the
+first two. Switching to a character that lacks the chosen look returns to the
+main one. In the picker, a card marked `+3 looks` has alternates (hover for their names), the
+*Has alternate looks* filter lists them all, and a search that names one look (`hoth snowsuit`)
+picks the character wearing it. Every name is in [the reference list](reference/cosplayers.md).
 
 ## Searching the picker
 

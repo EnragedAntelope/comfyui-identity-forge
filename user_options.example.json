@@ -59,7 +59,7 @@
   "_comment_mask": "For a fully masked head set 'covers_face': true AND put the head covering in a separate 'mask' string (kept OUT of 'costume'). covers_face hides the randomized face/hair; the mask is appended to the costume by default but kept apart so the node's 'Unmask (show face)' toggle can drop it and reveal the random head. Omit both when the face is visible.",
   "_comment_required": "Only 'costume' is required in a cosplayer entry. Everything else is optional \u2014 copy an example below, rename it, and keep just the keys you need.",
   "_comment_advanced": "Optional advanced flags (all default off; only add one when it is true): 'covers_body': true = a full hard suit/armor hides bare skin, so jewelry/nails are suppressed. 'covers_hair': true = a hood/cowl hides the hair while the face shows. 'bald': true = fully hairless head (also clears facial hair). 'body_paint': true = the skin itself is the costume color; optionally add 'skin': 'warm green' to name the color when it is not obvious from the costume text. Word a full-body color as the character's own skin ('smooth, flawless deep green skin') rather than 'body paint' or 'dye' -- paint wording renders as a streaky coat over a human tone; the skin-native wording is auto-detected, so the flag is only needed for other phrasings.",
-  "_comment_alternates": "Optional per-cosplayer extras: 'costumes' is a list of alternate looks (a costume string, or an object with its own 'costume' plus per-look keys such as 'mask' or 'signature'); one look is picked per seed. 'costume_weights' gives one positive number per look, the main costume first. 'costume_back' is the costume seen from behind, used by the Turnaround's back views. 'subject' is a lead noun for a non-human head, with no article ('pig-headed alien').",
+  "_comment_alternates": "Optional per-cosplayer extras: 'costumes' is a list of alternate looks (a costume string, or an object with its own 'costume' plus per-look keys such as 'mask' or 'signature'). 'costume_names' names each alternate for the node's costume dropdown (else they read Look 2, Look 3). 'costume_weights' leans the random roll: one positive number per look, the main costume first. 'costume_back' is the costume seen from behind, used by the Turnaround's back views. 'subject' is a lead noun for a non-human head, with no article ('pig-headed alien').",
   "cosplayers": {
     "Custom Hero (My OC)": {
       "franchise": "Original",
@@ -69,6 +69,7 @@
       "costumes": [
         "a black-and-gold stealth bodysuit with a dim star emblem, black gloves, and black boots"
       ],
+      "costume_names": ["Stealth suit"],
       "costume_weights": [3, 1],
       "signature": {
         "hair_color": "electric blue",

@@ -213,6 +213,15 @@ function matchesQuery(entry, tokens) {
   return tokens.every((token) => name.includes(token) || tokenPattern(token).test(haystack));
 }
 
+/** The one alternate look a search named, unless it also fits the entry's own name. */
+function lookNamedBy(query, entry) {
+  const tokens = tokenize(query);
+  const all = (text) => tokens.every((token) => fold(text).includes(token));
+  if (!tokens.length || all(entry.name)) return null;
+  const named = (entry.looks || []).filter(all);
+  return named.length === 1 ? named[0] : null;
+}
+
 // --- trait facets -------------------------------------------------------------
 //
 // Mirrors nodes/identity_forge_cosplayer.py's _SPECIAL_SCOPES keys and the three
@@ -236,8 +245,11 @@ const FACET_BEAST = "Beast / non-humanoid";
 const FACET_PEOPLE = "People only — no mascot suits or beasts";
 const FACET_MASCOT_POOL = "Mascot suits and beasts only";
 
+//: Picker only (2.13.0): characters whose `costume` dropdown offers other outfits.
+const FACET_LOOKS = "Has alternate looks";
+
 const FACETS = [
-  FACET_ALL, FACET_GIANT, FACET_TINY, FACET_NONHUMAN, FACET_MASKED,
+  FACET_ALL, FACET_LOOKS, FACET_GIANT, FACET_TINY, FACET_NONHUMAN, FACET_MASKED,
   FACET_MASCOT, FACET_BEAST, FACET_PEOPLE, FACET_MASCOT_POOL,
 ];
 
@@ -287,6 +299,7 @@ function franchiseGroups(entries) {
 
 const FACET_PREDICATES = {
   [FACET_ALL]: () => true,
+  [FACET_LOOKS]: (e) => Boolean(e.looks?.length),
   [FACET_GIANT]: (e) => hasTrait(e, "giant"),
   [FACET_TINY]: (e) => hasTrait(e, "tiny"),
   [FACET_MASKED]: (e) => hasTrait(e, "masked"),
@@ -866,6 +879,17 @@ class IdentityForgePicker {
       return;
     }
 
+    // 2.13.0: a header control keeps its own keys. Enter on a focused tab or button used
+    // to pick the highlighted character instead, and arrows in a list moved the grid.
+    const control = event.target.closest?.("input, select, button, a, [role=tab]");
+    if (control && !this.grid.contains(control)) {
+      if (control !== this.searchInput) return;
+      const caretKey = /^(ArrowLeft|ArrowRight|Home|End)$/.test(event.key);
+      if (caretKey && this.searchInput.value) return; // moves the text cursor
+      // Moving into the results hands the keyboard to them, so every arrow works there.
+      if (/^(Arrow|Home$|End$)/.test(event.key) && this.visible.length) this.grid.focus();
+    }
+
     const columns = this.columnCount();
     const lastIndex = this.visible.length - 1;
     let next = null;
@@ -1181,7 +1205,7 @@ class IdentityForgePicker {
     }
     if (this.showPreviews && typeof IntersectionObserver !== "undefined") {
       this.imageObserver = new IntersectionObserver(
-        (entries) => {
+        (entries, observer) => {
           for (const observed of entries) {
             if (!observed.isIntersecting) continue;
             const img = observed.target;
@@ -1190,7 +1214,7 @@ class IdentityForgePicker {
               img.src = src;
               img.removeAttribute("data-src");
             }
-            this.imageObserver.unobserve(img);
+            observer.unobserve(img);
           }
         },
         { rootMargin: "200px 0px", threshold: 0.01 },
@@ -1276,6 +1300,13 @@ class IdentityForgePicker {
       span.textContent = chip;
       chips.appendChild(span);
     }
+    if (entry.looks?.length) {
+      const span = document.createElement("span");
+      span.className = "if-picker-chip";
+      span.textContent = "+" + entry.looks.length + (entry.looks.length === 1 ? " look" : " looks");
+      span.title = "Also: " + entry.looks.join(", ") + ". Pick the character, then choose under costume.";
+      chips.appendChild(span);
+    }
 
     const star = document.createElement("button");
     star.type = "button";
@@ -1315,6 +1346,9 @@ class IdentityForgePicker {
       const node = this.config.node;
       const widget = findWidget(node, this.config.targetWidgetName);
       setWidgetValue(node, widget, entry.name);
+      // 2.13.0: found by one outfit's name ("hoth snowsuit"), so wear that one.
+      const look = lookNamedBy(this.query, entry);
+      if (look) setWidgetValue(node, findWidget(node, "costume"), look);
       // Respect franchise_filter: a pick made outside the active filter must
       // stay reachable afterward (filteredOptions' "current selection is
       // always reachable" rule). Re-invoking the filter's own callback with
@@ -1551,6 +1585,7 @@ export const __testing = {
   IdentityForgePicker,
   tokenize,
   matchesQuery,
+  lookNamedBy,
   FACET_PREDICATES,
   FACETS,
   FRANCHISE_ALL,

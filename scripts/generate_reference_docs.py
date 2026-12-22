@@ -53,9 +53,8 @@ def _cosplayer_flags(entry: dict) -> str:
         flags.append("beast")
     elif entry.get("covers_face"):
         flags.append("masked")
-    alts = entry.get("costumes")
-    if alts:
-        flags.append(f"+{len(alts)} alt")
+    if entry.get("costume_names"):
+        flags.append("looks: " + " / ".join(entry["costume_names"]))
     if entry.get("prop"):
         flags.append("prop")
     return ", ".join(flags)
@@ -67,7 +66,7 @@ def build_cosplayers_md() -> str:
     lines.append(f"**{len(COSPLAYERS)} characters.** Flags: `F`/`M` = source gender, "
                  "`giant`/`tiny` = size scale, `masked` = full-face covering, "
                  "`beast` = rendered as the animal itself (`body_plan: feral`), "
-                 "`+N alt` = extra costumes, `prop` = signature held item.")
+                 "`looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.")
     lines.append("")
     # category -> franchise -> [(name, flags)]
     by_cat: dict[str, dict[str, list[tuple[str, str]]]] = {}

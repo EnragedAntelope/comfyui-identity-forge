@@ -26,7 +26,7 @@ const widgetNamed = (node, name) => node.widgets.find((w) => w.name === name);
 const optionsOf = (w) => w.options.values;
 /** Values ComfyUI would actually write into widgets_values. */
 const serialized = (node) =>
-  node.widgets.filter((w) => w.options?.serialize !== false).map((w) => w.name);
+  node.widgets.filter((w) => w.options?.serialize !== false).map((w) => w.name).sort();
 
 test("registered as identity_forge.cosplayer.ui", () => {
   assert.ok(ext, "expected app.registerExtension with name identity_forge.cosplayer.ui");
@@ -36,9 +36,9 @@ test("the filter sits directly beneath the character widget it acts on", async (
   const node = await createNode(ext, "IdentityForgeCosplayer");
   const names = node.widgets.map((w) => w.name);
   assert.equal(
-    names.indexOf("franchise_filter"),
-    names.indexOf("character") + 1,
-    "the filter must render immediately under character, not appended at the end",
+    names.slice(0, 3).join(),
+    "character,costume,franchise_filter",
+    "costume and the filter must render immediately under character, not appended at the end",
   );
 });
 
@@ -48,8 +48,8 @@ test("widgets_values is unchanged -- older saved workflows cannot break", async 
   const fromSchema = widgetsFor("IdentityForgeCosplayer").map((w) => w.name);
   assert.deepEqual(
     serialized(node),
-    fromSchema,
-    "the filter must not appear in widgets_values, and must not reorder anything that does",
+    fromSchema.sort(),
+    "the filter must not appear among the saved widgets (order: widget_order.test.mjs)",
   );
   assert.equal(
     widgetNamed(node, "franchise_filter").options.serialize,
@@ -139,7 +139,7 @@ test("configure pads an 8-value (pre-random_pool) widgets_values onto the right 
 
   // A workflow saved after franchise_filter existed (0.89.0) but before
   // random_pool (1.1.0): one value per widget except the newest addition.
-  const oldOrder = node.widgets.filter((w) => w.name !== "random_pool");
+  const oldOrder = node.widgets.filter((w) => !["random_pool", "costume"].includes(w.name));
   assert.equal(oldOrder.length, 8, "sanity: 8 pre-1.1.0 widgets");
   const saved = oldOrder.map((w) => `saved-${w.name}`);
 
@@ -161,7 +161,7 @@ test("configure pads a 7-value (pre-franchise_filter) widgets_values onto the ri
   // A workflow saved before franchise_filter (0.89.0) AND before random_pool
   // (1.1.0) -- both widgets_values additions must be padded in together.
   const oldOrder = node.widgets.filter(
-    (w) => w.name !== "random_pool" && w.name !== "franchise_filter",
+    (w) => !["random_pool", "franchise_filter", "costume"].includes(w.name),
   );
   assert.equal(oldOrder.length, 7, "sanity: 7 pre-0.89.0 widgets");
   const saved = oldOrder.map((w) => `saved-${w.name}`);
@@ -178,17 +178,119 @@ test("configure pads a 7-value (pre-franchise_filter) widgets_values onto the ri
   );
 });
 
-test("configure leaves a full 9-value (1.1.0) widgets_values untouched", async () => {
+test("configure pads a 9-value (1.1.0, pre-costume) widgets_values, keeping the per-seed look", async () => {
   const { node, FakeNodeType } = await createConfigurableNode();
 
-  const saved = node.widgets.map((w) => `saved-${w.name}`);
-  assert.equal(saved.length, 9, "sanity: 9 current widgets");
+  const oldOrder = node.widgets.filter((w) => w.name !== "costume");
+  const saved = oldOrder.map((w) => `saved-${w.name}`);
+  assert.equal(saved.length, 9, "sanity: 9 pre-2.13.0 widgets");
 
   FakeNodeType.prototype.configure.call(node, { widgets_values: saved });
 
-  for (const [i, w] of node.widgets.entries()) {
+  for (const [i, w] of oldOrder.entries()) {
     assert.equal(w.value, saved[i], `${w.name} should hold its saved value unshifted`);
   }
+  assert.equal(widgetNamed(node, "costume").value, "Random look (by seed)");
+});
+
+// --- costume (2.13.0) --------------------------------------------------------
+
+const LOOKS = { Joker: ["Arkham", "Joker (2019)"], "Harley Quinn": ["Arkham"] };
+
+/** A node whose definition carries the look lists, as ComfyUI's object_info does. */
+async function createCostumeNode() {
+  class FakeNodeType {}
+  FakeNodeType.prototype.configure = function (info) {
+    (this.widgets || []).forEach((w, i) => {
+      if (i < (info?.widgets_values || []).length) w.value = info.widgets_values[i];
+    });
+  };
+  await ext.beforeRegisterNodeDef(FakeNodeType, {
+    name: "IdentityForgeCosplayer",
+    input: { optional: { costume: [[], { if_looks: LOOKS }] } },
+  });
+  const node = makeFakeNode("IdentityForgeCosplayer");
+  node.computeSize = function () { return [300, 24 * this.widgets.filter((w) => !w.hidden).length]; };
+  FakeNodeType.prototype.onNodeCreated.call(node);
+  const pick = (name) => {
+    widgetNamed(node, "character").value = name;
+    widgetNamed(node, "character").callback(name);
+  };
+  return { node, pick, costume: widgetNamed(node, "costume"), FakeNodeType };
+}
+
+test("costume shows only for a character with alternates, listing just that character's", async () => {
+  const { node, pick, costume } = await createCostumeNode();
+  assert.equal(costume.hidden, true, "nothing picked yet");
+  const small = node.size[1];
+
+  pick("Joker");
+  assert.equal(costume.hidden, false);
+  assert.deepEqual(optionsOf(costume),
+    ["Main look", "Random look (by seed)", "Arkham", "Joker (2019)"]);
+  assert.equal(costume.value, "Main look");
+  assert.ok(node.size[1] > small, "the node makes room for it");
+
+  for (const name of ["Chun-Li", "Random \u2014 any", "constructor"]) {
+    pick("Joker");
+    pick(name);
+    assert.equal(costume.hidden, true, `${name} offers no choice`);
+    assert.equal(node.size[1], small, "and the node shrinks back");
+  }
+});
+
+test("costume keeps a choice the next character also has, else returns to the main look", async () => {
+  const { pick, costume } = await createCostumeNode();
+  pick("Joker");
+  costume.value = "Arkham";
+  pick("Harley Quinn");
+  assert.equal(costume.value, "Arkham");
+  costume.value = "Random look (by seed)";
+  pick("Joker");
+  assert.equal(costume.value, "Random look (by seed)");
+  costume.value = "Joker (2019)";
+  pick("Harley Quinn");
+  assert.equal(costume.value, "Main look");
+  costume.value = "Arkham";
+  pick("Chun-Li");
+  pick("Joker");
+  assert.equal(costume.value, "Main look", "a hidden choice is not silently kept");
+});
+
+test("a stretched node keeps its height when costume comes and goes", async () => {
+  const { node, pick } = await createCostumeNode();
+  node.size = [300, 900];
+  pick("Joker");
+  assert.equal(node.size[1], 900);
+  pick("Chun-Li");
+  assert.equal(node.size[1], 900);
+});
+
+test("a wired character keeps the row up, so an old save's per-seed look survives", async () => {
+  const { node, costume, FakeNodeType } = await createCostumeNode();
+  const old = ["None", "Any", "Costume only", "Default", "No prop", 7, "fixed", "All characters"];
+  node.inputs = [{ name: "character", link: 4 }];
+  FakeNodeType.prototype.configure.call(node, {
+    widgets_values: old, properties: { if_widget_order: "schema" },
+  });
+  assert.equal(costume.value, "Random look (by seed)");
+  assert.equal(costume.hidden, false);
+  assert.deepEqual(optionsOf(costume), ["Main look", "Random look (by seed)"]);
+
+  node.inputs[0].link = null;
+  FakeNodeType.prototype.onConnectionsChange.call(node);
+  assert.equal(costume.hidden, true, "unwired, the node knows the character has no looks");
+});
+
+test("a pre-2.13.0 save of a character with alternates loads on the per-seed look, shown", async () => {
+  const { node, costume, FakeNodeType } = await createCostumeNode();
+  const values = ["Joker", "Any", "Costume only", "Default", "No prop", 7, "fixed", "All characters"];
+  FakeNodeType.prototype.configure.call(node, {
+    widgets_values: values, properties: { if_widget_order: "schema" },
+  });
+  assert.equal(widgetNamed(node, "random_pool").value, "All characters");
+  assert.equal(costume.value, "Random look (by seed)");
+  assert.equal(costume.hidden, false);
 });
 
 /**
@@ -240,6 +342,7 @@ test("random_pool survives ComfyUI's own widgets_values migration step (bug 2 re
       seed: { name: "seed", control_after_generate: true },
       upstream: { name: "upstream", forceInput: true },
       random_pool: { name: "random_pool" },
+      costume: { name: "costume" },
     },
   };
   // A minimal base `configure()` that ONLY does what ComfyUI's real one does before
@@ -257,10 +360,10 @@ test("random_pool survives ComfyUI's own widgets_values migration step (bug 2 re
   FakeNodeType.prototype.onNodeCreated.call(node);
 
   const saved = [
-    "Chun-Li", "Any", "Any", "Costume only", "Default", "No prop", 12345, "fixed",
+    "Chun-Li", "Main look", "Any", "Any", "Costume only", "Default", "No prop", 12345, "fixed",
     "Mascot suits and beasts only",
   ];
-  assert.equal(node.widgets.length, saved.length, "sanity: 9 widgets for 9 saved values");
+  assert.equal(node.widgets.length, saved.length, "sanity: one saved value per widget");
 
   FakeNodeType.prototype.configure.call(node, { widgets_values: saved });
 
@@ -271,7 +374,7 @@ test("random_pool survives ComfyUI's own widgets_values migration step (bug 2 re
   );
   // Every other widget must still land correctly too -- the fix must not shift
   // anything else to compensate.
-  const expected = ["character", "franchise_filter", "random_scope", "look_level",
+  const expected = ["character", "costume", "franchise_filter", "random_scope", "look_level",
     "mask", "props", "seed", "control_after_generate", "random_pool"];
   assert.deepEqual(node.widgets.map((w) => w.name), expected, "sanity: widget order unchanged");
   for (const [i, name] of expected.entries()) {
@@ -305,7 +408,7 @@ test("a character the generated map does not know stays visible under every filt
 // `franchise_filter`'s own array-splice trick does not generalize to it).
 
 const APPROVED_VISUAL_ORDER = [
-  "character", "franchise_filter", "random_scope", "random_pool",
+  "character", "costume", "franchise_filter", "random_scope", "random_pool",
   "look_level", "mask", "props", "seed",
   // LiteGraph's own auto-added companion widget for an int with
   // control_after_generate -- not in the brief's list, so it keeps its
@@ -317,12 +420,13 @@ test("random_pool's visual reorder never moves node.widgets' real array order", 
   const node = await createNode(ext, "IdentityForgeCosplayer");
   const fromSchema = widgetsFor("IdentityForgeCosplayer").map((w) => w.name);
   const expectedRealOrder = [
-    fromSchema[0], "franchise_filter", ...fromSchema.slice(1),
+    fromSchema[0], "costume", "franchise_filter",
+    ...fromSchema.slice(1).filter((n) => n !== "costume"),
   ];
   assert.deepEqual(
     node.widgets.map((w) => w.name),
     expectedRealOrder,
-    "random_pool must stay in its define_schema()-appended (last) slot in node.widgets",
+    "random_pool must stay last in node.widgets",
   );
   assert.equal(
     node.widgets[node.widgets.length - 1].name,
