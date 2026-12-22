@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "creatures",
-  "generated": "2026-12-15T11:17:11.816630",
-  "version": "2.11.0",
+  "generated": "2026-12-22T02:25:03.288080",
+  "version": "2.12.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -136,10 +136,11 @@
     "2.7.0",
     "2.9.0",
     "2.10.0",
-    "2.11.0"
+    "2.11.0",
+    "2.12.0"
   ],
-  "total_entries": 272,
-  "entries_with_images": 272,
+  "total_entries": 279,
+  "entries_with_images": 279,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -518,6 +519,14 @@
       "group": "Birds",
       "added": "0.29.0",
       "image": "images/cockatoo.jpeg"
+    },
+    {
+      "name": "cockatrice",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mythic & Fantasy",
+      "added": "2.12.0",
+      "image": "images/cockatrice.jpeg"
     },
     {
       "name": "cockroach",
@@ -968,6 +977,14 @@
       "image": "images/heron.jpeg"
     },
     {
+      "name": "hippocampus",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mythic & Fantasy",
+      "added": "2.12.0",
+      "image": "images/hippocampus.jpeg"
+    },
+    {
       "name": "hippopotamus",
       "has_image": true,
       "gender": "any",
@@ -1054,6 +1071,14 @@
       "group": "Reptiles & Amphibians",
       "added": "0.15.0",
       "image": "images/iguana.jpeg"
+    },
+    {
+      "name": "imp",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mythic & Fantasy",
+      "added": "2.12.0",
+      "image": "images/imp.jpeg"
     },
     {
       "name": "insectoid xeno",
@@ -1352,6 +1377,14 @@
       "image": "images/merfolk.jpeg"
     },
     {
+      "name": "mimic",
+      "has_image": true,
+      "gender": "any",
+      "group": "Monsters",
+      "added": "2.12.0",
+      "image": "images/mimic.jpeg"
+    },
+    {
       "name": "minotaur",
       "has_image": true,
       "gender": "any",
@@ -1640,6 +1673,14 @@
       "image": "images/phoenix.jpeg"
     },
     {
+      "name": "piranha",
+      "has_image": true,
+      "gender": "any",
+      "group": "Marine Life",
+      "added": "2.12.0",
+      "image": "images/piranha.jpeg"
+    },
+    {
       "name": "pitcher plant folk",
       "has_image": true,
       "gender": "any",
@@ -1896,6 +1937,14 @@
       "image": "images/scorpion.jpeg"
     },
     {
+      "name": "sea serpent",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mythic & Fantasy",
+      "added": "2.12.0",
+      "image": "images/sea serpent.jpeg"
+    },
+    {
       "name": "sea turtle",
       "has_image": true,
       "gender": "any",
@@ -2094,6 +2143,14 @@
       "group": "Birds",
       "added": "0.15.0",
       "image": "images/swan.jpeg"
+    },
+    {
+      "name": "tapir",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mammals",
+      "added": "2.12.0",
+      "image": "images/tapir.jpeg"
     },
     {
       "name": "tarantula",
