@@ -3,7 +3,7 @@
 
 # Archetype reference
 
-**297 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
+**305 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
 
 - **1940s Factory Worker** [Female] -- vintage retro
 - **1940s Swing Dancer** [Any]
@@ -58,6 +58,7 @@
 - **Belly Dancer** [Female] -- edgy alternative
 - **Berserker Barbarian** [Any] -- edgy alternative
 - **Biker** -- edgy alternative
+- **Biplane Ace** [Any] -- vintage retro
 - **Bollywood Heroine** [Female] -- evening formal
 - **Bosozoku** [Any] -- edgy alternative
 - **Boxer** [Any] -- athletic
@@ -65,6 +66,7 @@
 - **Buddhist Monk** -- casual
 - **Butcher** -- casual
 - **Butler** -- business formal
+- **Byzantine Court** [Any] -- evening formal
 - **Cabaret Witch** [Female] -- evening formal
 - **Calligrapher** -- smart casual
 - **Carhop** [Any] -- vintage retro
@@ -80,6 +82,7 @@
 - **Classic Hollywood Leading Man** [Male] -- evening formal
 - **Classic Hollywood Starlet** [Female] -- evening formal
 - **Coal Miner** -- casual
+- **Conquistador** [Male] -- utility workwear
 - **Construction Worker** [Any] -- casual
 - **Corporate Executive** [Any] -- business formal
 - **Cottagecore** [Any]
@@ -201,6 +204,7 @@
 - **Paramedic** -- athletic
 - **Parisian Chic** [Any]
 - **Park Ranger** -- casual
+- **Peking Opera Performer** [Any] -- evening formal
 - **Personal Trainer** [Any] -- athletic
 - **Photographer** -- smart casual
 - **Pilot** [Any] -- business formal
@@ -213,6 +217,7 @@
 - **Prehistoric Hunter** [Any] -- edgy alternative
 - **Pro Wrestler** [Any] -- athletic
 - **Punk Rocker** -- edgy alternative
+- **Puritan Settler** [Any] -- vintage retro
 - **RCMP Mountie** [Any] -- business formal
 - **Race Car Driver** [Any] -- athletic
 - **Rancher** -- vintage retro
@@ -255,6 +260,7 @@
 - **Stonemason** -- casual
 - **Storm Chaser** -- casual
 - **Streamer** -- streetwear
+- **Suffragette** [Female] -- vintage retro
 - **Sumo Wrestler** [Any] -- athletic
 - **Superhero** -- athletic
 - **Supervillain** -- evening formal
@@ -262,6 +268,7 @@
 - **Surgeon** -- business casual
 - **Swashbuckling Pirate** [Any] -- edgy alternative
 - **Swim Instructor** [Any] -- athletic
+- **Swiss Guard** [Male] -- utility workwear
 - **Tailor** -- smart casual
 - **Tattoo Artist** -- edgy alternative
 - **Tavern Wench** [Female] -- casual
@@ -296,6 +303,7 @@
 - **Whirling Dervish** [Male] -- evening formal
 - **Wild West Gunslinger** [Any] -- vintage retro
 - **Winemaker** -- casual
+- **Winged Hussar** [Any] -- utility workwear
 - **Witch Hunter** [Any] -- edgy alternative
 - **Y2K Mall Casual** [Any]
 - **Yeoman Warder** [Any] -- evening formal

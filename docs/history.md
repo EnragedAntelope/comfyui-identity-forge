@@ -1979,3 +1979,55 @@ fixed (`isParkedSocket`) does not reproduce here: with every group collapsed, a 
 dragged off and moved to another node. architecture.md -> "Fix node (recreate)" has why.
 
 Random characters unchanged.
+
+## 2.12.0 - El Hazard, more iconic looks, and Full character adds nothing random to a face
+
+A whole-repo review: every roster table, the preset builders, the prose of every entry, and the
+open backlog.
+
+**Random beards and tattoos on canon characters.** `Full character` is the canon character, but
+it still let the engine draw facial hair for any man whose entry did not name it, and a tattoo
+for anyone. Goku, Captain America and Robin could all draw a beard. The builder now locks
+`clean shaven` for a man whose face shows and `no tattoos` for everyone, unless the `signature`
+says otherwise, and the bearded characters that had never pinned one (Worf, Zangief, Hellboy,
+Papa Smurf and others) now do. The first version locked `facial_hair` on every entry and staled
+most of the gallery: a lock skips a draw, so women's and masked characters' poses, light and
+places all moved for nothing. `Costume only` is untouched; the wearer's own beard is theirs.
+
+**Eye phrases without the noun.** An `eyes` value ending in an eye part dropped the noun and
+never got one back ("He has yellow with vertical cat-slit pupils"), and one ending in a detail
+got it in the wrong place ("golden with concentric red rings eyes"). `_eye_phrase` puts it after
+the colour.
+
+**Vault Load kept a random pick only while the server answered.** A refresh that failed with
+`(random saved character)` picked, then one that worked, left the first saved character picked.
+
+**Entry fixes.** Hair, skin and beard details checked against canon across the roster, costumes
+that named no colour given their own, archetype `{fur}` phrases that said "hide" twice, and
+Minnie Mouse, Swamp Thing and the Grinch moved to the mascot route (the last two rendered as a
+bare human face over the body). Binary, Nova (Frankie Raye) and SHODAN were written as "a body
+of energy" or a "silhouette", which renders an unclothed figure; each now names a full suit.
+A character made of light still needs a garment in the text. Goro and Sheeva carry their four arms
+in an `anatomy_note`; named only in the costume, Goro rendered with two.
+
+**Characters.** The El Hazard cast (Ifurita, the three Priestesses, Rune Venus, Queen Diva,
+Galus), and a batch of recognisable gaps: Lina Inverse, Deedlit, Ryoko, Utena Tenjou, Maetel,
+Captain Harlock, D, Clare, Phoenix Wright, Zagreus, Raiden (Metal Gear), Isaac Clarke, Amaterasu,
+Black Swan, Delenn, G'Kar, E.T., Gizmo and the Pale Man.
+
+**Alternate looks.** Well-known characters that had one costume gained a second (Batman, Superman,
+Wonder Woman, Spider-Man, Goku, Sailor Moon, Lara Croft, Zelda, Link, Belle, Elsa and others),
+weighted so the main look stays the common one.
+
+**Archetypes and creatures.** Swiss Guard, Peking Opera Performer, Byzantine Court, Winged Hussar,
+Conquistador, Puritan Settler, Suffragette and Biplane Ace; cockatrice, hippocampus, mimic, tapir,
+sea serpent, imp and piranha.
+
+**Gallery.** Tiles whose entry changed were re-rendered, as were the ones that showed a wrong
+beard. The other men's tiles were already clean-shaven images; their hash was accepted with
+`--rehash` (the 2.0.0 precedent).
+
+Random characters unchanged on the plain node. On the Cosplayer node the Random picks move, as with
+any roster addition. A `Full character` seed keeps the person, costume, place and light but can
+draw a different pose or gaze (they are drawn after tattoos, whose draw is now skipped); a man who
+gained the clean-shaven lock moves more, place and light included.

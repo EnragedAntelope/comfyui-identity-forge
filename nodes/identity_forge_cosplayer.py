@@ -451,7 +451,8 @@ _JEWELRY_SUPPRESS: dict[str, str] = {
     "earrings": "None", "necklace": "None", "other_jewelry": "None",
     "rings": "None", "bracelet": "None", "piercings": "None",
 }
-_NAILS_SUPPRESS: dict[str, str] = {"nails": "None"}
+#: 2.12.0: tattoos joined it: a default run inked about one canon character in seven.
+_NAILS_TATTOOS_SUPPRESS: dict[str, str] = {"nails": "None", "tattoos": "no tattoos"}
 
 #: 1.5.3: a costume that says "a bare muscular chest" / "muscular arms" asserts the body,
 #: so the random ``fitness_level`` ("lightly active") must not contradict it (Shao Kahn).
@@ -459,6 +460,7 @@ _MUSCLE_RE = re.compile(r"\bmuscul(?:ar|ed)\b", re.IGNORECASE)
 
 #: "clean-shaven" / "clean shaven" in the costume locks ``facial_hair`` absent so a
 #: random beard does not sprout on a face the costume explicitly calls bare.
+#: 2.12.0: Full character applies it to every man whose signature names no facial hair.
 _CLEAN_SHAVEN_RE = re.compile(r"clean[ -]?shaven", re.IGNORECASE)
 _CLEAN_SHAVEN_SUPPRESS: dict[str, str] = {"facial_hair": "clean shaven"}
 
@@ -892,7 +894,9 @@ def build_cosplayer_json(
         _apply_suppress(document, _BALD_SUPPRESS, override=False)
         if entry.get("bald") is True:
             _apply_suppress(document, _CLEAN_SHAVEN_SUPPRESS, override=False)
-    if not feral and _CLEAN_SHAVEN_RE.search(costume):
+    # Only where a beard could show: a lock skips a draw, which moves every later pick.
+    beardable = entry.get("gender") == "Male" and (unmask or not covers)
+    if not feral and ((look_level == _FULL and beardable) or _CLEAN_SHAVEN_RE.search(costume)):
         _apply_suppress(document, _CLEAN_SHAVEN_SUPPRESS, override=False)
     if not feral and _BLINDFOLD_RE.search(costume):
         _apply_suppress(document, _BLINDFOLD_SUPPRESS, override=False)
@@ -905,7 +909,7 @@ def build_cosplayer_json(
     if not feral and (look_level == _FULL or (covers and not unmask)):
         _apply_suppress(document, _JEWELRY_SUPPRESS, override=False)
         if look_level == _FULL:
-            _apply_suppress(document, _NAILS_SUPPRESS, override=False)
+            _apply_suppress(document, _NAILS_TATTOOS_SUPPRESS, override=False)
     # Size-scale: replace the human height with the entry's authored scale_prose so
     # the scale reads in the lead sentence (strongest T2I position) instead of a
     # contradictory "very tall"/"petite". override=True beats any physique.height

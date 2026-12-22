@@ -113,7 +113,9 @@ function applyCharacterList(node, characters) {
   // 2.8.0: only a placeholder moves to the first entry. A saved name this vault does
   // not list (a workflow from elsewhere, or a failed fetch) stays put: the node then
   // passes the upstream through with a warning instead of recalling someone else.
-  const placeholder = !w.value || [NO_CHARACTERS, VAULT_UNAVAILABLE, RANDOM_CHARACTER].includes(w.value);
+  // 2.12.0: nor does a failed fetch move the random pick, which came back as the first entry.
+  const placeholder = !w.value || [NO_CHARACTERS, VAULT_UNAVAILABLE].includes(w.value)
+    || (w.value === RANDOM_CHARACTER && characters !== null);
   if (!list.includes(w.value) && placeholder) w.value = list[0];
   updatePreview(node);
   node.setDirtyCanvas(true, true);

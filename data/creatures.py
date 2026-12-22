@@ -3503,6 +3503,102 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a swirling waterspout in place of legs",
         "extras": "droplets and spray flung off the body",
     },
+
+    # ======================================================================
+    # 2.12.0. Each one names the body the roster could not already render.
+    # ======================================================================
+    "cockatrice": {
+        # A rooster's head on a dragon's body: the rooster is all bird, the basilisk
+        # all reptile.
+        "class": "Mythic & Fantasy", "palette": "bronze-green",
+        "palette_pool": ["bronze-green", "rust red", "ashen black"],
+        "head": "a rooster's head with a jagged red comb, long red wattles, and a hooked beak",
+        "eyes": "baleful glowing yellow eyes",
+        "integument": "glossy feathers over the neck and chest giving way to dragon scales",
+        "arms": "a pair of leathery bat-like wings in place of arms",
+        "hands": "single hooked claws at the wing joints",
+        "legs_feet": "scaled rooster legs with long curved spurs",
+        "tail": "a long serpentine scaled tail ending in a barbed point",
+    },
+    "hippocampus": {
+        # Horse above, fish below: the seahorse is a fish and the kelpie keeps its hooves.
+        "class": "Mythic & Fantasy", "palette": "pearl and sea-green",
+        "palette_pool": ["pearl and sea-green", "deep blue and silver", "coral and gold"],
+        "head": "a noble horse's head with a mane of flowing translucent fins",
+        "eyes": "large dark liquid eyes",
+        "integument": "a sleek wet coat blending into shimmering fish scales",
+        "arms": "strong scaled arms with fins at the elbows",
+        "hands": "webbed finned hands",
+        "legs_feet": "a long coiling scaled fish tail with wide forked fins in place of legs",
+    },
+    "mimic": {
+        # A treasure chest that bites. Nothing else here is furniture.
+        "class": "Monsters", "palette": "weathered oak and iron",
+        "palette_pool": ["weathered oak and iron", "dark mahogany and brass", "mossy grey and rusted iron"],
+        "head": "a wooden treasure chest for a head, the domed lid gaping open as a mouth full "
+                "of jagged fangs with a long lolling red tongue",
+        "eyes": "a cluster of glowing yellow eyes in the darkness under the lid",
+        "integument": "a hide of wooden planks bound with riveted metal bands",
+        "arms": "long sinewy arms of splintered wood",
+        "hands": "clawed splintery hands",
+        "legs_feet": "stubby clawed plank-like legs",
+        "extras": "gold coins and jewels spilling from the open jaws",
+    },
+    "tapir": {
+        # The short drooping snout and the white saddle; the elephant's trunk is long and
+        # the aardvark's snout is a tube.
+        "class": "Mammals", "palette": "black with a white saddle",
+        "palette_pool": ["black with a white saddle", "dark reddish brown", "slate grey"],
+        "head": "a long-faced head with a short fleshy drooping trunk-like snout and small "
+                "rounded white-tipped ears",
+        "eyes": "small gentle dark eyes",
+        "integument": "short sleek hair over a heavy rounded body",
+        "arms": "stout smooth arms",
+        "hands": "broad four-toed hands with hoof-like nails",
+        "legs_feet": "short sturdy legs with splayed hoofed toes",
+        "tail": "a tiny stub of a tail",
+    },
+    "sea serpent": {
+        # The sailor's-map serpent: coils, a dragon's head and a sail of fins. The eel has
+        # no crest and the python no fins.
+        "class": "Mythic & Fantasy", "palette": "deep teal",
+        "palette_pool": ["deep teal", "storm grey", "emerald and gold"],
+        "head": "a long dragon-like head with webbed fin-ears, barbels, and needle teeth",
+        "eyes": "luminous pale green eyes",
+        "integument": "wet overlapping scales with a pale ridged underbelly",
+        "arms": "short finned arms",
+        "hands": "webbed clawed hands",
+        "legs_feet": "an enormously long body rising in looping coils in place of legs",
+        "tail": "a tapering tail with a leaf-shaped fin",
+        "extras": "a tall spiny sail-like fin running down the back",
+    },
+    "imp": {
+        # Small, thin and gleeful, against the demon's bulk and the goblin's bare back.
+        "class": "Mythic & Fantasy", "palette": "brick red",
+        "palette_pool": ["brick red", "sooty purple", "burnt orange"],
+        "head": "a round head with an impish pointed grin, huge pointed ears, and two stubby horns",
+        "eyes": "wide gleeful yellow eyes",
+        "integument": "smooth leathery skin",
+        "arms": "skinny long arms",
+        "hands": "nimble clawed hands",
+        "legs_feet": "spindly digitigrade legs with clawed feet",
+        "tail": "a long thin tail ending in a spade-shaped tip",
+        "extras": "a pair of tiny bat wings far too small for flight",
+    },
+    "piranha": {
+        # The underbite of interlocking teeth on a flat disc of a fish.
+        "class": "Marine Life", "palette": "silver with a red belly",
+        "palette_pool": ["silver with a red belly", "gunmetal black", "olive gold"],
+        "head": "a blunt deep-jawed fish head with a jutting underbite of interlocking "
+                "triangular razor teeth",
+        "eyes": "round staring red eyes",
+        "integument": "glittering fine scales",
+        "arms": "short finned arms",
+        "hands": "webbed hands",
+        "legs_feet": "scaled legs with fin-fringed feet",
+        "tail": "a broad notched tail fin",
+        "extras": "a stiff dorsal fin along the back",
+    },
 }
 
 

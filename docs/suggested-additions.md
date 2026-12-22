@@ -37,6 +37,14 @@ Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is de
 pool lacks (a golf course, a ballpark). A new location moves random characters, so they wait
 for a release that adds venues on purpose, batched with any others.
 
+**Dirty Pair (Kei and Yuri)** (2.12.0 survey): one shared silver uniform, so the case is one
+entry with the two of them as looks, not two entries. Needs reference images first.
+
+**Canon ages (2.12.0 review).** `Full character` leaves `age` random unless the entry pins it, so
+Draco Malfoy or Ash Ketchum can draw sixty. Newer entries pin an age; most older ones do not. A
+pin moves that entry's later picks and restales its tile, so do it as one curated pass (young
+characters first, never below the age pool's own floor), not piecemeal.
+
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
 abstract or mascot silhouette
@@ -91,6 +99,11 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 
 | Candidate | Why |
 |---|---|
+| Katsuhiko Jinnai, Makoto Mizuhara, Nanami Jinnai, Princess Fatora, Alielle Relryle, Nahato, Kiriya, Masamichi Fujisawa (El Hazard: The Magnificent World) | **Declined at 2.12.0.** Makoto, Nanami and Jinnai wear ordinary school clothes and Fujisawa a teacher's suit; Fatora is Rune Venus's palace look on Makoto's double, and the rest are supporting robes. The Priestesses, Ifurita, Rune Venus, Queen Diva and Galus shipped and carry the setting. |
+| Ura, the Bugrom soldiers (El Hazard) | **Declined at 2.12.0.** Ura is a cat worn as armour with no look of its own; a Bugrom is the giant-insect silhouette the Creature node already covers. |
+| Naga the Serpent, Cutie Honey (2.12.0) | A string-bikini costume and a transformation defined by nudity. Off the roster's bar whatever the recognition. |
+| Leonidas, Westley, Satine, Teal'c, Nicholas D. Wolfwood (2.12.0) | Each is a shipped archetype or a plain suit once the name is gone (Spartan, a black-masked swashbuckler, a showgirl, green fatigues, a black suit with a prop). |
+| Rei Ayanami (plugsuit), Scarlet Witch (extra look) as `costumes` alternates (2.12.0) | Rei's own entry covers the plugsuit question; another Wanda look adds a red outfit to a red outfit. |
 | Alicent Hightower (House of the Dragon) | **Declined at 2.7.0.** A green Westerosi court gown: Cersei's gowns and the Medieval Monarch archetype already cover the silhouette, and the star pendant is too small to carry her. |
 | Lucky Chloe, Kana Arima, Akko Kagari | **Skipped by the maintainer at 2.7.0.** |
 | Anxiety (Inside Out) | **Declined at 1.8.0 on the render bar.** The look is a teal turtleneck, high trousers and boots over bright orange skin, and the model could not hold it: two renders kept pale human skin (the orange only reached the hair) and spread the teal from the sweater onto the trousers and boots, so the tile read as a pale redhead in a teal outfit. Body-paint wording that works for a single-colour figure (Megamind's blue) fails when a second saturated costume colour is present. Reopen with a costume that is not a second saturated colour, or if the model's skin-colour handling changes. |
