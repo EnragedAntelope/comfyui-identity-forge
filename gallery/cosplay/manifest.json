@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-22T11:03:24.136638",
-  "version": "2.13.0",
+  "generated": "2026-12-22T17:34:00.072348",
+  "version": "2.14.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -137,10 +137,11 @@
     "2.9.0",
     "2.10.0",
     "2.11.0",
-    "2.12.0"
+    "2.12.0",
+    "2.14.0"
   ],
-  "total_entries": 2262,
-  "entries_with_images": 2262,
+  "total_entries": 2271,
+  "entries_with_images": 2271,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -791,6 +792,14 @@
       "group": "Marvel",
       "added": "0.17.0",
       "image": "images/Ant-Man.jpeg"
+    },
+    {
+      "name": "Anya Forger",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Spy x Family",
+      "added": "2.14.0",
+      "image": "images/Anya Forger.jpeg"
     },
     {
       "name": "Apache Chief",
@@ -1599,6 +1608,14 @@
       "group": "Masters of the Universe",
       "added": "0.17.0",
       "image": "images/Beast Man.jpeg"
+    },
+    {
+      "name": "Beatrice (Re:Zero)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Re:Zero",
+      "added": "2.14.0",
+      "image": "images/Beatrice (Re Zero).jpeg"
     },
     {
       "name": "Beatrix (Final Fantasy)",
@@ -3119,6 +3136,14 @@
       "group": "The Witcher",
       "added": "0.6.0",
       "image": "images/Ciri.jpeg"
+    },
+    {
+      "name": "Cirno",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Touhou Project",
+      "added": "2.14.0",
+      "image": "images/Cirno.jpeg"
     },
     {
       "name": "Claire Redfield",
@@ -5127,6 +5152,14 @@
       "group": "DC",
       "added": "0.17.0",
       "image": "images/Firestorm.jpeg"
+    },
+    {
+      "name": "Flandre Scarlet",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Touhou Project",
+      "added": "2.14.0",
+      "image": "images/Flandre Scarlet.jpeg"
     },
     {
       "name": "Flash Gordon",
@@ -8209,6 +8242,14 @@
       "image": "images/Kefka Palazzo.jpeg"
     },
     {
+      "name": "Kei (Dirty Pair)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Dirty Pair",
+      "added": "2.14.0",
+      "image": "images/Kei (Dirty Pair).jpeg"
+    },
+    {
       "name": "Ken Kaneki",
       "has_image": true,
       "gender": "Male",
@@ -8503,6 +8544,14 @@
       "group": "Cyberpunk: Edgerunners",
       "added": "2.2.0",
       "image": "images/Kiwi.jpeg"
+    },
+    {
+      "name": "Klee",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Genshin Impact",
+      "added": "2.14.0",
+      "image": "images/Klee.jpeg"
     },
     {
       "name": "Klingon",
@@ -9679,6 +9728,14 @@
       "group": "Street Fighter",
       "added": "0.7.0",
       "image": "images/M. Bison.jpeg"
+    },
+    {
+      "name": "M3GAN",
+      "has_image": true,
+      "gender": "Female",
+      "group": "M3GAN",
+      "added": "2.14.0",
+      "image": "images/M3GAN.jpeg"
     },
     {
       "name": "Ma-Ti",
@@ -13319,6 +13376,14 @@
       "group": "Re:Zero",
       "added": "0.77.0",
       "image": "images/Rem.jpeg"
+    },
+    {
+      "name": "Remilia Scarlet",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Touhou Project",
+      "added": "2.14.0",
+      "image": "images/Remilia Scarlet.jpeg"
     },
     {
       "name": "Rena Rouge",
@@ -17935,6 +18000,14 @@
       "group": "Red Alert",
       "added": "1.0.0",
       "image": "images/Yuri.jpeg"
+    },
+    {
+      "name": "Yuri (Dirty Pair)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Dirty Pair",
+      "added": "2.14.0",
+      "image": "images/Yuri (Dirty Pair).jpeg"
     },
     {
       "name": "Yusuke Urameshi",
