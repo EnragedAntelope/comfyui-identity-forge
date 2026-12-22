@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "archetypes",
-  "generated": "2026-12-22T02:22:53.399401",
-  "version": "2.12.0",
+  "generated": "2026-12-22T17:33:39.522034",
+  "version": "2.14.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -137,10 +137,11 @@
     "2.9.0",
     "2.10.0",
     "2.11.0",
-    "2.12.0"
+    "2.12.0",
+    "2.14.0"
   ],
-  "total_entries": 305,
-  "entries_with_images": 305,
+  "total_entries": 307,
+  "entries_with_images": 307,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -511,6 +512,14 @@
       "group": "smart casual",
       "added": "0.5.0",
       "image": "images/Bartender.jpeg"
+    },
+    {
+      "name": "Baseball Player",
+      "has_image": true,
+      "gender": "Any",
+      "group": "athletic",
+      "added": "2.14.0",
+      "image": "images/Baseball Player.jpeg"
     },
     {
       "name": "Battle Bard",
@@ -1159,6 +1168,14 @@
       "group": "casual",
       "added": "0.5.0",
       "image": "images/Glassblower.jpeg"
+    },
+    {
+      "name": "Golfer",
+      "has_image": true,
+      "gender": "Any",
+      "group": "preppy",
+      "added": "2.14.0",
+      "image": "images/Golfer.jpeg"
     },
     {
       "name": "Gondolier",
