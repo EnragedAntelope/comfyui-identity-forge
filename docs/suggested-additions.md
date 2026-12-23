@@ -33,9 +33,6 @@ The gaze field and the noun-expression article both shipped in 2.0.0; the two it
 The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
-**Dirty Pair Flash looks.** Kei and Yuri shipped at 2.14.0 in the 1985 uniforms. The 1994 redesign would
-be an alternate look for each; it needs a reference image first.
-
 **Cosplay tiles older than their text (2.14.0).** The clearly changed characters were redrawn; the
 rest had their new text accepted without a new image (`--rehash`). No urgency: redraw one when its
 look changes enough to notice.

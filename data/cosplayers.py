@@ -25544,6 +25544,22 @@ COSPLAYERS: dict[str, dict] = {
                    "a red-orange belt, forearm-length fingerless white gloves with red-orange "
                    "cuffs, knee-high white heeled boots with red-orange tops and toes, and a "
                    "pale mint headband knotted at the side",
+        "costume_names": ["Flash uniform"],
+        "costumes": [
+            {   # Dirty Pair Flash (1994), a different and younger Kei
+                "costume": "a cropped sleeveless red jacket with black shoulders and a wide "
+                           "black-lined turned-up collar, buttoned over a fitted white leotard, "
+                           "a white choker, matching red shorts with wide black hems, a black "
+                           "belt with a holster at the hip, a black glove on one hand, and red "
+                           "ankle boots over white ankle socks",
+                "anatomy_note": "a two-tone haircut, short spiky bright red hair with one big "
+                                "swept-over mass of spiky pale blonde bangs across the forehead",
+                "signature": {"age": "18", "hair_color": "bright red",
+                              "hair_length": "ear length", "hair_style": "side-swept bangs",
+                              "hair_texture": "thick and voluminous", "eye_color": "green"},
+                "prop": "a bulky black sci-fi blaster pistol",
+            },
+        ],
         "signature": {"age": "19", "hair_color": "bright red", "hair_length": "shoulder length",
                       "hair_style": "shag", "hair_texture": "thick and voluminous",
                       "eye_color": "medium brown"},
@@ -25557,7 +25573,7 @@ COSPLAYERS: dict[str, dict] = {
                    "a deep V neckline and red-orange trim, matching bright yellow hot pants "
                    "with a red-orange belt, forearm-length yellow gloves, and knee-high yellow "
                    "heeled boots with red-orange trim",
-        "costume_names": ["White uniform"],
+        "costume_names": ["White uniform", "Flash uniform"],
         "costumes": [
             {   # The original novels and later videos: the same white as Kei
                 "costume": "a cropped sleeveless silver-white uniform vest with a high standing "
@@ -25567,6 +25583,17 @@ COSPLAYERS: dict[str, dict] = {
                 "signature": {"age": "19", "hair_color": "navy blue",
                               "hair_length": "waist length", "hair_style": "hime cut",
                               "hair_texture": "sleek straight", "eye_color": "deep blue"},
+            },
+            {   # Dirty Pair Flash (1994), a different and younger Yuri
+                "costume": "a cropped white bolero jacket with short red cap sleeves, a "
+                           "stand-up red and white collar and gold piping, worn over a fitted "
+                           "dark blue bodysuit, a dark blue choker, a short white skirt with "
+                           "gold trim and side slits, a red glove on one hand, and white "
+                           "thigh-high boots",
+                "signature": {"age": "18", "hair_color": "lavender",
+                              "hair_length": "waist length", "hair_style": "side-swept bangs",
+                              "hair_texture": "sleek straight", "eye_color": "violet-gray"},
+                "prop": "a glowing pink energy sword",
             },
         ],
         "signature": {"age": "19", "hair_color": "navy blue", "hair_length": "waist length",

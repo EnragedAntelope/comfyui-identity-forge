@@ -173,8 +173,8 @@
 
 ### Dirty Pair
 
-- **Kei (Dirty Pair)** (F, prop)
-- **Yuri (Dirty Pair)** (F, looks: White uniform, prop)
+- **Kei (Dirty Pair)** (F, looks: Flash uniform, prop)
+- **Yuri (Dirty Pair)** (F, looks: White uniform / Flash uniform, prop)
 
 ### Doraemon
 

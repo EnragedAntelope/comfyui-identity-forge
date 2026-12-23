@@ -2154,3 +2154,10 @@ characters and those whose hair, head or skin clearly changed (spiky hair, Gambi
 and others). The other cosplay tiles were not: their new text was accepted with `--rehash`, so
 some still show the older look. To redraw one,
 `python scripts/render_gallery.py --entry "NAME" --save-originals --publish`.
+
+## Unreleased - ships with the next version
+
+**Dirty Pair Flash.** Kei and Yuri each gain a "Flash uniform" look (the 1994 redesign), written from
+the official cover art: Kei's sleeveless red jacket and two-tone hair, Yuri's white and red bolero
+and lilac hair. Both are 17 in that series, so the look locks 18. Kei's blonde bangs are an
+`anatomy_note`, because no hair colour value holds two colours. Random characters unchanged.
