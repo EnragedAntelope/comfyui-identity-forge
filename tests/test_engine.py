@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
 from data.fields import (
     FIELD_DEFINITIONS, FIELD_FAMILIES, POSE_FAMILIES, HAIR_STYLE_FAMILIES,
     HAIR_DEPENDENT_POSES, GARMENT_DEPENDENT_POSES, HAND_OCCUPIED_POSES,
-    FURNITURE_DEPENDENT_POSES, QUADRUPED_UNPERFORMABLE_POSES, OUTFIT_DESCRIPTIONS,
+    FERAL_POSES, FURNITURE_DEPENDENT_POSES, LEGLESS_FERAL_POSES, OUTFIT_DESCRIPTIONS,
 )
 from data.constraints import CONSTRAINT_RULES
 from data.fields import WORN_ITEM_RES, SHOE_RE, PALETTE_ADJECTIVES, PATTERN_TAILS
@@ -67,7 +67,7 @@ from nodes.identity_forge import (
     _MODIFIERS_KEY, _VARIANTS_KEY, _name_already_carries_franchise,
     _COSTUME_META_KEYS, _SCALE_TIER_KEY, _conflicting_trigger_values,
     _POCKETLESS_GARMENT_RE, _presentation_mode,
-    _CONCEALED_BODY_FIELDS, _SPECIES_KEY, _FULL_COVER_RE, _FORM_FERAL,
+    _CONCEALED_BODY_FIELDS, _SPECIES_KEY, _FULL_COVER_RE, _FORM_FERAL, _has_legs,
 )
 from nodes.identity_forge_creature import build_creature_json
 from data.fields import OUTDOOR_LOCATIONS, STUDIO_BACKDROPS
@@ -76,7 +76,7 @@ from nodes.identity_forge_cosplayer import (
     build_cosplayer_json, _MASK_DEFAULT, _MASK_OFF,
     _looks_by_character, _pick_look, _resolve_character, _SPECIAL_SCOPES,
     _FRANCHISE_SCOPES, _PREDICATE_SCOPES, _FRANCHISE_SCOPE_MINIMUM,
-    _FRANCHISE_SCOPE_PREFIX, _FERAL, _FERAL_POSES,
+    _FRANCHISE_SCOPE_PREFIX, _FERAL,
     _POOL_ALL, _POOL_PEOPLE, _POOL_MASCOT,
     _scope_is_mascot, _scope_is_feral,
     _RANDOM_ANY, _RANDOM_FEMALE, _RANDOM_MALE,
@@ -3693,7 +3693,7 @@ class ManualSizeScaleTests(unittest.TestCase):
         with self.assertLogs("nodes.identity_forge", level="WARNING") as caught:
             prose, _ = generate_character(1, "Female", {}, size_scale="enormous")
         self.assertIn("Unknown size_scale", "\n".join(caught.output))
-        for phrase in ("barely six inches", "fifty feet"):
+        for phrase in ("so tiny", "colossal"):
             self.assertNotIn(phrase, prose)
 
     def test_phrases_avoid_comparison_objects(self):
@@ -5199,17 +5199,6 @@ class FeralFitnessTests(unittest.TestCase):
     def _body(self, js):
         return json.loads(js).get("Body", {})
 
-    def _feral(self, seed):
-        from nodes.identity_forge_creature import build_creature_json
-        doc = json.loads(build_creature_json("Wolf", seed=seed, form="Feral (beast)"))
-        species = doc.get("_meta", {})
-        return generate_character(seed, "Any", {}, species={
-            "slots": doc.get("Species & Anatomy", {}),
-            "form": species.get("form", ""),
-            "suppress_groups": species.get("suppress_groups", []),
-            "suppress_fields": species.get("suppress_fields", []),
-        })
-
     def test_feral_form_drops_fitness_level(self):
         from nodes.identity_forge_creature import _FORM_SUPPRESS_FIELDS, _FORM_FERAL
         self.assertIn("fitness_level", _FORM_SUPPRESS_FIELDS[_FORM_FERAL])
@@ -6229,6 +6218,11 @@ class RandomPoolTests(unittest.TestCase):
                 f"{name} (seed {seed}) is not mascot/feral under 'Mascot suits and "
                 f"beasts only'")
 
+    def test_animal_and_robot_bodies_count_as_mascots(self):
+        # 2.15.0: these carried only `covers_face`, so "People only" could return a Snorlax.
+        for name in ("Goofy", "Minnie Mouse", "Snorlax", "Meowth", "C-3PO", "Baymax"):
+            self.assertTrue(self._is_mascot_or_beast(COSPLAYERS[name]), name)
+
     def test_composes_with_a_broad_category_scope(self):
         # A non-`Franchise:` category scope combined with the pool filter must
         # honour BOTH constraints on every pick.
@@ -6284,24 +6278,24 @@ class RandomPoolTests(unittest.TestCase):
         # at 1.1.0 (Task 5 roster pass, 1977 -> 1994 cosplayers) and again at
         # 1.2.0 (1994 -> 1999), again at 1.3.0 (1999 -> 2023) and again at
         # 1.4.0 (2023 -> 2052), at 1.5.0 (2052 -> 2057) and at 1.5.1 (2057 -> 2073) and at 1.8.0 (new
-        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0 and at 2.14.0 to
+        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0 and at 2.15.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Princess Fiona',
-            (_RANDOM_ANY, 1): 'Elektra',
-            (_RANDOM_ANY, 2): 'Blossom',
-            (_RANDOM_ANY, 3): 'Kabuki',
-            (_RANDOM_ANY, 4): 'Justice (New Warriors)',
-            (_RANDOM_FEMALE, 0): 'Princess Bubblegum',
-            (_RANDOM_FEMALE, 1): 'Erina Nakiri',
+            (_RANDOM_ANY, 0): 'Phantom Lady (Dee Tyler)',
+            (_RANDOM_ANY, 1): 'Dupli-Kate',
+            (_RANDOM_ANY, 2): 'Blanka',
+            (_RANDOM_ANY, 3): 'Jotaro Kujo',
+            (_RANDOM_ANY, 4): 'Jolly Green Giant',
+            (_RANDOM_FEMALE, 0): 'Penelope Pitstop',
+            (_RANDOM_FEMALE, 1): 'Emma Frost',
             (_RANDOM_FEMALE, 2): 'Black Rock Shooter',
-            (_RANDOM_FEMALE, 3): 'Kunimitsu',
-            (_RANDOM_FEMALE, 4): 'Korra',
-            (_RANDOM_MALE, 0): 'Professor X',
-            (_RANDOM_MALE, 1): 'Dr. Jekyll',
-            (_RANDOM_MALE, 2): 'Boromir',
-            (_RANDOM_MALE, 3): 'Jack Sparrow',
-            (_RANDOM_MALE, 4): 'Jabba the Hutt',
+            (_RANDOM_FEMALE, 3): 'Kitty Pryde',
+            (_RANDOM_FEMALE, 4): 'King (The King of Fighters)',
+            (_RANDOM_MALE, 0): 'Pikachu',
+            (_RANDOM_MALE, 1): 'Donkey Kong',
+            (_RANDOM_MALE, 2): 'Blue Beetle (Ted Kord)',
+            (_RANDOM_MALE, 3): 'Invader Zim',
+            (_RANDOM_MALE, 4): 'Indiana Jones',
         }
         for (character, seed), name in expected.items():
             doc = json.loads(build_cosplayer_json(character, seed))
@@ -8023,11 +8017,7 @@ class ShellTattooTests(unittest.TestCase):
 
 
 class FeralPoseGateTests(unittest.TestCase):
-    """A feral subject has no arms to cross or hip to rest a hand on (0.95.0).
-
-    Measured before the gate: 80/300 (26.7%) of feral creature renders reached for
-    something the subject does not have.
-    """
+    """A feral subject takes no human pose: no arms to cross, no knees to lean on."""
 
     @staticmethod
     def _feral(creature, seed):
@@ -8037,45 +8027,22 @@ class FeralPoseGateTests(unittest.TestCase):
         locked = {k: v for k, v in flat.items() if not k.startswith("__")}
         return generate_character(seed, "Male", locked, species=species)
 
-    def test_the_set_is_whole_families_only(self):
-        # Dropping part of a family concentrates its weight on the survivors -- the
-        # bias trap POSE_FAMILIES documents. Every dropped value must take its
-        # whole family with it.
-        for family, spec in POSE_FAMILIES.items():
-            variants = set(spec["variants"])
-            overlap = variants & QUADRUPED_UNPERFORMABLE_POSES
-            self.assertIn(overlap, (set(), variants),
-                          f"{family}: partially dropped, which skews its share")
+    def test_every_feral_creature_draws_a_beast_pose_that_fits_its_legs(self):
+        legless = set()
+        for name in CREATURES:
+            prose, js = self._feral(name, 1)
+            pose = _flat_document(js)["pose"]
+            self.assertIn(pose, FERAL_POSES + LEGLESS_FERAL_POSES, name)
+            if not _has_legs({"slots": json.loads(js)["Species & Anatomy"]}):
+                legless.add(name)
+                self.assertIn(pose, LEGLESS_FERAL_POSES, name)
+        self.assertLessEqual({"cobra", "octopus", "jellyfish", "koi", "ghost"}, legless)
+        self.assertFalse({"wolf", "dragon", "eagle", "praying mantis", "centaur"} & legless)
 
-    def test_it_leaves_a_usable_pool(self):
-        every = {v for spec in POSE_FAMILIES.values() for v in spec["variants"]}
-        survivors = every - QUADRUPED_UNPERFORMABLE_POSES
-        self.assertGreater(len(survivors), 20)
-        # The families that must survive: an animal can stand, sit and walk.
-        for family in ("standing", "seated", "motion", "leaning"):
-            self.assertTrue(set(POSE_FAMILIES[family]["variants"]) <= survivors,
-                            f"{family} should stay performable for a beast")
-
-    def test_no_feral_render_reaches_for_a_limb_it_lacks(self):
-        for creature in ("lion", "dragon", "bison", "cobra", "eagle"):
-            for seed in range(40):
-                prose, _ = self._feral(creature, seed)
-                for bad in QUADRUPED_UNPERFORMABLE_POSES:
-                    self.assertNotIn(bad, prose, f"{creature} @{seed}: {bad!r}")
-
-    def test_the_gate_is_off_for_every_other_form(self):
-        # Anthropomorphic is humanoid by definition and keeps the whole pool, so the
-        # 249-creature gallery (rendered Anthropomorphic) cannot drift.
-        seen = set()
-        for creature in ("lion", "bison", "wolf"):
-            for seed in range(120):
-                flat = _parse_archetype_json(
-                    build_creature_json(creature, seed=seed, form="Anthropomorphic"))
-                species = flat.pop(_SPECIES_KEY, None)
-                locked = {k: v for k, v in flat.items() if not k.startswith("__")}
-                prose, _ = generate_character(seed, "Male", locked, species=species)
-                seen |= {p for p in QUADRUPED_UNPERFORMABLE_POSES if p in prose}
-        self.assertTrue(seen, "Anthropomorphic must keep the humanoid gestures")
+    def test_every_beast_pose_is_reachable(self):
+        for name, pool in (("wolf", FERAL_POSES), ("cobra", LEGLESS_FERAL_POSES)):
+            seen = {_flat_document(self._feral(name, seed)[1])["pose"] for seed in range(60)}
+            self.assertEqual(seen, set(pool), name)
 
     def test_an_explicit_pose_lock_still_wins(self):
         flat = _parse_archetype_json(
@@ -8276,23 +8243,16 @@ class FeralBodyPlanTests(unittest.TestCase):
                         self.assertNotIn(field, flat,
                                          f"{name} @{seed} ({look}): {field} in the JSON")
 
-    def test_a_beast_never_takes_an_unperformable_pose(self):
-        for name in FERAL_ENTRIES:
-            for seed in range(25):
-                prose, _ = _render_cosplayer(name, seed)
-                for bad in QUADRUPED_UNPERFORMABLE_POSES:
-                    self.assertNotIn(bad, prose, f"{name} @{seed}: {bad!r}")
-
     def test_every_pose_completes_the_sentence_frame(self):
         # The clause is a bare "<subject> is <pose>", so a noun-absolute ("head
         # lowered and ...") renders as "He is head lowered". Participles only.
-        pools = [_FERAL_POSES] + [
+        pools = [FERAL_POSES, LEGLESS_FERAL_POSES] + [
             tuple(COSPLAYERS[n]["poses"]) for n in FERAL_ENTRIES if COSPLAYERS[n].get("poses")]
         for pool in pools:
             for pose in pool:
                 self.assertRegex(
-                    pose, r"^(standing|sitting|running|raising|peering|lying|moving|at rest|sprawled|propped|"
-                          r"perched|coiled|hovering|gliding|flying|swimming|walking|"
+                    pose, r"^(standing|turned|facing|sitting|running|raising|peering|lying|moving|at rest|sprawled|propped|"
+                          r"perched|coiled|hovering|hopping|leaning|gliding|flying|swimming|walking|"
                           r"crouched|curled|settled|rearing|padding|prowling|floating|"
                           r"drifting|resting|rolling|plodding)\b",
                     f"{pose!r} does not complete 'He is ...'")
@@ -9939,6 +9899,7 @@ class EthnicityOnlyInFullModeTests(unittest.TestCase):
         "Greez Dritus": "an alien (Dowutin); orange-tan is species colour",
         "Ferengi": "an alien; orange-tan is species colour",
         "Mordin Solus": "an alien (Salarian); mottled greenish-tan is species colour",
+        "Hondo Ohnaka": "an alien (Weequay); leathery tan-brown is species colour",
         "Edward Scissorhands": "a corpse pallor with scars is the look (see the memory note)",
         "Nightstar": "half-Tamaranean; the golden tint is heritage, not a human complexion",
     }

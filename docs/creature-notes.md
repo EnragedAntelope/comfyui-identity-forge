@@ -50,12 +50,14 @@ The **`creature`** dropdown is the whole scoping control:
   Drops the human **Demographics**; a creature head additionally hides **Face / Hair /
   Makeup**, an integument hides the **skin** fields. Build / height / proportions stay.
 - **Feral / full creature** — a true beast. Also drops **Clothing / Makeup / Jewellery**
-  and the humanoid proportions (bust / waist / hips / shoulders / neck / posture); build,
-  height and fitness remain.
-- **Subtle hybrid** — keeps the human and *adds* what humans lack (creature limbs,
-  wings, tail, extras). The conflicting replacers (head, eyes, integument) are dropped
-  so the result is never a human face described next to a creature face. Suppresses
-  nothing.
+  and the humanoid proportions (bust / waist / hips / shoulders / neck / posture), the human
+  build, and an animal's arm and hand wording; height remains. A creature in
+  `PERSON_BODIED` (vampire, orc, fairy, centaur) is shaped like a person, so it keeps its
+  clothes, build, arms and hands.
+- A creature that is an animal from the waist down (centaur, naga, merfolk, satyr) wears only
+  the upper half of a random outfit and no shoes, in either form. Lock a garment to override.
+- **Subtle hybrid** - keeps the human face, skin and clothes, and adds the creature's ears,
+  horns or skin texture plus its hands, wings and tail. Suppresses nothing.
 - **Random** — rolls one of the three with the seed.
 
 ### Detail & free text
@@ -107,12 +109,13 @@ cosplayer + an integument creature drop both the face and the skin).
    animals carry their own Anthropomorphic wording so they render as one figure
    rather than a person beside the whole animal.
 
-4. **Feral form vs a wired costume.** Feral drops Clothing, so a costume wired in front
-   of a feral creature is intentionally discarded (a feral dragon is not wearing a
+4. **Feral form vs a wired costume.** Feral drops Clothing (except for the person-shaped
+   creatures above), so a costume wired in front of a feral beast is intentionally discarded (a feral dragon is not wearing a
    suit). Use **Anthropomorphic** to keep the costume.
 
-5. **Subtle drops the head/eyes/integument you may have picked.** By design — Subtle is
-   a light accent pass. Use **Anthropomorphic** when you want a creature head or skin.
+5. **Subtle never gives a creature face.** By design: a `head` pick adds that creature's
+   ears or horns, and an `eyes` or `integument` pick is ignored. Use **Anthropomorphic**
+   when you want a creature head or skin.
 
 6. **One preset socket on Identity Forge.** As with the other presets, chain through
    the `upstream` inputs rather than competing for the single `archetype_json` socket.

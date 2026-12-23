@@ -35,6 +35,7 @@ import logging
 
 import json
 import random
+import re
 from collections import OrderedDict
 from typing import Any
 
@@ -47,7 +48,7 @@ _LOG = logging.getLogger(__name__)
 
 try:
     from ..data.creatures import (
-        CREATURES, CREATURE_CLASSES, CREATURE_SLOTS,
+        CREATURES, CREATURE_CLASSES, CREATURE_SLOTS, PERSON_BODIED,
         get_creature, get_creature_names, get_creature_names_by_class,
     )
     from .identity_forge import (
@@ -56,7 +57,7 @@ try:
     )
 except ImportError:  # pragma: no cover — standalone/test context
     from data.creatures import (
-        CREATURES, CREATURE_CLASSES, CREATURE_SLOTS,
+        CREATURES, CREATURE_CLASSES, CREATURE_SLOTS, PERSON_BODIED,
         get_creature, get_creature_names, get_creature_names_by_class,
     )
     from nodes.identity_forge import (
@@ -141,10 +142,19 @@ _SLOT_CONCEAL_GROUPS: dict[str, set[str]] = {"head": {"Face", "Hair", "Makeup"}}
 _SLOT_CONCEAL_FIELDS: dict[str, set[str]] = {
     "integument": {"skin_tone", "skin_details", "complexion", "skin_finish", "freckles_density"},
 }
-#: The Subtle form keeps the human and only *adds* what humans lack (limbs read as
-#: creature, plus wings / tail / extras); the conflicting replacers (head, eyes,
-#: integument) are dropped so it never co-describes a human and a creature face.
-_SUBTLE_DROP_SLOTS: frozenset[str] = frozenset({"head", "eyes", "integument"})
+#: The Subtle form keeps the human face and skin, so the replacers (eyes, integument) are
+#: dropped and the head slot carries the creature's ``subtle`` accent instead (2.15.0).
+_SUBTLE_DROP_SLOTS: frozenset[str] = frozenset({"eyes", "integument"})
+#: 2.15.0: with an accent in place these base-creature slots go too. "Lean muscular arms"
+#: and "digitigrade paws" under sleeves and trousers drew nothing, and a full limb list
+#: drew the whole animal in the person's arms. A slot the user picks is always kept.
+_SUBTLE_ACCENT_DROP_SLOTS: frozenset[str] = frozenset({"arms", "legs_feet", "extras"})
+#: Front feet named as hands drew the animal itself, held by the person.
+_FOREFEET_RE = re.compile(r"\b(?:forefeet|forepaws|feet)\b")
+#: 2.15.0: limb text that only suits the upright forms. "Muscular arms" and "clawed webbed
+#: hands" on a Feral shark stood it up on two legs; the animal's own name draws the rest.
+_UPRIGHT_LIMB_RE = re.compile(r"\b(?:arms?|hands?)\b")
+_FINNED_LEGS_RE = re.compile(r"\blegs\b.*\bfin|\bfin(?:ned)?\b.*\blegs\b")
 
 #: The eight anatomy slots exposed as override dropdowns (``extras`` is base-only,
 #: plus whatever the free-text box adds).
@@ -255,12 +265,18 @@ def _parse_more_features(text: str, slots: "OrderedDict[str, str]") -> list[str]
 
 
 def _suppression(form_token: str, slots: "OrderedDict[str, str]",
-                 creature_class: str = "") -> tuple[list[str], list[str]]:
+                 creature_class: str = "", person_bodied: bool = False,
+                 ) -> tuple[list[str], list[str]]:
     """Return ``(suppress_groups, suppress_fields)`` for the form and filled slots."""
     groups = set(_FORM_SUPPRESS_GROUPS.get(form_token, set()))
     fields = set(_FORM_SUPPRESS_FIELDS.get(form_token, set()))
     if form_token == _FORM_ANTHRO and creature_class in _BODY_DEFINED_CLASSES:
         fields |= _HUMAN_PROPORTION_FIELDS
+    if form_token == _FORM_FERAL:
+        if person_bodied:
+            groups.discard("Clothing")
+        else:
+            fields.add("body_type")  # "a jellyfish with an hourglass build"
     if form_token != _FORM_SUBTLE:  # Subtle keeps the human; its creature bits are accents
         for slot in slots:
             groups |= _SLOT_CONCEAL_GROUPS.get(slot, set())
@@ -309,13 +325,15 @@ def build_creature_json(
         "hands": hands, "legs_feet": legs_feet, "tail": tail, "wings": wings,
     }
     slots: "OrderedDict[str, str]" = OrderedDict()
-    integument_source = base_name
+    integument_source = head_source = base_name
     for slot in CREATURE_SLOTS:
         if slot in _OVERRIDE_SLOTS:
             value, source = _resolve_slot(slot, base_name, overrides[slot], rng,
                                           anthro=form_token == _FORM_ANTHRO)
             if slot == "integument" and source:
                 integument_source = source
+            if slot == "head" and source:
+                head_source = source
         elif base_name:  # base-only slots (extras)
             raw = _slot_text(get_creature(base_name), slot, form_token == _FORM_ANTHRO)
             value = raw if isinstance(raw, str) and raw else None
@@ -324,11 +342,26 @@ def build_creature_json(
         if value:
             slots[slot] = value
 
-    # Subtle form keeps the human face/skin: drop the conflicting replacer slots so
-    # the result is a human with creature limbs/wings/tail, not two faces.
+    # Subtle form keeps the human face/skin: the accent replaces the creature head, so
+    # the result is a human with creature ears/horns/hands/wings/tail, not two faces.
     if form_token == _FORM_SUBTLE:
         for drop in _SUBTLE_DROP_SLOTS:
             slots.pop(drop, None)
+        accent = get_creature(head_source).get("subtle") if slots.pop("head", None) else None
+        if accent:
+            slots["head"] = accent
+            for drop in _SUBTLE_ACCENT_DROP_SLOTS:
+                if overrides.get(drop, _FOLLOW) == _FOLLOW:
+                    slots.pop(drop, None)
+            if hands == _FOLLOW and _FOREFEET_RE.search(slots.get("hands", "")):
+                del slots["hands"]
+
+    if form_token == _FORM_FERAL and base_name and base_name not in PERSON_BODIED \
+            and get_creature(base_name).get("class") not in _BODY_DEFINED_CLASSES:
+        for slot, upright in (("arms", _UPRIGHT_LIMB_RE), ("hands", _UPRIGHT_LIMB_RE),
+                              ("legs_feet", _FINNED_LEGS_RE)):
+            if overrides[slot] == _FOLLOW and upright.search(slots.get(slot, "")):
+                del slots[slot]
 
     # Recolour / retexture the integument. Palette resolves last — after every
     # creature / slot / form pick — so a given seed keeps its creature and only the
@@ -372,7 +405,10 @@ def build_creature_json(
     own_head = slots.get("head") == _slot_text(get_creature(base_name), "head", True)
     if form_token == _FORM_ANTHRO and anthro_subject and own_head:
         meta["anthro_subject"] = anthro_subject
-    suppress_groups, suppress_fields = _suppression(form_token, slots, meta["creature_class"])
+    suppress_groups, suppress_fields = _suppression(
+        form_token, slots, meta["creature_class"], base_name in PERSON_BODIED)
+    if form_token == _FORM_SUBTLE and "in place of hair" in slots.get("head", ""):
+        suppress_groups.append("Hair")  # snakes or kelp for hair: no second hair sentence
     meta["suppress_groups"] = suppress_groups
     meta["suppress_fields"] = suppress_fields
 
@@ -420,9 +456,11 @@ if _COMFY_AVAILABLE:
                                  _FORM_LABEL_RANDOM],
                         default=_FORM_LABEL_ANTHRO,
                         tooltip="'Anthropomorphic' keeps a humanoid body (costumes still "
-                                "fit); 'Feral / full creature' drops human clothing/makeup "
-                                "for a true beast; 'Subtle hybrid' keeps the human and adds "
-                                "creature accents. 'Random' rolls one with the seed.",
+                                "fit); 'Feral / full creature' is the creature itself: a wolf "
+                                "on four legs with no clothes, while a person-shaped one "
+                                "(vampire, orc, fairy) stays dressed; 'Subtle hybrid' keeps "
+                                "the human and adds a few creature traits (ears, horns, a "
+                                "patch of scales, a tail). 'Random' rolls one with the seed.",
                     ),
                     io.Int.Input(
                         "seed",

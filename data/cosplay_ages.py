@@ -25,6 +25,7 @@ AGE_RANGES: dict[str, tuple[int, int]] = {
 AGE_GROUPS: dict[str, tuple[str, ...]] = {
     # The source puts them under 18.
     "MINOR": (
+        "Betty Boop", "Shirahoshi", "Gypsy", "Diane",
         "Anya Forger", "Beatrice (Re:Zero)", "M3GAN", "Klee", "Remilia Scarlet",
         "Flandre Scarlet", "Cirno",
         "Yuffie Kisaragi", "Yuna", "Rei Ayanami", "Sailor Moon", "Hinata Hyuga",
@@ -113,9 +114,13 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "River Tam", "Nancy Downs", "Jennifer Check", "Ellen Joe",
         "Violet Evergarden", "Karin Kanzuki", "Lumine", "Mona",
         "Wanderer (Genshin Impact)", "Spider-Punk", "Miles Morales",
+        "Cher Horowitz", "Carrie White", "Little Orphan Annie", "Bloom",
+        "Daria Morgendorffer", "Dexter", "Senku Ishigami", "Pegasus Seiya",
+        "Saori Kido", "Chi", "Hikaru Shidou", "Ness", "Alex DeLarge",
     ),
     # 18 to about 21 in the source.
     "YOUNG": (
+        "Tauriel", "Quanxi",
         "Princess Leia Organa", "Rey", "Aloy", "Anna", "Elsa", "Cinderella",
         "Tiana", "Pocahontas", "Batgirl", "D.Va", "Jinx (League of Legends)",
         "Seraphine", "Ciri", "Marceline the Vampire Queen", "Roronoa Zoro",
@@ -143,6 +148,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Luisa Madrigal", "Isabela Madrigal", "Aigis", "Pyra", "Lucina",
         "Raphtalia", "Reze", "Elizabeth (BioShock)", "Mavis", "Fionna", "Lexa",
         "Alita", "Raya", "Ibuki", "Kim Wu",
+        "Scarlett O'Hara", "Guybrush Threepwood",
     ),
     # Middle-aged in the source.
     "MATURE": (
@@ -180,6 +186,8 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Eda Clawthorne", "Ming the Merciless", "Prince Vultan", "Klytus",
         "General Kala", "Torbjorn", "Roadhog", "The Monarch", "Jax Briggs",
         "G'Kar",
+        "Dr. Evil", "Dr. Doofenshmirtz", "Dick Dastardly", "Kim Kitsuragi",
+        "Dark Helmet", "Sweeney Todd",
     ),
     # Old in the source.
     "ELDER": (
@@ -193,6 +201,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Splinter", "King Bradley", "Master Roshi", "Minerva McGonagall",
         "Mr. Burns", "Professor Farnsworth", "Ice King", "Fairy Godmother",
         "Immortan Joe",
+        "Uncle Sam",
     ),
 }
 

@@ -49,6 +49,9 @@ const COSPLAYER_FRANCHISES = {
   "A Certain Scientific Railgun": [
     "Misaka Mikoto"
   ],
+  "A Clockwork Orange": [
+    "Alex DeLarge"
+  ],
   "A Nightmare on Elm Street": [
     "Freddy Krueger"
   ],
@@ -169,6 +172,10 @@ const COSPLAYER_FRANCHISES = {
     "Levi Ackerman",
     "Mikasa Ackerman"
   ],
+  "Austin Powers": [
+    "Austin Powers",
+    "Dr. Evil"
+  ],
   "Avatar": [
     "Neytiri"
   ],
@@ -243,6 +250,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Betty Boop": [
     "Betty Boop"
+  ],
+  "Beyond Good & Evil": [
+    "Jade (Beyond Good & Evil)"
   ],
   "Big Boy": [
     "Big Boy"
@@ -346,6 +356,9 @@ const COSPLAYER_FRANCHISES = {
   "Braveheart": [
     "William Wallace"
   ],
+  "Breakfast at Tiffany's": [
+    "Holly Golightly"
+  ],
   "Buck Rogers": [
     "Princess Ardala",
     "Twiki"
@@ -381,6 +394,9 @@ const COSPLAYER_FRANCHISES = {
     "Coach Brunt",
     "Tigress (Carmen Sandiego)"
   ],
+  "Carrie": [
+    "Carrie White"
+  ],
   "Castlevania": [
     "Alucard (Castlevania)",
     "Simon Belmont"
@@ -413,6 +429,9 @@ const COSPLAYER_FRANCHISES = {
   "Chip 'n Dale Rescue Rangers": [
     "Gadget Hackwrench"
   ],
+  "Chobits": [
+    "Chi"
+  ],
   "Chrono Trigger": [
     "Ayla",
     "Crono",
@@ -436,6 +455,9 @@ const COSPLAYER_FRANCHISES = {
   "Clue": [
     "Yvette the Maid"
   ],
+  "Clueless": [
+    "Cher Horowitz"
+  ],
   "Coco": [
     "Hector Rivera"
   ],
@@ -451,7 +473,8 @@ const COSPLAYER_FRANCHISES = {
   "Cool World": [
     "Detective Frank Harris",
     "Holli Would",
-    "Jack Deebs"
+    "Jack Deebs",
+    "Lonette"
   ],
   "Coraline": [
     "Coraline",
@@ -672,6 +695,9 @@ const COSPLAYER_FRANCHISES = {
     "Danny Phantom",
     "Sam Manson"
   ],
+  "Daria": [
+    "Daria Morgendorffer"
+  ],
   "Dark Souls": [
     "Solaire of Astora"
   ],
@@ -778,6 +804,9 @@ const COSPLAYER_FRANCHISES = {
   "Destiny": [
     "Mara Sov"
   ],
+  "Deus Ex": [
+    "Adam Jensen"
+  ],
   "Devil May Cry": [
     "Dante",
     "Lady (Devil May Cry)",
@@ -785,9 +814,18 @@ const COSPLAYER_FRANCHISES = {
     "Trish",
     "Vergil"
   ],
+  "Dexter's Laboratory": [
+    "Dexter"
+  ],
+  "Dick Tracy": [
+    "Dick Tracy"
+  ],
   "Dirty Pair": [
     "Kei (Dirty Pair)",
     "Yuri (Dirty Pair)"
+  ],
+  "Disco Elysium": [
+    "Kim Kitsuragi"
   ],
   "Dishonored": [
     "Corvo Attano"
@@ -829,6 +867,9 @@ const COSPLAYER_FRANCHISES = {
     "The Cat in the Hat",
     "The Grinch",
     "The Lorax"
+  ],
+  "Dr. Stone": [
+    "Senku Ishigami"
   ],
   "Dragon Age": [
     "Isabela",
@@ -885,6 +926,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "E.T. the Extra-Terrestrial": [
     "E.T. the Extra-Terrestrial"
+  ],
+  "EarthBound": [
+    "Ness"
   ],
   "East of West": [
     "Crow (East of West)"
@@ -1063,7 +1107,9 @@ const COSPLAYER_FRANCHISES = {
     "Krampus",
     "Paul Bunyan",
     "Robin Hood",
-    "Santa Claus"
+    "Rosie the Riveter",
+    "Santa Claus",
+    "Uncle Sam"
   ],
   "Food Wars": [
     "Alice Nakiri",
@@ -1195,6 +1241,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Golden Kamuy": [
     "Asirpa"
+  ],
+  "Gone with the Wind": [
+    "Scarlett O'Hara"
   ],
   "Gravity Falls": [
     "Bill Cipher"
@@ -1343,6 +1392,12 @@ const COSPLAYER_FRANCHISES = {
     "Hisoka Morow",
     "Kurapika"
   ],
+  "I Dream of Jeannie": [
+    "Jeannie"
+  ],
+  "I Love Lucy": [
+    "Lucy Ricardo"
+  ],
   "IT": [
     "Pennywise"
   ],
@@ -1370,6 +1425,9 @@ const COSPLAYER_FRANCHISES = {
     "Kikyo",
     "Sango",
     "Sesshomaru"
+  ],
+  "Invader Zim": [
+    "Invader Zim"
   ],
   "Invincible": [
     "Allen the Alien",
@@ -1440,6 +1498,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Kakegurui": [
     "Yumeko Jabami"
+  ],
+  "Katamari Damacy": [
+    "The King of All Cosmos"
   ],
   "Keebler": [
     "Ernie Keebler"
@@ -1585,6 +1646,9 @@ const COSPLAYER_FRANCHISES = {
   "Little Nightmares": [
     "Six"
   ],
+  "Little Orphan Annie": [
+    "Little Orphan Annie"
+  ],
   "LittleBigPlanet": [
     "Sackboy"
   ],
@@ -1609,6 +1673,9 @@ const COSPLAYER_FRANCHISES = {
     "Tweety",
     "Wile E. Coyote",
     "Yosemite Sam"
+  ],
+  "Lucky Luke": [
+    "Lucky Luke"
   ],
   "Lupin III": [
     "Arsene Lupin III",
@@ -1637,6 +1704,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Magi": [
     "Morgiana"
+  ],
+  "Magic Knight Rayearth": [
+    "Hikaru Shidou"
   ],
   "Magic: The Gathering": [
     "Liliana Vess"
@@ -1758,6 +1828,7 @@ const COSPLAYER_FRANCHISES = {
     "Morgan le Fay",
     "Ms. Marvel (Kamala Khan)",
     "Ms. Marvel (Sharon Ventura)",
+    "Multiple Man",
     "Mysterio",
     "Mystique",
     "Namor",
@@ -1944,6 +2015,9 @@ const COSPLAYER_FRANCHISES = {
     "Char Aznable",
     "Suletta Mercury"
   ],
+  "Monkey Island": [
+    "Guybrush Threepwood"
+  ],
   "Monogatari": [
     "Hitagi Senjougahara",
     "Kiss-Shot Acerola-Orion Heart-Under-Blade"
@@ -1954,6 +2028,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Monsters vs. Aliens": [
     "Ginormica"
+  ],
+  "Mork & Mindy": [
+    "Mork"
   ],
   "Mortal Kombat": [
     "Baraka",
@@ -2071,6 +2148,9 @@ const COSPLAYER_FRANCHISES = {
     "2B",
     "A2"
   ],
+  "No More Heroes": [
+    "Travis Touchdown"
+  ],
   "Noragami": [
     "Bishamonten"
   ],
@@ -2169,11 +2249,17 @@ const COSPLAYER_FRANCHISES = {
     "Charlie Brown",
     "Snoopy"
   ],
+  "Pee-wee's Playhouse": [
+    "Pee-wee Herman"
+  ],
   "Peepoodo": [
     "Dr. Monique Pussycat"
   ],
   "Penny Dreadful": [
     "Vanessa Ives"
+  ],
+  "Perfect Dark": [
+    "Joanna Dark"
   ],
   "Persona": [
     "Aigis",
@@ -2191,6 +2277,9 @@ const COSPLAYER_FRANCHISES = {
     "Peter Pan",
     "Tinker Bell",
     "Wendy Darling"
+  ],
+  "Phineas and Ferb": [
+    "Dr. Doofenshmirtz"
   ],
   "Pikmin": [
     "Captain Olimar"
@@ -2277,6 +2366,9 @@ const COSPLAYER_FRANCHISES = {
     "Kate Takenomiya",
     "Mari Kurihara",
     "Meiko Shiraki"
+  ],
+  "Professor Layton": [
+    "Professor Layton"
   ],
   "Pulp Fiction": [
     "Mia Wallace"
@@ -2369,6 +2461,9 @@ const COSPLAYER_FRANCHISES = {
   "Rocky": [
     "Rocky Balboa"
   ],
+  "Rocky and Bullwinkle": [
+    "Natasha Fatale"
+  ],
   "Rosario + Vampire": [
     "Moka Akashiya"
   ],
@@ -2394,6 +2489,10 @@ const COSPLAYER_FRANCHISES = {
     "Sailor Uranus",
     "Sailor Venus",
     "Tuxedo Mask"
+  ],
+  "Saint Seiya": [
+    "Pegasus Seiya",
+    "Saori Kido"
   ],
   "Samurai Jack": [
     "Samurai Jack"
@@ -2422,6 +2521,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Scream": [
     "Ghostface"
+  ],
+  "Sekiro: Shadows Die Twice": [
+    "Wolf (Sekiro)"
   ],
   "Shantae": [
     "Shantae"
@@ -2516,8 +2618,17 @@ const COSPLAYER_FRANCHISES = {
     "Kimberly (Space Ace)",
     "Space Ace"
   ],
+  "Space Channel 5": [
+    "Ulala"
+  ],
+  "Space Ghost": [
+    "Space Ghost"
+  ],
   "Space Pirate Captain Harlock": [
     "Captain Harlock"
+  ],
+  "Spaceballs": [
+    "Dark Helmet"
   ],
   "Speed Racer": [
     "Speed Racer"
@@ -2754,6 +2865,12 @@ const COSPLAYER_FRANCHISES = {
     "Vega",
     "Zangief"
   ],
+  "Streets of Rage": [
+    "Blaze Fielding"
+  ],
+  "Strider": [
+    "Strider Hiryu"
+  ],
   "Stripperella": [
     "Stripperella"
   ],
@@ -2786,6 +2903,9 @@ const COSPLAYER_FRANCHISES = {
     "Waluigi",
     "Wario",
     "Yoshi"
+  ],
+  "Sweeney Todd": [
+    "Sweeney Todd"
   ],
   "Sword Art Online": [
     "Asuna Yuuki",
@@ -2860,11 +2980,17 @@ const COSPLAYER_FRANCHISES = {
   "Terrifier": [
     "Art the Clown"
   ],
+  "Tex Avery Cartoons": [
+    "Red Hot Riding Hood"
+  ],
   "That Time I Got Reincarnated as a Slime": [
     "Milim Nava"
   ],
   "The 100": [
     "Lexa"
+  ],
+  "The A-Team": [
+    "B.A. Baracus"
   ],
   "The Addams Family": [
     "Cousin Itt",
@@ -2937,6 +3063,13 @@ const COSPLAYER_FRANCHISES = {
   ],
   "The Girl with the Dragon Tattoo": [
     "Lisbeth Salander"
+  ],
+  "The Green Hornet": [
+    "Kato",
+    "The Green Hornet"
+  ],
+  "The Handmaid's Tale": [
+    "Offred"
   ],
   "The Hunchback of Notre Dame": [
     "Esmeralda",
@@ -3031,6 +3164,9 @@ const COSPLAYER_FRANCHISES = {
     "Tauriel",
     "Witch-King of Angmar"
   ],
+  "The Magic School Bus": [
+    "Ms. Frizzle"
+  ],
   "The Mask": [
     "The Mask"
   ],
@@ -3039,6 +3175,9 @@ const COSPLAYER_FRANCHISES = {
     "Morpheus (The Matrix)",
     "Neo",
     "Trinity"
+  ],
+  "The Munsters": [
+    "Lily Munster"
   ],
   "The NeverEnding Story": [
     "Falkor"
@@ -3147,6 +3286,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "The Walking Dead": [
     "Michonne"
+  ],
+  "The Warriors": [
+    "Baseball Fury"
   ],
   "The Witcher": [
     "Ciri",
@@ -3286,6 +3428,10 @@ const COSPLAYER_FRANCHISES = {
   "WALL-E": [
     "WALL-E"
   ],
+  "Wacky Races": [
+    "Dick Dastardly",
+    "Penelope Pitstop"
+  ],
   "Warhammer 40,000": [
     "Commissar",
     "Sister of Battle",
@@ -3305,6 +3451,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Wendy's": [
     "Wendy"
+  ],
+  "Where's Waldo?": [
+    "Waldo"
   ],
   "Who Framed Roger Rabbit": [
     "Jessica Rabbit",
@@ -3327,6 +3476,9 @@ const COSPLAYER_FRANCHISES = {
     "Piglet",
     "Tigger",
     "Winnie the Pooh"
+  ],
+  "Winx Club": [
+    "Bloom"
   ],
   "Witchblade": [
     "Sara Pezzini"
@@ -3357,6 +3509,10 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Xenosaga": [
     "KOS-MOS"
+  ],
+  "Yakuza": [
+    "Goro Majima",
+    "Kazuma Kiryu"
   ],
   "Youngblood": [
     "Riptide",
@@ -3487,7 +3643,8 @@ function syncCostume(node) {
   const looks = node.__ifLooks;
   if (!costume || !character || !looks) return;
 
-  const wired = (node.inputs || []).some((i) => i.name === CHARACTER_WIDGET && i.link != null);
+  const slot = (node.inputs || []).findIndex((i) => i.name === CHARACTER_WIDGET);
+  const wired = slot >= 0 && Boolean(node.isInputConnected?.(slot));
   const names = !wired && Object.hasOwn(looks, character.value) ? looks[character.value] : [];
   const values = [MAIN_LOOK, RANDOM_LOOK, ...names];
   setComboValues(costume, values);

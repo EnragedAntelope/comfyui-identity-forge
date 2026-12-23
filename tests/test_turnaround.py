@@ -12,6 +12,7 @@ import json
 import re
 import unittest
 
+from data.constraints import lock_clash
 from data.fields import FIELD_DEFINITIONS
 from nodes.identity_forge import (
     IdentityForge, _FEET_OUT_OF_FRAME_SHOTS, _FOOTWEAR_CLAUSES, _OBJECT_TOKEN_CLAUSES, _is_absent,
@@ -20,7 +21,7 @@ from nodes.identity_forge_cosplayer import IdentityForgeCosplayer
 from nodes.identity_forge_turnaround import (
     _FACE_ONLY_FIELDS, _FACE_OUT_OF_FRAME, _FRAMINGS, _KEEP_POSE, _NEUTRAL_POSES,
     _REPLAYED_STEERING, _ROTATION_LABELS, _VIEW_SETS, IdentityForgeTurnaround,
-    compose_shot, replay_steering, resolve_turnaround,
+    compose_shot, document_fields, replay_steering, resolve_turnaround,
 )
 
 _FRAMING_RE = re.compile(r"the framing is ([^,]+(?:, [^,]+)?)(?=, composed| and |, and |\.)")
@@ -156,6 +157,21 @@ class TurnaroundStabilityTests(unittest.TestCase):
         self.assertEqual(len({match.group(1) for match in framings}), 6)
         for match in framings:
             self.assertIn("full body shot", match.group(1))
+
+    def test_a_view_voices_nothing_its_framing_refuses(self):
+        # 2.15.0: a head-and-shoulders view of "the subject small against open
+        # negative space", or of a standing pose, asks for two distances at once.
+        for seed in range(12):
+            _, document = _forge(seed, composition="the subject small against open negative space")
+            for framing, distance in _FRAMINGS.items():
+                if not distance:
+                    continue
+                prompts, _ = resolve_turnaround(document, "Front + back (2)", framing,
+                                                _NEUTRAL_POSES[0])
+                shown = {**document_fields(json.loads(document)), "pose": _NEUTRAL_POSES[0]}
+                for name, value in shown.items():
+                    if name != "shot_type" and lock_clash("shot_type", distance, {name: value}):
+                        self.assertNotIn(value, prompts[0], (seed, framing, name))
 
     def test_a_cosplayer_keeps_its_costume_and_mask_in_every_view(self):
         for name in ("Iron Man", "She-Hulk", "Darth Vader", "Pikachu", "Godzilla"):

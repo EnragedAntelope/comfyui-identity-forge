@@ -119,13 +119,14 @@ optional sections:
   bare skin, suppresses jewellery/nails), `"covers_hair": true` (hood/cowl hides the hair while
   the face shows), `"bald": true` (fully hairless head), `"body_paint": true` (the skin itself is
   the costume colour; add `"skin": "warm green"` to name the colour when it isn't obvious from
-  the costume text). Five more keys match the built-ins: `"costumes"` (a list of alternate
+  the costume text). More keys match the built-ins: `"costumes"` (a list of alternate
   looks, each a costume string or an object with its own `"costume"` plus per-look keys such
   as `"mask"` or `"signature"`), `"costume_names"` (what the node's `costume` dropdown calls
   each alternate; without it they read "Look 2", "Look 3"), `"costume_weights"` (how likely
   each look is on a random roll: one
-  positive number per look, the main costume first), `"costume_back"` (the costume seen from
-  behind, used by the Turnaround's back views) and `"subject"` (a lead noun for a non-human
+  positive number per look, the main costume first), `"costume_back"` and `"mask_back"` (the
+  costume and mask seen from behind, used when `shot_type` is a view from behind and by the
+  Turnaround's back views) and `"subject"` (a lead noun for a non-human
   head, such as `"pig-headed alien"`). Word a full-body colour skin-native - `"smooth, flawless <colour> skin"` -
   not as "body paint"/"dye", which t2i models render as a streaky coat over a human tone; the
   skin-native marker is auto-detected, so the flag is only needed for other phrasings. See the

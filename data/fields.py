@@ -1358,33 +1358,32 @@ ONE_HAND_POSES: frozenset[str] = frozenset(
 #: an outdoor scene). Whole family, same reasoning as the two sets above.
 FURNITURE_DEPENDENT_POSES: frozenset[str] = frozenset(POSE_FAMILIES["seated_perch"]["variants"])
 
-#: Poses that assume an upright, two-armed body, dropped for a FERAL subject -- a
-#: cosplay entry with ``body_plan: "feral"`` or a Creature node set to the Feral form
-#: (0.95.0). Every ``pose`` value is written as a gesture a *person* performs; a
-#: quadruped, a serpent or a six-legged sky bison has no arms to cross behind its back,
-#: no hip to rest a hand on, and no chin to prop. Measured before the gate: **26.7%**
-#: of feral renders (80/300, five creatures x 60 seeds) reached for something the
-#: subject does not have -- "standing with arms crossed" on a six-legged sky bison.
+#: The whole ``pose`` pool of a feral subject: a cosplay entry with ``body_plan: "feral"``
+#: (0.95.0) or a Creature node on the Feral form (2.15.0). Every ``pose`` option is
+#: something a *person* does ("sitting with elbows on knees", "in a relaxed contrapposto
+#: stance"), so a beast draws from these instead and no pose family has to be repriced.
 #:
-#: Six families go, and they are the same six the humanoid rules already drop one at a
-#: time -- ``covers_face`` takes ``gesture_hair``, ``covers_body`` takes the two garment
-#: families -- so this mostly formalizes what the flags achieve piecemeal, and covers
-#: the Creature node's Feral form, which sets neither flag (it suppresses by group).
-#: ``seated_perch`` joins them because perching on the edge of a seat is a human sit.
-#:
-#: What SURVIVES is the point: `standing`, `seated`, `leaning` and `motion` all read
-#: correctly on an animal -- standing four-square, lying down, walking mid-stride.
-#: (A feral subject draws no `gaze`: its authored pose owns the head.) Whole families throughout, so the survivors
-#: keep their proportional shares (the POSE_FAMILIES rule above).
-QUADRUPED_UNPERFORMABLE_POSES: frozenset[str] = frozenset(
-    POSE_FAMILIES["standing_hands_bound"]["variants"]
-    + POSE_FAMILIES["gesture"]["variants"]
-    + POSE_FAMILIES["gesture_two_hands"]["variants"]
-    + POSE_FAMILIES["gesture_garment"]["variants"]
-    + POSE_FAMILIES["gesture_pockets"]["variants"]
-    + POSE_FAMILIES["gesture_hair"]["variants"]
-    + POSE_FAMILIES["seated_perch"]["variants"]
-    + POSE_FAMILIES["gesture_social"]["variants"]  # 1.6.0: a hand to wave or point
+#: Every value must complete "He/She/They is ..." -- the pose clause is a bare
+#: ``{subject} is {pose}``, so a noun-absolute ("head lowered and turned toward the
+#: viewer") renders as "He is head lowered ...". Participles only. They also avoid a
+#: possessive: "with the head raised", never "with its head raised", because the
+#: sentence subject is a gendered pronoun and "its" fights it.
+FERAL_POSES: tuple[str, ...] = (
+    "standing still with the head raised",
+    "standing in full profile with the whole body in frame",
+    "moving forward at an easy pace",
+    "standing with the head lowered and turned toward the viewer",
+    "at rest on the ground with the body settled",
+    "standing square with the head turned to one side",
+)
+
+#: The same for a creature with nothing to stand on: a shark, a cobra, a jellyfish, a
+#: rooted plant (2.15.0). No ground, no stance and no head, since some have none.
+LEGLESS_FERAL_POSES: tuple[str, ...] = (
+    "turned in full profile with the whole body in frame",
+    "facing the viewer with the whole body in frame",
+    "moving forward at an easy pace",
+    "at rest with the whole body in frame",
 )
 
 #: 0.65.0: the `studio` family's former `'Dutch angle with hard shadows'` mixed a pure

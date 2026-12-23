@@ -35,6 +35,14 @@ from data.cosplay_ages import AGE_GROUPS, AGE_RANGES
 from data.creatures import CREATURES, CREATURE_CLASSES, CREATURE_SLOTS
 from data.user_options import USER_ADDED_FIELD_VALUES, USER_ADDED_OUTFIT_STYLES
 
+_MINOR_BARRED_BODIES = {"softly curved", "curvy", "full figured", "voluptuous",
+                        "hourglass", "petite and curvy"}
+_MINOR_BARRED_WORDS = re.compile(
+    r"\b(?:leotard|bikini|lingerie|thong|bra\b|swimsuit|catsuit|bodystocking|revealing|skimpy|"
+    r"plunging|midriff|cleavage|navel-baring|strapless|backless|low-cut (?!boots)|high-cut|"
+    r"crop(?:ped)? top|tube top|skin-?tight|form-fitting|very short (?!hair)|minidress|"
+    r"mini-dress|miniskirt|mini skirt|garter|fishnet|sheer|see-through|off-the-shoulder)", re.I)
+
 _EXPECTED_GROUPS = {
     "Demographics", "Body", "Face", "Hair", "Makeup",
     "Jewelry & Nails", "Clothing", "Setting & Shot",
@@ -647,6 +655,30 @@ def validate() -> list[str]:
             elif any("age" in entry.get(s, {}) for s in ("signature", "physique")):
                 errors.append(f"AGE_GROUPS[{group}]: '{name}' already pins its own age")
 
+    # --- cosplayers: an under-18 character is dressed modestly ---------
+    # They render as 18, but the character is still a child in the source. An
+    # adult's younger look (Kei's Flash uniform) counts through its own age.
+    for name, entry in COSPLAYERS.items():
+        for look in (entry, *entry.get("costumes", ())):
+            look = {"costume": look} if isinstance(look, str) else look
+            body = {**entry.get("signature", {}), **entry.get("physique", {}),
+                    **look.get("signature", {}), **look.get("physique", {})}
+            if age_group.get(name) != "MINOR" and body.get("age") != "18":
+                continue
+            if body.get("body_type") in _MINOR_BARRED_BODIES or "bust" in body:
+                errors.append(f"COSPLAYERS['{name}'] is under 18 in the source: use a "
+                              f"plain body_type and no bust")
+            # "very petite" draws a real child, unless a suit or a stated scale explains it.
+            if body.get("height") == "very petite" and not (
+                    entry.get("covers_body") or entry.get("scale_prose")):
+                errors.append(f"COSPLAYERS['{name}'] is under 18 in the source: "
+                              f"height 'very petite' draws a small child, use 'short'")
+            for key in ("costume", "costume_back"):
+                found = _MINOR_BARRED_WORDS.search(look.get(key, ""))
+                if found:
+                    errors.append(f"COSPLAYERS['{name}'] is under 18 in the source: "
+                                  f"{key} says '{found.group(0)}', dress them modestly")
+
     # --- cosplayers: costume/signature/physique validity -------------
     if len(COSPLAYERS) < 50:
         errors.append(f"COSPLAYERS has {len(COSPLAYERS)}; need >= 50")
@@ -850,8 +882,9 @@ def validate() -> list[str]:
                                   f"BODY, not the clothes -- move "
                                   f"{worn.group(0)!r} into 'costume' ({note!r})")
         # --- costume_back (2.0.0) -------------------------------------
-        # The costume seen from behind, swapped in by the Turnaround for back views
-        # (back_costume_document). It replaces `costume` verbatim, so it needs one.
+        # The costume (and mask) seen from behind, swapped into the prose for a
+        # from-behind framing (_costume_from_behind). Each replaces its front text
+        # verbatim, so it needs one.
         back = entry.get("costume_back")
         if back is not None:
             if not isinstance(back, str) or not back.strip():
@@ -860,6 +893,11 @@ def validate() -> list[str]:
             elif not entry.get("costume") or body_plan == "feral":
                 errors.append(f"cosplayer '{name}': 'costume_back' needs a worn "
                               f"'costume' to replace")
+        mask_back = entry.get("mask_back")
+        if mask_back is not None and not (
+                isinstance(mask_back, str) and mask_back.strip() and entry.get("mask")):
+            errors.append(f"cosplayer '{name}': 'mask_back' must be a non-empty string "
+                          f"beside a 'mask'")
         # --- subject (2.1.0) ------------------------------------------
         # The lead noun for a non-human head ("pig-headed humanoid alien"), voiced
         # as "a short <subject> with a stocky build". A feral entry already leads
@@ -986,13 +1024,13 @@ def validate() -> list[str]:
     # field engine), so only structure is checked here, not value membership.
     if len(CREATURES) < 40:
         errors.append(f"CREATURES has {len(CREATURES)}; need >= 40")
-    allowed_keys = {"class", "palette", "palette_pool", "anthro"} | set(CREATURE_SLOTS)
+    allowed_keys = {"class", "palette", "palette_pool", "anthro", "subtle"} | set(CREATURE_SLOTS)
     class_counts = {cls: 0 for cls in CREATURE_CLASSES}
     for name, entry in CREATURES.items():
         if not isinstance(entry, dict):
             errors.append(f"creature '{name}': not a dict")
             continue
-        for key in ("class", "palette", "head", "eyes", "integument"):
+        for key in ("class", "palette", "head", "eyes", "integument", "subtle"):
             if not isinstance(entry.get(key), str) or not entry.get(key):
                 errors.append(f"creature '{name}': missing/empty required '{key}'")
         creature_class = entry.get("class")

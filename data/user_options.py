@@ -419,7 +419,7 @@ def apply_user_cosplayers(cosplayers: dict[str, dict], path: Path | None = None)
         # Optional free-text keys follow the built-in schema: OMITTED when unused,
         # never stored as "" (validate_data treats an empty string as an error and
         # a present-but-empty 'mask' as a mask/covers_face mismatch).
-        for optional_key in ("mask", "prop", "eyes", "skin", "costume_back"):
+        for optional_key in ("mask", "prop", "eyes", "skin", "costume_back", "mask_back"):
             value = entry.get(optional_key)
             if isinstance(value, str) and value:
                 record[optional_key] = value

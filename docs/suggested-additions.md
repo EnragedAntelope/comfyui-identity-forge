@@ -33,23 +33,6 @@ The gaze field and the noun-expression article both shipped in 2.0.0; the two it
 The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
-**Cosplay tiles older than their text (2.14.0).** The clearly changed characters were redrawn; the
-rest had their new text accepted without a new image (`--rehash`). The visible mismatch is age: a
-character in the `MINOR` or `YOUNG` group of `data/cosplay_ages.py` may still show a pensioner
-(Draco Malfoy, Orihime Inoue, Shoto Todoroki). Redraw those first; the rest can wait.
-
-**Subtle hybrid barely shows (sampled after 2.14.0).** One seed, eight creatures: wings, feathers and
-tentacles drew, but the centaur and stone golem came out as plain people and the wolf as a tail. The
-creature limbs sit in a late "also has" sentence beside sleeves and sneakers that contradict them.
-Likely fix: move that sentence earlier and drop footwear and long sleeves over a creature limb.
-
-**Feral creatures draw human poses.** The Creature node's Feral form can say "sitting with elbows on
-knees" of a wolf. Reuse `_FERAL_POSES` from the Cosplayer node.
-
-**Thin costume lines.** Some of the oldest entries describe the outfit in a few words ("a school
-uniform"): Orihime Inoue, Riza Hawkeye, Aragorn, Galadriel, Madara Uchiha. Expand each from a
-reference image and add the known alternate look where there is one.
-
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
 abstract or mascot silhouette
@@ -104,6 +87,7 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 
 | Candidate | Why |
 |---|---|
+| Zira, Lestat, Rose DeWitt, Sheryl Nome, Yuko Ichihara, Powerline, the Prince of Persia, the Gatchaman team, Haruhi Suzumiya, Mrs. Doubtfire, the Tramp | **Declined at 2.15.0.** Each is ordinary or period dress, has no one stable look, or repeats a shipped silhouette once the name is gone. |
 | Katsuhiko Jinnai, Makoto Mizuhara, Nanami Jinnai, Princess Fatora, Alielle Relryle, Nahato, Kiriya, Masamichi Fujisawa (El Hazard: The Magnificent World) | **Declined at 2.12.0.** Makoto, Nanami and Jinnai wear ordinary school clothes and Fujisawa a teacher's suit; Fatora is Rune Venus's palace look on Makoto's double, and the rest are supporting robes. The Priestesses, Ifurita, Rune Venus, Queen Diva and Galus shipped and carry the setting. |
 | Ura, the Bugrom soldiers (El Hazard) | **Declined at 2.12.0.** Ura is a cat worn as armour with no look of its own; a Bugrom is the giant-insect silhouette the Creature node already covers. |
 | Naga the Serpent, Cutie Honey (2.12.0) | A string-bikini costume and a transformation defined by nudity. Off the roster's bar whatever the recognition. |

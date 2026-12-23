@@ -3,9 +3,9 @@
 
 # Cosplayer reference
 
-**2271 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2329 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
-## Anime & Manga (458)
+## Anime & Manga (463)
 
 ### Akame ga Kill
 
@@ -68,13 +68,13 @@
 
 - **Byakuya Kuchiki** (M)
 - **Grimmjow** (M)
-- **Ichigo Kurosaki** (M, prop)
+- **Ichigo Kurosaki** (M, looks: Bankai, prop)
 - **Kenpachi Zaraki** (M, prop)
 - **Nelliel Tu Odelschwanck** (F)
 - **Orihime Inoue** (F)
 - **Rangiku Matsumoto** (F, prop)
 - **Renji Abarai** (M)
-- **Rukia Kuchiki** (F)
+- **Rukia Kuchiki** (F, prop)
 - **Sosuke Aizen** (M)
 - **Tier Harribel** (F, prop)
 - **Toshiro Hitsugaya** (M, prop)
@@ -94,6 +94,10 @@
 - **Power (Chainsaw Man)** (F)
 - **Quanxi** (F)
 - **Reze** (F)
+
+### Chobits
+
+- **Chi** (F)
 
 ### Claymore
 
@@ -184,6 +188,10 @@
 
 - **Nikaido** (F, masked)
 
+### Dr. Stone
+
+- **Senku Ishigami** (M)
+
 ### Dragon Ball
 
 - **Android 17** (M)
@@ -196,7 +204,7 @@
 - **Chi-Chi** (F)
 - **Frieza** (M, masked)
 - **Future Trunks** (M, prop)
-- **Gohan** (M)
+- **Gohan** (M, looks: Great Saiyaman)
 - **Goku** (M, looks: Super Saiyan)
 - **Krillin** (M)
 - **Launch** (F, looks: Commando outfit)
@@ -283,7 +291,7 @@
 - **King Bradley** (M, prop)
 - **Lust** (F)
 - **Olivier Armstrong** (F, prop)
-- **Riza Hawkeye** (F)
+- **Riza Hawkeye** (F, prop)
 - **Roy Mustang** (M)
 - **Scar** (M)
 - **Winry Rockbell** (F, prop)
@@ -372,7 +380,7 @@
 - **Maki Zenin** (F, prop)
 - **Megumi Fushiguro** (M)
 - **Nanami Kento** (M)
-- **Nobara Kugisaki** (F)
+- **Nobara Kugisaki** (F, prop)
 - **Sukuna** (M)
 - **Yuji Itadori** (M)
 
@@ -428,6 +436,10 @@
 ### Magi
 
 - **Morgiana** (F)
+
+### Magic Knight Rayearth
+
+- **Hikaru Shidou** (F, prop)
 
 ### Magical Girl Lyrical Nanoha
 
@@ -490,7 +502,7 @@
 - **Jiraiya** (M)
 - **Kakashi Hatake** (M, prop)
 - **Konan** (F)
-- **Madara Uchiha** (M)
+- **Madara Uchiha** (M, prop)
 - **Mei Terumi** (F)
 - **Might Guy** (M)
 - **Minato Namikaze** (M)
@@ -599,7 +611,7 @@
 - **Lucario** (M, masked)
 - **Marnie** (F)
 - **May** (F)
-- **Meowth** (M, masked)
+- **Meowth** (M, tiny, beast)
 - **Mewtwo** (M, masked)
 - **Misty** (F)
 - **Nemona** (F)
@@ -685,6 +697,11 @@
 - **Sailor Uranus** (F)
 - **Sailor Venus** (F)
 - **Tuxedo Mask** (M, prop)
+
+### Saint Seiya
+
+- **Pegasus Seiya** (M)
+- **Saori Kido** (F, prop)
 
 ### Slayers
 
@@ -819,14 +836,14 @@
 - **Seto Kaiba** (M)
 - **Yami Yugi** (M)
 
-## Comics & Cartoons (288)
+## Comics & Cartoons (301)
 
 ### Adventure Time
 
 - **Finn the Human** (M, prop)
 - **Fionna** (F, prop)
 - **Ice King** (M)
-- **Jake the Dog** (M, masked)
+- **Jake the Dog** (M, beast)
 - **Marceline the Vampire Queen** (F, prop)
 - **Princess Bubblegum** (F)
 
@@ -869,7 +886,7 @@
 - **Mai (Avatar)** (F)
 - **Momo** (M, tiny, beast)
 - **Sokka** (M, prop)
-- **Suki** (F)
+- **Suki** (F, prop)
 - **Toph Beifong** (F)
 - **Ty Lee** (F)
 - **Zuko** (M)
@@ -937,6 +954,10 @@
 - **Danny Phantom** (M)
 - **Sam Manson** (F)
 
+### Daria
+
+- **Daria Morgendorffer** (F)
+
 ### Darna
 
 - **Darna** (F)
@@ -945,6 +966,14 @@
 
 - **Gru** (M)
 - **Minion** (M, tiny, masked)
+
+### Dexter's Laboratory
+
+- **Dexter** (M, prop)
+
+### Dick Tracy
+
+- **Dick Tracy** (M)
 
 ### Dora the Explorer
 
@@ -986,7 +1015,7 @@
 - **Destro** (M, masked)
 - **Duke** (M)
 - **Scarlett** (F, prop)
-- **Snake Eyes** (M, masked, prop)
+- **Snake Eyes** (M, masked, looks: 1982 commando, prop)
 - **Storm Shadow** (M, masked, prop)
 
 ### Gargoyles
@@ -1037,13 +1066,17 @@
 
 - **Inspector Gadget** (M)
 
+### Invader Zim
+
+- **Invader Zim** (M)
+
 ### Invincible
 
 - **Allen the Alien** (M, giant, masked)
 - **Anissa** (F)
 - **Atom Eve** (F)
 - **Battle Beast** (M, giant, masked, prop)
-- **Dupli-Kate** (F)
+- **Dupli-Kate** (F, looks: Three duplicates)
 - **Invincible** (M)
 - **Omni-Man** (M)
 - **Rex Splode** (M)
@@ -1069,6 +1102,10 @@
 
 - **Hit-Girl** (F)
 
+### Little Orphan Annie
+
+- **Little Orphan Annie** (F)
+
 ### Looney Tunes
 
 - **Bugs Bunny** (M, masked, prop)
@@ -1086,12 +1123,16 @@
 - **Wile E. Coyote** (M, masked, prop)
 - **Yosemite Sam** (M, prop)
 
+### Lucky Luke
+
+- **Lucky Luke** (M)
+
 ### Masters of the Universe
 
 - **Beast Man** (M, masked)
 - **Evil-Lyn** (F, prop)
 - **He-Man** (M, prop)
-- **Man-At-Arms** (M)
+- **Man-At-Arms** (M, prop)
 - **Orko** (M, masked)
 - **Ram-Man** (M, masked)
 - **She-Ra** (F, prop)
@@ -1165,6 +1206,10 @@
 - **Rick Sanchez** (M, prop)
 - **Summer Smith** (F)
 
+### Rocky and Bullwinkle
+
+- **Natasha Fatale** (F)
+
 ### Rugrats
 
 - **Reptar** (M, giant, beast)
@@ -1209,6 +1254,10 @@
 - **Kyle Broflovski** (M)
 - **Stan Marsh** (M)
 
+### Space Ghost
+
+- **Space Ghost** (M)
+
 ### Steven Universe
 
 - **Amethyst (Steven Universe)** (F)
@@ -1245,6 +1294,10 @@
 
 - **Tank Girl** (F)
 
+### Tex Avery Cartoons
+
+- **Red Hot Riding Hood** (F)
+
 ### The Adventures of Tintin
 
 - **Captain Haddock** (M)
@@ -1273,6 +1326,10 @@
 
 - **Asami Sato** (F)
 - **Korra** (F)
+
+### The Magic School Bus
+
+- **Ms. Frizzle** (F, prop)
 
 ### The Mask
 
@@ -1363,6 +1420,11 @@
 
 - **Princess Allura** (F)
 
+### Wacky Races
+
+- **Dick Dastardly** (M)
+- **Penelope Pitstop** (F)
+
 ### WildStorm
 
 - **Apollo (WildStorm)** (M)
@@ -1371,6 +1433,10 @@
 - **Jenny Sparks** (F)
 - **Midnighter** (M, masked)
 - **Zealot** (F, prop)
+
+### Winx Club
+
+- **Bloom** (F)
 
 ### Witchblade
 
@@ -1451,7 +1517,7 @@
 - **Hal Jordan** (M)
 - **Harley Quinn** (F, looks: Classic jester / Comics corset / Arkham Asylum nurse / Arkham City, prop)
 - **Hawk (DC)** (M)
-- **Hawkgirl** (F)
+- **Hawkgirl** (F, prop)
 - **Hawkman** (M, masked, prop)
 - **Hippolyta** (F)
 - **Hourman** (M)
@@ -1584,7 +1650,7 @@
 - **Silk Spectre** (F)
 - **The Comedian** (M)
 
-## Disney (115)
+## Disney (116)
 
 ### 101 Dalmatians
 
@@ -1730,6 +1796,10 @@
 - **Tinker Bell** (F, tiny)
 - **Wendy Darling** (F)
 
+### Phineas and Ferb
+
+- **Dr. Doofenshmirtz** (M)
+
 ### Pinocchio
 
 - **Jiminy Cricket** (M, tiny, masked, prop)
@@ -1768,7 +1838,7 @@
 
 ### Tarzan
 
-- **Jane Porter** (F)
+- **Jane Porter** (F, prop)
 - **Tarzan** (M)
 
 ### The Emperor's New Groove
@@ -1833,7 +1903,7 @@
 - **Judy Hopps** (F, masked)
 - **Nick Wilde** (M, masked)
 
-## Fantasy & Literature (93)
+## Fantasy & Literature (97)
 
 ### Anne of Green Gables
 
@@ -1887,18 +1957,24 @@
 - **Krampus** (M, masked, prop)
 - **Paul Bunyan** (M, giant, prop)
 - **Robin Hood** (M, prop)
+- **Rosie the Riveter** (F)
 - **Santa Claus** (M, prop)
+- **Uncle Sam** (M)
 
 ### Game of Thrones
 
 - **Brienne of Tarth** (F, prop)
 - **Cersei Lannister** (F)
-- **Daenerys Targaryen** (F)
+- **Daenerys Targaryen** (F, looks: Winter coat)
 - **Drogon** (M, giant, beast)
 - **Ghost the Direwolf** (M, beast)
 - **Jon Snow** (M, prop)
 - **Melisandre** (F)
 - **The Night King** (M)
+
+### Gone with the Wind
+
+- **Scarlett O'Hara** (F, looks: Barbecue dress)
 
 ### Harry Potter
 
@@ -1906,13 +1982,13 @@
 - **Aragog** (M, giant, beast)
 - **Bellatrix Lestrange** (F)
 - **Buckbeak** (M, beast)
-- **Draco Malfoy** (M)
+- **Draco Malfoy** (M, looks: Black suit)
 - **Fawkes** (M, beast)
 - **Fleur Delacour** (F)
 - **Ginny Weasley** (F)
 - **Harry Potter** (M, looks: Quidditch robes, prop)
 - **Hermione Granger** (F, looks: Yule Ball gown, prop)
-- **Lord Voldemort** (M, prop)
+- **Lord Voldemort** (M, masked, prop)
 - **Luna Lovegood** (F, prop)
 - **Minerva McGonagall** (F, prop)
 - **Neville Longbottom** (M)
@@ -1959,11 +2035,11 @@
 
 ### The Lord of the Rings
 
-- **Aragorn** (M, prop)
+- **Aragorn** (M, looks: King of Gondor, prop)
 - **Arwen** (F)
 - **Bilbo Baggins** (M)
 - **Boromir** (M, prop)
-- **Eowyn** (F)
+- **Eowyn** (F, prop)
 - **Fell Beast** (M, giant, beast)
 - **Frodo Baggins** (M)
 - **Galadriel** (F)
@@ -1991,6 +2067,10 @@
 
 - **Captain Nemo** (M, prop)
 
+### Where's Waldo?
+
+- **Waldo** (M, prop)
+
 ### Winnie the Pooh
 
 - **Christopher Robin** (M)
@@ -2003,7 +2083,7 @@
 
 - **Zorro** (M, prop)
 
-## Marvel (197)
+## Marvel (198)
 
 ### Marvel
 
@@ -2012,7 +2092,7 @@
 - **Ajak** (F)
 - **Aleta Ogord** (F)
 - **America Chavez** (F)
-- **Angel** (M)
+- **Angel** (M, looks: Archangel)
 - **Angela** (F, prop)
 - **Ant-Man** (M, tiny, masked)
 - **Apocalypse** (M, giant)
@@ -2028,7 +2108,7 @@
 - **Black Mamba** (F)
 - **Black Panther** (M, masked)
 - **Black Widow** (F)
-- **Blackheart** (F)
+- **Blackheart** (M)
 - **Blade** (M, prop)
 - **Blink** (F, prop)
 - **Bullseye** (M, masked)
@@ -2053,7 +2133,7 @@
 - **Elektra** (F, prop)
 - **Emma Frost** (F)
 - **Enchantress (Marvel)** (F)
-- **Falcon** (M)
+- **Falcon** (M, looks: Captain America)
 - **Firestar** (F)
 - **Galactus** (M, giant, masked)
 - **Gambit** (M, prop)
@@ -2104,7 +2184,7 @@
 - **Mary Jane Watson** (F)
 - **Maximus** (M, looks: Crowned)
 - **Medusa** (F, looks: Masked metallic suit)
-- **Miles Morales** (M, masked)
+- **Miles Morales** (M, masked, looks: Hoodie over the suit)
 - **Mister Fantastic** (M)
 - **Mister Sinister** (M)
 - **Mistress Death** (F)
@@ -2116,8 +2196,9 @@
 - **Morgan le Fay** (F)
 - **Ms. Marvel (Kamala Khan)** (F)
 - **Ms. Marvel (Sharon Ventura)** (F)
+- **Multiple Man** (M, looks: Three duplicates)
 - **Mysterio** (M, masked)
-- **Mystique** (F)
+- **Mystique** (F, looks: Film scales)
 - **Namor** (M, prop)
 - **Namora** (F)
 - **Namorita** (F)
@@ -2137,7 +2218,7 @@
 - **Psylocke** (F, looks: Ninja leotard, prop)
 - **Punisher** (M)
 - **Pyro** (M, prop)
-- **Quasar** (M)
+- **Quasar** (M, looks: Modern black suit)
 - **Quicksilver** (M)
 - **Rachel Summers** (F)
 - **Rage (Marvel)** (M)
@@ -2164,7 +2245,7 @@
 - **Songbird** (F)
 - **Spectrum** (F)
 - **Speedball** (M)
-- **Spider-Gwen** (F)
+- **Spider-Gwen** (F, looks: Masked)
 - **Spider-Man** (M, masked, looks: Black suit)
 - **Spider-Punk** (M, masked, prop)
 - **Spider-Woman** (F)
@@ -2199,13 +2280,17 @@
 - **Wasp** (F, tiny)
 - **White Widow** (F)
 - **Winter Soldier** (M)
-- **Wolverine** (M, looks: Brown and tan)
+- **Wolverine** (M, masked, looks: Brown and tan)
 - **X-23** (F)
 - **Yelena Belova** (F, looks: Black tactical suit)
 - **Yondu** (M, prop)
 - **Zuras** (M)
 
-## Movies & TV (256)
+## Movies & TV (275)
+
+### A Clockwork Orange
+
+- **Alex DeLarge** (M, prop)
 
 ### A Nightmare on Elm Street
 
@@ -2232,6 +2317,11 @@
 ### Attack of the 50 Foot Woman
 
 - **The 50 Foot Woman** (F, giant)
+
+### Austin Powers
+
+- **Austin Powers** (M)
+- **Dr. Evil** (M, prop)
 
 ### Avatar
 
@@ -2285,6 +2375,10 @@
 
 - **William Wallace** (M, prop)
 
+### Breakfast at Tiffany's
+
+- **Holly Golightly** (F, prop)
+
 ### Buck Rogers
 
 - **Princess Ardala** (F)
@@ -2302,6 +2396,10 @@
 
 - **Cap'n Crunch** (M)
 
+### Carrie
+
+- **Carrie White** (F)
+
 ### Cheetos
 
 - **Chester Cheetah** (M, masked)
@@ -2314,11 +2412,16 @@
 
 - **Yvette the Maid** (F)
 
+### Clueless
+
+- **Cher Horowitz** (F, prop)
+
 ### Cool World
 
 - **Detective Frank Harris** (M)
 - **Holli Would** (F)
 - **Jack Deebs** (M)
+- **Lonette** (F)
 
 ### Coraline
 
@@ -2343,7 +2446,7 @@
 
 ### Duolingo
 
-- **Duolingo Owl** (M, masked)
+- **Duolingo Owl** (M, beast)
 
 ### E.T. the Extra-Terrestrial
 
@@ -2452,6 +2555,14 @@
 
 - **Toothless** (M, beast)
 
+### I Dream of Jeannie
+
+- **Jeannie** (F)
+
+### I Love Lucy
+
+- **Lucy Ricardo** (F)
+
 ### IT
 
 - **Pennywise** (M, prop)
@@ -2555,6 +2666,10 @@
 
 - **Ginormica** (F, giant)
 
+### Mork & Mindy
+
+- **Mork** (M, looks: Ork spacesuit)
+
 ### Mr. Clean
 
 - **Mr. Clean** (M)
@@ -2562,6 +2677,10 @@
 ### Pan's Labyrinth
 
 - **Pale Man** (M, masked)
+
+### Pee-wee's Playhouse
+
+- **Pee-wee Herman** (M)
 
 ### Penny Dreadful
 
@@ -2630,7 +2749,7 @@
 ### Shrek
 
 - **Lord Farquaad** (M, tiny)
-- **Princess Fiona** (F)
+- **Princess Fiona** (F, looks: Ogre form)
 - **Puss in Boots** (M, tiny, masked, prop)
 - **Shrek** (M)
 
@@ -2638,6 +2757,10 @@
 
 - **Eris** (F)
 - **Sinbad** (M, prop)
+
+### Spaceballs
+
+- **Dark Helmet** (M)
 
 ### Squid Game
 
@@ -2675,6 +2798,10 @@
 - **Eleven** (F)
 - **Vecna** (M, masked)
 
+### Sweeney Todd
+
+- **Sweeney Todd** (M, prop)
+
 ### Taroman
 
 - **Taroman** (M, giant, masked)
@@ -2686,6 +2813,10 @@
 ### The 100
 
 - **Lexa** (F)
+
+### The A-Team
+
+- **B.A. Baracus** (M)
 
 ### The Addams Family
 
@@ -2743,6 +2874,15 @@
 
 - **Lisbeth Salander** (F)
 
+### The Green Hornet
+
+- **Kato** (M)
+- **The Green Hornet** (M)
+
+### The Handmaid's Tale
+
+- **Offred** (F, prop)
+
 ### The Iron Giant
 
 - **The Iron Giant** (M, giant, masked)
@@ -2757,6 +2897,10 @@
 - **Morpheus (The Matrix)** (M)
 - **Neo** (M)
 - **Trinity** (F)
+
+### The Munsters
+
+- **Lily Munster** (F)
 
 ### The NeverEnding Story
 
@@ -2779,7 +2923,7 @@
 
 ### The Rocketeer
 
-- **The Rocketeer** (M)
+- **The Rocketeer** (M, masked)
 
 ### The Rocky Horror Picture Show
 
@@ -2804,6 +2948,10 @@
 ### The Toxic Avenger
 
 - **The Toxic Avenger** (M, prop)
+
+### The Warriors
+
+- **Baseball Fury** (M, prop)
 
 ### Thunderbirds
 
@@ -2932,7 +3080,7 @@
 - **Max Rebo** (M, masked)
 - **Maz Kanata** (F, tiny, masked)
 - **Mon Mothma** (F)
-- **Mynock** (M, masked)
+- **Mynock** (M, beast)
 - **Nien Nunb** (M, masked)
 - **Nute Gunray** (M, masked)
 - **Obi-Wan Kenobi** (M, prop)
@@ -2965,14 +3113,14 @@
 - **Vette** (F)
 - **Wampa** (M, giant, masked)
 - **Watto** (M, masked)
-- **Wedge Antilles** (M)
+- **Wedge Antilles** (M, prop)
 - **Wicket the Ewok** (M, masked, prop)
 - **Yoda** (M, tiny, masked, prop)
 - **Zeb Orrelios** (M, giant, masked)
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (568)
+## Video Games (583)
 
 ### A Certain Scientific Railgun
 
@@ -3014,6 +3162,10 @@
 
 - **Bayonetta** (F, prop)
 - **Jeanne** (F)
+
+### Beyond Good & Evil
+
+- **Jade (Beyond Good & Evil)** (F, prop)
 
 ### BioShock
 
@@ -3162,6 +3314,10 @@
 
 - **Mara Sov** (F)
 
+### Deus Ex
+
+- **Adam Jensen** (M)
+
 ### Devil May Cry
 
 - **Dante** (M, prop)
@@ -3169,6 +3325,10 @@
 - **Nero** (M)
 - **Trish** (F)
 - **Vergil** (M, prop)
+
+### Disco Elysium
+
+- **Kim Kitsuragi** (M, prop)
 
 ### Dishonored
 
@@ -3204,6 +3364,10 @@
 ### Duke Nukem
 
 - **Duke Nukem (video game)** (M, prop)
+
+### EarthBound
+
+- **Ness** (M, prop)
 
 ### Elden Ring
 
@@ -3255,7 +3419,7 @@
 - **Sephiroth** (M, prop)
 - **Squall** (M, prop)
 - **Tellah** (M)
-- **Terra Branford** (F)
+- **Terra Branford** (F, prop)
 - **Tidus** (M)
 - **Tifa Lockhart** (F)
 - **Ultros** (M, masked)
@@ -3358,6 +3522,10 @@
 
 - **Aloy** (F, prop)
 
+### Katamari Damacy
+
+- **The King of All Cosmos** (M)
+
 ### Kid Icarus
 
 - **Palutena** (F, prop)
@@ -3382,14 +3550,14 @@
 - **Aqua (Kingdom Hearts)** (F, prop)
 - **Axel** (M, prop)
 - **Kairi** (F)
-- **Riku** (M)
+- **Riku** (M, looks: Keyblade Master, prop)
 - **Roxas** (M, prop)
 - **Sora** (M, prop)
 
 ### Kirby
 
 - **King Dedede** (M, masked, prop)
-- **Kirby** (M, masked)
+- **Kirby** (M, tiny, beast)
 - **Meta Knight** (M, masked, prop)
 
 ### League of Legends
@@ -3414,7 +3582,7 @@
 - **Kai'Sa** (F)
 - **Katarina** (F, prop)
 - **Leona (League of Legends)** (F, prop)
-- **Lux** (F)
+- **Lux** (F, prop)
 - **Mel Medarda** (F)
 - **Miss Fortune** (F, prop)
 - **Morgana** (F)
@@ -3486,6 +3654,10 @@
 
 - **Faith Connors** (F)
 
+### Monkey Island
+
+- **Guybrush Threepwood** (M, prop)
+
 ### Mortal Kombat
 
 - **Baraka** (M, masked)
@@ -3531,6 +3703,10 @@
 - **2B** (F, prop)
 - **A2** (F, prop)
 
+### No More Heroes
+
+- **Travis Touchdown** (M, prop)
+
 ### Okami
 
 - **Amaterasu (Okami)** (F, beast)
@@ -3570,6 +3746,10 @@
 
 - **Pac-Man** (M, beast)
 
+### Perfect Dark
+
+- **Joanna Dark** (F, prop)
+
 ### Persona
 
 - **Aigis** (F)
@@ -3590,6 +3770,10 @@
 
 - **Chell** (F, prop)
 - **GLaDOS** (F, masked)
+
+### Professor Layton
+
+- **Professor Layton** (M, prop)
 
 ### Ratchet & Clank
 
@@ -3622,6 +3806,10 @@
 ### Samurai Shodown
 
 - **Nakoruru** (F, prop)
+
+### Sekiro: Shadows Die Twice
+
+- **Wolf (Sekiro)** (M, prop)
 
 ### Shantae
 
@@ -3672,6 +3860,10 @@
 - **Commander Borf** (M, prop)
 - **Kimberly (Space Ace)** (F)
 - **Space Ace** (M, prop)
+
+### Space Channel 5
+
+- **Ulala** (F, prop)
 
 ### Splinter Cell
 
@@ -3730,6 +3922,14 @@
 - **Sakura Kasugano** (F)
 - **Vega** (M, masked)
 - **Zangief** (M)
+
+### Streets of Rage
+
+- **Blaze Fielding** (F)
+
+### Strider
+
+- **Strider Hiryu** (M, prop)
 
 ### Super Mario
 
@@ -3899,6 +4099,11 @@
 ### Xenosaga
 
 - **KOS-MOS** (F)
+
+### Yakuza
+
+- **Goro Majima** (M, prop)
+- **Kazuma Kiryu** (M)
 
 ### Zenless Zone Zero
 

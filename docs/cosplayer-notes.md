@@ -43,8 +43,14 @@ covering in its own field is what lets it be removed cleanly, with no stray
 
 `Full character` picks an age from the default adult range in `data/cosplay_ages.py`. For a
 teenager, or someone plainly older, add the name to the matching group there; a character under
-18 in the source goes in `MINOR` and always renders as 18. For one exact age, pin `age` in the
+18 in the source (or whose stated human-equivalent age is) goes in `MINOR` and always renders as 18. For one exact age, pin `age` in the
 entry's `signature` instead. The validator rejects a name in two groups or one that also pins `age`.
+
+A character under 18 in the source is dressed modestly even where the source is not: use the
+covered canon look if there is one (Mai Sakurajima's school uniform), else keep the colours and
+emblems on a covering version, with a plain `body_type`. Write "full-length suit", not "bodysuit"
+(which draws bare legs), and height `short`, not `very petite` (which draws a real child). The validator rejects the usual
+revealing words and body types on these entries.
 
 ### Non-human heads and painted faces
 

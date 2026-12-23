@@ -28,11 +28,15 @@ class EncasedBodyTests(unittest.TestCase):
                     self.assertNotIn(field, flat, f"{name}@{seed}: {field}")
                 self.assertNotRegex(prose, r"year-old|physique|skin\b", f"{name}@{seed}")
 
+    def test_sealed_helmet_names_no_skin_until_unmasked(self):
+        self.assertNotRegex(render("Black Manta", "", "Full character", 3)[0], r"year-old|skin\b")
+        self.assertIn("dark brown skin", render("Black Manta", "", "Full character", 3, "Unmask (show face)")[0])
+
     def test_scale_phrase_is_an_appositive(self):
         prose, _ = render("Megatron", "", "Full character", 3)
-        self.assertIn("a man, colossal and over thirty feet tall, with a stocky build.", prose)
+        self.assertIn("a man, so huge that the tiny cars and people all around are only ankle-high, with a stocky build.", prose)
         prose, _ = render("Megatron", "", "Costume only", 3)
-        self.assertIn("a man, colossal and over thirty feet tall.", prose)
+        self.assertIn("a man, so huge that the tiny cars and people all around are only ankle-high.", prose)
 
 
 class ArchetypeLockClashTests(unittest.TestCase):

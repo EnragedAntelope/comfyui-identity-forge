@@ -1,5 +1,7 @@
 # ComfyUI Identity Forge
 
+![Identity Forge: characters, cosplayers and creatures from dropdowns](https://raw.githubusercontent.com/EnragedAntelope/comfyui-identity-forge/main/docs/images/banner.jpg)
+
 **Create believable, coherent characters from dropdowns — no prompt engineering required.**
 
 Identity Forge turns menu choices into clean, natural-language character descriptions that feed directly into your image model. Queue once and get a fully-realized person. Queue again and meet someone completely new.

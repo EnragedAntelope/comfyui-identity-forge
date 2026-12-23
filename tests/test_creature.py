@@ -7,6 +7,7 @@ Pure-stdlib ``unittest`` so it runs without ComfyUI installed:
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 import sys
 import unittest
@@ -16,7 +17,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from data.creatures import (
-    CREATURES, CREATURE_CLASSES, get_creature, get_creature_names_by_class,
+    CREATURES, CREATURE_CLASSES, PERSON_BODIED, get_creature, get_creature_names_by_class,
 )
 from nodes.identity_forge_creature import (
     build_creature_json, _NONE, _RANDOM_ANY, _RANDOM_SLOT,
@@ -25,9 +26,11 @@ from nodes.identity_forge_creature import (
 from nodes.identity_forge import (
     generate_character, merge_preset_documents, _parse_archetype_json,
     _SPECIES_KEY, _SPECIES_GROUP, _COSPLAY_LABEL_KEY, _FORM_ANTHRO, _FORM_FERAL, _FORM_SUBTLE,
+    _species_subject, _upper_garments, _BOTTOMS,
 )
 from nodes.identity_forge_cosplayer import build_cosplayer_json
 from data.cosplayers import get_cosplayer_names
+from data.fields import OUTFIT_DESCRIPTIONS
 
 
 def _doc(raw: str) -> dict:
@@ -164,14 +167,85 @@ class SuppressionTests(unittest.TestCase):
         self.assertIn("Clothing", meta["suppress_groups"])
         self.assertIn("bust", meta["suppress_fields"])
 
+    def test_feral_beast_loses_upright_limbs_and_human_build(self):
+        doc = _doc(build_creature_json("shark", seed=3, form=_FORM_LABEL_FERAL))
+        for slot in ("arms", "hands", "legs_feet"):
+            self.assertNotIn(slot, doc[_SPECIES_GROUP])
+        self.assertIn("body_type", doc["_meta"]["suppress_fields"])
+        picked = _doc(build_creature_json("shark", form=_FORM_LABEL_FERAL, arms="lion"))
+        self.assertEqual(picked[_SPECIES_GROUP]["arms"], CREATURES["lion"]["arms"])
+        prose, _ = _render(build_creature_json("sunflower folk", form=_FORM_LABEL_FERAL))
+        self.assertIn("sunflower creature", prose)
+
+    def test_feral_person_shaped_creature_is_an_adult(self):
+        species = {"creature_of": "fairy", "form": _FORM_FERAL, "creature_class": "Mythic & Fantasy"}
+        self.assertEqual(_species_subject(species, "Female"), "adult fairy woman")
+        self.assertEqual(_species_subject({**species, "creature_of": "wolf"}, "Female"), "wolf")
+
+    def test_feral_person_shaped_creature_stays_dressed(self):
+        self.assertLessEqual(PERSON_BODIED, set(CREATURES))
+        doc = _doc(build_creature_json("fairy", seed=3, form=_FORM_LABEL_FERAL))
+        self.assertNotIn("Clothing", doc["_meta"]["suppress_groups"])
+        self.assertIn("arms", doc[_SPECIES_GROUP])
+        _, js = _render(build_creature_json("fairy", seed=3, form=_FORM_LABEL_FERAL))
+        self.assertIn("Clothing", json.loads(js))
+
+    def test_animal_lower_body_wears_no_trousers_or_shoes(self):
+        bottom = re.compile(rf"\b{_BOTTOMS}\b|denim$")
+        for styles in OUTFIT_DESCRIPTIONS.values():
+            for phrase in (p for pool in styles.values() for p in pool):
+                top = _upper_garments(phrase)
+                self.assertTrue(top.strip(), phrase)
+                self.assertNotRegex(top, bottom, phrase)
+        for name in ("centaur", "satyr", "naga", "merfolk"):
+            for form in (_FORM_LABEL_FERAL, _FORM_LABEL_ANTHRO):
+                for seed in range(20):
+                    _, js = _render(build_creature_json(name, seed=seed, form=form), seed=seed)
+                    clothes = json.loads(js).get("Clothing", {})
+                    self.assertNotIn("footwear", clothes, (name, form, seed))
+                    self.assertNotRegex(clothes.get("outfit_description", ""), bottom)
+                    if form == _FORM_LABEL_ANTHRO:
+                        self.assertNotRegex(js, r'"pose": "[^"]*(?:sitting|knee|leg|pocket)')
+        locked = dict(footwear="cowboy boots")
+        species = _parse_archetype_json(build_creature_json("centaur"))[_SPECIES_KEY]
+        prose, _ = generate_character(3, "Any", locked, species=species)
+        self.assertIn("cowboy boots", prose)
+
     def test_subtle_drops_replacers_and_keeps_human(self):
         doc = _doc(build_creature_json("owl", seed=4, form=_FORM_LABEL_SUBTLE))
         anatomy = doc[_SPECIES_GROUP]
-        for dropped in ("head", "eyes", "integument"):
+        for dropped in ("eyes", "integument", "arms", "legs_feet"):
             self.assertNotIn(dropped, anatomy)
+        self.assertEqual(anatomy["head"], CREATURES["owl"]["subtle"])
         self.assertIn("wings", anatomy)  # additive accents survive
         self.assertEqual(doc["_meta"]["suppress_groups"], [])
         self.assertEqual(doc["_meta"]["suppress_fields"], [])
+
+    def test_subtle_keeps_what_the_user_picked(self):
+        anatomy = _doc(build_creature_json(
+            "owl", seed=4, form=_FORM_LABEL_SUBTLE,
+            legs_feet="goat", head="fox",
+            more_features="a glowing chest rune"))[_SPECIES_GROUP]
+        self.assertEqual(anatomy["head"], CREATURES["fox"]["subtle"])
+        self.assertEqual(anatomy["legs_feet"], CREATURES["goat"]["legs_feet"])
+        self.assertIn("a glowing chest rune", anatomy["extras"])
+
+    def test_subtle_person_has_no_forefeet(self):
+        for name in CREATURES:
+            anatomy = _doc(build_creature_json(name, form=_FORM_LABEL_SUBTLE))[_SPECIES_GROUP]
+            self.assertNotRegex(anatomy.get("hands", ""), r"\b(?:forefeet|forepaws|feet)\b", name)
+        picked = _doc(build_creature_json("owl", form=_FORM_LABEL_SUBTLE, hands="platypus"))
+        self.assertEqual(picked[_SPECIES_GROUP]["hands"], CREATURES["platypus"]["hands"])
+
+    def test_subtle_leads_with_the_species(self):
+        prose, _ = _render(build_creature_json("wolf", seed=4, form=_FORM_LABEL_SUBTLE))
+        self.assertIn("is part wolf, with " + CREATURES["wolf"]["subtle"] + ", plus ", prose)
+
+    def test_subtle_accent_in_place_of_hair_replaces_the_hair(self):
+        name = next(n for n, c in CREATURES.items() if "in place of hair" in c["subtle"])
+        prose, js = _render(build_creature_json(name, seed=4, form=_FORM_LABEL_SUBTLE))
+        self.assertNotIn("Hair", json.loads(js))
+        self.assertIn("in place of hair", prose)
 
     def test_random_form_is_one_of_the_three(self):
         meta = _doc(build_creature_json("wolf", seed=11, form=_FORM_LABEL_RANDOM))["_meta"]
