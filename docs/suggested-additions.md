@@ -34,8 +34,21 @@ The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Ka
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
 **Cosplay tiles older than their text (2.14.0).** The clearly changed characters were redrawn; the
-rest had their new text accepted without a new image (`--rehash`). No urgency: redraw one when its
-look changes enough to notice.
+rest had their new text accepted without a new image (`--rehash`). The visible mismatch is age: a
+character in the `MINOR` or `YOUNG` group of `data/cosplay_ages.py` may still show a pensioner
+(Draco Malfoy, Orihime Inoue, Shoto Todoroki). Redraw those first; the rest can wait.
+
+**Subtle hybrid barely shows (sampled after 2.14.0).** One seed, eight creatures: wings, feathers and
+tentacles drew, but the centaur and stone golem came out as plain people and the wolf as a tail. The
+creature limbs sit in a late "also has" sentence beside sleeves and sneakers that contradict them.
+Likely fix: move that sentence earlier and drop footwear and long sleeves over a creature limb.
+
+**Feral creatures draw human poses.** The Creature node's Feral form can say "sitting with elbows on
+knees" of a wolf. Reuse `_FERAL_POSES` from the Cosplayer node.
+
+**Thin costume lines.** Some of the oldest entries describe the outfit in a few words ("a school
+uniform"): Orihime Inoue, Riza Hawkeye, Aragorn, Galadriel, Madara Uchiha. Expand each from a
+reference image and add the known alternate look where there is one.
 
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
