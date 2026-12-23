@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-22T17:34:00.072348",
-  "version": "2.14.0",
+  "generated": "2026-12-23T12:56:55.186722",
+  "version": "2.15.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -138,10 +138,11 @@
     "2.10.0",
     "2.11.0",
     "2.12.0",
-    "2.14.0"
+    "2.14.0",
+    "2.15.0"
   ],
-  "total_entries": 2271,
-  "entries_with_images": 2271,
+  "total_entries": 2329,
+  "entries_with_images": 2329,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -256,6 +257,14 @@
       "group": "Resident Evil",
       "added": "0.6.0",
       "image": "images/Ada Wong.jpeg"
+    },
+    {
+      "name": "Adam Jensen",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Deus Ex",
+      "added": "2.15.0",
+      "image": "images/Adam Jensen.jpeg"
     },
     {
       "name": "Adam Smasher",
@@ -488,6 +497,14 @@
       "group": "Marvel",
       "added": "0.69.0",
       "image": "images/Aleta Ogord.jpeg"
+    },
+    {
+      "name": "Alex DeLarge",
+      "has_image": true,
+      "gender": "Male",
+      "group": "A Clockwork Orange",
+      "added": "2.15.0",
+      "image": "images/Alex DeLarge.jpeg"
     },
     {
       "name": "Alice",
@@ -1242,6 +1259,14 @@
       "image": "images/Aurra Sing.jpeg"
     },
     {
+      "name": "Austin Powers",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Austin Powers",
+      "added": "2.15.0",
+      "image": "images/Austin Powers.jpeg"
+    },
+    {
       "name": "Avengelyne",
       "has_image": true,
       "gender": "Female",
@@ -1296,6 +1321,14 @@
       "group": "Fire Emblem",
       "added": "0.69.0",
       "image": "images/Azura.jpeg"
+    },
+    {
+      "name": "B.A. Baracus",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The A-Team",
+      "added": "2.15.0",
+      "image": "images/B.A. Baracus.jpeg"
     },
     {
       "name": "BB-8",
@@ -1496,6 +1529,14 @@
       "group": "Anastasia",
       "added": "0.69.0",
       "image": "images/Bartok.jpeg"
+    },
+    {
+      "name": "Baseball Fury",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Warriors",
+      "added": "2.15.0",
+      "image": "images/Baseball Fury.jpeg"
     },
     {
       "name": "Bass Armstrong",
@@ -1924,7 +1965,7 @@
     {
       "name": "Blackheart",
       "has_image": true,
-      "gender": "Female",
+      "gender": "Male",
       "group": "Marvel",
       "added": "0.18.0",
       "image": "images/Blackheart.jpeg"
@@ -1962,6 +2003,14 @@
       "image": "images/Blanka.jpeg"
     },
     {
+      "name": "Blaze Fielding",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Streets of Rage",
+      "added": "2.15.0",
+      "image": "images/Blaze Fielding.jpeg"
+    },
+    {
       "name": "Blink",
       "has_image": true,
       "gender": "Female",
@@ -1992,6 +2041,14 @@
       "group": "Fables",
       "added": "0.18.0",
       "image": "images/Bloody Mary.jpeg"
+    },
+    {
+      "name": "Bloom",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Winx Club",
+      "added": "2.15.0",
+      "image": "images/Bloom.jpeg"
     },
     {
       "name": "Blossom",
@@ -2666,6 +2723,14 @@
       "image": "images/Carnage.jpeg"
     },
     {
+      "name": "Carrie White",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Carrie",
+      "added": "2.15.0",
+      "image": "images/Carrie White.jpeg"
+    },
+    {
       "name": "Casca",
       "has_image": true,
       "gender": "Female",
@@ -2930,6 +2995,14 @@
       "image": "images/Chemo.jpeg"
     },
     {
+      "name": "Cher Horowitz",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Clueless",
+      "added": "2.15.0",
+      "image": "images/Cher Horowitz.jpeg"
+    },
+    {
       "name": "Cheryl Tunt",
       "has_image": true,
       "gender": "Female",
@@ -2968,6 +3041,14 @@
       "group": "Star Wars",
       "added": "0.7.0",
       "image": "images/Chewbacca.jpeg"
+    },
+    {
+      "name": "Chi",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Chobits",
+      "added": "2.15.0",
+      "image": "images/Chi.jpeg"
     },
     {
       "name": "Chi-Chi",
@@ -3618,6 +3699,22 @@
       "image": "images/Daredevil.jpeg"
     },
     {
+      "name": "Daria Morgendorffer",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Daria",
+      "added": "2.15.0",
+      "image": "images/Daria Morgendorffer.jpeg"
+    },
+    {
+      "name": "Dark Helmet",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Spaceballs",
+      "added": "2.15.0",
+      "image": "images/Dark Helmet.jpeg"
+    },
+    {
       "name": "Dark Magician",
       "has_image": true,
       "gender": "Male",
@@ -3978,6 +4075,14 @@
       "image": "images/Devaronian.jpeg"
     },
     {
+      "name": "Dexter",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Dexter's Laboratory",
+      "added": "2.15.0",
+      "image": "images/Dexter.jpeg"
+    },
+    {
       "name": "Dexter Jettster",
       "has_image": true,
       "gender": "Male",
@@ -4000,6 +4105,22 @@
       "group": "The Seven Deadly Sins",
       "added": "0.57.0",
       "image": "images/Diane.jpeg"
+    },
+    {
+      "name": "Dick Dastardly",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Wacky Races",
+      "added": "2.15.0",
+      "image": "images/Dick Dastardly.jpeg"
+    },
+    {
+      "name": "Dick Tracy",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Dick Tracy",
+      "added": "2.15.0",
+      "image": "images/Dick Tracy.jpeg"
     },
     {
       "name": "Dimitri",
@@ -4242,6 +4363,14 @@
       "image": "images/Dowager Empress Marie.jpeg"
     },
     {
+      "name": "Dr. Doofenshmirtz",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Phineas and Ferb",
+      "added": "2.15.0",
+      "image": "images/Dr. Doofenshmirtz.jpeg"
+    },
+    {
       "name": "Dr. Drakken",
       "has_image": true,
       "gender": "Male",
@@ -4256,6 +4385,14 @@
       "group": "Sonic the Hedgehog",
       "added": "0.88.0",
       "image": "images/Dr. Eggman.jpeg"
+    },
+    {
+      "name": "Dr. Evil",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Austin Powers",
+      "added": "2.15.0",
+      "image": "images/Dr. Evil.jpeg"
     },
     {
       "name": "Dr. Facilier",
@@ -5970,6 +6107,14 @@
       "image": "images/Goro.jpeg"
     },
     {
+      "name": "Goro Majima",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Yakuza",
+      "added": "2.15.0",
+      "image": "images/Goro Majima.jpeg"
+    },
+    {
       "name": "Gowron",
       "has_image": true,
       "gender": "Male",
@@ -6152,6 +6297,14 @@
       "group": "DC",
       "added": "0.22.0",
       "image": "images/Guy Gardner.jpeg"
+    },
+    {
+      "name": "Guybrush Threepwood",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Monkey Island",
+      "added": "2.15.0",
+      "image": "images/Guybrush Threepwood.jpeg"
     },
     {
       "name": "Gwen (League of Legends)",
@@ -6514,6 +6667,14 @@
       "image": "images/Hiei.jpeg"
     },
     {
+      "name": "Hikaru Shidou",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Magic Knight Rayearth",
+      "added": "2.15.0",
+      "image": "images/Hikaru Shidou.jpeg"
+    },
+    {
       "name": "Hild",
       "has_image": true,
       "gender": "Female",
@@ -6648,6 +6809,14 @@
       "group": "Cool World",
       "added": "0.69.0",
       "image": "images/Holli Would.jpeg"
+    },
+    {
+      "name": "Holly Golightly",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Breakfast at Tiffany's",
+      "added": "2.15.0",
+      "image": "images/Holly Golightly.jpeg"
     },
     {
       "name": "Holo",
@@ -6994,6 +7163,14 @@
       "image": "images/Inuyasha.jpeg"
     },
     {
+      "name": "Invader Zim",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Invader Zim",
+      "added": "2.15.0",
+      "image": "images/Invader Zim.jpeg"
+    },
+    {
       "name": "Invincible",
       "has_image": true,
       "gender": "Male",
@@ -7210,6 +7387,14 @@
       "image": "images/Jack-O' Valentine.jpeg"
     },
     {
+      "name": "Jade (Beyond Good & Evil)",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Beyond Good & Evil",
+      "added": "2.15.0",
+      "image": "images/Jade (Beyond Good & Evil).jpeg"
+    },
+    {
       "name": "Jade (Jennifer-Lynn Hayden)",
       "has_image": true,
       "gender": "Female",
@@ -7410,6 +7595,14 @@
       "image": "images/Jeanne d'Arc (Fate).jpeg"
     },
     {
+      "name": "Jeannie",
+      "has_image": true,
+      "gender": "Female",
+      "group": "I Dream of Jeannie",
+      "added": "2.15.0",
+      "image": "images/Jeannie.jpeg"
+    },
+    {
       "name": "Jedah Dohma",
       "has_image": true,
       "gender": "Male",
@@ -7600,6 +7793,14 @@
       "group": "Naruto",
       "added": "0.16.0",
       "image": "images/Jiraiya.jpeg"
+    },
+    {
+      "name": "Joanna Dark",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Perfect Dark",
+      "added": "2.15.0",
+      "image": "images/Joanna Dark.jpeg"
     },
     {
       "name": "Joel Miller",
@@ -8210,12 +8411,28 @@
       "image": "images/Katniss Everdeen.jpeg"
     },
     {
+      "name": "Kato",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Green Hornet",
+      "added": "2.15.0",
+      "image": "images/Kato.jpeg"
+    },
+    {
       "name": "Katya Kazanova",
       "has_image": true,
       "gender": "Female",
       "group": "Archer",
       "added": "0.69.0",
       "image": "images/Katya Kazanova.jpeg"
+    },
+    {
+      "name": "Kazuma Kiryu",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Yakuza",
+      "added": "2.15.0",
+      "image": "images/Kazuma Kiryu.jpeg"
     },
     {
       "name": "Kazuma Satou",
@@ -8376,6 +8593,14 @@
       "group": "DC",
       "added": "0.22.0",
       "image": "images/Kilowog.jpeg"
+    },
+    {
+      "name": "Kim Kitsuragi",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Disco Elysium",
+      "added": "2.15.0",
+      "image": "images/Kim Kitsuragi.jpeg"
     },
     {
       "name": "Kim Possible",
@@ -9274,6 +9499,14 @@
       "image": "images/Lily.jpeg"
     },
     {
+      "name": "Lily Munster",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The Munsters",
+      "added": "2.15.0",
+      "image": "images/Lily Munster.jpeg"
+    },
+    {
       "name": "Lina Inverse",
       "has_image": true,
       "gender": "Female",
@@ -9360,6 +9593,14 @@
       "group": "The Girl with the Dragon Tattoo",
       "added": "0.76.0",
       "image": "images/Lisbeth Salander.jpeg"
+    },
+    {
+      "name": "Little Orphan Annie",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Little Orphan Annie",
+      "added": "2.15.0",
+      "image": "images/Little Orphan Annie.jpeg"
     },
     {
       "name": "Little Red Riding Hood",
@@ -9456,6 +9697,14 @@
       "group": "Looney Tunes",
       "added": "0.69.0",
       "image": "images/Lola Bunny.jpeg"
+    },
+    {
+      "name": "Lonette",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Cool World",
+      "added": "2.15.0",
+      "image": "images/Lonette.jpeg"
     },
     {
       "name": "Looten Plunder",
@@ -9562,6 +9811,14 @@
       "image": "images/Lucio.jpeg"
     },
     {
+      "name": "Lucky Luke",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Lucky Luke",
+      "added": "2.15.0",
+      "image": "images/Lucky Luke.jpeg"
+    },
+    {
       "name": "Lucy",
       "has_image": true,
       "gender": "Female",
@@ -9576,6 +9833,14 @@
       "group": "Fairy Tail",
       "added": "0.76.0",
       "image": "images/Lucy Heartfilia.jpeg"
+    },
+    {
+      "name": "Lucy Ricardo",
+      "has_image": true,
+      "gender": "Female",
+      "group": "I Love Lucy",
+      "added": "2.15.0",
+      "image": "images/Lucy Ricardo.jpeg"
     },
     {
       "name": "Luigi",
@@ -11186,6 +11451,14 @@
       "image": "images/Morgiana.jpeg"
     },
     {
+      "name": "Mork",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mork & Mindy",
+      "added": "2.15.0",
+      "image": "images/Mork.jpeg"
+    },
+    {
       "name": "Morpheus (The Matrix)",
       "has_image": true,
       "gender": "Male",
@@ -11330,6 +11603,14 @@
       "image": "images/Mrs. Potts.jpeg"
     },
     {
+      "name": "Ms. Frizzle",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The Magic School Bus",
+      "added": "2.15.0",
+      "image": "images/Ms. Frizzle.jpeg"
+    },
+    {
       "name": "Ms. Marvel (Kamala Khan)",
       "has_image": true,
       "gender": "Female",
@@ -11368,6 +11649,14 @@
       "group": "Mulan",
       "added": "0.6.0",
       "image": "images/Mulan.jpeg"
+    },
+    {
+      "name": "Multiple Man",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Marvel",
+      "added": "2.15.0",
+      "image": "images/Multiple Man.jpeg"
     },
     {
       "name": "Mumen Rider",
@@ -11546,6 +11835,14 @@
       "image": "images/Natalia Kassle.jpeg"
     },
     {
+      "name": "Natasha Fatale",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Rocky and Bullwinkle",
+      "added": "2.15.0",
+      "image": "images/Natasha Fatale.jpeg"
+    },
+    {
       "name": "Natsu Dragneel",
       "has_image": true,
       "gender": "Male",
@@ -11640,6 +11937,14 @@
       "group": "Devil May Cry",
       "added": "0.79.0",
       "image": "images/Nero.jpeg"
+    },
+    {
+      "name": "Ness",
+      "has_image": true,
+      "gender": "Male",
+      "group": "EarthBound",
+      "added": "2.15.0",
+      "image": "images/Ness.jpeg"
     },
     {
       "name": "Neville Longbottom",
@@ -12034,6 +12339,14 @@
       "image": "images/Officer Jenny.jpeg"
     },
     {
+      "name": "Offred",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The Handmaid's Tale",
+      "added": "2.15.0",
+      "image": "images/Offred.jpeg"
+    },
+    {
       "name": "Okoye",
       "has_image": true,
       "gender": "Female",
@@ -12362,6 +12675,14 @@
       "image": "images/Pebbles Flintstone.jpeg"
     },
     {
+      "name": "Pee-wee Herman",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Pee-wee's Playhouse",
+      "added": "2.15.0",
+      "image": "images/Pee-wee Herman.jpeg"
+    },
+    {
       "name": "Pegasus",
       "has_image": true,
       "gender": "Male",
@@ -12370,12 +12691,28 @@
       "image": "images/Pegasus.jpeg"
     },
     {
+      "name": "Pegasus Seiya",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Saint Seiya",
+      "added": "2.15.0",
+      "image": "images/Pegasus Seiya.jpeg"
+    },
+    {
       "name": "Peggy Carter",
       "has_image": true,
       "gender": "Female",
       "group": "Marvel",
       "added": "0.76.0",
       "image": "images/Peggy Carter.jpeg"
+    },
+    {
+      "name": "Penelope Pitstop",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Wacky Races",
+      "added": "2.15.0",
+      "image": "images/Penelope Pitstop.jpeg"
     },
     {
       "name": "Pennywise",
@@ -12808,6 +13145,14 @@
       "group": "Futurama",
       "added": "0.77.0",
       "image": "images/Professor Farnsworth.jpeg"
+    },
+    {
+      "name": "Professor Layton",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Professor Layton",
+      "added": "2.15.0",
+      "image": "images/Professor Layton.jpeg"
     },
     {
       "name": "Professor X",
@@ -13330,6 +13675,14 @@
       "image": "images/Red Hood.jpeg"
     },
     {
+      "name": "Red Hot Riding Hood",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Tex Avery Cartoons",
+      "added": "2.15.0",
+      "image": "images/Red Hot Riding Hood.jpeg"
+    },
+    {
       "name": "Red Skull",
       "has_image": true,
       "gender": "Male",
@@ -13784,6 +14137,14 @@
       "group": "DC",
       "added": "0.18.0",
       "image": "images/Rose Wilson.jpeg"
+    },
+    {
+      "name": "Rosie the Riveter",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Folklore",
+      "added": "2.15.0",
+      "image": "images/Rosie the Riveter.jpeg"
     },
     {
       "name": "Rosie the Robot",
@@ -14274,6 +14635,14 @@
       "image": "images/Santa Claus.jpeg"
     },
     {
+      "name": "Saori Kido",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Saint Seiya",
+      "added": "2.15.0",
+      "image": "images/Saori Kido.jpeg"
+    },
+    {
       "name": "Sara Pezzini",
       "has_image": true,
       "gender": "Female",
@@ -14442,6 +14811,14 @@
       "image": "images/Scarlett.jpeg"
     },
     {
+      "name": "Scarlett O'Hara",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Gone with the Wind",
+      "added": "2.15.0",
+      "image": "images/Scarlett O'Hara.jpeg"
+    },
+    {
       "name": "Scathach",
       "has_image": true,
       "gender": "Female",
@@ -14536,6 +14913,14 @@
       "group": "Valkyria Chronicles",
       "added": "1.0.0",
       "image": "images/Selvaria Bles.jpeg"
+    },
+    {
+      "name": "Senku Ishigami",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Dr. Stone",
+      "added": "2.15.0",
+      "image": "images/Senku Ishigami.jpeg"
     },
     {
       "name": "Senshi",
@@ -15346,6 +15731,14 @@
       "image": "images/Space Ace.jpeg"
     },
     {
+      "name": "Space Ghost",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Space Ghost",
+      "added": "2.15.0",
+      "image": "images/Space Ghost.jpeg"
+    },
+    {
       "name": "Space Marine",
       "has_image": true,
       "gender": "Male",
@@ -15738,6 +16131,14 @@
       "image": "images/Strawberry Shortcake.jpeg"
     },
     {
+      "name": "Strider Hiryu",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Strider",
+      "added": "2.15.0",
+      "image": "images/Strider Hiryu.jpeg"
+    },
+    {
       "name": "Stripperella",
       "has_image": true,
       "gender": "Female",
@@ -15848,6 +16249,14 @@
       "group": "DC",
       "added": "0.19.0",
       "image": "images/Swamp Thing.jpeg"
+    },
+    {
+      "name": "Sweeney Todd",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Sweeney Todd",
+      "added": "2.15.0",
+      "image": "images/Sweeney Todd.jpeg"
     },
     {
       "name": "Sydney Savage",
@@ -16274,6 +16683,14 @@
       "image": "images/The Great Tyrant (Black Queen).jpeg"
     },
     {
+      "name": "The Green Hornet",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Green Hornet",
+      "added": "2.15.0",
+      "image": "images/The Green Hornet.jpeg"
+    },
+    {
       "name": "The Grinch",
       "has_image": true,
       "gender": "Male",
@@ -16296,6 +16713,14 @@
       "group": "The Iron Giant",
       "added": "0.63.0",
       "image": "images/The Iron Giant.jpeg"
+    },
+    {
+      "name": "The King of All Cosmos",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Katamari Damacy",
+      "added": "2.15.0",
+      "image": "images/The King of All Cosmos.jpeg"
     },
     {
       "name": "The Knight (Hollow Knight)",
@@ -16818,6 +17243,14 @@
       "image": "images/Trafalgar Law.jpeg"
     },
     {
+      "name": "Travis Touchdown",
+      "has_image": true,
+      "gender": "Male",
+      "group": "No More Heroes",
+      "added": "2.15.0",
+      "image": "images/Travis Touchdown.jpeg"
+    },
+    {
       "name": "Triana Orpheus",
       "has_image": true,
       "gender": "Female",
@@ -16986,6 +17419,14 @@
       "image": "images/Uhura.jpeg"
     },
     {
+      "name": "Ulala",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Space Channel 5",
+      "added": "2.15.0",
+      "image": "images/Ulala.jpeg"
+    },
+    {
       "name": "Ulquiorra Cifer",
       "has_image": true,
       "gender": "Male",
@@ -17024,6 +17465,14 @@
       "group": "The Addams Family",
       "added": "0.59.0",
       "image": "images/Uncle Fester.jpeg"
+    },
+    {
+      "name": "Uncle Sam",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Folklore",
+      "added": "2.15.0",
+      "image": "images/Uncle Sam.jpeg"
     },
     {
       "name": "Undyne",
@@ -17418,6 +17867,14 @@
       "image": "images/WALL-E.jpeg"
     },
     {
+      "name": "Waldo",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Where's Waldo?",
+      "added": "2.15.0",
+      "image": "images/Waldo.jpeg"
+    },
+    {
       "name": "Waluigi",
       "has_image": true,
       "gender": "Male",
@@ -17696,6 +18153,14 @@
       "group": "The Lord of the Rings",
       "added": "0.86.1",
       "image": "images/Witch-King of Angmar.jpeg"
+    },
+    {
+      "name": "Wolf (Sekiro)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Sekiro: Shadows Die Twice",
+      "added": "2.15.0",
+      "image": "images/Wolf (Sekiro).jpeg"
     },
     {
       "name": "Wolverine",
