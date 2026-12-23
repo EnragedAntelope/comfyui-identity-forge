@@ -31,6 +31,7 @@ from data.fields import (
 from data.constraints import CONSTRAINT_RULES, lock_clash
 from data.templates import ARCHETYPES, COSTUME_SLOTS
 from data.cosplayers import COSPLAYERS
+from data.cosplay_ages import AGE_GROUPS, AGE_RANGES
 from data.creatures import CREATURES, CREATURE_CLASSES, CREATURE_SLOTS
 from data.user_options import USER_ADDED_FIELD_VALUES, USER_ADDED_OUTFIT_STYLES
 
@@ -60,7 +61,7 @@ def _options(field: str) -> set[str]:
 #: ``nodes.identity_forge_cosplayer._LOOK_OVERRIDE_KEYS`` (kept in sync by hand; the
 #: test module intentionally has no import-time dependency on the node layer).
 _LOOK_OVERRIDE_KEYS = frozenset({
-    "costume", "signature", "mask", "covers_face", "covers_body",
+    "costume", "signature", "mask", "anatomy_note", "covers_face", "covers_body",
     "covers_hair", "prop", "prop_costume", "body_paint", "skin", "eyes",
 })
 
@@ -628,6 +629,24 @@ def validate() -> list[str]:
     # --- cosplayers: the category map and the roster must agree ----------
     errors.extend(_builtin_category_map_errors(ROOT / "data" / "cosplayers.py"))
 
+    # --- cosplayers: the canon age table ------------------------------
+    age_group: dict[str, str] = {}
+    for group, names in AGE_GROUPS.items():
+        if group not in AGE_RANGES:
+            errors.append(f"AGE_GROUPS: {group!r} has no AGE_RANGES row")
+        for name in names:
+            if name in age_group:
+                errors.append(f"AGE_GROUPS: '{name}' is listed twice "
+                              f"({age_group[name]} and {group})")
+            age_group[name] = group
+            entry = COSPLAYERS.get(name)
+            if entry is None:
+                errors.append(f"AGE_GROUPS[{group}]: '{name}' is not a cosplayer")
+            elif entry.get("body_plan") == "feral":
+                errors.append(f"AGE_GROUPS[{group}]: '{name}' is a beast and has no age")
+            elif any("age" in entry.get(s, {}) for s in ("signature", "physique")):
+                errors.append(f"AGE_GROUPS[{group}]: '{name}' already pins its own age")
+
     # --- cosplayers: costume/signature/physique validity -------------
     if len(COSPLAYERS) < 50:
         errors.append(f"COSPLAYERS has {len(COSPLAYERS)}; need >= 50")
@@ -947,7 +966,7 @@ def validate() -> list[str]:
                     if not (isinstance(alt.get("costume"), str) and alt.get("costume")):
                         errors.append(f"cosplayer '{name}': {where} needs a non-empty 'costume'")
                     # Free-text string overrides must be non-empty strings if present.
-                    for key in ("mask", "prop", "skin", "eyes"):
+                    for key in ("mask", "anatomy_note", "prop", "skin", "eyes"):
                         if key in alt and not (isinstance(alt[key], str) and alt[key]):
                             errors.append(f"cosplayer '{name}': {where}.{key} must be a non-empty string")
                     if "signature" in alt:

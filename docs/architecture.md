@@ -587,8 +587,7 @@ list; the working principles at the top of this file also apply):
   Waves, and declined the rest because the differentiator was hair colour and elemental trim.
   A new franchise stays under `_FRANCHISE_SCOPE_MINIMUM` unless a scope option is wanted.
 - **Approved is not shipped (1.5.0).** A maintainer-approved shortlist still passes through
-  research and, for creatures, a render test against the nearest incumbents. M3GAN was
-  approved and then declined (a child-sized doll: the adults-only bar), the saree was a
+  research and, for creatures, a render test against the nearest incumbents. The saree was a
   duplicate of `Bollywood Heroine`, and `arachne` rendered as a man in a suit beside a spider
   twice. Report each decline with its reason; do not ship to honour the approval.
 - **Review a "soft" entry by re-sourcing it (1.5.0).** The two entries flagged as the roster's
@@ -599,14 +598,16 @@ list; the working principles at the top of this file also apply):
 Rules learned from curation passes, kept here rather than in the backlog file so they
 outlive any one candidate list.
 
-- **A small *person* is excluded; a person in a small-*creature* suit is not.** The
-  child-bodied rule (which keeps Anya Forger and Beatrice off the roster) was misapplied
-  to yordles once and had to be reversed. Teemo is not a child — he is a mascot suit: a
+- **A child character ships only as an adult of 18 in the costume (2.14.0).** Put the name in
+  `MINOR` (`data/cosplay_ages.py`), use ordinary adult builds and heights (`petite`, never
+  child-size wording), and take only modest outfits that are distinctive on their own.
+  Before 2.14.0 such characters were declined outright.
+- **A person in a small-*creature* suit is a different case.** The old child-character rule
+  was misapplied to yordles once and had to be reversed. Teemo is not a child - he is a mascot suit: a
   furry animal head and body with a real, describable uniform worn over it. That is the
   `covers_face` + `covers_body` + `mask` shape roughly **50 entries already ship on**
   (Pikachu, Moogle, Bugs Bunny, the TMNT, Mr. Krabs…), and `size_scale: "tiny"` handles
-  a three-foot subject. Ask *"is this a small person, or a person in a small-creature
-  suit?"* — only the first is excluded.
+  a three-foot subject.
 - **Animal characters split four ways (0.95.0; was three).** (a) A *generic* animal that
   the name adds nothing to — a wolf, a lion, a bear — **Creature node**. (b) Full mascot
   suits (Pikachu, Mr. Krabs, Rancor, Wampa) — ordinary entries, mechanism long settled.
@@ -766,6 +767,9 @@ Conventions (keep the data coherent):
   stray hairs, a beard) still wins. See `_BALD_RE` / `_BALD_SUPPRESS`.
 - **Clean-shaven faces:** `"clean-shaven"`/`"clean shaven"` in `costume` **auto-locks**
   `facial_hair` absent so a random beard can't sprout on a bare face. See `_CLEAN_SHAVEN_RE`.
+  Since 2.14.0 `Full character` also locks a canon age (`_canon_age`, from
+  `data/cosplay_ages.py`, on its own random stream) and voices no person field the entry does
+  not pin (`_NOT_CANON_SUPPRESS`).
   Since 2.12.0 `Full character` applies the same lock to every man whose face shows, and adds no
   random tattoo, so **pin `facial_hair` in the `signature` when the character has a beard**. The
   lock covers only men with a visible face on purpose: a lock skips a draw, which moves every
@@ -991,6 +995,8 @@ free-form prose (own render path — not validated against human fields). Rules:
   recall keeps it. Feral and Subtle use the normal slots. The text swap happens where a
   slot is read, so it adds no draw. Prefer naming body parts on a person-shaped body over
   naming the whole animal; the Krea2T Enhancer in the gallery pipeline does the rest.
+  Two engine tables help every creature: `_UPRIGHT_WORDS` (forelegs become arms in this form)
+  and `_CREATURE_POSE_VOICE` (poses that made the model draw a second figure).
 
 ## Extending at runtime — user_options.json
 

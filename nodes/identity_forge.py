@@ -2859,7 +2859,7 @@ _WATERSIDE_PLACES: frozenset[str] = frozenset([
     "wide sandy beach", "poolside cabana", "indoor swimming pool", "lakeside pier",
     "tide pools at low tide", "waterfall plunge pool", "volcanic black sand beach",
     "steaming hot spring pool", "the Copacabana promenade in Rio", "palm-lined promenade",
-    "sea cave mouth", "the Halong Bay karst waters"])
+    "sea cave mouth", "the Halong Bay karst waters", "sailing yacht deck on open water"])
 _ROBE_PLACES: frozenset[str] = frozenset(
     [loc for loc, fam in _LOCATION_FAMILY.items() if fam == "domestic"]
     + ["grand hotel suite", "budget motel room", "university dormitory room", "hospital room",
@@ -3163,6 +3163,14 @@ def _compose_outfit_clause(
 # ===========================================================================
 # Output formatting
 # ===========================================================================
+
+#: 2.14.0: poses a creature must voice without something to hold. The first drew a
+#: person hugging a whole rooster, the second put a bamboo pole in bamboo hands.
+_CREATURE_POSE_VOICE = {
+    "wrapping both arms around the body": "standing with folded arms",
+    "holding both hands loosely clasped": "standing with the fingers laced together",
+}
+
 
 def _species_subject(species: dict, gender: str) -> str:
     """Return the lead noun for an Anthropomorphic / Feral creature subject.
@@ -3585,7 +3593,10 @@ def _format_prose(
     # held_item is a hidden, preset-only field (a cosplayer's signature prop);
     # voiced here as "holding <value>", folded into the pose sentence when present.
     # 2.0.0: the gaze closes the same sentence ("standing naturally, looking ...").
-    action = [p for p in (g("pose"), g("held_item") and f"holding {g('held_item')}",
+    pose = g("pose")
+    if species_lead:
+        pose = _CREATURE_POSE_VOICE.get(pose, pose)
+    action = [p for p in (pose, g("held_item") and f"holding {g('held_item')}",
                           g("gaze")) if p]
     if action and not subject_only:
         sentences.append(f"{subj} {is_v} {', '.join(action)}")

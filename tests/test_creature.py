@@ -95,7 +95,8 @@ class HybridTests(unittest.TestCase):
         anatomy = doc[_SPECIES_GROUP]
         self.assertEqual(anatomy["head"], get_creature("sloth")["head"])
         # the rest still comes from the mantis base
-        self.assertEqual(anatomy["arms"], get_creature("praying mantis")["arms"])
+        self.assertEqual(anatomy["legs_feet"],
+                         get_creature("praying mantis")["anthro"]["legs_feet"])
 
     def test_more_features_overrides_slot_and_adds_extras(self):
         doc = _doc(build_creature_json(
@@ -193,13 +194,15 @@ class EnginePathTests(unittest.TestCase):
         doc = json.loads(js)
         self.assertNotIn("Face", doc)   # head slot suppresses the face
         self.assertNotIn("Demographics", doc)
-        self.assertIn("anthropomorphic praying mantis hybrid", prose)
+        self.assertIn("insectoid alien humanoid", prose)
 
     def test_anatomy_woven_into_prose(self):
         own = build_creature_json("praying mantis", seed=1, head="sloth")
         prose, _ = _render(own, gender="Male", seed=20)
         self.assertIn("sloth", prose)
-        self.assertIn("raptorial spiked forelimbs", prose)
+        self.assertIn("two spiked chitin arms", prose)
+        # The lead noun of the `anthro` block describes the replaced head, so it goes too.
+        self.assertIn("anthropomorphic praying mantis hybrid", prose)
 
     def test_cosplayer_costume_survives_creature(self):
         names = get_cosplayer_names()
@@ -214,7 +217,7 @@ class EnginePathTests(unittest.TestCase):
         self.assertIn(_SPECIES_GROUP, doc)
         prose, _ = _render(merged, gender="Male", seed=2)
         self.assertIn("Cosplaying as", prose)
-        self.assertIn("hybrid", prose)
+        self.assertIn("mantis-like head", prose)
 
     def test_inactive_creature_passes_upstream_through(self):
         cos = build_cosplayer_json(get_cosplayer_names()[0], seed=1)

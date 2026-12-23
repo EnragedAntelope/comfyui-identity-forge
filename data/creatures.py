@@ -154,6 +154,12 @@ CREATURES: dict[str, dict] = {
         "hands": "slim hands",
         "legs_feet": "slender cloven-hoofed legs",
         "extras": "a velvet sheen along the antlers",
+        "anthro": {
+            "subject": "stag-headed humanoid",
+            "arms": "two lithe furred arms",
+            "hands": "slim furred hands with hoof-like nails",
+            "legs_feet": "two slender cloven-hoofed legs",
+        },
     },
 
     # --- Birds ------------------------------------------------------------
@@ -199,6 +205,15 @@ CREATURES: dict[str, dict] = {
         "hands": "fine slender hands",
         "legs_feet": "trim scaled feet",
         "tail": "a sweeping train of eyed tail feathers",
+        "anthro": {
+            "subject": "feathered avian humanoid",
+            "head": "a peacock's bird head with a short beak and a fan crest of filament "
+                    "feathers",
+            "integument": "shimmering iridescent plumage covering the head, neck and body",
+            "arms": "two feathered arms",
+            "hands": "slim scaly bird-clawed hands",
+            "legs_feet": "scaly bird legs",
+        },
     },
     "falcon": {
         "class": "Birds", "palette": "steel-grey",
@@ -235,6 +250,14 @@ CREATURES: dict[str, dict] = {
         "hands": "slim scaled hands",
         "legs_feet": "a long coiling serpent's tail in place of legs",
         "extras": "a forked flickering tongue",
+        "anthro": {
+            "subject": "scaly serpentine humanoid",
+            "head": "a cobra's snake head with a broad flaring hood",
+            "arms": "two scaly arms",
+            "hands": "slim scaled hands",
+            "legs_feet": "two scaly legs",
+            "tail": "a long tapering snake's tail",
+        },
     },
     "crocodile": {
         "class": "Reptiles & Amphibians", "palette": "swamp-green",
@@ -283,6 +306,16 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "thin spined insectoid legs",
         "wings": "a folded pair of translucent wing-cases",
         "extras": "a slender segmented abdomen",
+        "anthro": {
+            "subject": "insectoid alien humanoid",
+            "head": "a triangular mantis-like head with swiveling antennae",
+            "integument": "smooth chitin in place of skin",
+            "arms": "two spiked chitin arms",
+            "hands": "barbed chitin claws in place of hands",
+            "legs_feet": "two thin spined chitin legs",
+            "wings": "translucent folded wings on the back",
+            "extras": "",
+        },
     },
     "rhinoceros beetle": {
         "class": "Insects & Arachnids", "palette": "glossy black",
@@ -305,6 +338,14 @@ CREATURES: dict[str, dict] = {
         "hands": "fanged pedipalp claws",
         "legs_feet": "multiple jointed walking legs",
         "extras": "a bulbous spinneret abdomen",
+        "anthro": {
+            "subject": "hairy arachnid humanoid",
+            "head": "a full tarantula head with stout fangs and no human face",
+            "arms": "two long hairy arms",
+            "hands": "hooked bristly claws in place of hands",
+            "legs_feet": "two hairy jointed legs",
+            "extras": "four more hairy spider legs arching from the back",
+        },
     },
     "butterfly": {
         "class": "Insects & Arachnids", "palette": "sunset-orange",
@@ -329,6 +370,17 @@ CREATURES: dict[str, dict] = {
         "hands": "serrated claws",
         "legs_feet": "eight spined walking legs",
         "tail": "a raised segmented tail tipped with a stinger",
+        "anthro": {
+            "subject": "insectoid alien humanoid",
+            "head": "a flat alien head of bare chitin with a pair of small pincers where a mouth "
+                    "would be",
+            "eyes": "a row of small glossy black eyes",
+            "integument": "glossy segmented chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "hands": "large scorpion pincers in place of hands",
+            "legs_feet": "two jointed chitin legs",
+            "tail": "a segmented scorpion tail curling up behind the back, tipped with a stinger",
+        },
     },
     "dragonfly": {
         "class": "Insects & Arachnids", "palette": "metallic teal",
@@ -354,6 +406,13 @@ CREATURES: dict[str, dict] = {
         "hands": "curling tentacle tips",
         "legs_feet": "a base of writhing tentacles",
         "extras": "skin that flushes through shifting patterns",
+        "anthro": {
+            "subject": "octopus-headed humanoid",
+            "head": "a bulbous domed octopus head with short tentacles curling under the chin",
+            "arms": "two sucker-lined arms",
+            "hands": "hands with curling tentacle-tip fingers",
+            "legs_feet": "two smooth sucker-lined legs",
+        },
     },
     "shark": {
         "class": "Marine Life", "palette": "steel-blue",
@@ -376,6 +435,11 @@ CREATURES: dict[str, dict] = {
         "hands": "spined webbed hands",
         "legs_feet": "short finned legs",
         "extras": "a glowing bioluminescent lure on a stalk",
+        "anthro": {
+            "subject": "anglerfish-headed humanoid",
+            "arms": "two dark scaleless arms with small fins at the elbows",
+            "legs_feet": "two dark scaleless legs with webbed feet",
+        },
     },
     "jellyfish": {
         "class": "Marine Life", "palette": "translucent rose",
@@ -388,6 +452,15 @@ CREATURES: dict[str, dict] = {
         "hands": "drifting tentacle fingers",
         "legs_feet": "a curtain of stinging tentacles",
         "extras": "a soft internal bioluminescent glow",
+        "anthro": {
+            "subject": "translucent jellyfish humanoid",
+            "head": "a translucent domed jellyfish bell in place of a head, with no human face, "
+                    "trailing thin tentacles over the shoulders",
+            "integument": "soft gelatinous flesh over the whole body",
+            "arms": "two translucent arms",
+            "hands": "translucent hands with long tapering fingers",
+            "legs_feet": "two translucent legs",
+        },
     },
     "crab": {
         "class": "Marine Life", "palette": "brick-red",
@@ -398,6 +471,16 @@ CREATURES: dict[str, dict] = {
         "arms": "asymmetric clawed arms",
         "hands": "one oversized crushing claw and one fine pincer",
         "legs_feet": "jointed sideways-walking legs",
+        "anthro": {
+            "subject": "crustacean alien humanoid",
+            "head": "a wide shell head shaped like a crab, with bristly mouthparts where a mouth "
+                    "would be",
+            "eyes": "small dark eyes on short stalks standing up from the top of the head",
+            "integument": "hard glossy shell in place of skin",
+            "arms": "two thick jointed shell arms",
+            "hands": "one oversized crushing claw and one fine pincer in place of hands",
+            "legs_feet": "two jointed shell legs",
+        },
     },
     "manta ray": {
         "class": "Marine Life", "palette": "ink-blue and white",
@@ -880,6 +963,15 @@ CREATURES: dict[str, dict] = {
         "hands": "hooked claw-tips",
         "legs_feet": "dozens of paired skittering legs",
         "extras": "an elongated many-segmented body",
+        "anthro": {
+            "subject": "centipede-headed humanoid",
+            "integument": "glossy segmented chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "hands": "hooked claw hands",
+            "legs_feet": "two jointed chitin legs",
+            "tail": "a long many-legged centipede tail trailing behind",
+            "extras": "",
+        },
     },
     "moth": {
         "class": "Insects & Arachnids", "palette": "dusty taupe",
@@ -904,6 +996,13 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a powerful finned lower body",
         "tail": "broad horizontal tail flukes",
         "extras": "a curved dorsal fin",
+        "anthro": {
+            "subject": "sleek dolphin humanoid",
+            "arms": "two smooth rubbery arms",
+            "hands": "broad webbed hands",
+            "legs_feet": "two smooth sturdy legs",
+            "tail": "a short dolphin tail with broad flukes",
+        },
     },
     "orca": {
         "class": "Marine Life", "palette": "black and white",
@@ -937,6 +1036,14 @@ CREATURES: dict[str, dict] = {
         "hands": "a crusher claw and a pincer claw",
         "legs_feet": "many jointed walking legs",
         "tail": "a fan-tipped segmented tail",
+        "anthro": {
+            "subject": "lobster-headed humanoid",
+            "head": "a lobster head of bare shell with long whip antennae",
+            "integument": "hard jointed shell in place of skin",
+            "arms": "two jointed shell arms",
+            "hands": "a crusher claw and a pincer claw in place of hands",
+            "legs_feet": "two jointed shell legs",
+        },
     },
 
     # --- Monsters (more) -------------------------------------------------
@@ -1069,6 +1176,15 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a lion's powerful haunches",
         "tail": "a tufted lion's tail",
         "wings": "great folded feathered wings",
+        "anthro": {
+            "subject": "winged pharaoh humanoid",
+            "head": "a serene human head in a striped pharaonic headdress",
+            "integument": "short lion's fur over an upright human-shaped body",
+            "arms": "two furred arms",
+            "hands": "clawed lion-like hands",
+            "legs_feet": "two furred legs ending in lion's paws",
+            "tail": "a thin tufted tail",
+        },
     },
     "fairy": {
         "class": "Mythic & Fantasy", "palette": "luminous green",
@@ -1250,6 +1366,12 @@ CREATURES: dict[str, dict] = {
         "hands": "slim scaled hands",
         "legs_feet": "an enormously long coiling constrictor's body in place of legs",
         "extras": "a slow flickering forked tongue",
+        "anthro": {
+            "subject": "python-headed humanoid",
+            "arms": "two scaled arms",
+            "legs_feet": "two scaled legs",
+            "tail": "a long thick snake tail trailing behind",
+        },
     },
     "sea turtle": {
         "class": "Reptiles & Amphibians", "palette": "olive green",
@@ -1327,6 +1449,15 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt soft tips",
         "legs_feet": "a single gliding muscular foot leaving a glistening trail",
         "extras": "a large coiled spiral shell on the back",
+        "anthro": {
+            "subject": "soft-bodied snail humanoid",
+            "head": "a full snail's head with two long eye-stalks, short feelers and no human "
+                    "face",
+            "integument": "moist glistening flesh over the whole body",
+            "arms": "two soft arms",
+            "hands": "blunt soft hands",
+            "legs_feet": "two thick soft legs",
+        },
     },
 
     # --- Marine Life (expansion) -----------------------------------------
@@ -1351,6 +1482,16 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate curled hands",
         "legs_feet": "a long prehensile coiling tail in place of legs",
         "wings": "a rapidly fluttering dorsal fin",
+        "anthro": {
+            "subject": "seahorse-headed humanoid",
+            "head": "a seahorse head with a tubular snout and a bony crown",
+            "integument": "ringed bony plates in place of skin",
+            "arms": "two ringed bony arms",
+            "hands": "delicate ringed hands",
+            "legs_feet": "two ringed bony legs",
+            "tail": "a long curling seahorse tail",
+            "wings": "a small dorsal fin on the back",
+        },
     },
     "pufferfish": {
         "class": "Marine Life", "palette": "sandy beige",
@@ -1622,6 +1763,16 @@ CREATURES: dict[str, dict] = {
         "arms": "straight cane arms",
         "hands": "splayed leaf hands",
         "legs_feet": "rooted cane legs",
+        "anthro": {
+            "subject": "plant alien humanoid",
+            "head": "a smooth cylindrical head like a cut bamboo stalk, ringed at the joints and "
+                    "flat on top, with a few leaves sprouting from it",
+            "eyes": "narrow calm dark eyes",
+            "integument": "smooth ringed plant skin over an upright human-shaped body",
+            "arms": "two slim ringed green arms",
+            "hands": "long jointed green fingers",
+            "legs_feet": "two ringed green legs",
+        },
     },
     "heron": {
         "class": "Birds", "palette": "slate blue-grey",
@@ -1677,6 +1828,13 @@ CREATURES: dict[str, dict] = {
         "hands": "strong clawed hands",
         "legs_feet": "sprawling clawed feet",
         "tail": "a thick fat-storing tail",
+        "anthro": {
+            "subject": "scaly reptilian humanoid",
+            "head": "a full gila-monster lizard head with a blunt snout and a heavy jaw",
+            "arms": "two stout scaly arms",
+            "legs_feet": "two stout scaly legs with clawed feet",
+            "tail": "a thick lizard tail",
+        },
     },
     "horned lizard": {
         "class": "Reptiles & Amphibians", "palette": "desert tan",
@@ -1791,6 +1949,15 @@ CREATURES: dict[str, dict] = {
         "hands": "small cloven-hooved forefeet",
         "legs_feet": "sure-footed cloven hooves",
         "tail": "a short upturned tail",
+        "anthro": {
+            "subject": "goat-headed humanoid",
+            "head": "a goat's head with curved ridged horns and a short beard",
+            "integument": "coarse shaggy fur over an upright human-shaped body",
+            "arms": "two furred arms",
+            "hands": "dark hoof-tipped hands",
+            "legs_feet": "two furred legs ending in cloven hooves",
+            "tail": "",
+        },
     },
     "giraffe": {
         "class": "Mammals", "palette": "tan with brown patches",
@@ -1802,6 +1969,14 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "long slender cloven-hooved legs",
         "tail": "a long tufted tail",
         "extras": "an exceptionally long flexible neck",
+        "anthro": {
+            "subject": "tall giraffe humanoid",
+            "head": "a giraffe's head with a long muzzle and two short skin-covered horns",
+            "arms": "two long arms covered in patterned coat",
+            "hands": "dark hoof-tipped hands",
+            "legs_feet": "two long legs ending in cloven hooves",
+            "extras": "a very long neck covered in patterned coat",
+        },
     },
     "red panda": {
         "class": "Mammals", "palette": "rusty red and cream",
@@ -1848,6 +2023,15 @@ CREATURES: dict[str, dict] = {
         "hands": "spurred clawed hands",
         "legs_feet": "scaled spurred feet",
         "tail": "sweeping arched tail plumes",
+        "anthro": {
+            "subject": "rooster-headed humanoid",
+            "head": "a rooster head with a bright red comb, dangling wattles and a short beak",
+            "integument": "feathers over an upright human-shaped body",
+            "arms": "two feathered arms",
+            "hands": "scaly clawed hands",
+            "legs_feet": "two long scaly legs",
+            "tail": "",
+        },
     },
     "crane": {
         "class": "Birds", "palette": "pure white",
@@ -1885,6 +2069,16 @@ CREATURES: dict[str, dict] = {
         "hands": "broad clawed forefeet",
         "legs_feet": "massive column-like hind legs",
         "tail": "a thick heavy tail",
+        "anthro": {
+            "subject": "scaly reptilian humanoid",
+            "head": "a triceratops-like head with three long horns, a beaked mouth and a broad "
+                    "bony frill",
+            "integument": "pebbled scaly skin in place of human skin",
+            "arms": "two scaly arms",
+            "hands": "scaly clawed hands",
+            "legs_feet": "two scaly legs",
+            "tail": "",
+        },
     },
 
     # --- Marine Life (0.44 expansion) ---------------------------------------
@@ -1899,6 +2093,14 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate fin edges",
         "tail": "a broad flowing tail fin",
         "extras": "long trailing ornamental fins",
+        "anthro": {
+            "subject": "koi-headed humanoid",
+            "head": "a rounded koi fish head with barbels at the mouth",
+            "arms": "two scaled arms with trailing fins at the elbows",
+            "hands": "webbed scaled hands",
+            "legs_feet": "two scaled legs with webbed feet",
+            "extras": "",
+        },
     },
     "mantis shrimp": {
         "class": "Marine Life", "palette": "iridescent blue and green",
@@ -1911,6 +2113,15 @@ CREATURES: dict[str, dict] = {
         "hands": "clubbed smashing appendages",
         "legs_feet": "rows of paddling swimmerets",
         "tail": "a broad armored tail fan",
+        "anthro": {
+            "subject": "mantis-shrimp-headed humanoid",
+            "head": "a mantis shrimp head of bare shell with short antennae",
+            "eyes": "huge multicoloured compound eyes on stalks",
+            "integument": "iridescent segmented chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "hands": "clubbed claws in place of hands",
+            "legs_feet": "two jointed chitin legs",
+        },
     },
 
     # --- Insects & Arachnids (0.44 expansion) -------------------------------
@@ -1925,6 +2136,16 @@ CREATURES: dict[str, dict] = {
         "hands": "tiny gripping claws",
         "legs_feet": "six slender jointed legs",
         "wings": "a hard spotted shell concealing sheer flight wings",
+        "anthro": {
+            "subject": "insectoid alien humanoid",
+            "head": "a rounded glossy ladybug-like head with short clubbed antennae",
+            "eyes": "large dark compound eyes",
+            "integument": "smooth glossy chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "hands": "clawed chitin hands",
+            "legs_feet": "two jointed chitin legs",
+            "wings": "a domed spotted wing-shell on the back",
+        },
     },
 
     # --- Mythic & Fantasy (0.44 expansion) ----------------------------------
@@ -2036,6 +2257,16 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt hoof-like hands",
         "legs_feet": "slender hooved legs",
         "tail": "a tufted black-tipped tail",
+        "anthro": {
+            "subject": "zebra-headed humanoid",
+            "head": "a zebra's head with a stiff upright mane and large rounded ears",
+            "integument": "striped fur in place of skin, over an upright two-legged human-shaped "
+                          "body",
+            "arms": "two striped furred arms",
+            "hands": "dark-nailed striped hands",
+            "legs_feet": "two striped furred legs",
+            "tail": "",
+        },
     },
     "rhinoceros": {
         "class": "Mammals", "palette": "slate grey",
@@ -2195,6 +2426,16 @@ CREATURES: dict[str, dict] = {
         "hands": "tube-foot-tipped arm ends",
         "legs_feet": "tapering radial lower limbs lined with tube feet",
         "extras": "the slow regrowth of any lost arm",
+        "anthro": {
+            "subject": "starfish-headed humanoid",
+            "head": "a large five-pointed star-shaped head",
+            "eyes": "small dark eye-spots",
+            "integument": "tough pebbled star-patterned skin",
+            "arms": "two tapering pebbled arms",
+            "hands": "blunt pebbled hands lined with tube feet",
+            "legs_feet": "two tapering pebbled legs",
+            "extras": "",
+        },
     },
     "clownfish": {
         "class": "Marine Life", "palette": "bright orange",
@@ -2229,6 +2470,14 @@ CREATURES: dict[str, dict] = {
         "hands": "toothed rake-like claws",
         "legs_feet": "six spined clawed legs",
         "wings": "hardened wing-cases over folded flight wings",
+        "anthro": {
+            "subject": "beetle-headed humanoid",
+            "integument": "hard glossy chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "hands": "toothed rake-like claws in place of hands",
+            "legs_feet": "two spined chitin legs",
+            "wings": "hard glossy wing-cases folded flat on the back",
+        },
     },
     "cicada": {
         "class": "Insects & Arachnids", "palette": "olive-brown",
@@ -2244,11 +2493,14 @@ CREATURES: dict[str, dict] = {
         "extras": "a loud droning song from the abdomen",
         # 2.4.0: in Anthropomorphic form a giant cicada rendered behind a shirt.
         "anthro": {
-            "subject": "insectoid humanoid",
-            "head": "a human-sized cicada head with short bristle antennae",
-            "integument": "a chitinous exoskeleton over the torso",
-            "arms": "two clasping insect arms",
-            "legs_feet": "two jointed insect legs",
+            "subject": "insectoid alien humanoid",
+            "head": "a broad blunt cicada-like head with short bristle antennae",
+            "integument": "glossy chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "hands": "clawed chitin hands",
+            "legs_feet": "two jointed chitin legs",
+            "wings": "large clear veined wings folded down the back",
+            "extras": "",
         },
     },
     # --- Monsters ---
@@ -2326,6 +2578,12 @@ CREATURES: dict[str, dict] = {
         "hands": "long three-clawed hands",
         "legs_feet": "powerful digitigrade kangaroo-like hind legs",
         "extras": "a ridge of long sharp quills running down the spine",
+        "anthro": {
+            "subject": "reptile-headed humanoid",
+            "arms": "two thin sinewy arms",
+            "legs_feet": "two powerful digitigrade clawed legs",
+            "extras": "a ridge of long sharp quills down the back of the neck",
+        },
     },
     "kelpie": {
         "class": "Mythic & Fantasy", "palette": "waterlogged black",
@@ -2418,6 +2676,13 @@ CREATURES: dict[str, dict] = {
         "hands": "hooked gripping claws",
         "legs_feet": "spurred clinging legs",
         "wings": "hardened wing-cases over folded flight wings",
+        "anthro": {
+            "subject": "beetle-headed humanoid",
+            "integument": "hard glossy chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "hands": "clawed chitin hands",
+            "legs_feet": "two jointed chitin legs",
+        },
     },
     "stick insect": {
         # Camouflage and limb elongation - a body plan nothing else covers.
@@ -2504,6 +2769,14 @@ CREATURES: dict[str, dict] = {
         "hands": "soft flanged paddle-hands",
         "legs_feet": "a broad gliding muscular foot",
         "extras": "a plume of gills flowering from the back",
+        "anthro": {
+            "subject": "soft-bodied sea-slug humanoid",
+            "head": "a full sea-slug head, soft and blunt, crowned with a pair of feathery "
+                    "rhinophore antennae, with no human face",
+            "integument": "soft skin covered in waving finger-like cerata over the whole body",
+            "arms": "two boneless arms fringed with frills",
+            "legs_feet": "two soft thick legs",
+        },
     },
     "walrus": {
         # Seal is present; a tusked pinniped is a different shape entirely.
@@ -2603,6 +2876,15 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed forepaws built for turning earth",
         "legs_feet": "low padded hind feet",
         "tail": "an enormous plumed tail carried high",
+        "anthro": {
+            "subject": "skunk-headed humanoid",
+            "head": "a skunk's small wedge-shaped head with a pointed snout and tiny ears",
+            "integument": "glossy fur split by a bold white stripe from the crown down the back, "
+                          "over an upright human-shaped body",
+            "arms": "two short furred arms",
+            "hands": "clawed furred hands",
+            "legs_feet": "two furred legs on clawed paws",
+        },
     },
     "beaver": {
         "class": "Mammals",
@@ -2644,13 +2926,23 @@ CREATURES: dict[str, dict] = {
         "class": "Mammals",
         "palette": "dark chocolate",
         "palette_pool": ["dark chocolate", "blackish brown", "grizzled sable"],
-        "head": "a broad heavy-jawed head with small rounded ears set low",
+        "head": "a broad bear-like head with a short dark muzzle, heavy jaws and small rounded ears set low",
         "eyes": "small dark deep-set eyes",
         "integument": "thick frost-resistant fur with a pale band sweeping along each flank",
         "arms": "short immensely powerful forelimbs",
         "hands": "wide clawed paws with long curved claws",
         "legs_feet": "stocky hind legs on broad snowshoe paws",
         "tail": "a thick bushy tail",
+        "anthro": {
+            "subject": "wolverine-headed humanoid",
+            "head": "a wolverine's broad flat weasel-like head with a short blunt dark muzzle "
+                    "and tiny round ears",
+            "integument": "long shaggy fur with a pale tan band along each side, over an upright "
+                          "human-shaped body",
+            "arms": "two short powerful furred arms",
+            "hands": "wide furred hands with long curved claws",
+            "legs_feet": "two stocky furred legs on broad paws",
+        },
     },
     "alpaca": {
         "class": "Mammals",
@@ -2662,6 +2954,15 @@ CREATURES: dict[str, dict] = {
         "arms": "slender forelimbs lost in fleece",
         "hands": "two-toed padded feet",
         "legs_feet": "long slim hind legs on soft two-toed pads",
+        "anthro": {
+            "subject": "alpaca-headed humanoid",
+            "head": "an alpaca's head with a heavy topknot of fleece and tall spear-shaped ears, "
+                    "on a long fleecy neck",
+            "integument": "thick crimped fleece over an upright human-shaped body",
+            "arms": "two fleece-covered arms",
+            "hands": "dark two-fingered padded hands",
+            "legs_feet": "two fleece-covered legs",
+        },
     },
     "meerkat": {
         "class": "Mammals",
@@ -2735,6 +3036,12 @@ CREATURES: dict[str, dict] = {
         "hands": "small three-fingered hands",
         "legs_feet": "short thick yellow legs with heavy clawed toes",
         "tail": "a small curled tuft of pale tail plumes",
+        "anthro": {
+            "subject": "dodo-headed humanoid",
+            "integument": "soft downy feathers",
+            "arms": "two stubby feathered arms",
+            "legs_feet": "two thick yellow bird legs with heavy clawed toes",
+        },
     },
     "emu": {
         "class": "Birds",
@@ -2746,6 +3053,14 @@ CREATURES: dict[str, dict] = {
         "arms": "small shaggy feathered arms",
         "hands": "three-clawed hands",
         "legs_feet": "immensely long powerful three-toed running legs",
+        "anthro": {
+            "subject": "feathered avian humanoid",
+            "head": "an emu's bird head with a short flat bill, on a long neck",
+            "integument": "a coat of shaggy plumage over the body",
+            "arms": "two shaggy feathered arms",
+            "hands": "three-clawed hands",
+            "legs_feet": "two sturdy scaly bird legs",
+        },
     },
     "hammerhead shark": {
         "class": "Marine Life",
@@ -2784,6 +3099,14 @@ CREATURES: dict[str, dict] = {
         "arms": "eight short suckered arms and two long retractable feeding tentacles",
         "hands": "clubbed tentacle tips lined with grasping suckers",
         "legs_feet": "a rippling skirt of fin running the whole length of the body",
+        "anthro": {
+            "subject": "cuttlefish-headed humanoid",
+            "head": "a broad cuttlefish head with a cluster of short tentacles hanging over the "
+                    "mouth",
+            "arms": "two smooth arms",
+            "hands": "smooth hands dotted with small suckers",
+            "legs_feet": "two smooth sturdy legs",
+        },
     },
     "kappa": {
         "class": "Mythic & Fantasy",
@@ -2994,6 +3317,15 @@ CREATURES: dict[str, dict] = {
         "hands": "stiff bare quill spines where flight feathers should be",
         "legs_feet": "immensely powerful scaled legs on three toes tipped by a long inner dagger claw",
         "extras": "two scarlet wattles hanging from the throat",
+        "anthro": {
+            "subject": "cassowary-headed humanoid",
+            "head": "a cassowary head with a tall bony casque and bare cobalt-blue skin down the "
+                    "neck",
+            "integument": "coarse hair-like feathers",
+            "arms": "two arms covered in coarse feathers",
+            "hands": "dark clawed hands",
+            "legs_feet": "two scaled bird legs with dagger-clawed three-toed feet",
+        },
     },
 
     # --- Reptiles & Amphibians -------------------------------------------
@@ -3029,6 +3361,16 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "long bristled sprinting legs with clinging pads",
         "wings": "a pair of leathery wing-cases lying flat along the back",
         "extras": "a pair of very long whipping antennae and short rear cerci",
+        "anthro": {
+            "subject": "insectoid alien humanoid",
+            "head": "a cockroach-like head with a broad chewing mouth and very long whipping "
+                    "antennae",
+            "integument": "glossy chitin in place of skin",
+            "arms": "two spined chitin arms",
+            "hands": "hooked chitin claws in place of hands",
+            "legs_feet": "two spined chitin legs",
+            "extras": "",
+        },
     },
 
     # --- Marine Life ------------------------------------------------------
@@ -3068,6 +3410,11 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "chitin-plated legs, with a row of short spiny walking legs along each side of the belly",
         "tail": "a long rigid spike of a tail trailing from the lower back",
         "extras": "stacked book gills along the underside of the torso",
+        "anthro": {
+            "subject": "insectoid humanoid",
+            "legs_feet": "two chitin-plated legs",
+            "extras": "",
+        },
     },
 
     # ======================================================================
@@ -3102,6 +3449,18 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "rows of fleshy gripping prolegs tipped with hooks",
         "tail": "a curved horn rising from the rear segment",
         "extras": "a pair of large false eyespots staring from the shoulders",
+        "anthro": {
+            "subject": "insectoid humanoid",
+            "head": "a caterpillar-like head, smooth, round and glossy, with stubby antennae, a "
+                    "chewing mouth and no human face",
+            "integument": "plump ringed skin tufted with bristle covering the neck, arms and "
+                          "legs",
+            "arms": "two plump ringed arms",
+            "hands": "small soft clawed hands",
+            "legs_feet": "two plump ringed legs",
+            "tail": "",
+            "extras": "",
+        },
     },
     "housefly": {
         # No true fly on the roster before this. Wasp is the nearest winged
@@ -3119,6 +3478,16 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "spindly bristled legs that grip even an upside-down surface",
         "wings": "a single pair of clear veined wings folded flat over the back",
         "extras": "a pair of knobbed halteres whirring where the second wings should be",
+        "anthro": {
+            "subject": "insectoid alien humanoid",
+            "head": "a housefly-like head with a short fleshy proboscis",
+            "integument": "bristled chitin in place of skin",
+            "arms": "two thin bristled chitin arms",
+            "hands": "clawed chitin hands",
+            "legs_feet": "two bristled chitin legs",
+            "wings": "a pair of clear veined wings on the back",
+            "extras": "",
+        },
     },
     "mosquito": {
         # The second Diptera earns its place on mouthparts, which is where the
@@ -3170,6 +3539,16 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "long thin stalking legs",
         "wings": "a pair of hardened forewings crossed flat over the back",
         "extras": "a ridged crest running the length of the thorax",
+        "anthro": {
+            "subject": "insectoid alien humanoid",
+            "head": "a narrow cone-shaped insect-like head with a short curved dagger of a beak",
+            "eyes": "round bulging eyes set wide",
+            "integument": "smooth hard chitin in place of skin",
+            "arms": "two spined chitin arms",
+            "hands": "hooked chitin claws in place of hands",
+            "legs_feet": "two slim chitin legs",
+            "extras": "",
+        },
     },
     "caddisfly larva": {
         # A wholly new INTEGUMENT: armour the creature builds rather than grows.
@@ -3202,6 +3581,17 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "slender legs with bold horizontal black-and-white zebra stripes from the knee down",
         "tail": "a short tail with a tuft of dark hair",
         "extras": "white stockings on the upper legs fading into the striped lower legs",
+        "anthro": {
+            "subject": "okapi-headed humanoid",
+            "head": "an okapi's long head with large upright ears and a dark prehensile tongue",
+            "integument": "short velvety fur in place of skin, over an upright two-legged human- "
+                          "shaped body",
+            "arms": "two furred arms",
+            "hands": "dark-nailed furred hands",
+            "legs_feet": "two furred legs banded in black and white",
+            "tail": "",
+            "extras": "",
+        },
     },
     "star-nosed mole": {
         "class": "Mammals",
@@ -3263,6 +3653,14 @@ CREATURES: dict[str, dict] = {
         "hands": "small neat cloven forefeet",
         "legs_feet": "long slender legs ending in cloven hooves",
         "tail": "a very short tufted tail",
+        "anthro": {
+            "subject": "antelope-headed humanoid",
+            "integument": "short dense fur over an upright human-shaped body",
+            "arms": "two slim furred arms",
+            "hands": "furred hands with dark nails",
+            "legs_feet": "two long furred legs",
+            "tail": "",
+        },
     },
     "markhor": {
         # Horn GEOMETRY, the axis that already separates goat (curved) from stag
@@ -3277,6 +3675,16 @@ CREATURES: dict[str, dict] = {
         "hands": "hard cloven forefeet",
         "legs_feet": "muscular legs ending in gripping cloven hooves",
         "tail": "a short upturned tail",
+        "anthro": {
+            "subject": "goat-headed humanoid",
+            "head": "a goat's head with two enormous corkscrew-spiralled horns twisting straight "
+                    "up and a long shaggy chin beard",
+            "integument": "long shaggy fur over an upright human-shaped body",
+            "arms": "two powerful furred arms",
+            "hands": "furred hands with hoof-like nails",
+            "legs_feet": "two furred legs ending in cloven hooves",
+            "tail": "",
+        },
     },
     "secretary bird": {
         # A combination the class does not hold: the raptors (eagle, falcon,
@@ -3292,6 +3700,13 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "extraordinarily long crane-like legs in black feathered breeches, ending in short blunt stamping toes",
         "wings": "broad black-tipped wings",
         "tail": "two long central tail plumes trailing well past the rest",
+        "anthro": {
+            "subject": "raptor-headed humanoid",
+            "integument": "sleek feathers over an upright human-shaped body",
+            "arms": "two feathered arms",
+            "legs_feet": "two long slender legs in black feathers, with short blunt toes",
+            "tail": "",
+        },
     },
     "proboscis monkey": {
         # The nose is the whole silhouette. `mandrill` is facial COLOUR; the
@@ -3348,6 +3763,12 @@ CREATURES: dict[str, dict] = {
         "hands": "hard cloven forefeet",
         "legs_feet": "muscular legs ending in cloven hooves",
         "tail": "a short dark tail",
+        "anthro": {
+            "subject": "ram-headed humanoid",
+            "arms": "two sturdy furred arms",
+            "hands": "furred hands with hoof-like nails",
+            "legs_feet": "two muscular legs ending in cloven hooves",
+        },
     },
     # --- 1.8.0 ---------------------------------------------------------------
     "stegosaurus": {
@@ -3458,6 +3879,15 @@ CREATURES: dict[str, dict] = {
         "hands": "small hooked claws",
         "legs_feet": "seven pairs of jointed walking legs beneath the segmented shell",
         "tail": "a broad fan-shaped tail plate",
+        "anthro": {
+            "subject": "crustacean humanoid",
+            "head": "an inhuman isopod head of bare shell, broad and flat, with two pairs of "
+                    "antennae and no human face",
+            "integument": "overlapping shell segments down the back and chitin in place of skin",
+            "arms": "two jointed chitin arms",
+            "legs_feet": "two jointed chitin legs",
+            "tail": "a short fan-shaped tail plate",
+        },
     },
 
     # ======================================================================

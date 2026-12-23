@@ -17,7 +17,9 @@ Two look levels:
   (hair, eyes) are sent, so body, face, and demographics stay free to randomize.
   This is the "a random person cosplaying X" mode.
 * **Full character** — also locks the character's physique (body type, height,
-  skin tone, …) for a faithful reproduction; the scene still randomizes.
+  skin tone, ...) and an age that fits them (``data/cosplay_ages.py``), and says
+  nothing about the person the entry does not state; the mouth, expression, pose
+  and scene still randomize.
 
 Full-mask characters (``covers_face``) carry their head covering in a separate
 ``mask`` field. The node's ``mask`` widget defaults to keeping it on (face/hair
@@ -66,9 +68,10 @@ try:
         COSPLAYERS, get_cosplayer, get_cosplayer_names,
         get_cosplayer_categories,
     )
+    from ..data.cosplay_ages import COSPLAY_AGES, DEFAULT_RANGE
     from ..data.fields import FIELD_DEFINITIONS
     from .identity_forge import (
-        group_fields, merge_preset_documents, _SPECIES_GROUP, _FORM_FERAL,
+        group_fields, merge_preset_documents, _FULL_COVER_RE, _SPECIES_GROUP, _FORM_FERAL,
     )
     from .identity_forge_creature import _suppression
 except ImportError:  # pragma: no cover — standalone/test context
@@ -76,9 +79,10 @@ except ImportError:  # pragma: no cover — standalone/test context
         COSPLAYERS, get_cosplayer, get_cosplayer_names,
         get_cosplayer_categories,
     )
+    from data.cosplay_ages import COSPLAY_AGES, DEFAULT_RANGE
     from data.fields import FIELD_DEFINITIONS
     from nodes.identity_forge import (
-        group_fields, merge_preset_documents, _SPECIES_GROUP, _FORM_FERAL,
+        group_fields, merge_preset_documents, _FULL_COVER_RE, _SPECIES_GROUP, _FORM_FERAL,
     )
     from nodes.identity_forge_creature import _suppression
 
@@ -459,6 +463,16 @@ _JEWELRY_SUPPRESS: dict[str, str] = {
 #: 2.12.0: tattoos joined it: a default run inked about one canon character in seven.
 _NAILS_TATTOOS_SUPPRESS: dict[str, str] = {"nails": "None", "tattoos": "no tattoos"}
 
+#: 2.14.0: a Full character run used to invent the rest of the person - Kirk came out
+#: Japanese, Palpatine in a twist-out, Yuffie in 1950s pin-up makeup. What the entry does
+#: not state about the person now goes unsaid. Its own pins survive (``override=False``);
+#: the mouth, expression, pose and scene stay random.
+_NOT_CANON_SUPPRESS: dict[str, str] = {
+    name: "None" for name, meta in FIELD_DEFINITIONS.items()
+    if meta["group"] in ("Demographics", "Body", "Face", "Hair", "Makeup")
+    and name not in ("gender", "age", "smile_type", "hair_color_scope")
+}
+
 #: 1.5.3: a costume that says "a bare muscular chest" / "muscular arms" asserts the body,
 #: so the random ``fitness_level`` ("lightly active") must not contradict it (Shao Kahn).
 _MUSCLE_RE = re.compile(r"\bmuscul(?:ar|ed)\b", re.IGNORECASE)
@@ -567,6 +581,16 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
     if chosen is not pool[0] and "prop_costume" not in chosen:
         merged.pop("prop_costume", None)
     return merged
+
+
+def _canon_age(name: str, seed: int) -> str:
+    """An age inside the character's canon range (:mod:`data.cosplay_ages`).
+
+    Its own random stream, so it never shifts which costume the seed picks.
+    """
+    low, high = COSPLAY_AGES.get(name, DEFAULT_RANGE)
+    ages = [a for a in FIELD_DEFINITIONS["age"]["female_options"] if low <= int(a) <= high]
+    return random.Random(f"{seed}:age").choice(ages)
 
 
 def _is_bald(entry: dict, costume: str) -> bool:
@@ -724,7 +748,8 @@ def build_cosplayer_json(
 
     ``character`` may be a name, ``"None"`` (→ ``"{}"``), or one of the
     ``"Random — …"`` scoping picks. In ``"Costume only"`` mode the costume plus
-    signature look is emitted; ``"Full character"`` also locks the physique.
+    signature look is emitted; ``"Full character"`` also locks the physique and a
+    canon age, and leaves out whatever else about the person the entry does not say.
 
     ``mask_mode`` only affects full-mask characters (those with ``covers_face``
     and a ``mask`` clause). ``"Default"`` attaches the mask to the costume and
@@ -825,6 +850,10 @@ def build_cosplayer_json(
     # unpinned random field (docs/suggested-additions.md "Still to consider" #2).
     if feral or look_level == _FULL:
         fields.update(entry.get("physique", {}))
+    # A masked full shell shows nobody to have an age (see _ENCASED_HIDDEN_FIELDS).
+    encased = covers and not unmask and (covers_body or bool(_FULL_COVER_RE.search(costume)))
+    if look_level == _FULL and not feral and not encased:
+        fields.setdefault("age", _canon_age(name, seed))
     # Signature held prop → hidden held_item lock (opt-in; off by default).
     if include_prop and entry.get("prop"):
         fields["held_item"] = entry["prop"]
@@ -942,6 +971,7 @@ def build_cosplayer_json(
         _apply_suppress(document, _JEWELRY_SUPPRESS, override=False)
         if look_level == _FULL:
             _apply_suppress(document, _NAILS_TATTOOS_SUPPRESS, override=False)
+            _apply_suppress(document, _NOT_CANON_SUPPRESS, override=False)
     # Size-scale: replace the human height with the entry's authored scale_prose so
     # the scale reads in the lead sentence (strongest T2I position) instead of a
     # contradictory "very tall"/"petite". override=True beats any physique.height
@@ -1018,8 +1048,9 @@ if _COMFY_AVAILABLE:
                         default=_COSTUME_ONLY,
                         tooltip="'Costume only' sends the costume + signature hair/eyes so "
                                 "the person (body, face, ethnicity) randomizes freely. "
-                                "'Full character' also locks the physique for a faithful "
-                                "look. Set the IdentityForge 'gender' widget to mix for "
+                                "'Full character' is the character as the source shows "
+                                "them: it also locks the physique and a fitting age, and "
+                                "adds no random hair, makeup or ethnicity. Set the IdentityForge 'gender' widget to mix for "
                                 "crossplay.",
                     ),
                     io.Combo.Input(

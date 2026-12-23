@@ -785,6 +785,10 @@ const COSPLAYER_FRANCHISES = {
     "Trish",
     "Vergil"
   ],
+  "Dirty Pair": [
+    "Kei (Dirty Pair)",
+    "Yuri (Dirty Pair)"
+  ],
   "Dishonored": [
     "Corvo Attano"
   ],
@@ -1154,6 +1158,7 @@ const COSPLAYER_FRANCHISES = {
     "Ganyu",
     "Hu Tao",
     "Kaedehara Kazuha",
+    "Klee",
     "Lumine",
     "Mona",
     "Raiden Shogun",
@@ -1613,6 +1618,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Lycoris Recoil": [
     "Chisato Nishikigi"
+  ],
+  "M3GAN": [
+    "M3GAN"
   ],
   "Mad Max": [
     "Immortan Joe",
@@ -2298,6 +2306,7 @@ const COSPLAYER_FRANCHISES = {
     "Raya"
   ],
   "Re:Zero": [
+    "Beatrice (Re:Zero)",
     "Emilia",
     "Ram",
     "Rem",
@@ -2520,6 +2529,7 @@ const COSPLAYER_FRANCHISES = {
     "Sam Fisher"
   ],
   "Spy x Family": [
+    "Anya Forger",
     "Loid Forger",
     "Yor Forger"
   ],
@@ -3181,8 +3191,11 @@ const COSPLAYER_FRANCHISES = {
     "Velocity"
   ],
   "Touhou Project": [
+    "Cirno",
+    "Flandre Scarlet",
     "Marisa Kirisame",
     "Reimu Hakurei",
+    "Remilia Scarlet",
     "Sakuya Izayoi",
     "Yukari Yakumo"
   ],

@@ -3,9 +3,9 @@
 
 # Cosplayer reference
 
-**2262 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2271 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
-## Anime & Manga (454)
+## Anime & Manga (458)
 
 ### Akame ga Kill
 
@@ -171,6 +171,11 @@
 - **Tengen Uzui** (M, prop)
 - **Zenitsu Agatsuma** (M)
 
+### Dirty Pair
+
+- **Kei (Dirty Pair)** (F, prop)
+- **Yuri (Dirty Pair)** (F, looks: White uniform, prop)
+
 ### Doraemon
 
 - **Doraemon** (M, masked)
@@ -189,13 +194,13 @@
 - **Bulma** (F)
 - **Cell** (M)
 - **Chi-Chi** (F)
-- **Frieza** (M)
+- **Frieza** (M, masked)
 - **Future Trunks** (M, prop)
 - **Gohan** (M)
 - **Goku** (M, looks: Super Saiyan)
 - **Krillin** (M)
 - **Launch** (F, looks: Commando outfit)
-- **Majin Buu** (M)
+- **Majin Buu** (M, masked)
 - **Maron** (F, looks: Military jacket)
 - **Master Roshi** (M)
 - **Piccolo** (M)
@@ -522,7 +527,7 @@
 ### One Piece
 
 - **Boa Hancock** (F)
-- **Brook** (M, prop)
+- **Brook** (M, masked, prop)
 - **Charlotte Smoothie** (F, giant, prop)
 - **Donquixote Doflamingo** (M)
 - **Franky** (M)
@@ -631,6 +636,7 @@
 
 ### Re:Zero
 
+- **Beatrice (Re:Zero)** (F, prop)
 - **Emilia** (F, prop)
 - **Ram** (F)
 - **Rem** (F)
@@ -707,6 +713,7 @@
 
 ### Spy x Family
 
+- **Anya Forger** (F)
 - **Loid Forger** (M)
 - **Yor Forger** (F, prop)
 
@@ -1409,8 +1416,8 @@
 - **Captain Cold** (M, prop)
 - **Cassandra Cain** (F, masked)
 - **Catwoman** (F, looks: Purple catsuit / Batman Returns / Golden Age gown, prop)
-- **Ch'p** (M)
-- **Cheetah** (F)
+- **Ch'p** (M, masked)
+- **Cheetah** (F, masked)
 - **Chemo** (M, giant, masked)
 - **Cheshire** (F, masked)
 - **Circe** (F)
@@ -1427,7 +1434,7 @@
 - **Donna Troy** (F, looks: Darkstar)
 - **Dove** (F)
 - **Enchantress (Suicide Squad)** (F)
-- **Etrigan the Demon** (M)
+- **Etrigan the Demon** (M, masked)
 - **Fatality** (F)
 - **Fire** (F)
 - **Firestorm** (M, masked)
@@ -1501,7 +1508,7 @@
 - **Rick Flag** (M, prop)
 - **Robin** (M)
 - **Rose Wilson** (F, prop)
-- **Salaak** (M)
+- **Salaak** (M, masked)
 - **Sandman (Wesley Dodds)** (M, masked, prop)
 - **Saturn Girl** (F)
 - **Scarecrow (Batman)** (M, masked)
@@ -1527,7 +1534,7 @@
 - **The Spectre** (M, masked)
 - **Thorn** (F)
 - **Thunder (Anissa Pierce)** (F)
-- **Tomar-Re** (M)
+- **Tomar-Re** (M, masked)
 - **Two-Face** (M, prop)
 - **Vixen** (F)
 - **Volcana** (F)
@@ -1726,7 +1733,7 @@
 ### Pinocchio
 
 - **Jiminy Cricket** (M, tiny, masked, prop)
-- **Pinocchio** (M)
+- **Pinocchio** (M, masked)
 
 ### Pocahontas
 
@@ -1855,7 +1862,7 @@
 - **Horton** (M, masked)
 - **The Cat in the Hat** (M, masked, prop)
 - **The Grinch** (M, masked)
-- **The Lorax** (M)
+- **The Lorax** (M, masked)
 
 ### Dune
 
@@ -1872,7 +1879,7 @@
 
 ### Fantastic Mr Fox
 
-- **Fantastic Mr Fox** (M)
+- **Fantastic Mr Fox** (M, masked)
 
 ### Folklore
 
@@ -2198,7 +2205,7 @@
 - **Yondu** (M, prop)
 - **Zuras** (M)
 
-## Movies & TV (255)
+## Movies & TV (256)
 
 ### A Nightmare on Elm Street
 
@@ -2509,6 +2516,10 @@
 ### Legally Blonde
 
 - **Elle Woods** (F, prop)
+
+### M3GAN
+
+- **M3GAN** (F)
 
 ### Mad Max
 
@@ -2833,7 +2844,7 @@
 ### Who Framed Roger Rabbit
 
 - **Jessica Rabbit** (F)
-- **Roger Rabbit** (M)
+- **Roger Rabbit** (M, masked)
 
 ### Xena: Warrior Princess
 
@@ -2937,7 +2948,7 @@
 - **Qui-Gon Jinn** (M, prop)
 - **R2-D2** (M, beast)
 - **Rancor** (M, giant, masked)
-- **Rey** (F, prop)
+- **Rey** (F, looks: Jedi training grey / White hooded Jedi, prop)
 - **Sabine Wren** (F)
 - **Salacious Crumb** (M, tiny, masked)
 - **Saw Gerrera** (M, prop)
@@ -2961,7 +2972,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (564)
+## Video Games (568)
 
 ### A Certain Scientific Railgun
 
@@ -3070,7 +3081,7 @@
 
 ### Crash Bandicoot
 
-- **Crash Bandicoot** (M)
+- **Crash Bandicoot** (M, masked)
 
 ### Cuphead
 
@@ -3273,6 +3284,7 @@
 - **Ganyu** (F)
 - **Hu Tao** (F)
 - **Kaedehara Kazuha** (M)
+- **Klee** (F, prop)
 - **Lumine** (F, prop)
 - **Mona** (F)
 - **Raiden Shogun** (F)
@@ -3728,7 +3740,7 @@
 - **Pauline** (F)
 - **Princess Peach** (F)
 - **Rosalina** (F, prop)
-- **Toad** (M)
+- **Toad** (M, masked)
 - **Waluigi** (M)
 - **Wario** (M)
 - **Yoshi** (M, masked)
@@ -3825,8 +3837,11 @@
 
 ### Touhou Project
 
+- **Cirno** (F)
+- **Flandre Scarlet** (F, prop)
 - **Marisa Kirisame** (F, prop)
 - **Reimu Hakurei** (F, prop)
+- **Remilia Scarlet** (F, prop)
 - **Sakuya Izayoi** (F, prop)
 - **Yukari Yakumo** (F, prop)
 

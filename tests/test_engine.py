@@ -1248,6 +1248,64 @@ class CosplayerTests(unittest.TestCase):
         worn = json.loads(build_cosplayer_json("Goku", 0, look_level="Costume only"))
         self.assertNotIn("facial_hair", worn.get("Hair", {}))
 
+    def test_full_character_invents_nothing_about_the_person(self):
+        # 2.14.0: whatever the entry does not state about the person goes unsaid, the
+        # entry's own pins win, and Costume only keeps randomizing the wearer.
+        full = json.loads(build_cosplayer_json("M. Bison", 0, look_level="Full character"))
+        self.assertEqual(full["Demographics"]["ethnicity"], "None")
+        self.assertEqual(full["Makeup"]["makeup_style"], "None")
+        self.assertEqual(full["Hair"]["hair_color"],
+                         COSPLAYERS["M. Bison"]["signature"]["hair_color"])
+        worn = json.loads(build_cosplayer_json("M. Bison", 0, look_level="Costume only"))
+        self.assertNotIn("ethnicity", worn.get("Demographics", {}))
+        self.assertNotIn("age", worn.get("Demographics", {}))
+
+    def test_full_character_age_stays_in_the_canon_range(self):
+        from data.cosplay_ages import AGE_GROUPS, AGE_RANGES, COSPLAY_AGES, DEFAULT_RANGE
+        self.assertEqual(AGE_RANGES["MINOR"], (18, 18))
+        for group, names in AGE_GROUPS.items():
+            low, high = AGE_RANGES[group]
+            for seed, name in enumerate(names):
+                doc = json.loads(build_cosplayer_json(name, seed, look_level="Full character"))
+                age = doc.get("Demographics", {}).get("age")
+                if age and age != "None":  # an encased character has no age
+                    self.assertTrue(low <= int(age) <= high, f"{name}: {age}")
+        pinned = next(n for n, e in COSPLAYERS.items()
+                      if "age" in e.get("signature", {}) and not e.get("covers_face"))
+        doc = json.loads(build_cosplayer_json(pinned, 0, look_level="Full character"))
+        self.assertEqual(doc["Demographics"]["age"], COSPLAYERS[pinned]["signature"]["age"])
+        plain = next(n for n, e in COSPLAYERS.items() if n not in COSPLAY_AGES
+                     and not e.get("covers_face")
+                     and not any("age" in e.get(s, {}) for s in ("signature", "physique")))
+        for seed in range(30):
+            doc = json.loads(build_cosplayer_json(plain, seed, look_level="Full character"))
+            self.assertTrue(DEFAULT_RANGE[0] <= int(doc["Demographics"]["age"])
+                            <= DEFAULT_RANGE[1])
+
+    def test_visible_skin_is_stated_for_full_character(self):
+        # M. Bison came out with a random complexion. A built-in entry whose skin shows
+        # pins ``skin_tone`` (or carries its own colour).
+        from data.user_options import USER_OPTIONS_PATH, _load_user_section
+        own = set(_load_user_section(USER_OPTIONS_PATH, "cosplayers"))
+        from nodes.identity_forge_cosplayer import _is_body_paint
+        missing = [
+            n for n, e in COSPLAYERS.items()
+            if n not in own and not e.get("covers_face") and e.get("body_plan") != "feral"
+            and not e.get("skin") and not _is_body_paint(e, e["costume"])
+            and not any("skin_tone" in e.get(s, {}) for s in ("signature", "physique"))]
+        # The player's own character: deliberately anyone.
+        self.assertEqual(missing, ["Vault Dweller"])
+
+    def test_a_bald_character_says_what_the_head_looks_like(self):
+        # ``bald`` only removes the hair; Morpheus said nothing and rendered with some.
+        head = re.compile(
+            r"\b(?:bald|hairless|shaved|shaven|head|heads|cranium|crest|crested|helmet|hat|cap|"
+            r"turban|headdress|headpiece|hood|cowl|scalp|lekku|hair|hardhat|balaclava)\b", re.IGNORECASE)
+        silent = [n for n, e in COSPLAYERS.items()
+                  if e.get("bald") and not e.get("mask") and e.get("body_plan") != "feral"
+                  and not head.search(e["costume"] + " " + e.get("anatomy_note", ""))]
+        self.assertEqual(silent, [])
+
     def test_unmasked_character_keeps_face_and_hair(self):
         # Without covers_face the face/hair are described as usual.
         flat = _parse_archetype_json(build_cosplayer_json("Tony Stark", 0))
@@ -1702,7 +1760,8 @@ class LocationArticleTests(unittest.TestCase):
     #: test below can prove every capital-initial location was classified deliberately.
     ARTICLED_CAPITALS = frozenset([
         'French bistro with mirrored walls', 'Buddhist temple hall',
-        'Shinto shrine interior',
+        'Shinto shrine interior', 'Japanese garden with a koi pond',
+        'Victorian glasshouse conservatory',
     ])
 
     def test_every_capitalised_location_is_classified(self):
@@ -2484,7 +2543,6 @@ class ArchetypeNeonLocationTests(unittest.TestCase):
     #:   ``lock_clash`` filter picks each list among the values that agree.
     _PRE_EXISTING_EXCEPTIONS = frozenset({
         ("Teddy Boy", "wood-paneled pub", "fog-diffused streetlamp glow"),
-        ("Grim Reaper", "misty moor", "fog-diffused streetlamp glow"),
         ("1980s Action Star", "warehouse interior", "single neon light from one side"),
         ("1980s Action Star", "parking garage", "single neon light from one side"),
         ("Hazmat Technician", "warehouse interior", "single neon light from one side"),
@@ -3559,6 +3617,12 @@ class FieldHelpTests(unittest.TestCase):
         from nodes.identity_forge import _HIDDEN_FIELDS
         self.assertEqual(set(_HIDDEN_FIELDS), {"outfit_description", "held_item"})
 
+    def test_look_override_keys_match_the_validator(self):
+        # 2.14.0: the validator's copy had missed anatomy_note, so a look could not carry one.
+        from nodes.identity_forge_cosplayer import _LOOK_OVERRIDE_KEYS
+        from tests import validate_data
+        self.assertEqual(set(_LOOK_OVERRIDE_KEYS), set(validate_data._LOOK_OVERRIDE_KEYS))
+
     def test_every_visible_field_has_help(self):
         from data.fields import FIELD_HELP
         from nodes.identity_forge import _HIDDEN_FIELDS, _CONTROL_FIELDS
@@ -3954,9 +4018,10 @@ class HairStyleFamilyTests(unittest.TestCase):
     #:   1.5.0 round 4: barbered_short 560 -> 280 (women drew it at twice the rate once
     #:           short lengths stopped drawing buns; men use MASCULINE_FAMILY_WEIGHTS).
     #:   1.6.0: `barbered_mohawk` 35, on 7105.
+    #:   2.14.0: `tall spikes` joins it, 35 -> 70, on 7140.
     _ADDED_FAMILIES = ("barbered_short", "barbered_shag", "barbered_crop", "hime",
                        "barbered_mohawk")
-    _DILUTION = 6300 / 7105
+    _DILUTION = 6300 / 7140
 
     #: Added families priced at the field's ordinary "one everyday cut" rate, which is
     #: what justifies their weights (see the next test). Expressed as a share of the
@@ -4635,9 +4700,10 @@ class SuppressionLockSurvivalTests(unittest.TestCase):
 
     def test_unpainted_cosplayer_keeps_ethnicity(self):
         # The suppression is gated on the body-paint marker, so an ordinary costumed
-        # character must still describe the person wearing it.
+        # character must still describe the person wearing it. Costume only since 2.14.0:
+        # Full character never invents an ethnicity (FullCharacterIsCanonTests).
         locked, label, cf, ch = _node_locked(
-            build_cosplayer_json("Princess Leia Organa", 0, "Full character"))
+            build_cosplayer_json("Princess Leia Organa", 0, "Costume only"))
         seen = set()
         for seed in range(15):
             _, js = generate_character(seed, "Female", locked, cosplay_label=label,
@@ -6218,19 +6284,19 @@ class RandomPoolTests(unittest.TestCase):
         # at 1.1.0 (Task 5 roster pass, 1977 -> 1994 cosplayers) and again at
         # 1.2.0 (1994 -> 1999), again at 1.3.0 (1999 -> 2023) and again at
         # 1.4.0 (2023 -> 2052), at 1.5.0 (2052 -> 2057) and at 1.5.1 (2057 -> 2073) and at 1.8.0 (new
-        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0 and at 2.12.0 to
+        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0 and at 2.14.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Psycho (Borderlands)',
-            (_RANDOM_ANY, 1): 'Eleven',
-            (_RANDOM_ANY, 2): 'Blue Beetle (Ted Kord)',
-            (_RANDOM_ANY, 3): 'Kagome Higurashi',
-            (_RANDOM_ANY, 4): 'K-2SO',
-            (_RANDOM_FEMALE, 0): 'Psylocke',
-            (_RANDOM_FEMALE, 1): 'Esdeath',
-            (_RANDOM_FEMALE, 2): 'Black Widow',
-            (_RANDOM_FEMALE, 3): 'Lady Death',
-            (_RANDOM_FEMALE, 4): 'Kurumi Tokisaki',
+            (_RANDOM_ANY, 0): 'Princess Fiona',
+            (_RANDOM_ANY, 1): 'Elektra',
+            (_RANDOM_ANY, 2): 'Blossom',
+            (_RANDOM_ANY, 3): 'Kabuki',
+            (_RANDOM_ANY, 4): 'Justice (New Warriors)',
+            (_RANDOM_FEMALE, 0): 'Princess Bubblegum',
+            (_RANDOM_FEMALE, 1): 'Erina Nakiri',
+            (_RANDOM_FEMALE, 2): 'Black Rock Shooter',
+            (_RANDOM_FEMALE, 3): 'Kunimitsu',
+            (_RANDOM_FEMALE, 4): 'Korra',
             (_RANDOM_MALE, 0): 'Professor X',
             (_RANDOM_MALE, 1): 'Dr. Jekyll',
             (_RANDOM_MALE, 2): 'Boromir',
@@ -8080,6 +8146,21 @@ class SpeciesRoundTripTests(unittest.TestCase):
         nautilus, _ = self._save("nautilus", "Anthropomorphic")
         self.assertNotIn("siphon", nautilus)  # "" drops the slot
 
+    def test_an_upright_creature_has_no_forelegs_and_nobody_to_hug(self):
+        # 2.14.0: "slim forelegs" drew a whole antelope over a pair of trousers, and
+        # "wrapping both arms around the body" drew a man holding a rooster.
+        from nodes.identity_forge_creature import _FORM_ANTHRO, _slot_text
+        for name, entry in CREATURES.items():
+            for slot in ("arms", "hands"):
+                self.assertNotRegex(_slot_text(entry, slot, True) or "",
+                                    r"\bfore(?:legs|limbs|feet|paws)\b", f"{name}.{slot}")
+        self.assertIn("forelegs", _slot_text(CREATURES["stegosaurus"], "arms", False))
+        hug = {"pose": "wrapping both arms around the body"}
+        species = {"creature_of": "rooster", "form": _FORM_ANTHRO,
+                   "slots": {"head": "a rooster head"}}
+        self.assertIn("folded arms", generate_character(3, "Male", dict(hug), species=species)[0])
+        self.assertIn(hug["pose"], generate_character(3, "Male", dict(hug))[0])
+
     def test_a_feral_creature_survives_recall_at_a_new_seed(self):
         for creature in ("lion", "dragon", "bison", "octopus"):
             saved_prose, saved = self._save(creature, "Feral / full creature")
@@ -8539,13 +8620,11 @@ class AnatomyNoteTests(unittest.TestCase):
     # Greez Dritus left this cohort at 0.98.0: the entry gained a mask and now
     # carries its four arms in the mask sentence, per the Dexter Jettster rule.
 
-    def test_the_four_maskless_multiarmed_entries_carry_one(self):
+    def test_the_multiarmed_entries_carry_one(self):
+        # A mask may sit beside it (Salaak, 2.14.0): the mask is the head, the note the arms.
         for name in self.ENTRIES:
             with self.subTest(name):
-                entry = COSPLAYERS[name]
-                self.assertTrue(entry.get("anatomy_note"))
-                self.assertFalse(entry.get("mask"),
-                                 "this entry has a mask and should use it instead")
+                self.assertTrue(COSPLAYERS[name].get("anatomy_note"))
 
     def test_the_note_states_the_count_as_a_word(self):
         # architecture.md -> "Limb and part counts": a count hidden behind arithmetic
@@ -9807,15 +9886,16 @@ class ContentOneSixQaTests(unittest.TestCase):
         self.assertLessEqual(f / self._N, 0.025, f)
         self.assertLessEqual(m / self._N, 0.01, m)
 
-    def test_a_mohawk_stays_off_formal_dress_and_older_faces(self):
+    def test_a_mohawk_or_spikes_stay_off_formal_dress_and_older_faces(self):
         formal = {"business formal", "business casual", "evening formal",
                   "cocktail semi-formal", "preppy"}
         for d in self.both:
-            if d.get("hair_style") == "mohawk":
+            if d.get("hair_style") in ("mohawk", "tall spikes"):
                 self.assertNotIn(d.get("outfit_style"), formal)
                 self.assertLess(int(d["age"]), 55)
         for style in sorted(formal):
-            self.assertIn("mohawk", _live_exclusions_for("outfit_style", style, "hair_style"))
+            live = _live_exclusions_for("outfit_style", style, "hair_style")
+            self.assertLessEqual({"mohawk", "tall spikes"}, set(live))
 
     def test_loungewear_and_pyjamas_stay_where_people_sleep_or_rest(self):
         from data.constraints import outfit_styles_allowed_at

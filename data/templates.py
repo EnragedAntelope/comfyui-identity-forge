@@ -294,7 +294,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "outfit_style": "edgy alternative",
         "accessories": "no accessories",
         "expression": "serious",
-        "location": "misty moor",
+        "location": ["misty moor", "old churchyard with leaning headstones"],
         "lighting": "moonlight with cool blue tones",
         "shot_type": "medium shot from waist up",
         "mood": "tense",
@@ -419,8 +419,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "outfit_style": "athletic",
         "accessories": "no accessories",
         "expression": "confident",
-        "location": "warehouse interior",
-        "lighting": "low key moody single light source",
+        "location": "fire station garage with a fire engine",
+        "lighting": "cool LED overhead lighting",
         "shot_type": "full body shot",
         "mood": "self-assured",
         # 1.5.1 (maintainer): a gender-neutral role coin-flips; the Male look
@@ -746,8 +746,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "outfit_style": "edgy alternative",
         "outfit_description": "tattered black robes with bone clasps and a deep hooded cowl",
         "bag": "no bag", "accessories": "no accessories",
-        "expression": "intense gaze", "location": "dark moody Victorian parlor",
-        "lighting": "low key moody single light source",
+        "expression": "intense gaze", "location": "old churchyard with leaning headstones",
+        "lighting": "moonlight with cool blue tones",
         "shot_type": "close-up portrait", "mood": "mysterious",
     },
     "Arcane Wizard": {
@@ -1017,7 +1017,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                 "outfit_style": "evening formal",
                 "outfit_description": "an opulent {jewel_tone} {fabric} ball gown with {accent}, and an ornate feathered half-mask worn over the eyes",  # 1.5.2: an unplaced mask landed on the bodice (#01176)
                 "expression": "flirtatious",
-                "location": "grand hotel suite", "lighting": "warm candlelight",
+                "location": "grand ballroom with crystal chandeliers", "lighting": "warm candlelight",
                 "shot_type": "medium close-up from chest up", "mood": "mysterious",
             },
             "Male": {
@@ -1025,7 +1025,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                 "outfit_style": "evening formal",
                 "outfit_description": "a {dark_color} velvet tailcoat with a {jewel_tone} brocade waistcoat, white gloves, and an ornate {metal} filigree half-mask worn over the eyes",
                 "expression": "smirking",
-                "location": "grand hotel suite", "lighting": "warm candlelight",
+                "location": "grand ballroom with crystal chandeliers", "lighting": "warm candlelight",
                 "shot_type": "medium close-up from chest up", "mood": "mysterious",
             },
         },
@@ -1766,7 +1766,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "gender": "Female", "ethnicity": "Japanese", "body_type": "slender", "height": "petite",
         "hair_color": ["jet black", "raven black", "near black"], "hair_length": ["long", "very long"],
         "hair_style": "updo", "skin_tone": "porcelain",
-        "lips_makeup": "classic red", "outfit_style": "evening formal", "expression": "serene",
+        "makeup_style": "no makeup", "outfit_style": "evening formal", "expression": "serene",
         "location": "cherry blossom grove", "lighting": "soft overcast golden light",
         "shot_type": "medium close-up from chest up", "mood": "tranquil",
     },
@@ -1797,8 +1797,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "accessories": "no accessories",
         "body_type": "very slim", "height": "very tall", "skin_tone": "very pale",
         "outfit_style": "edgy alternative", "expression": "serious",
-        "location": ["misty moor", "crumbling stone ruin"],
-        "lighting": ["fog-diffused streetlamp glow", "moonlight with cool blue tones"],
+        "location": ["misty moor", "old churchyard with leaning headstones"],
+        "lighting": ["a low drifting fog", "moonlight with cool blue tones"],
         "shot_type": "full body shot",
         "mood": "mysterious",
     },
@@ -1961,7 +1961,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "ethnicity": "English", "body_type": "average", "height": "tall",
         "hair_color": ["dark brown", "medium brown", "near black"], "hair_length": "very short", "hair_style": "slicked back",
         "outfit_style": "evening formal", "expression": "confident",
-        "location": "empty theater stage with the curtain up", "lighting": "dramatic single overhead spotlight",
+        "location": "circus ring under a striped big top", "lighting": "dramatic single overhead spotlight",
         "shot_type": "full body shot", "mood": "commanding",
     },
 
@@ -2391,7 +2391,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     "Trapeze Artist": {
         "accessories": "no accessories",
         "body_type": "athletic", "outfit_style": "athletic", "expression": "bright smile",
-        "location": "empty theater stage with the curtain up", "lighting": "dramatic single overhead spotlight",
+        "location": "circus ring under a striped big top", "lighting": "dramatic single overhead spotlight",
         "shot_type": "full body shot", "mood": ["carefree", "triumphant"],
     },
     "Deep Sea Diver": {
@@ -3130,17 +3130,17 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         # Soft Female preference: La Catrina is the iconic image; the Male
         # variant is her counterpart El Catrin (dapper calavera gentleman).
         "gender": "Any",
+        "makeup_style": "no makeup",  # the painted skull is the makeup (see Kabuki Actor)
         "variants": {
             "Female": {
                 "ethnicity": "Mexican", "body_type": ["slender", "curvy", "hourglass"],
                 "hair_color": ["jet black", "raven black", "near black"], "hair_length": "long",
                 "hair_texture": "loosely curled", "hair_style": ["updo", "crown braid", "worn down"],
-                "makeup_style": "editorial makeup", "lips_makeup": "deep red",
                 "outfit_style": "evening formal", "accessories": "no accessories",
                 "outfit_description": [
-                    "an elegant ruffled {jewel_tone} lace Catrina gown with ornate sugar-skull calavera face paint in delicate floral patterns, a crown of bright marigolds, and an embroidered shawl",
-                    "a flowing tiered {color} dress with graceful sugar-skull calavera face paint, marigold blossoms woven into the hair, and a black lace mantilla veil",
-                    "a Catrina-style ruffled {dark_color} and marigold-orange gown with elegant calavera face paint, a wide-brimmed hat trimmed with roses and marigolds, and lace gloves",
+                    "a full sugar-skull calavera painted face, bone white with blackened eye sockets edged in petals, a black painted nose and stitched lips, above an elegant ruffled {jewel_tone} lace Catrina gown, a crown of bright marigolds, and an embroidered shawl",
+                    "a full sugar-skull calavera painted face, bone white with blackened eye sockets edged in petals, a black painted nose and stitched lips, above a flowing tiered {color} dress, marigold blossoms woven into the hair, and a black lace mantilla veil",
+                    "a full sugar-skull calavera painted face, bone white with blackened eye sockets edged in petals, a black painted nose and stitched lips, above a Catrina-style ruffled {dark_color} and marigold-orange gown, a wide-brimmed hat trimmed with roses and marigolds, and lace gloves",
                 ],
                 "expression": "serene",
                 "location": ["open-air street food market", "cobblestone old-town street"],
@@ -3154,8 +3154,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                 "hair_style": "slicked back", "outfit_style": "evening formal",
                 "accessories": "no accessories",
                 "outfit_description": [
-                    "a sharp {dark_color} vintage Catrin suit with elegant sugar-skull calavera face paint, a marigold boutonniere, a wide-brimmed hat, and a {color} pocket square",
-                    "an embroidered black charro-style jacket with silver detailing, refined calavera face paint, a marigold boutonniere, and a crisp white shirt",
+                    "a full calavera skull painted face, bone white with blackened eye sockets, a black painted nose and painted teeth across the lips, above a sharp {dark_color} vintage Catrin suit, a marigold boutonniere, a wide-brimmed hat, and a {color} pocket square",
+                    "a full calavera skull painted face, bone white with blackened eye sockets, a black painted nose and painted teeth across the lips, above an embroidered black charro-style jacket with silver detailing, a marigold boutonniere, and a crisp white shirt",
                 ],
                 "expression": "calm and composed",
                 "location": ["open-air street food market", "cobblestone old-town street"],
@@ -3166,20 +3166,23 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     },
     "Circus Clown": {
         # Deliberately cheerful classic circus clowning — the creepy/horror
-        # clown looks live on the Cosplayer node, not here.
+        # clown looks live on the Cosplayer node, not here. The paint LEADS the costume
+        # and makeup_style is "no makeup" (see Kabuki Actor): last in the list, under a
+        # random glam look, it rendered as a red nose and nothing else (2.14.0).
         "gender": "Any",
+        "makeup_style": "no makeup",
         "variants": {
             "Female": {
                 "hair_color": ["bright red", "orange", "rainbow ombre"], "hair_length": "shoulder length",
                 "hair_texture": "tightly curled", "hair_style": ["pigtails", "space buns"],
-                "makeup_style": "club makeup", "outfit_style": "edgy alternative",
+                "outfit_style": "edgy alternative",
                 "accessories": "no accessories",
                 "outfit_description": [
-                    "a cheerful {color} polka-dot clown dress with a ruffled collar, striped stockings, oversized buttoned shoes, a tiny felt hat, and friendly whiteface clown paint with a painted red nose and rosy cheeks",
-                    "a patchwork {color} and {pastel} clown costume with a giant bow at the collar, rainbow-striped socks, comically large shoes, and bright auguste clown face paint with a red foam nose",
+                    "full whiteface clown makeup, the whole face painted solid white with a round red foam nose, big red circles on the cheeks, tall painted black brows and a wide painted red smile, above a cheerful {color} polka-dot clown dress with a ruffled collar, striped stockings, oversized buttoned shoes, and a tiny felt hat",
+                    "full auguste clown makeup, broad white paint around the eyes and mouth, a round red foam nose, painted blue diamonds over the eyes and a huge painted red smile, above a patchwork {color} and {pastel} clown costume with a giant bow at the collar, rainbow-striped socks, and comically large shoes",
                 ],
                 "expression": ["wide toothy grin", "playful"],
-                "location": ["outdoor amphitheater", "backstage dressing room"],
+                "location": ["circus ring under a striped big top", "backstage dressing room"],
                 "lighting": ["stage spotlight from above", "high key bright even lighting"],
                 "shot_type": "full body shot", "mood": ["cheerful", "lighthearted"],
             },
@@ -3188,11 +3191,11 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                 "hair_texture": "tightly curled", "facial_hair": "clean shaven",
                 "outfit_style": "edgy alternative", "accessories": "no accessories",
                 "outfit_description": [
-                    "a classic {color} polka-dot clown jumpsuit with a ruffled collar, giant floppy shoes, a squeaky flower on the lapel, and cheerful auguste clown face paint with a red nose",
-                    "an oversized {color} plaid clown suit with suspenders, a polka-dot bow tie, a tiny bowler hat, comically large shoes, and friendly whiteface clown paint with a painted grin",
+                    "full auguste clown makeup, broad white paint around the eyes and mouth, a round red foam nose, high painted black brows and a huge painted red smile, above a classic {color} polka-dot clown jumpsuit with a ruffled collar, giant floppy shoes, and a squeaky flower on the lapel",
+                    "full whiteface clown makeup, the whole face painted solid white with a round red foam nose, painted black crosses over the eyes and a wide painted red grin, above an oversized {color} plaid clown suit with suspenders, a polka-dot bow tie, a tiny bowler hat, and comically large shoes",
                 ],
                 "expression": ["wide toothy grin", "playful"],
-                "location": ["outdoor amphitheater", "backstage dressing room"],
+                "location": ["circus ring under a striped big top", "backstage dressing room"],
                 "lighting": ["stage spotlight from above", "high key bright even lighting"],
                 "shot_type": "full body shot", "mood": ["cheerful", "lighthearted"],
             },
@@ -3270,9 +3273,10 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     "Mime": {
         "outfit_style": "edgy alternative", "accessories": "no accessories",
         "outfit_description": [
-            "a classic mime costume with a black-and-white striped long-sleeve top, black suspenders and trousers, white gloves, a black beret, and white mime face paint with a single painted teardrop",
-            "a monochrome mime outfit with a striped boatneck shirt, high-waisted black trousers with suspenders, white gloves, a jaunty black beret, and white face paint with black-lined brows and a red dot on each cheek",
+            "full mime makeup, the whole face painted solid white with thin black brows, black-lined eyes, a single painted black teardrop and small dark lips, above a classic mime costume with a black-and-white striped long-sleeve top, black suspenders and trousers, white gloves, and a black beret",
+            "full mime makeup, the whole face painted solid white with high black brows, black vertical lines through the eyes and a red dot on each cheek, above a monochrome mime outfit with a striped boatneck shirt, high-waisted black trousers with suspenders, white gloves, and a jaunty black beret",
         ],
+        "makeup_style": "no makeup",
         "expression": ["surprised", "playful", "mischievous"],
         "location": ["cobblestone old-town street", "pedestrian shopping street"],
         "lighting": "overcast diffused daylight", "shot_type": "full body shot",
@@ -3291,8 +3295,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                     "a corseted {dark_color} taffeta gown with an off-the-shoulder neckline and a dramatic brocade overskirt",
                 ],
                 "expression": "confident",
-                "location": ["outdoor amphitheater", "backstage dressing room"],
-                "lighting": ["dramatic single overhead spotlight", "stage spotlight from above"],
+                "location": ["empty theater stage with the curtain up", "opera house foyer with a grand staircase"],
+                "lighting": ["stage spotlight from above", "warm incandescent lamp glow"],
                 "shot_type": ["medium shot from waist up", "full body shot"],
                 "mood": ["triumphant", "intense"],
             },
@@ -3306,8 +3310,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
                     "a {dark_color} velvet tuxedo jacket with satin lapels over a wing-collar shirt, with a white silk scarf draped around the neck",
                 ],
                 "expression": "confident",
-                "location": ["outdoor amphitheater", "backstage dressing room"],
-                "lighting": ["dramatic single overhead spotlight", "stage spotlight from above"],
+                "location": ["empty theater stage with the curtain up", "opera house foyer with a grand staircase"],
+                "lighting": ["stage spotlight from above", "warm incandescent lamp glow"],
                 "shot_type": ["medium shot from waist up", "full body shot"],
                 "mood": ["triumphant", "intense"],
             },
@@ -3525,7 +3529,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     "Alpine Skier": {
         "accessories": "no accessories", "bag": "no bag", "outfit_style": "athletic",
         "expression": "bright smile",
-        "location": ["snowy pine forest", "mountain overlook"],
+        "location": "groomed ski slope",
         "lighting": "snow-reflected daylight",
         "shot_type": "full body shot with environment visible", "mood": "carefree",
     },
@@ -3949,7 +3953,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "accessories": "no accessories",
         "bag": "no bag",
         "expression": "confident",
-        "lighting": "harsh overhead midday sun",
+        "location": "aircraft hangar",
+        "lighting": "high key bright even lighting",
         "shot_type": ["full body shot", "medium shot from waist up"],
         "mood": "self-assured",
     },
@@ -5463,7 +5468,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
             "velvet riding helmet"),
         "held_item": "a long dressage whip",
         "expression": "calm and composed",
-        "location": ["open meadow", "castle courtyard"],
+        "location": ["open meadow", "horse stable with wooden stalls"],
         "lighting": "soft morning light",
         "shot_type": "full body shot",
         "mood": "tranquil",
@@ -5878,8 +5883,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
             "and polished black shoes"),
         "held_item": "an oil can with a long spout",
         "expression": "warm smile",
-        "location": "auto repair shop service bay",
-        "lighting": "harsh fluorescent lighting",
+        "location": "roadside gas station forecourt",
+        "lighting": ["golden hour sunlight", "late afternoon warm sunlight"],
         "shot_type": "full body shot",
         "mood": "cheerful",
         "variants": {
@@ -5890,8 +5895,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     },
     "Rodeo Rider": {
         # The chaps, the protective vest and the pinned competition number separate it
-        # from the Rancher. No rodeo-arena location exists and a new one would move
-        # random seeds, so the amphitheater stands in for the arena stands.
+        # from the Rancher.
         "gender": "Any",
         "age": ["20", "22", "25", "28", "30", "33"],
         "body_type": "athletic",
@@ -5906,7 +5910,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
             "riding gloves, a wide-brimmed cowboy hat, and cowboy boots with spurs"),
         "held_item": "a coiled lasso",
         "expression": "determined",
-        "location": "outdoor amphitheater",
+        "location": "rodeo arena with a wooden rail fence",
         "lighting": "harsh overhead midday sun",
         "shot_type": "full body shot",
         "mood": "fierce",
@@ -6112,8 +6116,8 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "gender": "Any",
         "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
         "expression": ["confident", "intense gaze", "bright smile"],
-        "location": ["dance studio with mirrors", "empty theater stage with the curtain up"],
-        "lighting": "stage spotlight from above",
+        "location": "grand ballroom with crystal chandeliers",
+        "lighting": ["warm incandescent lamp glow", "warm candlelight"],
         "shot_type": "full body shot", "mood": ["radiant", "self-assured"],
         "variants": {
             "Female": {
@@ -6152,7 +6156,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
             "a leopard-print one-shoulder strongman leotard over {color} tights, a wide leather belt and laced leather boots, on a broad, barrel-chested strongman's frame, holding a round-ended black barbell",
         ],
         "expression": ["confident", "wide toothy grin"],
-        "location": ["empty theater stage with the curtain up", "outdoor amphitheater"],
+        "location": "circus ring under a striped big top",
         "lighting": "stage spotlight from above",
         "shot_type": "full body shot", "mood": ["triumphant", "exuberant"],
     },
@@ -6230,8 +6234,9 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
     },
     "Peking Opera Performer": {
         # Jingju: the dan's jewelled headdress and water sleeves, and the armoured
-        # wusheng general with back flags and pheasant plumes. The painted face is
-        # part of the costume, so it sits in the outfit text.
+        # wusheng general with back flags and pheasant plumes. The painted face leads
+        # the outfit text (see Kabuki Actor).
+        "makeup_style": "no makeup",
         "gender": "Any", "ethnicity": "Chinese",
         "tattoos": "no tattoos", "piercings": "no piercings beyond ears",
         "accessories": "no accessories", "bag": "no bag",
@@ -6244,13 +6249,13 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "variants": {
             "Female": {
                 "hair_length": "long", "hair_style": "updo",
-                "outfit_description": "an embroidered {jewel_tone} silk opera robe with extra-long flowing white water sleeves and a pleated skirt, a towering phoenix headdress of blue enamel, pearls, and trembling pompoms, and opera face paint of white with deep pink shading around winged eyes",
+                "outfit_description": "full Peking opera makeup, the whole face painted white with deep pink shading fanning around long black winged eyes and small red lips, above an embroidered {jewel_tone} silk opera robe with extra-long flowing white water sleeves and a pleated skirt, a towering phoenix headdress of blue enamel, pearls, and trembling pompoms",
                 "expression": ["coy", "serene", "gentle smile"],
                 "mood": ["enigmatic", "dreamy"],
             },
             "Male": {
                 "hair_length": "very short", "facial_hair": "clean shaven",
-                "outfit_description": "a padded {jewel_tone} opera general's armor robe embroidered with gold dragons, four triangular flags fanned out behind the shoulders, a jeweled helmet with two very long pheasant plumes, thick white-soled boots, and a bold red, black, and white painted opera face",
+                "outfit_description": "a boldly painted red, black, and white opera mask-like face pattern covering the whole face, above a padded {jewel_tone} opera general's armor robe embroidered with gold dragons, four triangular flags fanned out behind the shoulders, a jeweled helmet with two very long pheasant plumes, and thick white-soled boots",
                 "expression": ["steely", "intense gaze"],
                 "mood": ["commanding", "fierce"],
             },
@@ -6363,12 +6368,64 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "makeup_style": "no makeup", "outfit_style": "vintage retro",
         "outfit_description": "a long double-breasted brown leather flying coat with a shaggy fur collar, a snug leather flying helmet with round brass-rimmed goggles pushed up on the brow, a long white silk scarf, khaki breeches, leather gauntlets, and tall laced leather boots",
         "expression": ["confident", "smirking", "determined"],
-        "location": ["open meadow", "country dirt road"],
-        "lighting": ["golden hour sunlight", "soft morning light", "overcast diffused daylight"],
+        "location": ["open meadow", "aircraft hangar"],
+        "lighting": ["golden hour sunlight", "soft morning light", "high key bright even lighting"],
         "shot_type": ["full body shot", "cowboy shot from mid-thigh up"], "mood": ["triumphant", "self-assured", "nostalgic"],
         "variants": {
             "Female": {"hair_length": "chin length bob", "hair_style": "worn down"},
             "Male": {"hair_length": "very short", "facial_hair": ["mustache", "clean shaven"]},
+        },
+    },
+    # --- 2.14.0 ---------------------------------------------------------------
+    "Golfer": {
+        "gender": "Any",
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "bracelet": "none", "rings": "none",
+        "outfit_style": "preppy",
+        "held_item": "a golf driver resting over one shoulder",
+        "expression": ["confident", "focused", "relaxed"],
+        "location": "golf course fairway",
+        "lighting": ["soft morning light", "golden hour sunlight", "late afternoon warm sunlight"],
+        "shot_type": "full body shot", "mood": ["tranquil", "self-assured"],
+        "variants": {
+            "Female": {
+                "hair_length": "mid back", "hair_style": "low ponytail",
+                "outfit_description": [
+                    "a sleeveless {color} golf polo tucked into a white pleated golf skort, a white sun visor, a white leather glove on the left hand, and white golf shoes",
+                    "a {pastel} argyle sweater vest over a white collared shirt, cream tailored golf trousers, a flat cap, a leather glove on the left hand, and two-tone golf shoes",
+                ],
+            },
+            "Male": {
+                "hair_length": "very short", "facial_hair": ["clean shaven", "stubble"],
+                "outfit_description": [
+                    "a fitted {color} golf polo tucked into pressed light grey golf trousers with a leather belt, a white golf cap, a white leather glove on the left hand, and white golf shoes",
+                    "a {menswear_color} argyle sweater vest over a white shirt and dark tie, tweed plus fours, long knee-high argyle socks, a flat cap, a leather glove on the left hand, and two-tone golf shoes",
+                ],
+            },
+        },
+    },
+    "Baseball Player": {
+        "gender": "Any",
+        "body_type": "athletic", "fitness_level": "very fit",
+        "tattoos": "no tattoos", "accessories": "no accessories", "bag": "no bag",
+        "necklace": "no necklace", "earrings": "no earrings", "bracelet": "none", "rings": "none",
+        "makeup_style": "no makeup", "outfit_style": "athletic",
+        "outfit_description": [
+            "a white pinstriped button-front baseball jersey with a large number on the chest, matching white baseball pants, {team_color} stirrup socks, a {team_color} baseball cap, and black cleats",
+            "a {team_color} button-front baseball jersey over a white undershirt with long sleeves, grey baseball pants with a black belt, knee-high {team_color} socks, a matching baseball cap, and black cleats",
+        ],
+        "held_item": ["a wooden baseball bat resting on one shoulder",
+                      "a baseball in a worn brown leather fielding glove"],
+        "expression": ["determined", "confident", "focused"],
+        "location": "baseball diamond with a chain-link backstop",
+        "lighting": ["harsh overhead midday sun", "late afternoon warm sunlight",
+                     "golden hour sunlight"],
+        "shot_type": ["full body shot", "cowboy shot from mid-thigh up"],
+        "mood": ["intense", "self-assured"],
+        "variants": {
+            "Female": {"hair_length": "mid back", "hair_style": "low ponytail"},
+            "Male": {"hair_length": "very short",
+                     "facial_hair": ["clean shaven", "stubble", "goatee"]},
         },
     },
 }
@@ -6502,11 +6559,11 @@ _COSTUMES: dict[str, str | list[str]] = {
     "Court Jester": ["a motley {jewel_tone} and {color} jester costume with a belled three-point hat, a ruffled collar, and curled shoes",
      "a diamond-patterned {color} and {jewel_tone} harlequin outfit with a belled cap, striped hose, and a ribboned marotte scepter"],
     "Egyptian Pharaoh": "a pleated white-and-{metal} royal kilt with a broad jeweled collar, a striped nemes headdress, and gold arm cuffs",
-    "Geisha": "an elaborate {jewel_tone} silk kimono with a wide obi sash and ornate hair combs, with a white-painted face and red lips",
+    "Geisha": "traditional geisha makeup, the whole face and neck painted solid matte white with small bright red lips, soft black brows and red accents at the outer eyes, above an elaborate {jewel_tone} silk kimono with a wide obi sash and ornate hair combs",
     "Greek Goddess": "a flowing white Grecian gown draped over one shoulder with a {metal} laurel circlet and a golden cord belt",
     "Roman Centurion": "a {metal} segmented breastplate over a leather pteruges skirt with a {color} cape, arm guards, and a crested helm",
-    "Grim Reaper": ["a tattered hooded black robe with wide draping sleeves and a frayed hem trailing into shadow",
-     "a heavy hooded black robe cinched with a frayed rope belt, wide sleeves swallowing the hands, and a long wooden scythe held upright"],
+    "Grim Reaper": ["a deep black hood pulled up over the head and shadowing the face, on a tattered black robe with wide draping sleeves and a frayed hem trailing into shadow",
+     "a deep black hood pulled up over the head and shadowing the face, on a heavy black robe cinched with a frayed rope belt, wide sleeves swallowing the hands, and a long wooden scythe held upright"],
     "Snow Queen": "a shimmering pale-blue ice gown with a high crystalline collar, a {metal} snowflake crown, and a sheer frosted cape",
     "Sea Captain": ["a navy double-breasted captain's coat with brass buttons, gold cuffs, and a peaked captain's cap",
      "a chunky cream fisherman's sweater under a navy peacoat with a weathered captain's cap and a wooden pipe held in one hand"],
