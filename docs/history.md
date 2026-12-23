@@ -2065,3 +2065,92 @@ character, the choice survives a save and reload, and a pre-2.13.0 save loads on
 **Gallery.** Tiles now pin the main look; those that had rolled an alternate were re-rendered.
 
 Random characters unchanged, on every node.
+
+## 2.14.0 - Full character is the canon character, and new places
+
+**Canon ages.** `Full character` locks an age that fits: a default adult range, or the character's
+group in `data/cosplay_ages.py`. A character the source puts under 18 is always exactly 18. The
+earlier plan was a range in `_meta` applied after the draw, to keep the later picks; a plain lock
+from its own random stream is far simpler, and every tile's text moves in this release anyway.
+
+**Nothing invented about the person.** `Full character` used to fill whatever the entry left out
+with random ethnicity, hair, makeup, face and body. Those now go unsaid, and the entry's own pins
+win. The mouth, expression, pose and scene still vary. A test requires every built-in entry with
+visible human skin to state its `skin_tone`.
+
+**Heads and faces sweep.** Many non-human characters were an ordinary human face above the right
+costume, and signature face paint, scars and brow ridges sat at the end of the clothes list, where
+image models ignore them. Non-human heads moved to `mask`; everything on a human-shaped face moved
+to `anatomy_note`. "He wears a completely bald head" is gone the same way: a bald head belongs in
+`anatomy_note` with `bald: True`. Which one to use: cosplayer-notes.md -> "Non-human heads and
+painted faces".
+
+**What "unsaid" costs.** With nothing invented, a trait the entry forgets is left to the image
+model, so the entries were measured for it: which ones never mention hair, skin or eyes. Most gaps
+were harmless (sunglasses, a helmet), but Rei Ayanami had no red eyes and Morpheus was not bald,
+because `bald: True` only removes the hair and says nothing. Signature eyes and bald or
+non-human heads are now stated. Say `bald`: "a smooth hairless green head" still rendered with
+hair on Martian Manhunter, while every "bald head" rendered bald.
+
+**Spiky hair.** `tall spikes` is a new `hair_style`. Goku, Vegeta, Cloud, Gon and Hitsugaya were
+pinned to `windswept` or to no style at all, and rendered with neat short hair. It shares the
+mohawk's family, rarity and limits (not on a buzz cut, past the shoulders, with formal dress or
+from 55), so ordinary random people rarely draw it.
+
+**Thin costume text.** A sweep of the shortest costumes fixed entries that were wrong or missed
+the signature item: Gambit's cowl, the Vault Dweller's Pip-Boy (rendered as a TV set in his arms),
+Misato's red jacket, Invincible's mask, Giyu's split haori, Yuji's red hood, Vega's matador
+trousers and claw, Giorno's curls.
+
+**Creatures drawn beside a person.** Every creature tile was looked at. Many showed a whole
+animal next to, held by or hovering over a clothed human (emu, giraffe, rooster, saiga
+antelope), or a person in a costume hat (ladybug, snail, crab, lobster). Three causes:
+
+- Text that describes the animal's own body ("eight walking legs", a single gliding foot, a
+  coiling body). Those creatures now have an `anthro` block (the 2.4.0 fix;
+  architecture.md) with two arms and two legs.
+- "Forelegs", "forelimbs", "forefeet" and "forepaws" on an upright creature.
+  `_UPRIGHT_WORDS` in `nodes/identity_forge_creature.py` now says arms, hands and paws
+  in the Anthropomorphic form, for every creature.
+- The pose "wrapping both arms around the body", drawn as someone hugging the animal. A
+  creature now voices it as "standing with folded arms"; the field value is unchanged.
+  "Holding both hands loosely clasped" is reworded too: it drew a pole in the hands and a
+  second pair of arms (bamboo folk).
+
+Traps found by rendering: "caterpillar humanoid" still draws the whole animal, "armored" or
+"plates" draws a man in armor ("chitin in place of skin" works), and "no human face" often
+draws one. "<Animal>-headed humanoid" is the lead noun that replaces the human head; for insects,
+"insectoid alien humanoid" with a "housefly-like head". "Hooves" and "hoof-tipped hands" can bring
+the four-legged body back (zebra, okapi). A swapped head drops the lead noun, since a goat with a
+sloth's head is no longer goat-headed. Feral and Subtle text is unchanged, bar the wolverine's head.
+
+**New characters.** Kei and Yuri (Dirty Pair). The age rule also reopened characters declined
+for being children: Anya Forger, Beatrice, M3GAN, Klee, Remilia, Flandre and Cirno join as
+18-year-olds (architecture.md -> "A child character ships only as an adult of 18").
+
+**Rey.** "Space buns" drew two buns on the sides of the head. She now has the three buns in a
+row down the back, the crossed tan wraps, and two alternate looks (the grey training outfit with
+half-up hair, the white hooded outfit with the yellow lightsaber). A look may now carry its own
+`anatomy_note`: the node always read it, but the validator rejected it.
+
+**Places.** New locations in every family but the home, food and shop ones: sports grounds, a ski
+slope, a rodeo arena, a churchyard, a campsite, a yacht deck, a ballroom, a big top, an opera
+foyer, a glasshouse, a hangar, a fire station, a stable, a subway platform, a carousel, a gas
+station and more landmarks. Each is registered for season, outfits, footwear, poses and light.
+Painted-face archetypes (clown, mime, Catrina, Peking opera, geisha) lead with the paint and draw no
+random makeup, as Kabuki Actor already did; last in the clothes list, the paint barely rendered.
+Archetypes that borrowed a stand-in (the Rodeo Rider's amphitheater, the Fighter Pilot's nowhere)
+moved to the real place. New archetypes: Golfer and Baseball Player. Grand and glass-roofed
+interiors (cathedral, palace, ballroom, glasshouse) no longer draw fluorescent or LED ceiling
+light.
+
+**Seeds.** The new places move random characters on every node, and the new names move the
+Cosplayer node's Random pick. A `Costume only` cosplayer changes
+only through the scene; `Full character` seeds move more. Family weights are unchanged, so no kind
+of place became more likely.
+
+**Gallery.** The changed archetypes, creatures and people were re-rendered, and so were the new
+characters and those whose hair, head or skin clearly changed (spiky hair, Gambit, Freddy Krueger
+and others). The other cosplay tiles were not: their new text was accepted with `--rehash`, so
+some still show the older look. To redraw one,
+`python scripts/render_gallery.py --entry "NAME" --save-originals --publish`.

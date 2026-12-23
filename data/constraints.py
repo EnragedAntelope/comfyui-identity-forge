@@ -256,11 +256,12 @@ CONSTRAINT_RULES: list[dict] = [
     # 1.6.0: the mohawk (its own `barbered_mohawk` family) shares the same length gate.
     {"type": "exclusion", "field": "hair_length", "value": "buzzed very short",
      "excludes_field": "hair_style",
-     "excludes_values": [*_BARBERED_SHORT_STYLES, "mohawk"],
+     "excludes_values": [*_BARBERED_SHORT_STYLES, "mohawk", "tall spikes"],
      "reason": "a buzz cut has no top length to fade into, sweep up, or undercut"},
     *[
         {"type": "exclusion", "field": "hair_length", "value": length,
-         "excludes_field": "hair_style", "excludes_values": [*_BARBERED_SHORT_STYLES, "mohawk"],
+         "excludes_field": "hair_style",
+         "excludes_values": [*_BARBERED_SHORT_STYLES, "mohawk", "tall spikes"],
          "reason": f"{length} hair is far past the length these barbered cuts describe"}
         for length in _PAST_SHOULDER_LENGTHS
     ],
@@ -548,7 +549,7 @@ for _expr in _OPEN_EXPRESSIONS:
 # Hairstyles with no visible parting force hair_part to "no part" (treated as absent
 # in prose), resolving the slicked-back/centre-part style conflict.
 _NO_PART_STYLES = ["slicked back", "wet look", "afro", "twist-out", "mohawk", "faux hawk",  # hawks 1.6.0
-                   "bantu knots", "space buns"]
+                   "tall spikes", "bantu knots", "space buns"]
 for _style in _NO_PART_STYLES:
     CONSTRAINT_RULES.append({
         "type": "requirement", "field": "hair_style", "value": _style,
@@ -1271,6 +1272,23 @@ OUTFIT_STYLE_VENUES: dict[str, frozenset[str]] = {
         "waterfall plunge pool", "steaming hot spring pool", "sea cave mouth",
         "lakeside pier"], _WATERSIDE),
     "poolside cabana": _WATERSIDE | {"smart casual", "cocktail semi-formal"},
+    # 2.14.0 venues
+    "golf course fairway": frozenset(["athletic", "casual", "preppy", "vintage retro"]),
+    **dict.fromkeys(["baseball diamond with a chain-link backstop",
+                     "grassy soccer pitch with white goalposts"], _GYM),
+    "groomed ski slope": frozenset(["athletic", "casual", "vintage retro"]),
+    "rodeo arena with a wooden rail fence": frozenset([
+        "casual", "utility workwear", "vintage retro"]),
+    "horse stable with wooden stalls": frozenset([
+        "casual", "utility workwear", "vintage retro", "preppy", "athletic"]),
+    "sailing yacht deck on open water": frozenset([
+        "resort vacation", "casual", "smart casual", "preppy", "cocktail semi-formal"]),
+    "aircraft hangar": _SHOP_FLOOR | {"business casual", "smart casual", "vintage retro"},
+    "fire station garage with a fire engine": _SHOP_FLOOR | {"athletic"},
+    **dict.fromkeys(["grand ballroom with crystal chandeliers",
+                     "opera house foyer with a grand staircase"], frozenset([
+                         "evening formal", "cocktail semi-formal", "business formal",
+                         "vintage retro"])),
     "photography studio with backdrop": frozenset(_ALL_STYLES),
 }
 
@@ -1290,7 +1308,7 @@ for _places, _styles in (
       "hotel lobby with marble floors", "grand hotel suite",
       "cruise ship interior corridor", "the back seat of a taxi", "rooftop cocktail bar",
       "rooftop terrace overlooking the skyline", "castle courtyard",
-      "gilded palace throne room"], _DRESSY),
+      "gilded palace throne room", "hotel elevator with polished brass doors"], _DRESSY),
     (["walk-in closet with mirrors", "tiled bathroom with a large mirror",
       "tidy bedroom with a neatly made bed"], _DRESSY | {"business formal"}),
     # A night out, a date, a wedding guest -- cocktail but not black tie.
@@ -1305,7 +1323,9 @@ for _places, _styles in (
       "city hall rotunda", "neon-lit city street", "outdoor amphitheater",
       "tree-lined boulevard", "cobblestone old-town street", "city fountain plaza",
       "pier with a Ferris wheel", "riverside boardwalk", "sunlit vineyard",
-      "cherry blossom grove", "botanical garden path", "airport lounge"],
+      "cherry blossom grove", "botanical garden path", "airport lounge",
+      "Victorian glasshouse conservatory", "Japanese garden with a koi pond",
+      "tiled riad courtyard with a fountain"],
      frozenset(["cocktail semi-formal"])),
     (["home office with bookshelves", "bank lobby with teller windows",
       "luxury retail boutique", "department store perfume counter",
@@ -1330,9 +1350,13 @@ for _places, _styles in (
       "botanical garden path", "mangrove boardwalk", "coastal lighthouse bluff",
       "rocky coastal cliff", "basalt column coastline", "bamboo forest path",
       "terraced rice paddies", "golden savanna with acacia trees",
-      "rolling desert dune"], frozenset(["resort vacation"])),
+      "rolling desert dune", "Victorian glasshouse conservatory",
+      "Japanese garden with a koi pond", "tiled riad courtyard with a fountain",
+      "whitewashed Greek island lane", "amusement park carousel"],
+     frozenset(["resort vacation"])),
     (["sunlit vineyard", "flower field in bloom", "lavender field",
-      "botanical garden path", "cherry blossom grove"], frozenset(["smart casual"])),
+      "botanical garden path", "cherry blossom grove",
+      "Japanese garden with a koi pond"], frozenset(["smart casual"])),
     # Working people on a break, on the way, or at the counter.
     (["suburban basement", "mudroom entryway", "farmhouse kitchen with open shelving",
       "rustic log cabin interior", "small-town family diner", "old-school greasy spoon",
@@ -1344,7 +1368,9 @@ for _places, _styles in (
       "farmers market indoor stall", "corner bodega", "small-town grocery store aisle",
       "laundromat", "parking garage", "budget motel room", "long-distance bus station",
       "subway car interior", "rolling wheat field", "apple orchard rows",
-      "terraced rice paddies", "sunlit vineyard", "open meadow"], _WORKWEAR),
+      "terraced rice paddies", "sunlit vineyard", "open meadow",
+      "underground subway platform", "pumpkin patch in rows",
+      "campsite with a canvas tent"], _WORKWEAR),
 ):
     for _place in _places:
         OUTFIT_STYLE_EXTRAS[_place] = OUTFIT_STYLE_EXTRAS.get(_place, frozenset()) | _styles
@@ -1373,7 +1399,8 @@ for _places, _styles in (
       "fire escape landing", "community garden allotment", "country dirt road",
       "quiet suburban backyard"], frozenset(["business formal"])),
     (["rooftop cocktail bar", "palm-lined promenade", "castle courtyard",
-      "rooftop terrace overlooking the skyline"], _WORKWEAR),
+      "rooftop terrace overlooking the skyline", "whitewashed Greek island lane",
+      "tiled riad courtyard with a fountain"], _WORKWEAR),
 ):
     for _place in _places:
         OUTFIT_STYLE_REMOVALS[_place] = OUTFIT_STYLE_REMOVALS.get(_place, frozenset()) | _styles
@@ -1445,6 +1472,12 @@ SEASONS_BY_LOCATION: dict[str, frozenset[str]] = {
     "flower field in bloom": frozenset(["spring", "summer"]),
     "alpine meadow with wildflowers": frozenset(["spring", "summer"]),
     "lavender field": frozenset(["summer"]),
+    "groomed ski slope": frozenset(["winter"]),
+    "pumpkin patch in rows": frozenset(["autumn"]),
+    "golf course fairway": frozenset(["spring", "summer", "autumn"]),
+    "baseball diamond with a chain-link backstop": frozenset(["spring", "summer", "autumn"]),
+    "grassy soccer pitch with white goalposts": frozenset(["spring", "summer", "autumn"]),
+    "sailing yacht deck on open water": frozenset(["spring", "summer", "autumn"]),
 }
 #: Lights that only exist in winter. The SEASON is the trigger (below), not the light:
 #: pinning the season to the light skewed outdoor seasons to 29% winter / 21.5% summer
@@ -1677,6 +1710,7 @@ _STUDIO_LIT_INTERIORS = frozenset([
     "community theatre auditorium", "backstage dressing room", "art gallery opening night",
     "natural history museum hall", "luxury retail boutique", "newsroom with desks and monitors",
     "high school gymnasium", "wrestling ring under arena lights",
+    "circus ring under a striped big top",
 ])
 _STUDIO_SHAPE_ONLY: list[str] = list(FIELD_FAMILIES["lighting"]["studio_shape"]["variants"])
 for _loc, _fam in _LOCATION_FAMILY.items():
@@ -1686,6 +1720,25 @@ for _loc, _fam in _LOCATION_FAMILY.items():
             "type": "exclusion", "field": "location", "value": _loc,
             "excludes_field": "lighting", "excludes_values": list(_STUDIO_SHAPE_ONLY),
             "reason": f"'{_loc}' is an everyday interior: no studio lighting rig"})
+
+# --- 2.14.0: no office ceiling light in a grand or glass-roofed interior ------------
+# "a Victorian glasshouse conservatory, under harsh fluorescent lighting". The whole
+# `artificial_ceiling` family drops, so the other families keep their shares.
+_CEILING_LIGHTS: list[str] = list(FIELD_FAMILIES["lighting"]["artificial_ceiling"]["variants"])
+_NO_CEILING_LIGHT_PLACES = frozenset([
+    "Victorian glasshouse conservatory", "grand ballroom with crystal chandeliers",
+    "opera house foyer with a grand staircase", "circus ring under a striped big top",
+    "horse stable with wooden stalls", "grand cathedral interior", "small chapel interior",
+    "gilded palace throne room", "dark moody Victorian parlor", "rustic log cabin interior",
+    "Buddhist temple hall", "Shinto shrine interior", "tea house with low wooden tables",
+    "vintage train compartment",
+])
+assert _NO_CEILING_LIGHT_PLACES <= _LOCATION_FAMILY.keys()
+for _loc in sorted(_NO_CEILING_LIGHT_PLACES):
+    CONSTRAINT_RULES.append({
+        "type": "exclusion", "field": "location", "value": _loc,
+        "excludes_field": "lighting", "excludes_values": list(_CEILING_LIGHTS),
+        "reason": f"'{_loc}' has no office ceiling light"})
 
 # --- nobody sits on the floor of a public or formal place ---------------------------
 # `seated_floor` is a whole POSE_FAMILIES sub-family (the 1.5.0 split), so dropping it
@@ -1703,6 +1756,8 @@ _FLOOR_FREE_PLACES = frozenset([
     "construction site with scaffolding", "working harbor dock", "Times Square",
     "Shibuya Crossing", "the Brooklyn Bridge pedestrian walkway", "Trafalgar Square",
     "rooftop cocktail bar", "racetrack pit lane", "outdoor tennis court with a net",
+    "roadside gas station forecourt", "opera house foyer with a grand staircase",
+    "grand ballroom with crystal chandeliers",
 ])
 for _loc, _fam in _LOCATION_FAMILY.items():
     if _fam in _FLOOR_FREE_FAMILIES or _loc in _FLOOR_FREE_PLACES:
@@ -1724,7 +1779,8 @@ _OPEN_LANDSCAPES = frozenset([
     "tide pools at low tide", "high desert with joshua trees",
     "the red desert plain below Uluru", "a Yosemite valley meadow", "the Mount Fuji foothills",
     "the Table Mountain plateau", "mountain overlook", "alpine glacier lake",
-    "geothermal geyser basin",
+    "geothermal geyser basin", "golf course fairway", "groomed ski slope",
+    "grassy soccer pitch with white goalposts", "pumpkin patch in rows",
 ])
 assert _OPEN_LANDSCAPES <= _LOCATION_FAMILY.keys(), _OPEN_LANDSCAPES - _LOCATION_FAMILY.keys()
 for _loc in sorted(_OPEN_LANDSCAPES):
@@ -1892,19 +1948,22 @@ _ARID_PLACES = frozenset([
     "slot canyon with striated walls", "high desert with joshua trees",
     "the red desert plain below Uluru", "the Grand Canyon south rim", "a Zion canyon riverbank",
     "golden savanna with acacia trees", "the Jemaa el-Fnaa square in Marrakech",
-    "the Giza pyramids plateau", "the Petra Treasury facade",
+    "the Giza pyramids plateau", "the Petra Treasury facade", "the Monument Valley overlook",
 ])
 _CANOPY_PLACES = frozenset([
     "forest trail", "redwood grove with towering trunks", "moss-draped rainforest trail",
     "bamboo forest path", "snowy pine forest", "autumn park with falling leaves",
     "cherry blossom grove", "botanical garden path", "sunny city park", "tree-lined boulevard",
-    "apple orchard rows", "mangrove boardwalk",
+    "apple orchard rows", "mangrove boardwalk", "Japanese garden with a koi pond",
+    "the Fushimi Inari torii gate path",
 ])
 _NO_SNOW_PLACES = _ARID_PLACES | frozenset([
     "palm-lined promenade", "mangrove boardwalk", "the Copacabana promenade in Rio",
     "the Halong Bay karst waters", "terraced rice paddies", "poolside cabana",
     "steaming hot spring pool", "the Iguazu Falls lookout",
     "the Angkor Wat causeway", "the Taj Mahal reflecting pool", "the Victoria Falls gorge rim",
+    "whitewashed Greek island lane", "tiled riad courtyard with a fountain",
+    "the Acropolis in Athens",
 ])
 # 1.6.0: the `weather` and `snowfall` lighting families drop WHOLE where they cannot
 # fall (proportional), and also at the two outdoor places named for their sunshine.
@@ -1948,12 +2007,20 @@ _BAREFOOT_PLACES = frozenset([
     "quiet suburban backyard", "rooftop garden", "sunny city park", "community garden allotment",
     "grand hotel suite", "budget motel room", "university dormitory room",
 ])
+#: Outdoor grounds nobody walks barefoot although their family allows it (2.14.0).
+_SHOES_ON_PLACES = frozenset([
+    "racecourse paddock with a white rail", "golf course fairway",
+    "baseball diamond with a chain-link backstop", "grassy soccer pitch with white goalposts",
+    "groomed ski slope", "pumpkin patch in rows", "old churchyard with leaning headstones",
+    "rodeo arena with a wooden rail fence",
+])
 _SLIPPER_FAMILIES = ("domestic",)
 _SLIPPER_PLACES = frozenset(["grand hotel suite", "budget motel room",
                              "university dormitory room", "hospital room"])
 for _loc, _fam in _LOCATION_FAMILY.items():
     _no = []
-    if not (_fam in _BAREFOOT_FAMILIES or _loc in _BAREFOOT_PLACES):
+    if (not (_fam in _BAREFOOT_FAMILIES or _loc in _BAREFOOT_PLACES)
+            or _loc in _SHOES_ON_PLACES):
         _no.append("bare feet")
     if not (_fam in _SLIPPER_FAMILIES or _loc in _SLIPPER_PLACES):
         _no.append("slippers")
@@ -2253,7 +2320,11 @@ _RUGGED_PLACES: list[str] = [
     "sea cave mouth", "basalt column coastline", "high desert with joshua trees",
     "the Grand Canyon south rim", "a Zion canyon riverbank", "the red desert plain below Uluru",
     "the Table Mountain plateau", "the Cliffs of Moher", "the Mount Fuji foothills",
-    "construction site with scaffolding",
+    "construction site with scaffolding", "golf course fairway",
+    "baseball diamond with a chain-link backstop", "grassy soccer pitch with white goalposts",
+    "groomed ski slope", "pumpkin patch in rows", "campsite with a canvas tent",
+    "rodeo arena with a wooden rail fence", "the Cappadocia fairy chimneys",
+    "the Monument Valley overlook",
 ]
 _DRESS_SHOES: list[str] = ["heels", "kitten heels", "wedges", "mules", "slides", "ballet flats",
                            "flats", "mary janes", "platform boots", "oxfords", "derbies",
@@ -2790,8 +2861,8 @@ for _style in ("business formal", "business casual", "evening formal", "cocktail
                "preppy"):
     CONSTRAINT_RULES.append({
         "type": "exclusion", "field": "outfit_style", "value": _style,
-        "excludes_field": "hair_style", "excludes_values": ["mohawk"],
-        "reason": f"a mohawk reads as costume with {_style} dress"})
+        "excludes_field": "hair_style", "excludes_values": ["mohawk", "tall spikes"],
+        "reason": f"a mohawk or tall spikes read as costume with {_style} dress"})
 
 
 # --- round 5 (the maintainer's test of the round-4 branch) -----------------------------
@@ -2831,8 +2902,9 @@ for _age in _AGE_VALUES:
     if int(_age) >= 55:
         CONSTRAINT_RULES.append({
             "type": "exclusion", "field": "age", "value": _age,
-            "excludes_field": "hair_style", "excludes_values": ["undercut", "mullet", "mohawk"],
-            "reason": f"an undercut, a mullet or a mohawk reads young at {_age}"})
+            "excludes_field": "hair_style",
+            "excludes_values": ["undercut", "mullet", "mohawk", "tall spikes"],
+            "reason": f"an undercut, a mullet, a mohawk or tall spikes read young at {_age}"})
 
 
 # --- Lock-vs-lock clash check (1.5.1) -----------------------------------------

@@ -184,10 +184,22 @@ def _resolve_creature(creature: str, rng: random.Random) -> str | None:
     return creature
 
 
+#: 2.14.0: four-legged words the Anthropomorphic form must not say. "slim forelegs"
+#: drew the whole antelope standing over a pair of trousers.
+_UPRIGHT_WORDS = (("forelegs", "arms"), ("forelimbs", "arms"),
+                  ("forefeet", "hands"), ("forepaws", "paws"))
+
+
 def _slot_text(entry: dict, slot: str, anthro: bool):
     """The entry's text for ``slot``; in Anthro form its ``anthro`` text wins ("" drops it)."""
     rewrites = entry.get("anthro") or {}
-    return rewrites[slot] if anthro and slot in rewrites else entry.get(slot)
+    if anthro and slot in rewrites:
+        return rewrites[slot]
+    value = entry.get(slot)
+    if anthro and isinstance(value, str):
+        for word, upright in _UPRIGHT_WORDS:
+            value = value.replace(word, upright)
+    return value
 
 
 def _resolve_slot(
@@ -356,7 +368,9 @@ def build_creature_json(
     if size:
         meta["size"] = size
     anthro_subject = (get_creature(base_name).get("anthro") or {}).get("subject") if base_name else None
-    if form_token == _FORM_ANTHRO and anthro_subject:
+    # "goat-headed humanoid" is only true while the creature keeps its own head.
+    own_head = slots.get("head") == _slot_text(get_creature(base_name), "head", True)
+    if form_token == _FORM_ANTHRO and anthro_subject and own_head:
         meta["anthro_subject"] = anthro_subject
     suppress_groups, suppress_fields = _suppression(form_token, slots, meta["creature_class"])
     meta["suppress_groups"] = suppress_groups

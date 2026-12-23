@@ -3,7 +3,7 @@
 
 # Archetype reference
 
-**305 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
+**307 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
 
 - **1940s Factory Worker** [Female] -- vintage retro
 - **1940s Swing Dancer** [Any]
@@ -51,6 +51,7 @@
 - **Ballroom Dancer** [Any]
 - **Barista** -- casual
 - **Bartender** -- smart casual
+- **Baseball Player** [Any] -- athletic
 - **Battle Bard** [Any]
 - **Beauty Pageant Contestant** [Female] -- evening formal
 - **Beekeeper** -- casual
@@ -132,6 +133,7 @@
 - **Gibson Girl** [Female] -- vintage retro
 - **Gladiator** [Any] -- athletic
 - **Glassblower** -- casual
+- **Golfer** [Any] -- preppy
 - **Gondolier** [Any] -- smart casual
 - **Gothic Doll** [Female] -- edgy alternative
 - **Graduate** -- smart casual

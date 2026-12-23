@@ -33,20 +33,12 @@ The gaze field and the noun-expression article both shipped in 2.0.0; the two it
 The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
-**Golfer and Baseball Player archetypes (2.11.0 plan)** each need a venue the `location`
-pool lacks (a golf course, a ballpark). A new location moves random characters, so they wait
-for a release that adds venues on purpose, batched with any others.
+**Dirty Pair Flash looks.** Kei and Yuri shipped at 2.14.0 in the 1985 uniforms. The 1994 redesign would
+be an alternate look for each; it needs a reference image first.
 
-**Dirty Pair (Kei and Yuri)** (2.12.0 survey): one shared silver uniform, so the case is one
-entry with the two of them as looks, not two entries. Needs reference images first.
-
-**Canon ages (2.12.0 review, rescoped 2.13.0).** `Full character` leaves `age` random unless the
-entry pins it, and most entries do not, so Wonder Woman can draw seventy-five and Dumbledore
-nineteen. Pinning them all by hand is the wrong shape: a pin skips a draw, so it moves that
-entry's later picks. Better: an age range carried in `_meta` that moves an out-of-range draw to
-the nearest allowed age after it is made, with a default adult range plus hand-set ranges for
-the young and the old. It still restales every tile whose drawn age changes (several hours of
-rendering), so it is a release of its own.
+**Cosplay tiles older than their text (2.14.0).** The clearly changed characters were redrawn; the
+rest had their new text accepted without a new image (`--rehash`). No urgency: redraw one when its
+look changes enough to notice.
 
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
@@ -111,12 +103,10 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Lucky Chloe, Kana Arima, Akko Kagari | **Skipped by the maintainer at 2.7.0.** |
 | Anxiety (Inside Out) | **Declined at 1.8.0 on the render bar.** The look is a teal turtleneck, high trousers and boots over bright orange skin, and the model could not hold it: two renders kept pale human skin (the orange only reached the hair) and spread the teal from the sweater onto the trousers and boots, so the tile read as a pale redhead in a teal outfit. Body-paint wording that works for a single-colour figure (Megamind's blue) fails when a second saturated costume colour is present. Reopen with a costume that is not a second saturated colour, or if the model's skin-colour handling changes. |
 | Kliff (Crimson Desert) | **Revisited and DECLINED at 1.4.0.** The original reason was wrong: Kliff is a *fixed* protagonist (set face, body and voice, the Geralt model), not a vendor-built one -- only his hair, facial hair, tattoos and outfit *colours* are customizable. The decline stands on the other half: his equipment and clothing are explicitly "highly customizable", so there is still no single canonical outfit to describe, and what is left -- a bearded man in fantasy leathers -- is the silhouette `Geralt` and `Conan the Barbarian` already carry. Reopen only if a marketing-canonical outfit becomes the settled default look. |
-| M3GAN (1.5.0 maintainer shortlist) | **Adults-only bar.** Canonically a child-sized android doll modelled on a young girl: rendering her as a child breaks the bar, and rendering her as an adult is not canon. Approved on the shortlist, declined at research. |
 | Alt Cunningham, Goro Takemura, Rogue, Hanako Arasaka, Kerry Eurodyne, Dorio, Faraday (Cyberpunk 2077 / Edgerunners) | **Considered and declined by the maintainer at 2.2.0.** Proposed as the rest of the Cyberpunk cast after the 2.2.0 batch; not wanted. Do not re-propose without a new reason. |
 | Pilar (Cyberpunk: Edgerunners) | **Declined at 2.2.0 on sources.** The brief (white pompadour, pink skin, pointed ears) contradicts the wiki (black mohawk, golden robotic hands, goggle cyberware to the chin) and tag counts were too thin to settle it. Reopen with a reference image. |
 | Marinette Dupain-Cheng, Adrien Agreste (civilian) | Ordinary modern teen dress. Their transformed looks (Ladybug, Cat Noir) carry them. |
 | Jessica Jones, Marion Ravenwood, Baby Houseman, Frankie Foster, Peggy Hill, Luanne Platter | Everyday modern dress. Fails the "iconic *and* specific outfit" bar that admitted Trinity, Mia Wallace and Sandy Olsson. |
-| Anya Forger, Beatrice (Re:Zero) | Human children in ordinary clothes. Distinct from the accepted child *cosplays* (Dora, the Powerpuff Girls, Tina Belcher, Charlie Brown), whose looks are ordinary clothing on an adult wearer. See the mascot-suit distinction in architecture.md — it does **not** rescue these two. |
 | Shanna / "Shana the She-Devil" | The available description conflates her with **Red Sonja**, who already ships. |
 | Alice Abernathy | *Resident Evil* films only; `Resident Evil` is registered under Video Games, so she would file in the wrong category, and a `Resident Evil (film)` franchise is not worth the split. |
 | Bard (League of Legends) | A floating cosmic spirit with a chime-and-bell body. No worn garments at all. |
@@ -196,12 +186,12 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Bastion, Orisa, Echo (Overwatch) | Humanoid machines with no worn garments -- the Fulgore call. |
 | Wrecking Ball (Overwatch) | Re-decided at 2.1.0 on the feral route and still declined: a hamster pilot inside a ball mech is two subjects in one frame, and Overwatch is already one of the roster's largest game franchises. |
 | BD-1, Mouse Droid (Star Wars), K-9 (Doctor Who) | Considered with the 2.1.0 machine batch. BD-1 is a game-only deep cut; the MSE-6 is a plain black box on wheels; K-9 would render as a generic boxy robot dog. Star Wars and Doctor Who keep their droids in R2-D2, BB-8, Gonk, Chopper and the Dalek. |
-| Hololive VTubers (Gawr Gura and others), Touhou's Remilia, Flandre and Cirno | From the 2.1.0 sd-character-finder survey, whose other survivors shipped. The VTubers are avatars of real performers (maintainer's call). The three Touhou characters fail the child-bodied rule. |
+| Hololive VTubers (Gawr Gura and others) | From the 2.1.0 survey, whose other survivors shipped. Avatars of real performers (maintainer's call). |
 | Kiana Kaslana (Honkai Impact 3rd), Caesar Zeppeli (JoJo) | From the 2.1.0 survey second tier. Kiana has no one stable outfit (each battlesuit is a different look) and Caesar's outfit colours could not be verified across the manga and anime; the defining items alone (a headband, fingerless gloves) render as a generic man. |
 | The rest of the Overwatch cast (Sigma, Baptiste, Sojourn, Ramattra, Mauga, Lifeweaver, Illari, Venture, Juno, Hazard, Freja, Wuyang) | Real looks, but each repeats a silhouette the curated set already carries (armoured soldier, robed omnic, tattooed brawler, sci-fi ranger). Overwatch stops where new entries stop adding visual ground. |
 | Aether (Genshin Impact) | The same kit and silhouette as the shipped `Lumine` in the other gender; the node's own gender control already crossplays. |
 | Keqing, Nilou, Eula, Xiao, Diluc (Genshin Impact) | Each is a well-drawn anime fantasy look, but the differentiator against a shipped neighbour is hair colour and elemental trim. `Mona`, `Wanderer` and `Arlecchino` shipped because a hat, a hat-and-veil and a pair of X-shaped pupils survive at silhouette scale. |
-| Paimon, Klee, Nahida, Qiqi (Genshin Impact) | Floating or child-bodied -- the Anya Forger rule, and "floating" is a part that never renders. |
+| Paimon, Nahida, Qiqi (Genshin Impact) | **Looked at again at 2.14.0**, when child characters became allowed as 18-year-olds, and still declined. Paimon is a floating companion and floating never renders; Qiqi is the jiangshi look the roster already has; Nahida is one more white-and-green elemental dress. `Klee` shipped. |
 | Hoshimi Miyabi, Jane Doe, Burnice White, Nicole Demara (Zenless Zone Zero) | Animal-eared or tactical anime women whose silhouettes are covered several times over. `Ellen Joe` (shark tail and maid uniform) and `Von Lycaon` (a wolf in a butler's tailcoat) shipped because the body itself is the look. |
 | Rover, The Shorekeeper, Lingyang, Encore, Yinlin, Carlotta (Wuthering Waves) | Not shipped in the 1.4.0 curation: the protagonist coat and the rest read as fantasy-RPG neighbours of entries already on the roster, and `Encore` is a child-bodied design. `Jinhsi`, `Changli` and `Camellya` carry the franchise. |
 | Tachy, Raven, Lily, Adam (Stellar Blade) | `EVE (Stellar Blade)` carries the franchise. Tachy and Raven are further armoured bodysuits on EVE's silhouette; Lily is a goggled engineer in a jumpsuit and Adam a generic scavenger. |
@@ -211,7 +201,7 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | The Corinthian (The Sandman) | **Declined at 1.11.0 on the render bar.** The mouths in his eye sockets ([Netflix's cast reference](https://www.netflix.com/tudum/galleries/the-sandman-cast-gallery)) are the only thing that separates him from a man in a cream suit, and the model would not draw them. An anatomy note left the random eye colour and shape in the prose, so the retry used an `eyes` override ("two small gaping mouths lined with sharp white teeth for eyes"), which drew ordinary eyes, and the platinum hair aged him past seventy despite a pinned age of 33. Without the sockets the look is ordinary modern dress. |
 | Feyd-Rautha (Dune: Part Two) | **Declined at 1.11.0 on the render bar.** The chalk-white hairless head is the whole look; the black armour alone is any villain. Two wordings failed: the `bald` flag drew hair, and a "smooth shaved bald head" costume clause drew a dark-skinned man with the white skin ignored. |
 | Verso (Clair Obscur: Expedition 33) | Long dark hair, a full beard and a heavy dark fur-trimmed coat with a sword: a near-duplicate of the shipped `Gustave` from the same game. Nothing in the look separates the two at silhouette scale. |
-| Skuld, Keiichi Morisato (Oh My Goddess!) | **Declined at 2.11.0.** Skuld is child-bodied (the Anya Forger rule); Keiichi wears ordinary modern dress. Belldandy, Urd, Peorth, Lind, Hild and Mara carry the franchise. |
+| Skuld, Keiichi Morisato (Oh My Goddess!) | **Declined at 2.11.0, again at 2.14.0.** Skuld is a fourth goddess in the same marked-face robe; Keiichi wears ordinary modern dress. Belldandy, Urd, Peorth, Lind, Hild and Mara carry the franchise. |
 | Loona, Vaggie (Helluva Boss / Hazbin Hotel) | **Declined at 2.11.0.** Loona is a funny-animal hellhound (the furry class the Creature node's anthro route already covers); Vaggie's look could not be settled from a reference worth trusting. Lucifer joined Charlie, Alastor and Angel Dust. |
 | Proxima the Broodseeker, and the Mortal Shell / Mortal Shell 2 shells | Full-plate knights under closed or horned helmets -- the armoured silhouette the "Researched and skipped" list closes against -- from a niche soulslike series. |
 

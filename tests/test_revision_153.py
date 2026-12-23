@@ -9,7 +9,7 @@ from nodes.identity_forge import (
 from nodes.identity_forge_cosplayer import _MASK_OFF
 from tests.preview_cosplayer import render
 
-_JEWELRY_WORDS = re.compile(r"\b(?:ring|earrings?|studs?|necklace|bracelet|chain|pendant|hoops?)\b", re.I)
+_JEWELRY_WORDS = re.compile(r"(?<!circus )(?<!wrestling )\b(?:ring|earrings?|studs?|necklace|bracelet|chain|pendant|hoops?)\b", re.I)
 
 
 class LowerFaceMaskTests(unittest.TestCase):

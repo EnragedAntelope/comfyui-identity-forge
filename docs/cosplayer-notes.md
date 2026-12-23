@@ -13,7 +13,9 @@ an optional **physique** (body/skin/height). Identity Forge randomizes everythin
 else, so each run is a different person wearing the same costume.
 
 - **Costume only** (default): costume + signature; body, face, ethnicity randomize.
-- **Full character**: also locks the physique for a faithful look.
+- **Full character**: the character as the source shows them. Also locks the physique and an
+  age (see "Ages"), and leaves out anything about the person the entry does not state, so
+  state every trait that matters: `skin_tone`, hair, eyes, facial hair.
 
 An entry may set **`covers_face: True`** when the head is fully masked/helmeted
 (Spider-Man, a Mandalorian helmet, a ninja hood, a featureless chrome head). The
@@ -36,6 +38,27 @@ humanoid robot on the suit route (C-3PO, Lumiere) does unmask, as a cosplayer wi
 helmet off. Keeping the head
 covering in its own field is what lets it be removed cleanly, with no stray
 "faceplate" reference stranded in the costume prose.
+
+### Ages
+
+`Full character` picks an age from the default adult range in `data/cosplay_ages.py`. For a
+teenager, or someone plainly older, add the name to the matching group there; a character under
+18 in the source goes in `MINOR` and always renders as 18. For one exact age, pin `age` in the
+entry's `signature` instead. The validator rejects a name in two groups or one that also pins `age`.
+
+### Non-human heads and painted faces
+
+- **The head is not human** (a cartoon animal, a skull, a puppet): `covers_face: True` plus a
+  `mask` describing the whole head. The random human face, hair and expression then go away. Add
+  `covers_body: True` when no human skin shows anywhere.
+- **A human-shaped face with something on it** (face paint, scars, brow ridges, stripes):
+  `anatomy_note`. It gets its own sentence before the clothes and the expression still works.
+- **A species whose name helps**: `subject`, a bare noun phrase that replaces "man" or "woman".
+- **A bald head**: `bald: True` plus the `anatomy_note`; the flag alone only removes the hair and
+  the image model then draws some. In `costume` it reads "He wears a
+  completely bald head".
+
+Do not leave any of these at the end of `costume`: the model draws the clothes and an ordinary face.
 
 ### An unusual body: `anatomy_note`
 
@@ -237,8 +260,8 @@ a worn look — see *Named beasts* above and the full schema in
 stripped out: most checkpoints have never heard of a loth-cat.
 
 For a **bald / shaven-headed character** (Mace Windu, Saitama, Professor X, Lex
-Luthor, Dhalsim), state the bald head in `costume` (e.g. `"…, and a clean-shaven bald
-head"`) and do **not** give the entry a `hair_length` / `hair_style` signature —
+Luthor, Dhalsim), state the bald head in `anatomy_note` with `bald: True` (e.g. `"a smooth
+bald head"`; older entries say it in `costume`, which also works) and do **not** give the entry a `hair_length` / `hair_style` signature -
 locking a short cut like `"buzzed very short"` makes the character render *with* hair
 (a buzz cut). The costume text carries the baldness; the unlocked hair fields under it
 simply randomize and read as absent.
