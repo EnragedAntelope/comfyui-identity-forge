@@ -270,6 +270,7 @@ test("a wired character keeps the row up, so an old save's per-seed look survive
   const { node, costume, FakeNodeType } = await createCostumeNode();
   const old = ["None", "Any", "Costume only", "Default", "No prop", 7, "fixed", "All characters"];
   node.inputs = [{ name: "character", link: 4 }];
+  node.isInputConnected = (slot) => node.inputs[slot].link != null;
   FakeNodeType.prototype.configure.call(node, {
     widgets_values: old, properties: { if_widget_order: "schema" },
   });

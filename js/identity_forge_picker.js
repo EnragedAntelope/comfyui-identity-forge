@@ -1419,6 +1419,15 @@ function updateButtonPosition(node, button) {
     button.style.display = "none";
     return;
   }
+  // 2.15.0: only a node of the graph on screen. One in another workflow tab, or in a
+  // subgraph that is not open, kept its button floating over whatever was shown instead.
+  // The button is compared, not the node: the frontend may hand back a proxy of the node.
+  const shown = canvas.graph;
+  if (shown && typeof shown.getNodeById === "function"
+      && shown.getNodeById(node.id)?.__identityForgePickerButton !== button) {
+    button.style.display = "none";
+    return;
+  }
   const rect = canvas.canvas.getBoundingClientRect();
   const scale = (canvas.ds && canvas.ds.scale) || 1;
   const offset = (canvas.ds && canvas.ds.offset) || [0, 0];

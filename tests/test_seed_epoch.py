@@ -188,6 +188,27 @@ class CostumeBackTests(unittest.TestCase):
         from data.cosplayers import COSPLAYERS
         self.assertIn(COSPLAYERS["Iron Man"]["costume"], prompts[1])
 
+    def test_main_node_swaps_for_a_from_behind_framing(self):
+        """2.15.0: any framing from behind, costume and mask; the JSON keeps the front."""
+        from data.cosplayers import COSPLAYERS
+        from data.fields import FIELD_DEFINITIONS
+        from nodes.identity_forge import _BACK_VIEW_SHOTS, run_identity_forge
+        from nodes.identity_forge_cosplayer import build_cosplayer_json
+        entry = COSPLAYERS["Electro"]
+        doc = build_cosplayer_json("Electro", 1)
+        shots = FIELD_DEFINITIONS["shot_type"]["male_options"]
+        for view in _BACK_VIEW_SHOTS:
+            self.assertTrue(any(view in shot for shot in shots), view)
+        for shot in ("full body shot", *_BACK_VIEW_SHOTS):
+            prose, js = run_identity_forge(
+                {"seed": 1, "archetype_json": doc, "shot_type": shot})[:2]
+            behind = shot != "full body shot"
+            for front, back in (("costume", "costume_back"), ("mask", "mask_back")):
+                self.assertEqual(entry[back] in prose, behind, (shot, back))
+                self.assertEqual(entry[front] in prose, not behind, (shot, front))
+                self.assertIn(entry[front], js, (shot, front))
+                self.assertNotIn(entry[back], js, (shot, back))
+
 
 class GarmentSlotTests(unittest.TestCase):
     """2.0.0: corpus phrases carry {slot} words drawn from their own seed stream."""

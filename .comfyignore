@@ -11,6 +11,7 @@ gallery/
 conftest.py
 package.json
 package-lock.json
+docs/images/
 node_modules/
 
 # docs/ is NOT excluded: docs/usage.md, docs/architecture.md,

@@ -251,11 +251,12 @@ class GalleryShotPoolTests(unittest.TestCase):
             self.assertIn(level, spec["lock_level"].options, name)
 
     def test_shot_pins_name_real_entries_and_gallery_shots(self) -> None:
+        from data.cosplayers import COSPLAYERS
         from data.templates import ARCHETYPES
+        rosters = {"archetypes": ARCHETYPES, "cosplay": COSPLAYERS}
         for kind, pins in render_gallery._GALLERY_SHOT.items():
-            self.assertEqual(kind, "archetypes")
             for name, shot in pins.items():
-                self.assertIn(name, ARCHETYPES)
+                self.assertIn(name, rosters[kind])
                 self.assertIn(shot, render_gallery._GALLERY_SHOTS, name)
 
 

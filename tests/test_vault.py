@@ -375,6 +375,13 @@ class MalformedEntryTests(unittest.TestCase):
         self.assertEqual(info[0]["source_label"], "2B (NieR: Automata)",
                          "should fall back to character.json's own _meta")
 
+    def test_undecodable_entry_does_not_break_the_list(self):
+        save_character(self.root, "Good", SAMPLE_JSON)
+        save_character(self.root, "X", SAMPLE_JSON)
+        (self.root / "X" / "meta.json").unlink()
+        (self.root / "X" / "character.json").write_bytes(b"\xff\xfe\x00\xff")
+        self.assertEqual([c["name"] for c in list_characters(self.root)], ["Good", "X"])
+
     def test_non_dict_top_level_meta_in_character_json(self):
         # _source_label: the top-level document IS a dict, but its "_meta"
         # VALUE is not. The `.get("_meta", {})` lookup is inside the try either

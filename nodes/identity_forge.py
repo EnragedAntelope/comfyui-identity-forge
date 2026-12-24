@@ -40,7 +40,7 @@ try:
         FIELD_DEFINITIONS, FIELD_FAMILIES, FIELD_HELP, OUTFIT_DESCRIPTIONS,
         SKIN_TONE_BANDS, ETHNICITY_REGION, OUTDOOR_LOCATIONS, STUDIO_BACKDROPS,
         HAIR_DEPENDENT_POSES, GARMENT_DEPENDENT_POSES, HAND_OCCUPIED_POSES,
-        QUADRUPED_UNPERFORMABLE_POSES, ONE_HAND_POSES,
+        FERAL_POSES, LEGLESS_FERAL_POSES, ONE_HAND_POSES,
         FURNITURE_DEPENDENT_POSES,
         PALETTE_ADJECTIVES, PATTERN_TAILS, WORN_ITEM_RES,
         SHOE_RE, COLOUR_WORD_RE, PATTERN_WORD_RE, LEADING_ARTICLE_RE,
@@ -54,13 +54,15 @@ try:
         OUTERWEAR_BY_STYLE, OUTERWEAR_SEASONS, FOOTWEAR_BY_STYLE, _LOCATION_FAMILY,
         _BATHING_PLACES,
     )
+    from ..data.cosplayers import COSPLAYERS
+    from ..data.creatures import PERSON_BODIED
     from ..data.templates import COSTUME_SLOTS, LENGTH_SLOTS, fill_costume  # 2.0.0
 except ImportError:  # pragma: no cover — standalone/test context
     from data.fields import (
         FIELD_DEFINITIONS, FIELD_FAMILIES, FIELD_HELP, OUTFIT_DESCRIPTIONS,
         SKIN_TONE_BANDS, ETHNICITY_REGION, OUTDOOR_LOCATIONS, STUDIO_BACKDROPS,
         HAIR_DEPENDENT_POSES, GARMENT_DEPENDENT_POSES, HAND_OCCUPIED_POSES,
-        QUADRUPED_UNPERFORMABLE_POSES, ONE_HAND_POSES,
+        FERAL_POSES, LEGLESS_FERAL_POSES, ONE_HAND_POSES,
         FURNITURE_DEPENDENT_POSES,
         PALETTE_ADJECTIVES, PATTERN_TAILS, WORN_ITEM_RES,
         SHOE_RE, COLOUR_WORD_RE, PATTERN_WORD_RE, LEADING_ARTICLE_RE,
@@ -74,6 +76,8 @@ except ImportError:  # pragma: no cover — standalone/test context
         OUTERWEAR_BY_STYLE, OUTERWEAR_SEASONS, FOOTWEAR_BY_STYLE, _LOCATION_FAMILY,
         _BATHING_PLACES,
     )
+    from data.cosplayers import COSPLAYERS
+    from data.creatures import PERSON_BODIED
     from data.templates import COSTUME_SLOTS, LENGTH_SLOTS, fill_costume  # 2.0.0
 
 # ---------------------------------------------------------------------------
@@ -749,7 +753,7 @@ _SIZE_SCALE_AUTO: str = "Auto"
 #:
 #: **Membership is deliberately a literal list, not a computed one.** ``height`` is
 #: also the slot :data:`_SIZE_SCALE_PHRASES` and a Cosplayer's ``scale_prose``
-#: write into ("colossal and fifty feet tall"), and those are hand-authored phrases
+#: write into ("so colossal that the tiny houses ..."), and those are hand-authored phrases
 #: that already read correctly where they are. Anything not named here -- the three
 #: noun-phrase values, and every free-text override -- stays in the trailing list
 #: untouched. ``HeightPrenominalTests`` pins every member against
@@ -763,7 +767,7 @@ _PRENOMINAL_HEIGHTS: frozenset[str] = frozenset({
 #:
 #: This reuses the proven Cosplayer ``size_scale`` / ``scale_prose`` machinery: the
 #: phrase is locked into the ``height`` slot with override=True, so it renders in the
-#: LEAD sentence ("a 34-year-old woman with a slim build, colossal and fifty feet
+#: LEAD sentence ("a 34-year-old woman with a slim build, well over seven feet
 #: tall, and fair skin") rather than being prepended somewhere weaker. ``height``'s
 #: two gender pools are identical, so ``_gender_permits`` short-circuits True and
 #: passes the free text through -- the same route the body-paint skin anchor uses.
@@ -771,17 +775,19 @@ _PRENOMINAL_HEIGHTS: frozenset[str] = frozenset({
 #: Wording follows the doctrine established across 0.55.0/0.63.0 and must not be
 #: "improved" casually:
 #:   * CONCRETE MEASUREMENTS, never comparison objects. "beside a towering oak" or
-#:     "the size of a mouse" makes t2i render the oak or the mouse.
+#:     "the size of a mouse" makes t2i render the oak or the mouse. The one exception
+#:     (2.15.0) is the giants: small people at the feet ARE the scale; "fifty feet tall"
+#:     alone drew a normal person. For every extreme tier see :data:`_SCALE_SCENES`.
 #:   * Never "insect-sized" / "three apples high" for the same reason.
 #:   * Giant tiers pair scale with mass ("hulking", "dwarfing"), because a plain
 #:     "very tall" reads as a tall human rather than a change of scale.
 _SIZE_SCALE_PHRASES: "OrderedDict[str, str]" = OrderedDict([
-    ("tiny", "tiny and barely six inches tall"),
-    ("miniature", "miniature and barely two feet tall"),
+    ("tiny", "so tiny that everyday things are giant"),
+    ("miniature", "only two feet tall, with normal adult proportions"),
     ("short", "notably short and slight of frame"),
     ("large", "powerfully built and well over seven feet tall"),
-    ("towering", "towering and hulking, easily twelve feet tall"),
-    ("colossal", "colossal and fifty feet tall, dwarfing the scene"),
+    ("towering", "so gigantic that everything around is tiny"),
+    ("colossal", "so colossal that whole buildings look like toys"),
 ])
 
 #: Tiers that change the subject's *scale* rather than merely their stature, keyed
@@ -793,6 +799,116 @@ _SIZE_SCALE_PHRASES: "OrderedDict[str, str]" = OrderedDict([
 #: their framing or location would cost variety for nothing.
 _GIANT_TIERS: frozenset[str] = frozenset({"giant", "towering", "colossal"})
 _TINY_TIERS: frozenset[str] = frozenset({"tiny", "miniature"})
+
+#: 2.15.0: the opening sentence that makes an extreme size read, keyed by the ``height`` text
+#: (a tiny Cosplayer entry opts in by using the ``tiny`` phrase as its ``scale_prose``).
+#: Measured in renders: a size claim alone, in any wording, drew a normal person or a
+#: bobblehead, and so did standing *beside* a chair, a door or tall grass. What works for a small
+#: person is a camera on the ground with one ordinary thing rising out of the frame behind them
+#: (:data:`_SMALL_BACKDROPS`), the whole body in frame, and no close-up face detail
+#: (:data:`_SCALE_HIDDEN_GROUPS`). The thing is background: the person stands in their own
+#: place, not on a prop. They are always alone: never add a hand or a crowd for
+#: scale. "Miniature", "macro photograph" and "tiny figure" draw a plastic figurine; say
+#: "real, living".
+_SCALE_SCENES: dict[str, str] = {
+    _SIZE_SCALE_PHRASES["tiny"]:
+        "Photo with the camera resting on the ground: a real, living grown {noun} only a few inches "
+        "tall, with normal adult proportions, {stance} on the ground, alone, whole body in frame, "
+        "with a huge blurred ordinary {backdrop} rising out of the top of the picture behind",
+    _SIZE_SCALE_PHRASES["miniature"]:
+        "Photo with the camera resting on the ground: a real, living grown {noun} only two feet "
+        "tall, with normal adult proportions, {stance} on the ground, alone, whole body in frame, "
+        "with the huge blurred underside of an ordinary empty {backdrop} rising out of the top of "
+        "the picture behind",
+    _SIZE_SCALE_PHRASES["towering"]:
+        "Photo from the front and far away of a {giant} {stance} at full height, whole body and "
+        "both feet in frame, {ground}",
+    _SIZE_SCALE_PHRASES["colossal"]:
+        "Photo from the front and far away of a {giant} {stance} at full height, whole body and "
+        "both feet in frame, with a whole tiny town around the {giant}'s feet, its rooftops only "
+        "reaching the ankles",
+}
+
+#: What rises behind a small person, by ``height`` text and then location family: it belongs to
+#: the place, and the seed picks one so no single object is in every image. Small things make a
+#: ``tiny`` person inches tall; furniture makes a ``miniature`` one about two feet. Each is
+#: render-tested. A bicycle, a parked car, fallen leaves (normal size), a houseplant (squat
+#: body), a handbag, a sneaker and a hiking boot (someone is holding or wearing it) failed.
+_SMALL_BACKDROPS: dict[str, dict[str, tuple[str, ...]]] = {
+    _SIZE_SCALE_PHRASES["tiny"]: {
+        "domestic": ("table lamp", "teapot", "stack of books", "alarm clock"),
+        "food_drink": ("teapot", "paper coffee cup", "salt shaker"),
+        "retail_services": ("shopping basket", "paper coffee cup", "water bottle"),
+        "leisure_fitness": ("water bottle", "backpack", "paper coffee cup"),
+        "civic_institutional": ("stack of books", "backpack", "water bottle"),
+        "work_industrial": ("toolbox", "paper coffee cup", "desk lamp"),
+        "transit_travel": ("suitcase", "backpack", "water bottle"),
+        "urban_outdoor": ("backpack", "water bottle", "paper coffee cup"),
+        "urban_landmark": ("backpack", "camera", "water bottle", "suitcase"),
+        "nature_outdoor": ("backpack", "camping lantern", "water bottle"),
+        "nature_landmark": ("backpack", "camping lantern", "camera"),
+        "studio": ("camera", "desk lamp", "suitcase"),
+        "": ("backpack", "water bottle", "stack of books"),
+    },
+    _SIZE_SCALE_PHRASES["miniature"]: {
+        "domestic": ("armchair", "wooden chair", "dining table"),
+        "food_drink": ("bar stool", "cafe table", "dining table"),
+        "retail_services": ("bar stool", "wooden chair", "shopping cart"),
+        "leisure_fitness": ("wooden bench", "folding chair", "bar stool"),
+        "civic_institutional": ("wooden chair", "wooden bench", "reading table"),
+        "work_industrial": ("office desk", "office chair", "metal stool"),
+        "transit_travel": ("armchair", "wooden bench", "luggage cart"),
+        "urban_outdoor": ("park bench", "cafe table", "picnic table"),
+        "urban_landmark": ("park bench", "cafe table", "folding chair"),
+        "nature_outdoor": ("folding camp chair", "picnic table", "park bench"),
+        "nature_landmark": ("folding camp chair", "picnic table", "park bench"),
+        "studio": ("bar stool", "folding chair", "armchair"),
+        "": ("wooden chair", "folding chair", "bar stool"),
+    },
+}
+
+
+def _scale_opener(
+    height: str, location: str, gender: str, giant: str, stance: str, seed: int,
+) -> str:
+    """The opening sentence for an extreme size, or ``""`` for a height with no scene.
+
+    The backdrop has a stream of its own, so picking one moves no other draw.
+    """
+    noun = _GENDER_NOUN.get(gender, "person")
+    family = _LOCATION_FAMILY.get(location, "")
+    backdrops = _SMALL_BACKDROPS.get(height, {"": ("",)})
+    return _SCALE_SCENES.get(height, "").format(
+        noun=noun, giant=giant, stance=stance,
+        backdrop=random.Random(f"{seed}:scale-backdrop").choice(
+            backdrops.get(family) or backdrops[""]),
+        ground=(f"with the rooftops of tiny houses only reaching the {giant}'s knees"
+                if family.startswith("nature")
+                else f"above tiny parked cars that only reach the {giant}'s ankles"))
+
+
+#: The framings that hold a doll-sized person whole. ``shot_type`` is flat, so this is
+#: bias-free. "Wide shot with subject off-center" is out: it cropped the person every time.
+_TINY_SCENE_SHOTS: frozenset[str] = frozenset({
+    "full body shot", "full body shot with environment visible",
+    "wide shot with subject at center", "straight-on eye level",
+})
+
+#: Random detail only a close-up can show. Voiced, it pulls the camera in to the face.
+_SCALE_HIDDEN_GROUPS: frozenset[str] = frozenset({"Face", "Makeup", "Jewelry & Nails"})
+
+#: Whole ``pose`` families a towering person may not draw: they need a seat or wall that size
+#: (a giant sat on nothing), or fold up the body whose height is the point. The ``gesture``
+#: family is here for "resting chin on one hand", which draws a seated person.
+_SCALE_BLOCKED_POSES: frozenset[str] = frozenset(
+    pose for family in ("leaning", "seated", "seated_floor", "seated_perch", "gesture")
+    for pose in FIELD_FAMILIES["pose"][family]["variants"])
+
+#: The small sizes only lose the poses that need a seat or wall their own size; sitting,
+#: kneeling or lying on the ground still shows the size (render-tested).
+_SMALL_BLOCKED_POSES: frozenset[str] = frozenset(
+    pose for family in ("leaning", "seated", "seated_perch")
+    for pose in FIELD_FAMILIES["pose"][family]["variants"])
 
 #: Framings that can actually carry a change of scale. A subject is only legible as
 #: fifty feet tall when the frame holds enough of the world to compare them against,
@@ -816,11 +932,9 @@ _SCALE_SHOWING_SHOTS: frozenset[str] = frozenset({
     "worm's-eye view from ground",
 })
 
-#: The mirror problem at the other end: a six-inch subject in an establishing shot is
-#: a few pixels. Only the framings that cannot resolve them at all are dropped -- a
-#: tiny subject still reads fine in a close-up or a medium shot, so the tiny tiers get
-#: a far lighter touch than the giant ones (and no location rule at all; a doll-sized
-#: person indoors beside ordinary furniture is *better* scale evidence, not worse).
+#: The mirror problem at the other end: a small subject in an establishing shot is a few
+#: pixels. This light rule is for the small cosplay characters whose own shape shows the
+#: size (Yoda, Pikachu); a doll-sized person needs :data:`_SCALE_SCENES`.
 _SHOTS_TOO_WIDE_FOR_TINY: frozenset[str] = frozenset({
     "extreme wide establishing shot",
     "wide shot with subject off-center",
@@ -1637,8 +1751,6 @@ def _performable_poses(
     covers_face: bool,
     covers_body: bool,
     covers_hair: bool,
-    # APPENDED, not inserted -- both call sites pass positionally.
-    feral: bool = False,
 ) -> list[str]:
     """Drop poses that reach for something this character does not have.
 
@@ -1675,14 +1787,6 @@ def _performable_poses(
     value instead (never to "bald" — that option is male-only and would be
     gender-gated). Absent hair means no hair is described at all, so a hair gesture
     is unsupported either way.
-
-    A fifth, 0.95.0: ``feral`` means the subject has no upright, two-armed human body
-    at all -- a cosplay entry with ``body_plan: "feral"`` or a Creature node on the
-    Feral form. Every remaining gesture assumes arms and a hip, so
-    :data:`QUADRUPED_UNPERFORMABLE_POSES` goes as a block. It overlaps the three sets
-    above on purpose: the Creature node's Feral form sets none of the ``covers_*``
-    flags (it suppresses by group instead), so without this its beasts kept crossing
-    arms they do not have.
 
     Whole families are removed, never single values, so the remaining families keep
     their proportional shares (see POSE_FAMILIES). Returns ``pool`` unchanged when
@@ -1721,8 +1825,6 @@ def _performable_poses(
         excluded.add("touching the collar with one hand")
     if outfit and not _POCKETED_RE.search(outfit):
         excluded.add("posing with hands in pockets")
-    if feral:
-        excluded |= QUADRUPED_UNPERFORMABLE_POSES
     if not excluded:
         return pool
     return [p for p in pool if p not in excluded] or pool
@@ -2215,6 +2317,52 @@ def _values_that_exclude(
     return banned
 
 
+_LEG_RE = re.compile(
+    r"\b(?:legs?|prolegs|feet|foot|paws?|hoof|hooves|hooved|talons?|haunches|claws?|boots)\b")
+_LEG_REPLACED_RE = re.compile(r"\b(?:in place|instead) of legs\b")
+
+
+def _has_legs(species: dict | None) -> bool:
+    """Whether the creature's final ``legs_feet`` text names something to stand on."""
+    text = str(((species or {}).get("slots") or {}).get("legs_feet") or "")
+    return bool(_LEG_RE.search(_LEG_REPLACED_RE.sub("", text)))
+
+
+_BEAST_BELOW_RE = re.compile(r"\b(?:in place of legs|from the waist down)\b")
+#: Poses that need human legs, or the pockets of the trousers such a creature lost.
+_HUMAN_LEG_POSE_RE = re.compile(
+    r"sitting|perched|kneeling|crouching|reclining|\blegs?\b|\bfeet\b|strid|step|walking|"
+    r"pockets|contrapposto|hip\b")
+_BOTTOMS = (r"(?:trousers|jeans|pants|chinos|slacks|shorts|skirt|leggings|joggers|culottes|"
+            r"sweatpants|breeches|corduroys|cargos|skort|jodhpurs|flares|capris|hakama|kilt|"
+            r"sarong|overalls|dungarees|knee socks|tights|bike short)")
+#: "... with olive pleated trousers": the clause that adds a bottom after the upper garments.
+_BOTTOM_CLAUSE_RE = re.compile(
+    rf",? (?:with|and|over|tucked into) (?:(?!\b(?:with|and|over|under)\b)[^,])*"
+    rf"\b(?:{_BOTTOMS}\b|denim$)(?=,| and\b| with\b| over\b| under\b|$)")
+#: "denim skirt with a tucked-in tee": the bottom leads, so keep what follows it.
+_BOTTOM_LEAD_RE = re.compile(rf"^.*?\b{_BOTTOMS}\b.*? (?:with|and|over) an? (.+)$")
+
+
+def _beast_below_waist(species: dict | None) -> bool:
+    """Whether the creature's own text gives it an animal's lower body (centaur, naga)."""
+    slots = (species or {}).get("slots") or {}
+    return any(_BEAST_BELOW_RE.search(str(slots.get(s) or "")) for s in ("integument", "legs_feet"))
+
+
+def _upper_garments(garment: str) -> str:
+    """The generated outfit without its trousers or skirt (2.15.0).
+
+    "The four hooved legs of a horse" beside "tailored trousers, in espadrilles" drew a
+    person in trousers next to half a horse. Runs on the bare corpus phrase, before any
+    colour is added, so the test can check every phrase in the corpus.
+    shortcut: a suit, set or jumpsuit has no separable bottom and stays whole.
+    """
+    top = _BOTTOM_CLAUSE_RE.sub("", garment)
+    lead = _BOTTOM_LEAD_RE.match(top)
+    return re.sub(r"\btucked(?:-in)? | tucked in\b", "", lead.group(1)) if lead else top
+
+
 def _draw_pose_and_gaze(
     resolved: dict[str, str],
     gender: str,
@@ -2225,6 +2373,8 @@ def _draw_pose_and_gaze(
     rng: random.Random,
     feral: bool = False,
     presentation: str | None = None,
+    feral_poses: tuple[str, ...] = FERAL_POSES,
+    human_legs: bool = True,
 ) -> None:
     """Draw ``pose`` and then ``gaze``, the last two draws of a character (2.0.0).
 
@@ -2241,12 +2391,18 @@ def _draw_pose_and_gaze(
     subject draws no gaze: its authored pose already says where the head points. A
     locked value, including "None", is never redrawn.
     """
+    if "pose" not in resolved and feral:
+        # 2.15.0: "sitting with elbows on knees" of a wolf. The authored beast poses, as a
+        # feral cosplay entry already locks.
+        resolved["pose"] = rng.choice(feral_poses)
     if "pose" not in resolved:
         field_def = FIELD_DEFINITIONS["pose"]
         pool = _performable_poses(
             _build_option_pool("pose", field_def, gender, resolved),
-            resolved, covers_face, covers_body, covers_hair, feral,
+            resolved, covers_face, covers_body, covers_hair,
         )
+        if not human_legs:  # 2.15.0: "sitting with elbows on knees" of a naga
+            pool = [p for p in pool if not _HUMAN_LEG_POSE_RE.search(p)]
         if scale_class:
             pool = _scale_coherent_pool("pose", pool, scale_class)
         banned = (_live_exclusions("pose", resolved, presentation)
@@ -2364,8 +2520,10 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str) -> 
 
     Only the giant class takes all five; ``tiny`` takes the two framing rules, each in
     its own lighter form (:data:`_SHOTS_TOO_WIDE_FOR_TINY`,
-    :data:`_COMPOSITIONS_TOO_WIDE_FOR_TINY`). A three-foot subject perched on the edge
-    of a seat is fine, so the pose rule is giant-only, and so is the location rule.
+    :data:`_COMPOSITIONS_TOO_WIDE_FOR_TINY`). ``doll`` and ``colossus`` (2.15.0) are a person
+    whose size only the scene can show, see :data:`_SCALE_SCENES`: whole body in frame and
+    no pose that needs a seat (:data:`_SCALE_BLOCKED_POSES`, :data:`_SMALL_BLOCKED_POSES`);
+    ``colossus`` is otherwise ``giant``.
 
     **This is called from the randomize loop, which has already skipped every locked
     field, so an explicit user lock is never narrowed** -- lock ``location`` to a
@@ -2398,7 +2556,7 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str) -> 
     a future family that straddles the boundary fails the suite rather than quietly
     skewing a giant's scenery.)
     """
-    if scale_class == "giant":
+    if scale_class in ("giant", "colossus"):
         if field_name == "shot_type":
             return [v for v in pool if v in _SCALE_SHOWING_SHOTS] or pool
         if field_name == "location":
@@ -2406,10 +2564,20 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str) -> 
         if field_name == "body_type":
             return [v for v in pool if v not in _STATURE_BODY_TYPES] or pool
         if field_name == "pose":
-            return [v for v in pool if v not in FURNITURE_DEPENDENT_POSES] or pool
+            blocked = (_SCALE_BLOCKED_POSES if scale_class == "colossus"
+                       else FURNITURE_DEPENDENT_POSES)
+            return [v for v in pool if v not in blocked] or pool
         if field_name == "composition":
             return [v for v in pool
                     if v not in _COMPOSITIONS_TOO_TIGHT_FOR_GIANT] or pool
+    elif scale_class == "doll":
+        if field_name == "shot_type":
+            return [v for v in pool if v in _TINY_SCENE_SHOTS] or pool
+        if field_name == "pose":
+            return [v for v in pool if v not in _SMALL_BLOCKED_POSES] or pool
+        if field_name == "composition":
+            return [v for v in pool if v not in _COMPOSITIONS_TOO_WIDE_FOR_TINY
+                    and v not in _COMPOSITIONS_TOO_TIGHT_FOR_GIANT] or pool
     elif scale_class == "tiny":
         if field_name == "shot_type":
             return [v for v in pool if v not in _SHOTS_TOO_WIDE_FOR_TINY] or pool
@@ -3193,7 +3361,11 @@ def _species_subject(species: dict, gender: str) -> str:
         noun = f"anthropomorphic {base} hybrid"
     elif form == _FORM_FERAL:
         creature_class = species.get("creature_class", "")
+        if base in PERSON_BODIED:  # no age is voiced here, and a fairy rendered as a child
+            base = _words("adult", base, _GENDER_NOUN.get(gender, ""))
         noun = f"monstrous {base}" if creature_class in ("Monsters", "Aliens") else base
+        if noun.endswith(" folk"):  # 2.15.0: "a sunflower folk" drew a bare person in petals
+            noun = f"{noun[:-5]} creature"
     else:
         return _GENDER_NOUN.get(gender, "person")
     size = species.get("size")
@@ -3220,6 +3392,36 @@ _FACIAL_HAIR_PHRASING: dict[str, str] = {
     "mutton chops": "bold mutton chops",
     "five o'clock shadow": "a visible five o'clock shadow",
 }
+
+
+#: Framings that show the costume's back. Matched as substrings, because the sheet
+#: nodes compose a distance in front of them ("full body shot, view from directly behind").
+_BACK_VIEW_SHOTS = ("from slightly behind and to the side", "view from directly behind",
+                    "from behind and slightly below", "from above and behind")
+
+
+def _costume_from_behind(outfit: str, mask: str | None, shot: str,
+                         cosplay_label: str | None) -> tuple[str, str | None]:
+    """``outfit`` and ``mask`` as seen from behind, when the camera is behind.
+
+    A costume is one free-text string, so a back view draws the chest emblem on the
+    back unless the entry carries an opt-in ``costume_back`` (2.0.0; every node with a
+    framing since 2.15.0, not only Turnaround). ``mask_back`` does the same for the mask:
+    a mask text naming eye lenses turns the head round to show them. ``cosplay_label``
+    is the entry's key or "key (franchise)". The swap replaces the front text only where it appears
+    verbatim, so an alternate look or a downstream outfit is left alone. Prose only:
+    the JSON keeps the front text, so a replay from another angle is right again.
+    """
+    if not (cosplay_label and any(view in shot for view in _BACK_VIEW_SHOTS)):
+        return outfit, mask
+    entry = (COSPLAYERS.get(cosplay_label)
+             or COSPLAYERS.get(cosplay_label.rsplit(" (", 1)[0]) or {})
+    front, back = entry.get("costume"), entry.get("costume_back")
+    if front and back:
+        outfit = outfit.replace(front, back)
+    if mask and mask == entry.get("mask"):
+        mask = entry.get("mask_back", mask)
+    return outfit, mask
 
 
 def _format_prose(
@@ -3319,6 +3521,10 @@ def _format_prose(
     # form folds them in as accents on the otherwise-human description.
     if anatomy:
         connector = f"{subj} {has} " if species_lead else f"{subj} also {has} "
+        if form == _FORM_SUBTLE and slots.get("head"):  # 2.15.0: the creature's accent
+            connector = f"{subj} {is_v} part {species.get('creature_of') or 'creature'}, with "
+            if anatomy[1:]:  # the accent has its own commas, so the limbs need a separate join
+                anatomy = [f"{anatomy[0]}, plus {_join(anatomy[1:])}"]
         sentences.append(connector + _join(anatomy))
 
     # --- Physique + body proportions -----------------------------------
@@ -3478,7 +3684,9 @@ def _format_prose(
         hl = g("hair_highlights")
         hair_extra.append(_OBJECT_TOKEN_CLAUSES.get(("hair_highlights", hl))
                           or (hl if "highlight" in hl else f"{hl} highlights"))
-    if g("facial_hair"):
+    # 2.15.0: a character whose own beard is described ("an enormous drooping red mustache")
+    # must not also get the stock "a neatly groomed mustache".
+    if g("facial_hair") and not re.search(r"\b(?:beard|mustache)", anatomy_note or ""):
         fh = g("facial_hair")
         hair_extra.append(_FACIAL_HAIR_PHRASING.get(fh, _an(fh)))
     if g("hair_accessory") and not is_bald:
@@ -4207,9 +4415,12 @@ def generate_character(
     scale_class = _scale_class(
         size_scale if size_scale != _SIZE_SCALE_AUTO else "", character_scale
     )
+    scale_scene = locked_clean.get("height") in _SCALE_SCENES
+    if scale_scene:
+        scale_class = "colossus" if scale_class == "giant" else "doll"
 
     # A Feral subject has no upright two-armed body, so the arm/hip/chin gestures are
-    # unperformable (see _performable_poses). One derivation for both producers: a
+    # unperformable (see FERAL_POSES). One derivation for both producers: a
     # Creature node on the Feral form and a Cosplayer entry with body_plan "feral"
     # both arrive here as the same species payload, so neither needs its own flag.
     # Requires slots -- ``form`` alone, with no anatomy, describes nothing.
@@ -4319,6 +4530,12 @@ def generate_character(
         garment = _resolve_outfit_description(resolved, gender, wardrobe, rng,
                                               random.Random(f"{seed}:garment-slots"))
         generated_outfit = True
+        if garment and _beast_below_waist(species):
+            garment = _upper_garments(garment)
+            if "footwear" not in locked_clean:
+                resolved.pop("footwear", None)
+            if "legwear" not in locked_clean:
+                resolved["legwear"] = "no visible legwear"
         # Three-step, and the order is forced. `legwear` gates on the garment, and
         # the composed clause then VOICES legwear -- so it has to be drawn between
         # picking the garment and composing around it. Parking the raw garment in
@@ -4364,7 +4581,9 @@ def generate_character(
 
     # The outfit is final, so the pose can see it; the gaze then sees the pose.
     _draw_pose_and_gaze(resolved, gender, covers_face, covers_body, covers_hair,
-                        scale_class, rng, is_feral, presentation)
+                        scale_class, rng, is_feral, presentation,
+                        FERAL_POSES if _has_legs(species) else LEGLESS_FERAL_POSES,
+                        not _beast_below_waist(species))
 
     # Gloved/gauntleted hands hide the fingers, so a randomized fingernail polish or
     # ring would render on top of the glove (the reported bug). Force the finger
@@ -4607,11 +4826,27 @@ def generate_character(
         # 2.0.0: a skirt length the frame cannot show is dropped from the prose too.
         trimmed = _LENGTH_WORD_RE.sub("", prose_fields.get("outfit_description") or "")
         prose_fields = {**prose_fields, "outfit_description": trimmed}
+    seen, seen_mask = _costume_from_behind(
+        outfit, mask_text, resolved.get("shot_type") or "", cosplay_label)
+    if seen != outfit:
+        prose_fields = {**prose_fields, "outfit_description": seen}
     kept_cosmetics = tuple(f for f in _BARE_FACE_KEEPS if f in locked_clean)
-    prose = _format_prose(prose_fields, gender, cosplay_label, species,
-                          hands_visible=not hands_covered, mask_text=mask_text,
+    opener, prose_subject = "", subject_noun
+    scale_shots = _SCALE_SHOWING_SHOTS if scale_class == "colossus" else _TINY_SCENE_SHOTS
+    if scale_scene and not is_feral and resolved.get("shot_type") in scale_shots:
+        # Prose only, and only what was drawn at random: a locked eye colour is still said.
+        prose_fields = {k: v for k, v in prose_fields.items() if k in locked_clean
+                        or FIELD_DEFINITIONS.get(k, {}).get("group") not in _SCALE_HIDDEN_GROUPS}
+        giant = "colossal " + ("giantess" if gender == "Female" else "giant")
+        if scale_class == "colossus":
+            prose_subject = subject_noun or giant
+        opener = _scale_opener(
+            locked_clean["height"], resolved.get("location") or "", gender, giant,
+            "posed" if resolved.get("pose") in _SCALE_BLOCKED_POSES else "standing", seed) + ". "
+    prose = opener + _format_prose(prose_fields, gender, cosplay_label, species,
+                          hands_visible=not hands_covered, mask_text=seen_mask,
                           anatomy_note=anatomy_note, presentation=presentation,
-                          subject_override=subject_noun,
+                          subject_override=prose_subject,
                           feet_visible=feet_visible, kept_cosmetics=kept_cosmetics)
     # Fields a preset or a widget deliberately locked ABSENT. They are stripped from
     # the group output (``group_fields`` drops "None"), so without recording them the
@@ -5018,7 +5253,11 @@ if _COMFY_AVAILABLE:
                             "affect normal randomized output.\n"
                             "A tier replaces the height description in the opening "
                             "sentence, and overrides a connected Cosplayer's own "
-                            "scale, so you can make any character giant or tiny.",
+                            "scale, so you can make any character giant or tiny.\n"
+                            "'tiny', 'miniature', 'towering' and 'colossal' also pick a "
+                            "scene that shows the size and leave random face detail out "
+                            "of the prompt. Lock the location, framing or a face field "
+                            "and your choice is kept.",
                 ),
                 io.Combo.Input(
                     "hair_color_scope",
@@ -5117,7 +5356,9 @@ if _COMFY_AVAILABLE:
                 category="conditioning/character",
                 description="Randomize a detailed character description across many "
                             "lockable fields with a constraint engine, producing "
-                            "natural-language prose and structured JSON.",
+                            "natural-language prose and structured JSON. Wire "
+                            "'prompt_text' into CLIP Text Encode, and 'prompt_json' into "
+                            "a sheet node or Vault Save.",
                 inputs=inputs,
                 outputs=[
                     io.String.Output(display_name="prompt_text",

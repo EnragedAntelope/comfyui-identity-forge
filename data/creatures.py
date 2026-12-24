@@ -48,6 +48,10 @@ Curation rules (so the data stays coherent with the engine):
   anthro form) — they simply add description.
 * **Required slots:** ``class``, ``palette``, ``head``, ``eyes``, ``integument``.
   The rest are optional; set them to ``None`` or omit them when not iconic.
+* ``subtle`` is the Subtle hybrid form's only text for the head and skin: what a person
+  who is part this creature shows ("fox ears on top of the head and red fox fur along the
+  neck and forearms"). Lead with the most recognizable part, keep the face human, name the
+  colour, and leave out wings, tail and hands, which come from their own slots.
 * **Plain ASCII only.** Slot text reaches the prompt, so avoid em/en dashes, smart
   quotes and ellipses (use ``-``, ``'``, ``...``) — some tokenizers mangle them.
 
@@ -70,6 +74,15 @@ CREATURE_CLASSES: tuple[str, ...] = (
     "Plant & Fungal",
 )
 
+#: Creatures with a person's body (2.15.0). Their Feral form keeps its clothes, arms and
+#: hands: with those suppressed "a fairy with an hourglass build" rendered undressed.
+PERSON_BODIED: frozenset[str] = frozenset({
+    "banshee", "centaur", "chrome-flesh cyborg", "cyclops", "djinn", "dryad", "dullahan",
+    "fairy", "flesh golem", "ghoul", "goblin", "gorgon", "hag", "harpy", "jiangshi",
+    "leprechaun", "lich", "merfolk", "minotaur", "naga", "ogre", "oni", "orc", "satyr",
+    "selkie", "troll", "vampire", "zombie",
+})
+
 #: The anatomy slots an entry may fill, in natural reading order.
 CREATURE_SLOTS: tuple[str, ...] = (
     "head", "eyes", "integument", "arms", "hands", "legs_feet", "wings", "tail", "extras",
@@ -88,6 +101,8 @@ CREATURES: dict[str, dict] = {
         "hands": "three-clawed hooked hands",
         "legs_feet": "stout clawed feet",
         "extras": "a faint algae-green tint to the fur",
+        "subtle": "small round sloth ears and coarse shaggy brown fur along the neck and "
+                  "forearms",
     },
     "wolf": {
         "class": "Mammals", "palette": "slate-grey",
@@ -100,6 +115,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed paw-like hands",
         "legs_feet": "digitigrade paws",
         "tail": "a bushy tail",
+        "subtle": "grey wolf ears on top of the head and grey wolf fur along the neck and "
+                  "forearms",
     },
     "lion": {
         "class": "Mammals", "palette": "tawny gold",
@@ -111,6 +128,8 @@ CREATURES: dict[str, dict] = {
         "hands": "heavy clawed paws",
         "legs_feet": "muscular digitigrade legs",
         "tail": "a long tufted tail",
+        "subtle": "round lion ears on top of the head and a thick tawny mane around the neck "
+                  "and shoulders",
     },
     "fox": {
         "class": "Mammals", "palette": "rust-orange",
@@ -122,6 +141,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small black-clawed hands",
         "legs_feet": "neat black-socked paws",
         "tail": "a long white-tipped brush tail",
+        "subtle": "large pointed red fox ears on top of the head and red fox fur along the neck "
+                  "and forearms",
     },
     "bear": {
         "class": "Mammals", "palette": "deep brown",
@@ -132,6 +153,8 @@ CREATURES: dict[str, dict] = {
         "arms": "enormous powerful arms",
         "hands": "broad clawed paws",
         "legs_feet": "heavy plantigrade feet",
+        "subtle": "small round brown bear ears on top of the head and thick brown fur along the "
+                  "neck and forearms",
     },
     "rabbit": {
         "class": "Mammals", "palette": "dove-grey",
@@ -143,6 +166,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small soft-padded hands",
         "legs_feet": "powerful elongated hind feet",
         "tail": "a small cotton-puff tail",
+        "subtle": "tall upright rabbit ears on top of the head and soft white fur along the "
+                  "neck and forearms",
     },
     "stag": {
         "class": "Mammals", "palette": "chestnut",
@@ -160,6 +185,8 @@ CREATURES: dict[str, dict] = {
             "hands": "slim furred hands with hoof-like nails",
             "legs_feet": "two slender cloven-hoofed legs",
         },
+        "subtle": "broad branching antlers and deer ears on the head and short tan fur along "
+                  "the neck and forearms",
     },
 
     # --- Birds ------------------------------------------------------------
@@ -173,6 +200,8 @@ CREATURES: dict[str, dict] = {
         "hands": "taloned grasping hands",
         "legs_feet": "feathered legs ending in hooked talons",
         "wings": "broad silent feathered wings",
+        "subtle": "two feathered owl ear tufts on the head and barred brown feathers along the "
+                  "neck and forearms",
     },
     "eagle": {
         "class": "Birds", "palette": "umber and white",
@@ -184,6 +213,8 @@ CREATURES: dict[str, dict] = {
         "hands": "powerful taloned hands",
         "legs_feet": "scaled yellow legs with black talons",
         "wings": "vast outstretched wings",
+        "subtle": "a crest of white eagle feathers over the head and brown feathers along the "
+                  "neck and forearms",
     },
     "raven": {
         "class": "Birds", "palette": "iridescent black",
@@ -194,6 +225,7 @@ CREATURES: dict[str, dict] = {
         "hands": "slender clawed hands",
         "legs_feet": "wiry scaled feet",
         "wings": "broad black wings",
+        "subtle": "glossy black raven feathers growing over the scalp, neck and forearms",
     },
     "peacock": {
         "class": "Birds", "palette": "jewel-blue and green",
@@ -214,6 +246,8 @@ CREATURES: dict[str, dict] = {
             "hands": "slim scaly bird-clawed hands",
             "legs_feet": "scaly bird legs",
         },
+        "subtle": "a fan crest of peacock feathers on top of the head and iridescent blue "
+                  "feathers along the neck and forearms",
     },
     "falcon": {
         "class": "Birds", "palette": "steel-grey",
@@ -225,6 +259,8 @@ CREATURES: dict[str, dict] = {
         "hands": "sharp taloned hands",
         "legs_feet": "yellow scaled feet with black talons",
         "wings": "long pointed wings",
+        "subtle": "dark falcon eye-stripes down the cheeks and slate-grey feathers along the "
+                  "neck and forearms",
     },
 
     # --- Reptiles & Amphibians -------------------------------------------
@@ -238,6 +274,7 @@ CREATURES: dict[str, dict] = {
         "hands": "splayed toe-padded hands",
         "legs_feet": "clinging padded feet",
         "tail": "a long tapering tail",
+        "subtle": "bright green pebbled gecko scales along the temples, neck and forearms",
     },
     "cobra": {
         "class": "Reptiles & Amphibians", "palette": "olive and gold",
@@ -258,6 +295,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two scaly legs",
             "tail": "a long tapering snake's tail",
         },
+        "subtle": "a wide flaring cobra hood of olive scales spreading from both sides of the "
+                  "neck and patches of olive snake scales on the cheeks and forearms",
     },
     "crocodile": {
         "class": "Reptiles & Amphibians", "palette": "swamp-green",
@@ -269,6 +308,8 @@ CREATURES: dict[str, dict] = {
         "hands": "stubby clawed hands",
         "legs_feet": "squat clawed feet",
         "tail": "a heavy ridged tail",
+        "subtle": "rows of bony crocodile plates along the neck, shoulders and forearms and "
+                  "sharp interlocking teeth",
     },
     "chameleon": {
         "class": "Reptiles & Amphibians", "palette": "shifting teal",
@@ -281,6 +322,8 @@ CREATURES: dict[str, dict] = {
         "hands": "pincer-like grasping hands",
         "legs_feet": "gripping zygodactyl feet",
         "tail": "a tightly coiled prehensile tail",
+        "subtle": "a knobbed chameleon casque rising from the back of the head and green and "
+                  "turquoise scales along the neck and forearms",
     },
     "frog": {
         "class": "Reptiles & Amphibians", "palette": "bright green",
@@ -292,6 +335,7 @@ CREATURES: dict[str, dict] = {
         "arms": "slender arms",
         "hands": "webbed sticky-tipped hands",
         "legs_feet": "long powerful webbed feet",
+        "subtle": "smooth moist green frog skin along the temples, neck and forearms",
     },
 
     # --- Insects & Arachnids ---------------------------------------------
@@ -316,6 +360,8 @@ CREATURES: dict[str, dict] = {
             "wings": "translucent folded wings on the back",
             "extras": "",
         },
+        "subtle": "two long insect antennae rising from the forehead and green chitin plates "
+                  "along the neck and forearms",
     },
     "rhinoceros beetle": {
         "class": "Insects & Arachnids", "palette": "glossy black",
@@ -327,6 +373,8 @@ CREATURES: dict[str, dict] = {
         "hands": "hooked gripping claws",
         "legs_feet": "spined clinging legs",
         "wings": "hardened wing-cases over folded flight wings",
+        "subtle": "a curved beetle horn rising from the forehead and glossy black carapace "
+                  "plates over the neck, shoulders and forearms",
     },
     "tarantula": {
         "class": "Insects & Arachnids", "palette": "dusky brown",
@@ -346,6 +394,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two hairy jointed legs",
             "extras": "four more hairy spider legs arching from the back",
         },
+        "subtle": "four small extra black eyes across the forehead and dark bristled hair along "
+                  "the neck and forearms",
     },
     "butterfly": {
         "class": "Insects & Arachnids", "palette": "sunset-orange",
@@ -359,6 +409,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "thin clinging legs",
         "wings": "large patterned scaled wings",
         "extras": "a coiled proboscis",
+        "subtle": "long curled butterfly antennae rising from the forehead and shimmering "
+                  "wing-pattern markings along the temples and arms",
     },
     "scorpion": {
         "class": "Insects & Arachnids", "palette": "sand-amber",
@@ -381,6 +433,7 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two jointed chitin legs",
             "tail": "a segmented scorpion tail curling up behind the back, tipped with a stinger",
         },
+        "subtle": "glossy black segmented armour plates along the neck, shoulders and forearms",
     },
     "dragonfly": {
         "class": "Insects & Arachnids", "palette": "metallic teal",
@@ -393,6 +446,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "thin clasping legs",
         "wings": "two pairs of long veined glassy wings",
         "extras": "a long jointed abdomen",
+        "subtle": "short antennae on the forehead and iridescent blue-green chitin plates along "
+                  "the neck and forearms",
     },
 
     # --- Marine Life ------------------------------------------------------
@@ -413,6 +468,8 @@ CREATURES: dict[str, dict] = {
             "hands": "hands with curling tentacle-tip fingers",
             "legs_feet": "two smooth sucker-lined legs",
         },
+        "subtle": "mottled orange octopus skin with rows of small suckers along the neck and "
+                  "forearms",
     },
     "shark": {
         "class": "Marine Life", "palette": "steel-blue",
@@ -425,6 +482,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "powerful finned legs",
         "tail": "a tall crescent tail fin",
         "extras": "a row of dorsal and gill slits",
+        "subtle": "three gill slits on each side of the neck, a grey dorsal fin between the "
+                  "shoulders and rough grey shark skin along the forearms",
     },
     "anglerfish": {
         "class": "Marine Life", "palette": "abyssal black",
@@ -440,6 +499,8 @@ CREATURES: dict[str, dict] = {
             "arms": "two dark scaleless arms with small fins at the elbows",
             "legs_feet": "two dark scaleless legs with webbed feet",
         },
+        "subtle": "a glowing lure on a thin stalk rising from the forehead, needle-sharp teeth "
+                  "and dark slick skin along the neck and forearms",
     },
     "jellyfish": {
         "class": "Marine Life", "palette": "translucent rose",
@@ -461,6 +522,8 @@ CREATURES: dict[str, dict] = {
             "hands": "translucent hands with long tapering fingers",
             "legs_feet": "two translucent legs",
         },
+        "subtle": "translucent glowing blue skin along the neck and forearms and thin trailing "
+                  "tendrils mixed into the hair",
     },
     "crab": {
         "class": "Marine Life", "palette": "brick-red",
@@ -481,6 +544,8 @@ CREATURES: dict[str, dict] = {
             "hands": "one oversized crushing claw and one fine pincer in place of hands",
             "legs_feet": "two jointed shell legs",
         },
+        "subtle": "two short crab eye-stalks rising from the head and hard red shell plates "
+                  "over the shoulders and forearms",
     },
     "manta ray": {
         "class": "Marine Life", "palette": "ink-blue and white",
@@ -491,6 +556,8 @@ CREATURES: dict[str, dict] = {
         "hands": "fused fin-tips",
         "legs_feet": "a tapering finned lower body",
         "tail": "a long whip-thin tail",
+        "subtle": "two curling fins at the temples, gill slits on the neck and smooth dark skin "
+                  "along the forearms",
     },
 
     # --- Monsters ---------------------------------------------------------
@@ -504,6 +571,7 @@ CREATURES: dict[str, dict] = {
         "hands": "skeletal clutching hands",
         "legs_feet": "shuffling withered legs",
         "extras": "exposed sinew and torn skin",
+        "subtle": "grey-green decaying skin with dark veins and sunken shadowed eyes",
     },
     "vampire": {
         "class": "Monsters", "palette": "corpse-pale",
@@ -514,6 +582,7 @@ CREATURES: dict[str, dict] = {
         "hands": "long clawed fingers",
         "legs_feet": "slender legs",
         "extras": "a pair of needle fangs",
+        "subtle": "pointed ears, sharp white fangs and cold porcelain-pale skin",
     },
     "werewolf": {
         "class": "Monsters", "palette": "charcoal",
@@ -525,6 +594,8 @@ CREATURES: dict[str, dict] = {
         "hands": "great clawed hands",
         "legs_feet": "powerful digitigrade hind legs",
         "tail": "a thick lupine tail",
+        "subtle": "shaggy wolf ears on top of the head, sharp fangs and coarse dark fur along "
+                  "the jaw, neck and forearms",
     },
     "demon": {
         "class": "Monsters", "palette": "ember-red",
@@ -537,6 +608,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "cloven hooves on backward-jointed legs",
         "tail": "a long barbed tail",
         "wings": "a pair of leathery bat wings",
+        "subtle": "two curved black demon horns on the forehead, sharp fangs and glowing ember "
+                  "cracks along the neck and forearms",
     },
     "eldritch horror": {
         "class": "Monsters", "palette": "void-violet",
@@ -548,6 +621,8 @@ CREATURES: dict[str, dict] = {
         "hands": "grasping suckered tendrils",
         "legs_feet": "a roiling mass of tentacles",
         "extras": "a faint halo of warped space",
+        "subtle": "writhing dark tendrils growing among the hair and a scatter of small extra "
+                  "eyes along the neck and forearms",
     },
     "gargoyle": {
         "class": "Monsters", "palette": "weathered stone-grey",
@@ -560,6 +635,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt clawed stone hands",
         "legs_feet": "squat taloned stone feet",
         "wings": "folded stone wings",
+        "subtle": "two short stone horns on the forehead and rough grey stone skin along the "
+                  "neck and forearms",
     },
     "slime": {
         "class": "Monsters", "palette": "translucent lime",
@@ -572,6 +649,7 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt amorphous hands",
         "legs_feet": "a wobbling gelatinous base",
         "extras": "small objects suspended within the jelly",
+        "subtle": "hair, neck and forearms turning into translucent green slime",
     },
 
     # --- Aliens -----------------------------------------------------------
@@ -583,6 +661,7 @@ CREATURES: dict[str, dict] = {
         "arms": "thin elongated arms",
         "hands": "long four-fingered hands",
         "legs_feet": "spindly legs",
+        "subtle": "smooth pale grey skin, a high domed forehead and very large solid black eyes",
     },
     "insectoid xeno": {
         "class": "Aliens", "palette": "obsidian black",
@@ -595,6 +674,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "digitigrade clawed legs",
         "tail": "a long bladed segmented tail",
         "extras": "dorsal vent tubes",
+        "subtle": "a ridged black biomechanical crest sweeping back from the head and dark "
+                  "chitin plates along the neck and forearms",
     },
     "reptilian alien": {
         "class": "Aliens", "palette": "venom-green",
@@ -606,6 +687,8 @@ CREATURES: dict[str, dict] = {
         "hands": "three-clawed hands",
         "legs_feet": "digitigrade clawed legs",
         "tail": "a tapering reptilian tail",
+        "subtle": "a ridged reptile brow, a small frill behind the ears and iridescent green "
+                  "scales along the neck and forearms",
     },
     "energy being": {
         "class": "Aliens", "palette": "electric cyan",
@@ -618,6 +701,8 @@ CREATURES: dict[str, dict] = {
         "hands": "hands that flare and dissipate at the fingertips",
         "legs_feet": "a tapering tail of light instead of legs",
         "extras": "a constant crackle of arcing sparks",
+        "subtle": "glowing light shining through cracks in the skin along the temples, neck and "
+                  "forearms",
     },
     "biomechanical alien": {
         "class": "Aliens", "palette": "gunmetal and chrome",
@@ -629,6 +714,8 @@ CREATURES: dict[str, dict] = {
         "hands": "articulated steel digits",
         "legs_feet": "hydraulic reverse-jointed legs",
         "extras": "exposed cabling and softly pulsing lights",
+        "subtle": "metal sensor slits at the temples and ridged grey metal fused into the neck "
+                  "and forearms",
     },
     "crystalline alien": {
         "class": "Aliens", "palette": "amethyst",
@@ -641,6 +728,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blade-like crystal fingers",
         "legs_feet": "faceted crystalline legs",
         "extras": "light refracting through the body",
+        "subtle": "clusters of translucent blue crystal growing from the temples, neck, "
+                  "shoulders and forearms",
     },
 
     # --- Mythic & Fantasy -------------------------------------------------
@@ -656,27 +745,33 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "muscular clawed legs",
         "tail": "a long spined tail",
         "wings": "vast leathery membranous wings",
+        "subtle": "back-swept dragon horns on the head and black dragon scales along the "
+                  "cheeks, neck and forearms",
     },
     "naga": {
         "class": "Mythic & Fantasy", "palette": "jade",
         "palette_pool": ["jade", "cobalt blue", "golden ochre", "emerald-banded black"],
-        "head": "a regal serpent-browed head crowned with a small hood",
+        "head": "a regal human face with fine jeweled scales along the brow and a cobra hood flaring out behind the neck",
         "eyes": "golden slit-pupiled eyes",
-        "integument": "smooth jeweled scales over a human torso",
+        "integument": "smooth jeweled scales",
         "arms": "graceful arms",
         "hands": "ringed slender hands",
         "legs_feet": "a long coiling serpent's tail in place of legs",
+        "subtle": "a small serpent hood behind the neck and jeweled green scales along the "
+                  "cheeks and forearms",
     },
     "centaur": {
         "class": "Mythic & Fantasy", "palette": "chestnut",
         "palette_pool": ["chestnut", "jet black", "dapple grey", "palomino gold"],
         "head": "a human head with a flowing mane",
         "eyes": "warm dark eyes",
-        "integument": "a human torso joined to a horse's hide",
+        "integument": "horse's hide from the waist down",
         "arms": "strong arms",
         "hands": "broad hands",
         "legs_feet": "the four hooved legs of a horse",
         "tail": "a long horse's tail",
+        "subtle": "tall brown horse ears standing up through the hair and a coarse horse mane "
+                  "running down the back of the neck",
     },
     "gryphon": {
         "class": "Mythic & Fantasy", "palette": "gold and brown",
@@ -689,6 +784,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a lion's powerful hind legs",
         "tail": "a tufted leonine tail",
         "wings": "great feathered wings",
+        "subtle": "a tufted crest of golden eagle feathers on the head and golden feathers "
+                  "along the neck and forearms",
     },
     "minotaur": {
         "class": "Mythic & Fantasy", "palette": "dark umber",
@@ -700,39 +797,47 @@ CREATURES: dict[str, dict] = {
         "hands": "thick blunt-nailed hands",
         "legs_feet": "cloven-hoofed digitigrade legs",
         "tail": "a tufted tail",
+        "subtle": "heavy curved bull horns and bull ears on the head, a gold nose ring and "
+                  "short brown hide along the neck and forearms",
     },
     "merfolk": {
         "class": "Mythic & Fantasy", "palette": "aqua and pearl",
         "palette_pool": ["aqua and pearl", "coral-and-gold", "deep teal-and-silver"],
         "head": "a comely head with finned ears and pearl-strung hair",
         "eyes": "large sea-green eyes",
-        "integument": "a human torso scaled below into shimmering fish-skin",
+        "integument": "shimmering fish scales from the waist down",
         "arms": "smooth arms with faint fin-ridges",
         "hands": "webbed hands",
         "legs_feet": "a long iridescent fish tail in place of legs",
         "extras": "translucent fins along the forearms",
+        "subtle": "webbed fin ears, gills on the neck and shimmering blue-green fish scales "
+                  "along the shoulders and forearms",
     },
     "satyr": {
         "class": "Mythic & Fantasy", "palette": "earthy brown",
         "palette_pool": ["earthy brown", "chestnut", "dark umber"],
         "head": "a human head with small curling ram's horns and pointed ears",
         "eyes": "mischievous amber eyes",
-        "integument": "a human torso above shaggy goat-furred legs",
+        "integument": "shaggy goat fur from the waist down",
         "arms": "lean arms",
         "hands": "calloused hands",
         "legs_feet": "cloven-hoofed digitigrade goat legs",
         "tail": "a short flicking tail",
+        "subtle": "small curling ram horns on the head, pointed goat ears and shaggy brown fur "
+                  "along the forearms",
     },
     "harpy": {
         "class": "Mythic & Fantasy", "palette": "dusky brown",
         "palette_pool": ["dusky brown", "storm grey", "russet"],
         "head": "a fierce human head with a feathered crest",
         "eyes": "wild raptor-bright eyes",
-        "integument": "a human torso edged in feathers",
+        "integument": "soft feathers edging the shoulders and neck",
         "arms": "feathered wing-arms",
         "hands": "clawed wing-fingers",
         "legs_feet": "scaled bird legs ending in great talons",
         "wings": "broad feathered wings in place of arms",
+        "subtle": "a crest of brown feathers growing through the hair and feathers along the "
+                  "neck, shoulders and forearms",
     },
 
     # --- Plant & Fungal ---------------------------------------------------
@@ -746,6 +851,8 @@ CREATURES: dict[str, dict] = {
         "hands": "twig-fingered hands",
         "legs_feet": "root-bundled legs",
         "extras": "small leaves and lichen sprouting along the limbs",
+        "subtle": "small leafy branches growing from the hair and rough bark skin along the "
+                  "neck and forearms",
     },
     "mushroom folk": {
         "class": "Plant & Fungal", "palette": "spotted scarlet",
@@ -757,6 +864,8 @@ CREATURES: dict[str, dict] = {
         "hands": "soft rounded hands",
         "legs_feet": "a stout pale stipe-like base",
         "extras": "a faint drift of spores",
+        "subtle": "a red-and-white spotted mushroom cap on top of the head and small mushrooms "
+                  "growing along the neck and shoulders",
     },
     "carnivorous plant": {
         "class": "Plant & Fungal", "palette": "venus-green and red",
@@ -768,6 +877,8 @@ CREATURES: dict[str, dict] = {
         "hands": "snapping bud-traps",
         "legs_feet": "a writhing root base",
         "extras": "beads of glistening nectar",
+        "subtle": "green flytrap pods opening among the hair and waxy green veined skin along "
+                  "the neck and forearms",
     },
     "cactus folk": {
         "class": "Plant & Fungal", "palette": "sage-green",
@@ -778,6 +889,8 @@ CREATURES: dict[str, dict] = {
         "arms": "upraised branching arms",
         "hands": "blunt spined hands",
         "legs_feet": "a stout rooted base",
+        "subtle": "a crown of small pink cactus flowers on the head and ribbed green skin with "
+                  "fine spines along the neck and forearms",
     },
     "flower folk": {
         "class": "Plant & Fungal", "palette": "blossom-pink",
@@ -789,6 +902,8 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate petal-tipped hands",
         "legs_feet": "vine-wrapped legs",
         "extras": "leaves and buds curling from the shoulders",
+        "subtle": "large blooming petals ringing the head like a halo and soft green skin along "
+                  "the neck and forearms",
     },
 
     # --- Mammals (more) ---------------------------------------------------
@@ -802,6 +917,8 @@ CREATURES: dict[str, dict] = {
         "hands": "wide clawed paws",
         "legs_feet": "powerful digitigrade legs",
         "tail": "a long striped tail",
+        "subtle": "orange tiger ears on top of the head and orange fur with bold black stripes "
+                  "along the cheeks, neck and forearms",
     },
     "elephant": {
         "class": "Mammals", "palette": "slate-grey",
@@ -812,6 +929,8 @@ CREATURES: dict[str, dict] = {
         "arms": "massive heavy arms",
         "hands": "broad blunt-nailed hands",
         "legs_feet": "pillar-like columnar legs",
+        "subtle": "broad grey elephant ears at the sides of the head, two short curved tusks "
+                  "and wrinkled grey hide along the neck and forearms",
     },
     "gorilla": {
         "class": "Mammals", "palette": "blue-black",
@@ -822,6 +941,8 @@ CREATURES: dict[str, dict] = {
         "arms": "enormous long-reaching arms",
         "hands": "huge knuckled hands",
         "legs_feet": "short powerful legs with grasping feet",
+        "subtle": "coarse dark gorilla fur along the neck, shoulders and forearms and a heavy "
+                  "brow",
     },
     "bat": {
         "class": "Mammals", "palette": "dusky brown",
@@ -833,6 +954,8 @@ CREATURES: dict[str, dict] = {
         "hands": "long clawed wing-fingers",
         "legs_feet": "small hooked clinging feet",
         "wings": "broad leathery membranous wings",
+        "subtle": "enormous upright bat ears on top of the head, tiny fangs and fine dark fur "
+                  "along the neck and forearms",
     },
     "raccoon": {
         "class": "Mammals", "palette": "salt-and-pepper grey",
@@ -843,6 +966,8 @@ CREATURES: dict[str, dict] = {
         "hands": "dexterous five-fingered paws",
         "legs_feet": "plantigrade clawed feet",
         "tail": "a long ringed bushy tail",
+        "subtle": "rounded raccoon ears on top of the head, a black bandit-mask marking around "
+                  "the eyes and grey fur along the neck and forearms",
     },
 
     # --- Birds (more) -----------------------------------------------------
@@ -857,6 +982,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "grey scaled grasping feet",
         "wings": "broad colourful wings",
         "tail": "long sweeping tail feathers",
+        "subtle": "a crest of bright red, blue and yellow macaw feathers over the head and the "
+                  "same feathers along the neck and forearms",
     },
     "swan": {
         "class": "Birds", "palette": "pure white",
@@ -868,6 +995,8 @@ CREATURES: dict[str, dict] = {
         "hands": "slender webbed hands",
         "legs_feet": "black webbed feet",
         "wings": "great arching white wings",
+        "subtle": "snow-white swan feathers growing through the hair and along the neck and "
+                  "forearms",
     },
     "vulture": {
         "class": "Birds", "palette": "sooty brown",
@@ -878,6 +1007,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt taloned hands",
         "legs_feet": "scaly grey legs",
         "wings": "wide ragged-edged wings",
+        "subtle": "a ruff of ragged dark feathers around the neck and dark feathers along the "
+                  "forearms",
     },
     "penguin": {
         "class": "Birds", "palette": "black and white",
@@ -887,6 +1018,8 @@ CREATURES: dict[str, dict] = {
         "arms": "stiff flipper arms",
         "hands": "rounded flipper tips",
         "legs_feet": "short orange webbed feet",
+        "subtle": "sleek black-and-white penguin plumage over the scalp, neck and forearms with "
+                  "a yellow patch at each ear",
     },
 
     # --- Reptiles & Amphibians (more) ------------------------------------
@@ -900,6 +1033,8 @@ CREATURES: dict[str, dict] = {
         "hands": "long-clawed hands",
         "legs_feet": "splayed clawed feet",
         "tail": "a very long banded tail",
+        "subtle": "a spiny green iguana crest running over the head and pebbled green scales "
+                  "along the neck and forearms",
     },
     "komodo dragon": {
         "class": "Reptiles & Amphibians", "palette": "muddy grey-brown",
@@ -910,6 +1045,8 @@ CREATURES: dict[str, dict] = {
         "hands": "heavy curved-clawed hands",
         "legs_feet": "sprawling powerful legs",
         "tail": "a long heavy muscular tail",
+        "subtle": "a forked tongue and rough grey-brown beaded scales along the temples, neck "
+                  "and forearms",
     },
     "tortoise": {
         "class": "Reptiles & Amphibians", "palette": "earthy olive",
@@ -919,6 +1056,8 @@ CREATURES: dict[str, dict] = {
         "arms": "stumpy scaled arms",
         "hands": "blunt clawed hands",
         "legs_feet": "thick elephantine feet",
+        "subtle": "a domed patterned tortoise shell on the back and wrinkled leathery green "
+                  "skin along the neck and forearms",
     },
     "salamander": {
         "class": "Reptiles & Amphibians", "palette": "black and gold",
@@ -929,6 +1068,8 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate four-fingered hands",
         "legs_feet": "splayed soft feet",
         "tail": "a long flattened tail",
+        "subtle": "moist black skin with bold yellow blotches along the temples, neck and "
+                  "forearms",
     },
 
     # --- Insects & Arachnids (more) --------------------------------------
@@ -942,6 +1083,8 @@ CREATURES: dict[str, dict] = {
         "hands": "pincer-tipped hands",
         "legs_feet": "six thin clinging legs",
         "extras": "a constricted waist and a rounded gaster",
+        "subtle": "two elbowed ant antennae rising from the forehead and glossy dark segmented "
+                  "plates along the neck and forearms",
     },
     "wasp": {
         "class": "Insects & Arachnids", "palette": "black and yellow",
@@ -953,6 +1096,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "long dangling legs",
         "wings": "two pairs of narrow glassy wings",
         "tail": "a tapered abdomen tipped with a stinger",
+        "subtle": "two long black antennae rising from the forehead and glossy yellow-and-black "
+                  "banded plates along the neck and forearms",
     },
     "centipede": {
         "class": "Insects & Arachnids", "palette": "rust-red",
@@ -972,6 +1117,8 @@ CREATURES: dict[str, dict] = {
             "tail": "a long many-legged centipede tail trailing behind",
             "extras": "",
         },
+        "subtle": "two long antennae rising from the forehead and overlapping reddish armour "
+                  "segments down the neck, shoulders and forearms",
     },
     "moth": {
         "class": "Insects & Arachnids", "palette": "dusty taupe",
@@ -983,6 +1130,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small clinging claws",
         "legs_feet": "thin furred legs",
         "wings": "large soft scaled wings with eyespot markings",
+        "subtle": "broad feathery moth antennae rising from the forehead and a thick fluffy "
+                  "cream ruff around the neck",
     },
 
     # --- Marine Life (more) ----------------------------------------------
@@ -1003,6 +1152,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two smooth sturdy legs",
             "tail": "a short dolphin tail with broad flukes",
         },
+        "subtle": "a small blowhole at the crown, a grey dorsal fin between the shoulders and "
+                  "sleek grey skin along the neck and forearms",
     },
     "orca": {
         "class": "Marine Life", "palette": "black and white",
@@ -1014,6 +1165,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a thick finned lower body",
         "tail": "wide muscular tail flukes",
         "extras": "a tall dorsal fin",
+        "subtle": "a tall black dorsal fin between the shoulders and glossy black-and-white "
+                  "orca markings along the face, neck and forearms",
     },
     "eel": {
         "class": "Marine Life", "palette": "olive-green",
@@ -1025,6 +1178,8 @@ CREATURES: dict[str, dict] = {
         "hands": "slim webbed hands",
         "legs_feet": "a long ribbon-finned serpentine body",
         "extras": "a faint electric shimmer",
+        "subtle": "gill slits on the neck, a low ribbon fin over the scalp and slick dark skin "
+                  "along the neck and forearms",
     },
     "lobster": {
         "class": "Marine Life", "palette": "deep blue-black",
@@ -1044,6 +1199,8 @@ CREATURES: dict[str, dict] = {
             "hands": "a crusher claw and a pincer claw in place of hands",
             "legs_feet": "two jointed shell legs",
         },
+        "subtle": "two long red whip antennae rising from the forehead and jointed red shell "
+                  "plates over the shoulders and forearms",
     },
 
     # --- Monsters (more) -------------------------------------------------
@@ -1058,6 +1215,8 @@ CREATURES: dict[str, dict] = {
         "hands": "fading translucent hands",
         "legs_feet": "a dissolving misty trail instead of legs",
         "extras": "a cold ectoplasmic glow",
+        "subtle": "a pale translucent glow over the skin with the outline fading softly into "
+                  "mist",
     },
     "mummy": {
         "class": "Monsters", "palette": "dusty bandage-beige",
@@ -1068,6 +1227,7 @@ CREATURES: dict[str, dict] = {
         "hands": "bandage-wrapped clutching hands",
         "legs_feet": "shuffling wrapped legs",
         "extras": "trailing loose bandage ends",
+        "subtle": "frayed ancient linen wrappings around the scalp, neck, arms and hands",
     },
     "flesh golem": {
         "class": "Monsters", "palette": "sallow green-grey",
@@ -1082,6 +1242,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad sutured hands",
         "legs_feet": "thick stitched legs",
         "extras": "crude stitching and iron staples",
+        "subtle": "coarse black sutures across the forehead, neck and forearms, patches of "
+                  "mismatched skin and two iron bolts at the neck",
     },
     "lich": {
         "class": "Monsters", "palette": "bone-white and sickly green",
@@ -1092,6 +1254,8 @@ CREATURES: dict[str, dict] = {
         "hands": "bony ring-laden fingers",
         "legs_feet": "skeletal robed legs",
         "extras": "a faint aura of necrotic frost",
+        "subtle": "a corroded iron crown wreathed in cold blue flame, sunken glowing eyes and "
+                  "grey withered skin along the neck and forearms",
     },
 
     # --- Aliens (more) ---------------------------------------------------
@@ -1105,6 +1269,8 @@ CREATURES: dict[str, dict] = {
         "hands": "frond-tipped hands",
         "legs_feet": "a root-like spreading base",
         "extras": "drifting clouds of luminous spores",
+        "subtle": "glowing teal fungal caps growing from the scalp and shoulders and pale "
+                  "spongy skin along the neck and forearms",
     },
     "hive drone": {
         "class": "Aliens", "palette": "amber and black",
@@ -1116,6 +1282,8 @@ CREATURES: dict[str, dict] = {
         "hands": "fine multi-jointed manipulators",
         "legs_feet": "digitigrade insectoid legs",
         "wings": "a folded pair of gossamer wings",
+        "subtle": "two sensory antennae on the forehead and amber resin-like carapace plates "
+                  "along the neck and forearms",
     },
     "blob alien": {
         "class": "Aliens", "palette": "translucent cyan",
@@ -1128,6 +1296,7 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt shifting protrusions",
         "legs_feet": "a flowing amorphous base",
         "extras": "swallowed motes drifting inside",
+        "subtle": "hair and forearms melting into translucent rippling violet gel",
     },
 
     # --- Mythic & Fantasy (more) -----------------------------------------
@@ -1142,6 +1311,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "scaled legs wreathed in low flame",
         "wings": "great wings of living fire",
         "tail": "a streaming tail of ember-feathers",
+        "subtle": "a crest of flame-coloured feathers over the head and glowing red-gold "
+                  "feathers along the neck and forearms",
     },
     "unicorn": {
         "class": "Mythic & Fantasy", "palette": "pearl-white",
@@ -1153,6 +1324,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "four slim feathered hooves",
         "tail": "a long silken tail",
         "extras": "a faint shimmering aura",
+        "subtle": "a single spiral horn on the forehead, white horse ears and a pearl-white "
+                  "mane down the back of the neck",
     },
     "kitsune": {
         "class": "Mythic & Fantasy", "palette": "white and gold",
@@ -1165,6 +1338,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "neat digitigrade paws",
         "tail": "several flowing fox tails",
         "extras": "wisps of foxfire",
+        "subtle": "large white fox ears tipped in red on top of the head and red fox markings "
+                  "on the cheeks",
     },
     "sphinx": {
         "class": "Mythic & Fantasy", "palette": "sandstone-gold",
@@ -1185,19 +1360,25 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two furred legs ending in lion's paws",
             "tail": "a thin tufted tail",
         },
+        "subtle": "round lion ears on top of the head, a striped gold and blue pharaoh "
+                  "headdress and tawny fur along the forearms",
     },
     "fairy": {
         "class": "Mythic & Fantasy", "palette": "luminous green",
         "palette_pool": ["luminous green", "lavender glow", "rose-gold shimmer",
                          "moonlight silver"],
-        "head": "a delicate elfin head with pointed ears and an antenna-thin circlet",
-        "eyes": "large luminous eyes",
+        "head": "an elegant adult face with high cheekbones and pointed ears, long silken hair and "
+                "an antenna-thin circlet",
+        "eyes": "luminous almond-shaped eyes",
         "integument": "smooth faintly glowing skin dusted with pollen",
         "arms": "slender arms",
-        "hands": "tiny fine-fingered hands",
-        "legs_feet": "dainty bare feet",
+        "hands": "slender fine-fingered hands",
+        "legs_feet": "long legs and bare feet",
         "wings": "iridescent insect-like fairy wings",
         "extras": "a trail of glittering pixie dust",
+        "anthro": {"subject": "adult anthropomorphic fairy hybrid"},
+        "subtle": "delicate pointed ears, a thin antenna circlet and a dusting of golden pollen "
+                  "glowing on the skin",
     },
     "cyclops": {
         "class": "Mythic & Fantasy", "palette": "ruddy tan",
@@ -1208,6 +1389,7 @@ CREATURES: dict[str, dict] = {
         "arms": "tree-trunk arms",
         "hands": "huge blunt-fingered hands",
         "legs_feet": "massive heavy legs",
+        "subtle": "a large third eye set in the middle of the forehead",
     },
     "hydra": {
         "class": "Mythic & Fantasy", "palette": "bog-green",
@@ -1219,6 +1401,8 @@ CREATURES: dict[str, dict] = {
         "hands": "webbed taloned hands",
         "legs_feet": "squat powerful clawed legs",
         "tail": "a long thrashing tail",
+        "subtle": "two small living serpent heads rising from the shoulders and dark green "
+                  "scales along the neck and forearms",
     },
 
     # --- Plant & Fungal (more) -------------------------------------------
@@ -1232,6 +1416,8 @@ CREATURES: dict[str, dict] = {
         "hands": "twiggy clawed hands",
         "legs_feet": "root-bound legs",
         "extras": "a curling stem and trailing leaves",
+        "subtle": "small carved pumpkins and curling green vines woven through the hair and "
+                  "orange pumpkin-rind skin along the neck and forearms",
     },
     "bramble folk": {
         "class": "Plant & Fungal", "palette": "thorny dark green",
@@ -1242,6 +1428,8 @@ CREATURES: dict[str, dict] = {
         "hands": "barbed grasping tendrils",
         "legs_feet": "a creeping root-and-bramble base",
         "extras": "blooming dark roses among the thorns",
+        "subtle": "a crown of tangled thorny branches on the head and thorned vines wound "
+                  "around the neck and forearms",
     },
     "lotus folk": {
         "class": "Plant & Fungal", "palette": "serene pink-jade",
@@ -1253,6 +1441,8 @@ CREATURES: dict[str, dict] = {
         "hands": "soft petal-fingered hands",
         "legs_feet": "legs rooted in a broad lily-pad base",
         "extras": "floating petals drifting around the body",
+        "subtle": "a great pink lotus blossom on top of the head and jade-green skin along the "
+                  "neck and forearms",
     },
 
     # --- Mammals (expansion) ---------------------------------------------
@@ -1266,6 +1456,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt hoof-like hands",
         "legs_feet": "long hooved legs",
         "tail": "a long flowing tail",
+        "subtle": "tall brown horse ears on top of the head and a long horse mane down the back "
+                  "of the neck",
     },
     "cat": {
         "class": "Mammals", "palette": "tabby grey",
@@ -1278,6 +1470,8 @@ CREATURES: dict[str, dict] = {
         "hands": "soft paws with retractable claws",
         "legs_feet": "neat digitigrade paws",
         "tail": "a long expressive tail",
+        "subtle": "tufted cat ears on top of the head, long whiskers and short grey fur along "
+                  "the neck and forearms",
     },
     "rat": {
         "class": "Mammals", "palette": "dusty brown",
@@ -1290,6 +1484,8 @@ CREATURES: dict[str, dict] = {
         "hands": "tiny dexterous pink-fingered hands",
         "legs_feet": "small clawed feet",
         "tail": "a long scaly hairless tail",
+        "subtle": "round pink rat ears on top of the head, whiskers and short grey fur along "
+                  "the neck and forearms",
     },
     "hedgehog": {
         "class": "Mammals", "palette": "earthy brown",
@@ -1301,6 +1497,7 @@ CREATURES: dict[str, dict] = {
         "hands": "small clawed digging hands",
         "legs_feet": "short clawed feet",
         "extras": "a soft pale belly",
+        "subtle": "a mane of stiff hedgehog quills in place of hair and small round ears",
     },
     "panda": {
         "class": "Mammals", "palette": "black and white",
@@ -1310,6 +1507,8 @@ CREATURES: dict[str, dict] = {
         "arms": "stout arms",
         "hands": "broad padded paws with a false thumb",
         "legs_feet": "heavy plantigrade feet",
+        "subtle": "round black panda ears on top of the head, dark patches around the eyes and "
+                  "black-and-white fur along the neck and forearms",
     },
 
     # --- Birds (expansion) -----------------------------------------------
@@ -1323,6 +1522,8 @@ CREATURES: dict[str, dict] = {
         "hands": "slender clawed hands",
         "legs_feet": "extremely long stilt-like legs with webbed feet",
         "wings": "broad wings tipped in black",
+        "subtle": "a crest of bright pink flamingo feathers over the head and pink feathers "
+                  "along the neck and forearms",
     },
     "crow": {
         "class": "Birds", "palette": "glossy black",
@@ -1333,6 +1534,7 @@ CREATURES: dict[str, dict] = {
         "hands": "slim clawed hands",
         "legs_feet": "wiry scaled feet",
         "wings": "broad rounded wings",
+        "subtle": "smooth blue-black crow feathers growing over the scalp, neck and forearms",
     },
     "toucan": {
         "class": "Birds", "palette": "black and white",
@@ -1343,6 +1545,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small clawed hands",
         "legs_feet": "grey zygodactyl feet",
         "wings": "short rounded wings",
+        "subtle": "a rainbow-banded toucan casque sweeping up from the forehead and glossy "
+                  "black feathers along the neck and forearms",
     },
     "ostrich": {
         "class": "Birds", "palette": "dusty grey-brown",
@@ -1353,6 +1557,8 @@ CREATURES: dict[str, dict] = {
         "hands": "two-clawed hands",
         "legs_feet": "enormously long powerful two-toed legs",
         "wings": "decorative plumed wings",
+        "subtle": "loose fluffy black and white ostrich plumes around the neck, shoulders and "
+                  "forearms",
     },
 
     # --- Reptiles & Amphibians (expansion) -------------------------------
@@ -1372,6 +1578,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two scaled legs",
             "tail": "a long thick snake tail trailing behind",
         },
+        "subtle": "smooth glossy brown-and-gold python scales along the temples, neck and "
+                  "forearms",
     },
     "sea turtle": {
         "class": "Reptiles & Amphibians", "palette": "olive green",
@@ -1382,6 +1590,8 @@ CREATURES: dict[str, dict] = {
         "hands": "fused flipper-hands",
         "legs_feet": "paddle-like rear flippers",
         "extras": "a smooth countershaded underside",
+        "subtle": "a streamlined patterned turtle shell on the back and patterned green skin "
+                  "along the neck and forearms",
     },
     "axolotl": {
         "class": "Reptiles & Amphibians", "palette": "pale pink",
@@ -1393,6 +1603,8 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate four-fingered hands",
         "legs_feet": "small soft webbed feet",
         "tail": "a long finned tail",
+        "subtle": "pink feathery external gills fanning from both sides of the head and smooth "
+                  "pale pink skin",
     },
     "monitor lizard": {
         "class": "Reptiles & Amphibians", "palette": "muddy grey-green",
@@ -1403,6 +1615,8 @@ CREATURES: dict[str, dict] = {
         "hands": "strong curved-clawed hands",
         "legs_feet": "sprawling clawed legs",
         "tail": "a long heavy tail",
+        "subtle": "a forked tongue and beaded grey-green scales along the temples, neck and "
+                  "forearms",
     },
 
     # --- Insects & Arachnids (expansion) ---------------------------------
@@ -1416,6 +1630,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "six fuzzy legs with pollen baskets",
         "wings": "two pairs of small clear wings",
         "tail": "a fuzzy abdomen tipped with a stinger",
+        "subtle": "two small antennae rising from the forehead and a fuzzy black-and-gold "
+                  "banded ruff around the neck and shoulders",
     },
     "grasshopper": {
         "class": "Insects & Arachnids", "palette": "leaf green",
@@ -1427,6 +1643,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clinging clawed grips",
         "legs_feet": "huge powerful spring-loaded hind legs",
         "wings": "folded narrow wings",
+        "subtle": "two long green antennae rising from the forehead and leaf-green segmented "
+                  "plates along the neck and forearms",
     },
     "firefly": {
         "class": "Insects & Arachnids", "palette": "black and amber",
@@ -1438,6 +1656,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "six thin legs",
         "wings": "delicate folded wing-cases",
         "extras": "a glowing bioluminescent lantern in the lower abdomen",
+        "subtle": "two thread-like antennae rising from the forehead and patches of skin "
+                  "glowing warm yellow-green along the neck and forearms",
     },
     "snail": {
         "class": "Insects & Arachnids", "palette": "soft grey",
@@ -1458,6 +1678,8 @@ CREATURES: dict[str, dict] = {
             "hands": "blunt soft hands",
             "legs_feet": "two thick soft legs",
         },
+        "subtle": "two soft retractable eye-stalks rising from the head and a coiled brown "
+                  "snail shell on the back",
     },
 
     # --- Marine Life (expansion) -----------------------------------------
@@ -1471,6 +1693,8 @@ CREATURES: dict[str, dict] = {
         "hands": "curling tentacle tips",
         "legs_feet": "a base of writhing tentacles",
         "extras": "a pair of triangular fins",
+        "subtle": "two pointed squid fins at the crown and smooth red-spotted colour-shifting "
+                  "skin along the neck and forearms",
     },
     "seahorse": {
         "class": "Marine Life", "palette": "sunny yellow",
@@ -1492,6 +1716,8 @@ CREATURES: dict[str, dict] = {
             "tail": "a long curling seahorse tail",
             "wings": "a small dorsal fin on the back",
         },
+        "subtle": "a bony seahorse coronet on top of the head and ringed golden plates along "
+                  "the neck and forearms",
     },
     "pufferfish": {
         "class": "Marine Life", "palette": "sandy beige",
@@ -1503,6 +1729,8 @@ CREATURES: dict[str, dict] = {
         "hands": "stubby webbed hands",
         "legs_feet": "short finned legs",
         "extras": "a body that puffs into a spiny sphere when alarmed",
+        "subtle": "short stiff spines over the scalp, shoulders and forearms and small fins at "
+                  "the ears",
     },
     "whale": {
         "class": "Marine Life", "palette": "slate blue-grey",
@@ -1514,6 +1742,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a vast finned lower body",
         "tail": "huge horizontal tail flukes",
         "extras": "a pleated throat and a blowhole",
+        "subtle": "a blowhole at the crown, pleated throat grooves and smooth blue-grey skin "
+                  "along the neck and forearms",
     },
 
     # --- Monsters (expansion) --------------------------------------------
@@ -1526,6 +1756,9 @@ CREATURES: dict[str, dict] = {
         "hands": "skeletal clutching hands",
         "legs_feet": "fleshless bone legs",
         "extras": "an exposed rattling ribcage",
+        "subtle": "a face painted by nature as a white skull, with black hollows around the eyes "
+                  "and nose and a row of bare teeth across the cheeks, and white rib and finger "
+                  "bones showing on black skin",
     },
     "wraith": {
         "class": "Monsters", "palette": "shadow black",
@@ -1536,6 +1769,8 @@ CREATURES: dict[str, dict] = {
         "hands": "skeletal grasping claws",
         "legs_feet": "a trailing shroud of darkness instead of legs",
         "extras": "a chill aura that dims nearby light",
+        "subtle": "a tattered shadow hood over the hair, faintly glowing eyes and black mist "
+                  "curling off the shoulders and forearms",
     },
     "goblin": {
         "class": "Monsters", "palette": "sickly green",
@@ -1547,6 +1782,7 @@ CREATURES: dict[str, dict] = {
         "hands": "long-fingered clawed hands",
         "legs_feet": "splayed clawed feet",
         "extras": "crooked jagged teeth",
+        "subtle": "huge pointed goblin ears, small sharp fangs and warty green skin",
     },
     "troll": {
         "class": "Monsters", "palette": "mossy grey-green",
@@ -1558,6 +1794,7 @@ CREATURES: dict[str, dict] = {
         "hands": "huge knuckled hands",
         "legs_feet": "squat powerful legs",
         "extras": "patches of moss and lichen growing on the skin",
+        "subtle": "two short upward tusks, long pointed ears and warty grey-green skin",
     },
     "orc": {
         "class": "Monsters", "palette": "moss green",
@@ -1570,6 +1807,7 @@ CREATURES: dict[str, dict] = {
         "hands": "broad thick-nailed hands",
         "legs_feet": "thick powerful legs",
         "extras": "notched ears and crude bone jewelry",
+        "subtle": "two jutting lower tusks, pointed ears and scarred green skin",
     },
 
     # --- Aliens (expansion) ----------------------------------------------
@@ -1583,6 +1821,8 @@ CREATURES: dict[str, dict] = {
         "hands": "fine curling tentacle tips",
         "legs_feet": "a gliding base of muscular tentacles",
         "extras": "skin that pulses with shifting bioluminescent patterns",
+        "subtle": "a crown of short tentacles in place of hair and glistening violet skin along "
+                  "the neck and forearms",
     },
     "plant alien": {
         "class": "Aliens", "palette": "verdant teal",
@@ -1594,6 +1834,8 @@ CREATURES: dict[str, dict] = {
         "hands": "grasping leaf-bud hands",
         "legs_feet": "a spreading root-like base",
         "extras": "drifting motes of glowing pollen",
+        "subtle": "leafy fronds folded around the head in place of hair and green fibrous skin "
+                  "along the neck and forearms",
     },
     "android": {
         "class": "Aliens", "palette": "matte white and chrome",
@@ -1605,6 +1847,8 @@ CREATURES: dict[str, dict] = {
         "hands": "articulated five-fingered hands",
         "legs_feet": "balanced servo-driven legs",
         "extras": "faint status lights running along the spine",
+        "subtle": "fine glowing seam-lines across the temples, neck and forearms and glossy "
+                  "white synthetic panels at the jaw",
     },
     "porcelain cyborg": {
         "class": "Aliens", "palette": "porcelain white",
@@ -1618,6 +1862,8 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate jointed porcelain fingers tipped with metal",
         "legs_feet": "smooth panelled legs traced with glowing seam-lines",
         "extras": "a faint neon glow pulsing through the circuitry",
+        "subtle": "smooth white porcelain panels across the cheek and neck edged in fine black "
+                  "lines and ceramic plating on the forearms",
     },
     "chrome-flesh cyborg": {
         "class": "Aliens", "palette": "chrome and pale flesh",
@@ -1633,6 +1879,8 @@ CREATURES: dict[str, dict] = {
         "hands": "a flesh hand and an articulated steel hand",
         "legs_feet": "reinforced cybernetic legs with visible pistons",
         "extras": "digital scars and softly glowing implant lines",
+        "subtle": "polished chrome implants set into the temple, cheek and neck, glowing "
+                  "circuit lines and chrome plating on the forearms",
     },
 
     # --- Mythic & Fantasy (expansion) ------------------------------------
@@ -1647,6 +1895,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "four feathered hooves",
         "wings": "great feathered wings",
         "tail": "a long silken tail",
+        "subtle": "white horse ears on top of the head and a flowing white mane down the back "
+                  "of the neck",
     },
     "chimera": {
         "class": "Mythic & Fantasy", "palette": "tawny and ash",
@@ -1658,6 +1908,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "muscular clawed legs",
         "tail": "a hissing serpent in place of a tail",
         "wings": "leathery folded wings",
+        "subtle": "curved goat horns and round lion ears on the head and a tawny lion mane "
+                  "around the neck",
     },
     "manticore": {
         "class": "Mythic & Fantasy", "palette": "blood red",
@@ -1670,6 +1922,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "powerful clawed legs",
         "tail": "a long scorpion tail bristling with venom spikes",
         "wings": "vast bat-like wings",
+        "subtle": "round lion ears on the head, a red-brown lion mane around the neck and long "
+                  "fangs",
     },
     "cerberus": {
         "class": "Mythic & Fantasy", "palette": "charcoal black",
@@ -1681,6 +1935,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "powerful digitigrade legs",
         "tail": "a lashing serpent-tipped tail",
         "extras": "drool that hisses where it falls",
+        "subtle": "black hound ears on top of the head, a spiked iron collar and short black "
+                  "fur along the neck and forearms",
     },
     "yeti": {
         "class": "Mythic & Fantasy", "palette": "snow white",
@@ -1691,6 +1947,8 @@ CREATURES: dict[str, dict] = {
         "hands": "huge clawed hands",
         "legs_feet": "great clawed feet",
         "extras": "frost clinging to the fur",
+        "subtle": "thick shaggy white fur around the neck, shoulders and forearms and a frosted "
+                  "heavy brow",
     },
 
     # --- Plant & Fungal (expansion) --------------------------------------
@@ -1703,6 +1961,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clutching hands sprouting hyphae",
         "legs_feet": "shuffling root-bound legs",
         "extras": "puffs of drifting spores",
+        "subtle": "pale branching fungal stalks growing from the scalp and one temple and "
+                  "orange fungal growths along the neck and forearms",
     },
     "mandrake": {
         "class": "Plant & Fungal", "palette": "muddy tan",
@@ -1713,6 +1973,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clawing rootlet fingers",
         "legs_feet": "a tangle of dangling roots",
         "extras": "a crown of broad green leaves",
+        "subtle": "leafy green shoots sprouting from the crown and gnarled brown root skin "
+                  "along the neck and forearms",
     },
     "sunflower folk": {
         "class": "Plant & Fungal", "palette": "leaf green",
@@ -1723,6 +1985,8 @@ CREATURES: dict[str, dict] = {
         "hands": "petal-fringed hands",
         "legs_feet": "a rooted stem base",
         "extras": "a face that turns to follow the light",
+        "subtle": "bright golden sunflower petals ringing the head like a halo and green "
+                  "stem-like skin along the neck and forearms",
     },
 
     # --- Additional forms across classes ----------------------------------
@@ -1735,6 +1999,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt rocky hands",
         "legs_feet": "heavy root-bound stone legs",
         "extras": "tiny ferns sprouting from the shoulders",
+        "subtle": "green moss growing over the scalp and shoulders and craggy grey stone skin "
+                  "along the neck and forearms",
     },
     "pitcher plant folk": {
         "class": "Plant & Fungal", "palette": "veined maroon",
@@ -1745,6 +2011,8 @@ CREATURES: dict[str, dict] = {
         "hands": "curling tendril hands",
         "legs_feet": "a rooted bulbous base",
         "extras": "a faint sweet nectar sheen",
+        "subtle": "small green and red pitcher-plant cups hanging among the hair and waxy green "
+                  "skin along the neck and forearms",
     },
     "fern folk": {
         "class": "Plant & Fungal", "palette": "deep forest green",
@@ -1754,6 +2022,8 @@ CREATURES: dict[str, dict] = {
         "arms": "frond-draped arms",
         "hands": "delicate leaflet hands",
         "legs_feet": "rooted tendril feet",
+        "subtle": "unfurling fern fronds growing in place of hair and pale green skin along the "
+                  "neck and forearms",
     },
     "bamboo folk": {
         "class": "Plant & Fungal", "palette": "jade green",
@@ -1773,6 +2043,8 @@ CREATURES: dict[str, dict] = {
             "hands": "long jointed green fingers",
             "legs_feet": "two ringed green legs",
         },
+        "subtle": "leafy bamboo sprigs growing from the hair and smooth green bamboo-ringed "
+                  "skin along the neck and forearms",
     },
     "heron": {
         "class": "Birds", "palette": "slate blue-grey",
@@ -1784,6 +2056,8 @@ CREATURES: dict[str, dict] = {
         "hands": "slim grasping hands",
         "legs_feet": "long stilt-like legs with splayed toes",
         "wings": "broad grey flight wings",
+        "subtle": "a trailing black heron crest at the back of the head and long grey feathers "
+                  "along the neck and forearms",
     },
     "hummingbird": {
         "class": "Birds", "palette": "iridescent emerald",
@@ -1796,6 +2070,8 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate clawed hands",
         "legs_feet": "tiny perching feet",
         "wings": "a pair of whirring iridescent wings",
+        "subtle": "shimmering emerald and ruby hummingbird feathers over the scalp, throat and "
+                  "forearms",
     },
     "cockatoo": {
         "class": "Birds", "palette": "white with a sulphur crest",
@@ -1808,6 +2084,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "scaly grey perching feet",
         "wings": "broad white wings",
         "extras": "a raised expressive yellow crest",
+        "subtle": "a tall yellow cockatoo crest on top of the head and soft white feathers "
+                  "along the neck and forearms",
     },
     "newt": {
         "class": "Reptiles & Amphibians", "palette": "olive and orange",
@@ -1818,6 +2096,8 @@ CREATURES: dict[str, dict] = {
         "hands": "soft webbed hands",
         "legs_feet": "short webbed feet",
         "tail": "a flattened swimming tail",
+        "subtle": "a wavy newt crest running over the head and moist brown skin with an orange "
+                  "throat",
     },
     "gila monster": {
         "class": "Reptiles & Amphibians", "palette": "black and coral",
@@ -1835,6 +2115,7 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two stout scaly legs with clawed feet",
             "tail": "a thick lizard tail",
         },
+        "subtle": "beaded black-and-orange banded scales along the temples, neck and forearms",
     },
     "horned lizard": {
         "class": "Reptiles & Amphibians", "palette": "desert tan",
@@ -1844,6 +2125,8 @@ CREATURES: dict[str, dict] = {
         "arms": "short spiny arms",
         "hands": "clawed grasping hands",
         "legs_feet": "splayed clawed feet",
+        "subtle": "a crown of short sharp spines around the back of the head and rough "
+                  "sand-coloured scales along the neck and forearms",
     },
     "lynx": {
         "class": "Mammals", "palette": "silvery grey",
@@ -1855,6 +2138,8 @@ CREATURES: dict[str, dict] = {
         "hands": "padded clawed hands",
         "legs_feet": "broad snow-padded paws",
         "tail": "a short black-tipped tail",
+        "subtle": "black-tufted lynx ears on top of the head, a spotted cheek ruff and thick "
+                  "spotted fur along the forearms",
     },
     "otter": {
         "class": "Mammals", "palette": "warm brown",
@@ -1866,6 +2151,8 @@ CREATURES: dict[str, dict] = {
         "hands": "dexterous webbed hands",
         "legs_feet": "webbed paddling feet",
         "tail": "a thick tapering rudder tail",
+        "subtle": "small round otter ears, long whiskers and sleek brown fur along the neck and "
+                  "forearms",
     },
     "nautilus": {
         "class": "Marine Life", "palette": "cream and russet",
@@ -1884,6 +2171,8 @@ CREATURES: dict[str, dict] = {
             "hands": "hands with fine tentacle-tip fingers",
             "extras": "",
         },
+        "subtle": "a coiled tiger-striped nautilus shell on the back and slender tentacles "
+                  "mixed into the hair",
     },
     "djinn": {
         "class": "Mythic & Fantasy", "palette": "smokeless blue flame",
@@ -1895,6 +2184,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a coiling trail of smoke instead of legs",
         "extras": "drifting embers and a faint heat-haze",
         "palette_pool": ["smokeless blue flame", "ember orange", "violet smoke", "emerald vapor"],
+        "subtle": "two curved horns on the forehead, blue-tinted skin with glowing embers "
+                  "beneath and smoke curling from the hair",
     },
     "gaseous alien": {
         "class": "Aliens", "palette": "luminous cyan",
@@ -1912,6 +2203,7 @@ CREATURES: dict[str, dict] = {
             "head": "a head of dense glowing vapor with no solid face",
             "integument": "a translucent body of swirling luminous gas",
         },
+        "subtle": "hair and shoulders dissolving into glowing violet and teal gas",
     },
 
     # --- Mammals (0.44 expansion) ------------------------------------------
@@ -1926,6 +2218,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt-clawed paws",
         "legs_feet": "sturdy digitigrade paws",
         "tail": "a short bushy tail",
+        "subtle": "rounded hyena ears on top of the head and spotted tan fur with a bristling "
+                  "mane down the neck",
     },
     "kangaroo": {
         "class": "Mammals", "palette": "reddish tan",
@@ -1937,6 +2231,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small clawed paws",
         "legs_feet": "massive powerful hind legs built for leaping",
         "tail": "a thick muscular balancing tail",
+        "subtle": "long upright kangaroo ears on top of the head and short reddish-brown fur "
+                  "along the neck and forearms",
     },
     "goat": {
         "class": "Mammals", "palette": "white and brown patched",
@@ -1958,6 +2254,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two furred legs ending in cloven hooves",
             "tail": "",
         },
+        "subtle": "curved ridged goat horns and floppy goat ears on the head and shaggy white "
+                  "fur along the neck and forearms",
     },
     "giraffe": {
         "class": "Mammals", "palette": "tan with brown patches",
@@ -1977,6 +2275,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two long legs ending in cloven hooves",
             "extras": "a very long neck covered in patterned coat",
         },
+        "subtle": "two short knobbed giraffe horns and giraffe ears on the head and brown "
+                  "giraffe patches along the neck and forearms",
     },
     "red panda": {
         "class": "Mammals", "palette": "rusty red and cream",
@@ -1987,6 +2287,8 @@ CREATURES: dict[str, dict] = {
         "hands": "dexterous clawed paws with a false thumb",
         "legs_feet": "short sturdy legs with plantigrade paws",
         "tail": "a long bushy ringed tail",
+        "subtle": "small rounded red panda ears on top of the head, white cheek markings and "
+                  "rust-red fur along the neck and forearms",
     },
     "boar": {
         "class": "Mammals", "palette": "dark bristled brown",
@@ -1998,6 +2300,8 @@ CREATURES: dict[str, dict] = {
         "hands": "cloven-hooved forefeet",
         "legs_feet": "sturdy cloven-hooved legs",
         "tail": "a short curled tail",
+        "subtle": "two short curved boar tusks, bristly boar ears on the head and coarse dark "
+                  "bristles down the neck and forearms",
     },
     "koala": {
         "class": "Mammals", "palette": "ash grey",
@@ -2009,6 +2313,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed gripping paws with opposable digits",
         "legs_feet": "clawed gripping feet",
         "tail": "a vestigial stub tail",
+        "subtle": "big round fluffy koala ears on the sides of the head and soft grey fur along "
+                  "the neck and forearms",
     },
 
     # --- Birds (0.44 expansion) --------------------------------------------
@@ -2032,6 +2338,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two long scaly legs",
             "tail": "",
         },
+        "subtle": "a bright red rooster comb on top of the head and glossy gold and green "
+                  "feathers along the neck and forearms",
     },
     "crane": {
         "class": "Birds", "palette": "pure white",
@@ -2044,6 +2352,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "long stilt-like wading legs",
         "wings": "broad graceful wings",
         "tail": "delicate trailing tail plumes",
+        "subtle": "a red patch at the crown and white crane feathers along the neck and "
+                  "forearms",
     },
 
     # --- Reptiles & Amphibians (0.44 expansion) -----------------------------
@@ -2058,6 +2368,8 @@ CREATURES: dict[str, dict] = {
         "hands": "sharp sickle-clawed hands",
         "legs_feet": "long powerful legs with a curved killing claw",
         "tail": "a long stiff balancing tail",
+        "subtle": "a crest of short dark feathers over the head and fine sandy scales along the "
+                  "neck and forearms",
     },
     "triceratops": {
         "class": "Reptiles & Amphibians", "palette": "slate grey-green",
@@ -2079,6 +2391,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two scaly legs",
             "tail": "",
         },
+        "subtle": "three short horns on the brow and nose, a bony frill behind the head and "
+                  "pebbled hide along the neck and forearms",
     },
 
     # --- Marine Life (0.44 expansion) ---------------------------------------
@@ -2101,6 +2415,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two scaled legs with webbed feet",
             "extras": "",
         },
+        "subtle": "small koi barbels at the corners of the mouth and white-and-orange koi "
+                  "scales along the cheeks, neck and forearms",
     },
     "mantis shrimp": {
         "class": "Marine Life", "palette": "iridescent blue and green",
@@ -2122,6 +2438,8 @@ CREATURES: dict[str, dict] = {
             "hands": "clubbed claws in place of hands",
             "legs_feet": "two jointed chitin legs",
         },
+        "subtle": "two short stalked antennae on the forehead and rainbow-iridescent armour "
+                  "plates along the neck, shoulders and forearms",
     },
 
     # --- Insects & Arachnids (0.44 expansion) -------------------------------
@@ -2146,6 +2464,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two jointed chitin legs",
             "wings": "a domed spotted wing-shell on the back",
         },
+        "subtle": "two short clubbed antennae rising from the forehead and glossy red "
+                  "black-spotted wing-shells over the shoulders",
     },
 
     # --- Mythic & Fantasy (0.44 expansion) ----------------------------------
@@ -2158,6 +2478,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed hands",
         "legs_feet": "sinuous scaled legs",
         "extras": "a low continuous hiss from the serpent hair",
+        "subtle": "a writhing mass of living green snakes in place of hair and grey-green "
+                  "scales along the neck and forearms",
     },
     "oni": {
         "class": "Mythic & Fantasy", "palette": "crimson red",
@@ -2169,6 +2491,7 @@ CREATURES: dict[str, dict] = {
         "hands": "huge clawed hands",
         "legs_feet": "powerful clawed legs",
         "extras": "a tattered tiger-striped loincloth",
+        "subtle": "two short sharp horns on the forehead, lower fangs and deep red skin",
     },
     "tengu": {
         "class": "Mythic & Fantasy", "palette": "deep red",
@@ -2180,6 +2503,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "clawed birdlike feet",
         "wings": "great black-feathered wings",
         "extras": "a tokin cap and a feathered fan",
+        "subtle": "a crest of black feathers over the head, reddish skin and black feathers "
+                  "along the forearms",
     },
     "kraken": {
         "class": "Mythic & Fantasy", "palette": "deep abyssal purple",
@@ -2190,6 +2515,8 @@ CREATURES: dict[str, dict] = {
         "arms": "massive writhing tentacled arms lined with suckers",
         "hands": "sucker-lined tentacle tips",
         "extras": "trailing curtains of kelp and barnacles",
+        "subtle": "a crown of thick dark tentacles in place of hair and barnacle-crusted "
+                  "blue-grey skin along the neck and forearms",
     },
     "wendigo": {
         "class": "Mythic & Fantasy", "palette": "frost-pale grey",
@@ -2200,6 +2527,8 @@ CREATURES: dict[str, dict] = {
         "hands": "long clawed skeletal hands",
         "legs_feet": "long clawed emaciated legs",
         "extras": "a faint icy mist clinging to the frame",
+        "subtle": "tall jagged antlers on the head, hollow shadowed eyes and grey skin drawn "
+                  "tight over the cheekbones",
     },
     "dryad": {
         "class": "Mythic & Fantasy", "palette": "pale bark brown",
@@ -2211,6 +2540,8 @@ CREATURES: dict[str, dict] = {
         "hands": "elegant twig-fingered hands",
         "legs_feet": "root-textured legs",
         "extras": "small leaves and blossoms threaded through the hair",
+        "subtle": "small leafy twigs growing through the hair and smooth bark-textured skin "
+                  "dappled with moss along the neck and forearms",
     },
     "ghoul": {
         "class": "Mythic & Fantasy", "palette": "sickly grey-green",
@@ -2221,6 +2552,7 @@ CREATURES: dict[str, dict] = {
         "hands": "long blackened claws",
         "legs_feet": "crouched sinewy legs",
         "extras": "a faint charnel reek",
+        "subtle": "sallow grey skin, hollow cheeks, jagged teeth and dark sunken eyes",
     },
     "banshee": {
         "class": "Mythic & Fantasy", "palette": "spectral pale grey",
@@ -2230,6 +2562,7 @@ CREATURES: dict[str, dict] = {
         "arms": "trailing wispy arms",
         "hands": "long tapering ghostly fingers",
         "extras": "a tattered trailing grey shroud and a faint keening wail",
+        "subtle": "long white hair streaming as if underwater and pale faintly translucent skin",
     },
 
     # === 0.67.0 additions ================================================
@@ -2247,6 +2580,8 @@ CREATURES: dict[str, dict] = {
         "hands": "heavy soft-padded paws with retractable claws",
         "legs_feet": "muscular digitigrade legs",
         "tail": "a long low-slung spotted tail",
+        "subtle": "small round leopard ears on top of the head and golden fur with dark "
+                  "rosettes along the cheeks, neck and forearms",
     },
     "zebra": {
         "class": "Mammals", "palette": "black-and-white",
@@ -2267,6 +2602,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two striped furred legs",
             "tail": "",
         },
+        "subtle": "large zebra ears and a stiff black-and-white mane on the head and "
+                  "black-and-white stripes along the neck and forearms",
     },
     "rhinoceros": {
         "class": "Mammals", "palette": "slate grey",
@@ -2278,6 +2615,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad three-toed hands",
         "legs_feet": "stump-like pillar legs",
         "tail": "a thin tufted tail",
+        "subtle": "a short curved rhino horn on the forehead, small rhino ears and thick folded "
+                  "grey hide along the neck and forearms",
     },
     "hippopotamus": {
         "class": "Mammals", "palette": "slate grey",
@@ -2289,6 +2628,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad blunt-toed hands",
         "legs_feet": "short pillar legs",
         "tail": "a small flat paddle tail",
+        "subtle": "tiny round hippo ears on top of the head and smooth grey-pink hide along the "
+                  "neck and forearms",
     },
     "chimpanzee": {
         "class": "Mammals", "palette": "black",
@@ -2299,6 +2640,8 @@ CREATURES: dict[str, dict] = {
         "arms": "long powerful arms",
         "hands": "large dexterous hands with opposable thumbs",
         "legs_feet": "short bowed legs with grasping feet",
+        "subtle": "large round chimp ears and coarse black hair along the jaw, neck and "
+                  "forearms",
     },
     "squirrel": {
         "class": "Mammals", "palette": "russet-brown",
@@ -2310,6 +2653,8 @@ CREATURES: dict[str, dict] = {
         "hands": "tiny clawed grasping paws",
         "legs_feet": "quick clawed feet",
         "tail": "a huge bushy plume of a tail",
+        "subtle": "tufted red squirrel ears on top of the head and soft red-brown fur along the "
+                  "neck and forearms",
     },
     "camel": {
         "class": "Mammals", "palette": "sandy tan",
@@ -2321,6 +2666,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad two-toed padded hands",
         "legs_feet": "long callused legs",
         "extras": "one or two humped ridges along the back",
+        "subtle": "small woolly camel ears on top of the head, very long lashes and shaggy "
+                  "sand-coloured fur along the neck and forearms",
     },
     # --- Birds ---
     "dove": {
@@ -2333,6 +2680,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small clawed hands",
         "legs_feet": "short pink scaled legs",
         "wings": "broad softly rounded wings",
+        "subtle": "soft white dove feathers growing through the hair and along the neck and "
+                  "forearms",
     },
     "mallard duck": {
         "class": "Birds", "palette": "iridescent bottle-green",
@@ -2345,6 +2694,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "webbed orange feet",
         "wings": "compact wings with a blue speculum patch",
         "tail": "a short upturned tail",
+        "subtle": "glossy green mallard feathers over the scalp, a white ring at the neck and "
+                  "brown feathers along the forearms",
     },
     "cardinal": {
         "class": "Birds", "palette": "vivid crimson",
@@ -2356,6 +2707,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "slim scaled legs",
         "wings": "rounded wings",
         "extras": "a tall pointed head crest",
+        "subtle": "a pointed bright red cardinal crest on top of the head and red feathers "
+                  "along the neck and forearms",
     },
     "kingfisher": {
         "class": "Birds", "palette": "brilliant azure-blue",
@@ -2368,6 +2721,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "short red scaled legs",
         "wings": "short rounded wings",
         "extras": "a bright rufous-orange breast",
+        "subtle": "a spiky blue kingfisher crest on top of the head and bright blue and orange "
+                  "feathers along the neck and forearms",
     },
     # --- Reptiles & Amphibians ---
     "tyrannosaurus rex": {
@@ -2380,6 +2735,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small two-fingered claws",
         "legs_feet": "enormous powerful bird-like legs with taloned feet",
         "tail": "a long heavy counterbalancing tail",
+        "subtle": "rough pebbled brown scales and a bristle of short feathers along the brow, "
+                  "neck and forearms and serrated teeth",
     },
     "rattlesnake": {
         "class": "Reptiles & Amphibians", "palette": "sandy tan",
@@ -2392,6 +2749,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a thick coiling serpentine lower body",
         "tail": "a buzzing segmented rattle at the tail tip",
         "extras": "a forked flickering tongue",
+        "subtle": "diamond-patterned brown scales along the temples, neck and forearms and two "
+                  "long fangs",
     },
     "alligator": {
         "class": "Reptiles & Amphibians", "palette": "dark olive",
@@ -2403,6 +2762,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed webbed hands",
         "legs_feet": "short sprawling clawed legs",
         "tail": "a long powerful keeled tail",
+        "subtle": "rows of ridged dark green alligator plates along the neck, shoulders and "
+                  "forearms and jagged teeth",
     },
     # --- Marine Life ---
     "seal": {
@@ -2415,6 +2776,7 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed flipper-hands",
         "legs_feet": "hind flippers fused into a finned lower body",
         "extras": "stiff sensitive whiskers",
+        "subtle": "long seal whiskers and sleek spotted grey skin along the neck and forearms",
     },
     "starfish": {
         "class": "Marine Life", "palette": "coral orange",
@@ -2436,6 +2798,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two tapering pebbled legs",
             "extras": "",
         },
+        "subtle": "a bright orange five-armed starfish crest on the head and pebbled orange "
+                  "skin along the neck and forearms",
     },
     "clownfish": {
         "class": "Marine Life", "palette": "bright orange",
@@ -2447,6 +2811,8 @@ CREATURES: dict[str, dict] = {
         "hands": "webbed fin-hands",
         "legs_feet": "a finned lower body",
         "tail": "a rounded fan tail",
+        "subtle": "orange skin with bold white bands edged in black along the neck and forearms "
+                  "and small fins at the ears",
     },
     "narwhal": {
         "class": "Marine Life", "palette": "mottled blue-grey",
@@ -2458,6 +2824,8 @@ CREATURES: dict[str, dict] = {
         "hands": "paddle-like flipper hands",
         "legs_feet": "a tapering finned lower body",
         "tail": "wide horizontal tail flukes",
+        "subtle": "a single long spiralled ivory tusk rising from the forehead and mottled grey "
+                  "skin along the neck and forearms",
     },
     # --- Insects & Arachnids ---
     "scarab beetle": {
@@ -2478,6 +2846,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two spined chitin legs",
             "wings": "hard glossy wing-cases folded flat on the back",
         },
+        "subtle": "two clubbed antennae on the forehead and jewel-green carapace plates over "
+                  "the shoulders and forearms",
     },
     "cicada": {
         "class": "Insects & Arachnids", "palette": "olive-brown",
@@ -2502,6 +2872,8 @@ CREATURES: dict[str, dict] = {
             "wings": "large clear veined wings folded down the back",
             "extras": "",
         },
+        "subtle": "two short bristle antennae on the forehead and dark green-and-black chitin "
+                  "plates along the neck and forearms",
     },
     # --- Monsters ---
     "ogre": {
@@ -2514,6 +2886,7 @@ CREATURES: dict[str, dict] = {
         "hands": "great filthy-nailed hands",
         "legs_feet": "tree-trunk legs with broad flat feet",
         "extras": "a rank hunched bulk",
+        "subtle": "two short tusks, cauliflower ears and thick warty yellow-green skin",
     },
     # --- Mythic & Fantasy ---
     "basilisk": {
@@ -2526,6 +2899,8 @@ CREATURES: dict[str, dict] = {
         "hands": "sharp taloned hands",
         "legs_feet": "a long coiling serpentine lower body",
         "extras": "a venomous forked tongue",
+        "subtle": "a crown of tall green spines on the head and glossy green scales along the "
+                  "cheeks, neck and forearms",
     },
     "wyvern": {
         "class": "Mythic & Fantasy", "palette": "slate grey",
@@ -2538,6 +2913,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "two powerful taloned hind legs",
         "tail": "a long tail tipped with a venomous barb",
         "wings": "broad leathery bat-like wings",
+        "subtle": "two swept-back horns on the head and slate-blue scales along the cheeks, "
+                  "neck and forearms",
     },
     "leprechaun": {
         "class": "Mythic & Fantasy", "palette": "ruddy freckled",
@@ -2551,6 +2928,8 @@ CREATURES: dict[str, dict] = {
         "hands": "nimble small hands",
         "legs_feet": "short bandy legs",
         "extras": "a diminutive stature and a mischievous air",
+        "subtle": "pointed ears, a ruddy freckled grin and a curly ginger mane of hair under a "
+                  "tall green buckled hat",
     },
     "mothman": {
         "class": "Mythic & Fantasy", "palette": "charcoal grey",
@@ -2563,6 +2942,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "digitigrade clawed legs",
         "wings": "vast dark moth-like wings",
         "extras": "a faint dusting of scales shed from the wings",
+        "subtle": "large glowing red eyes, feathery grey antennae and dark moth fur around the "
+                  "neck and shoulders",
     },
     "chupacabra": {
         # 2.11.0. The 1990s Puerto Rican cryptid: a hunched, hairless reptilian biped
@@ -2584,6 +2965,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two powerful digitigrade clawed legs",
             "extras": "a ridge of long sharp quills down the back of the neck",
         },
+        "subtle": "a ridge of short spines running over the scalp and down the neck, long fangs "
+                  "and leathery grey skin",
     },
     "kelpie": {
         "class": "Mythic & Fantasy", "palette": "waterlogged black",
@@ -2596,6 +2979,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "hooved legs trailing river-weed",
         "tail": "a long streaming waterweed tail",
         "extras": "constant rivulets of water running from the coat",
+        "subtle": "dark horse ears on the head, hair like dripping green waterweed and wet dark "
+                  "skin along the neck and forearms",
     },
 
     # === 0.87.0: weighted into the SMALLEST classes ========================
@@ -2617,6 +3002,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clusters of small prehensile finger-tendrils at each limb tip",
         "legs_feet": "a ring of stubby muscular pads that walk in any direction",
         "extras": "slow rotating movement with no forward facing",
+        "subtle": "five smooth sensory lobes ringing the crown and rubbery teal skin along the "
+                  "neck and forearms",
     },
     "avian alien": {
         # The one vertebrate silhouette the class lacks.
@@ -2631,6 +3018,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "backward-jointed legs ending in scaled grasping talons",
         "wings": "sweeping quilled wings that fold flat along the back",
         "tail": "a stiff fan of long steering quills",
+        "subtle": "a tall narrow quill crest on the head and fine silver-blue quills along the "
+                  "neck and forearms",
     },
 
     # --- Plant & Fungal ---------------------------------------------------
@@ -2646,6 +3035,8 @@ CREATURES: dict[str, dict] = {
         "hands": "splayed blade-tipped hands",
         "legs_feet": "a gripping holdfast of tangled root-like anchors",
         "extras": "clusters of gas-filled floats along the shoulders",
+        "subtle": "long streaming olive kelp blades in place of hair and slick brown-green skin "
+                  "along the neck and forearms",
     },
     "lichen folk": {
         # Crustose growth: a flat, encrusting habit nothing else in the roster
@@ -2661,6 +3052,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt scaled hands rimmed with curling margins",
         "legs_feet": "squat spreading feet fused to whatever they stand on",
         "extras": "tiny cup-shaped fruiting bodies scattered across the shoulders",
+        "subtle": "ruffled pale green and orange lichen plates over the scalp, cheeks, neck and "
+                  "forearms",
     },
 
     # --- Insects & Arachnids ---------------------------------------------
@@ -2683,6 +3076,8 @@ CREATURES: dict[str, dict] = {
             "hands": "clawed chitin hands",
             "legs_feet": "two jointed chitin legs",
         },
+        "subtle": "a pair of large antler-like black mandibles rising from the forehead and "
+                  "glossy dark plates over the shoulders and forearms",
     },
     "stick insect": {
         # Camouflage and limb elongation - a body plan nothing else covers.
@@ -2695,6 +3090,8 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate hooked claspers",
         "legs_feet": "spindly stilt legs that fold flat against the body",
         "extras": "a slow swaying motion that mimics a branch in the wind",
+        "subtle": "two very long thin antennae on the forehead and knobbled twig-like brown "
+                  "skin along the neck and forearms",
     },
 
     # --- Monsters ---------------------------------------------------------
@@ -2717,6 +3114,8 @@ CREATURES: dict[str, dict] = {
         "hands": "hooked stiffened fingers with long dark nails",
         "legs_feet": "stiff unbending legs that move in short hops",
         "extras": "a long queue braid and a faint drifting chill",
+        "subtle": "a long yellow paper talisman pasted to the forehead, small fangs and waxen "
+                  "blue-grey skin",
     },
     "hag": {
         # The crone archetype. Banshee is Mythic & Fantasy and incorporeal.
@@ -2729,6 +3128,7 @@ CREATURES: dict[str, dict] = {
         "hands": "long bony fingers ending in cracked talons",
         "legs_feet": "bowed spindly legs with splayed clawed feet",
         "extras": "a permanent stoop and a mouthful of broken teeth",
+        "subtle": "a long hooked nose, a jutting warty chin and wild matted grey hair",
     },
 
     # --- Birds ------------------------------------------------------------
@@ -2743,6 +3143,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "very long stilt legs ending in broad splayed toes",
         "wings": "huge broad soaring wings",
         "extras": "a motionless statue-still stance",
+        "subtle": "a shaggy blue-grey feather crest at the back of the head and blue-grey "
+                  "feathers along the neck and forearms",
     },
     "puffin": {
         # No auk in the class, and the silhouette is unmistakable.
@@ -2754,6 +3156,8 @@ CREATURES: dict[str, dict] = {
         "hands": "small clawed hands",
         "legs_feet": "short webbed orange feet set far back",
         "wings": "short rapid whirring wings",
+        "subtle": "a black cap of puffin feathers, bright orange, yellow and blue markings on "
+                  "the cheeks and black feathers along the forearms",
     },
 
     # --- Marine Life ------------------------------------------------------
@@ -2777,6 +3181,8 @@ CREATURES: dict[str, dict] = {
             "arms": "two boneless arms fringed with frills",
             "legs_feet": "two soft thick legs",
         },
+        "subtle": "two feathery orange rhinophores on top of the head and a frill of bright "
+                  "blue finger-like cerata over the shoulders",
     },
     "walrus": {
         # Seal is present; a tusked pinniped is a different shape entirely.
@@ -2789,6 +3195,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad clawed flipper-hands",
         "legs_feet": "short hind flippers under a bulky lower body",
         "extras": "a dense bristling moustache of stiff whiskers",
+        "subtle": "two long downward ivory tusks, a bristly walrus moustache of whiskers and "
+                  "wrinkled brown hide along the neck and forearms",
     },
 
     # --- Mammals ----------------------------------------------------------
@@ -2805,6 +3213,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "sturdy plantigrade hind feet",
         "tail": "a long heavy scaled prehensile tail",
         "extras": "an extremely long sticky tongue",
+        "subtle": "large overlapping brown pangolin scales over the scalp, shoulders and "
+                  "forearms",
     },
 
     # --- Reptiles & Amphibians -------------------------------------------
@@ -2820,6 +3230,8 @@ CREATURES: dict[str, dict] = {
         "hands": "three small hooked free claws at the wing's leading edge",
         "legs_feet": "slim clawed hind legs",
         "wings": "enormous leathery membrane wings spanning far beyond the body",
+        "subtle": "a long backswept crest rising from the back of the head and fine tan fuzz "
+                  "along the neck and forearms",
     },
 
     # ======================================================================
@@ -2840,6 +3252,8 @@ CREATURES: dict[str, dict] = {
         "arms": "short sturdy forelimbs",
         "hands": "broad partially webbed forefeet",
         "legs_feet": "stout hind legs with webbed toes",
+        "subtle": "small round capybara ears on top of the head and coarse brown hair along the "
+                  "neck and forearms",
     },
     "platypus": {
         "class": "Mammals",
@@ -2852,6 +3266,8 @@ CREATURES: dict[str, dict] = {
         "hands": "wide webbed forefeet whose webbing folds back to bare digging claws",
         "legs_feet": "webbed hind feet, the ankles carrying a sharp spur",
         "tail": "a broad flat rudder tail",
+        "subtle": "short velvety brown fur over the forehead, cheeks and neck, a broad flat grey bill "
+                  "for a nose and mouth, and grey webbing between the fingers",
     },
     "lemur": {
         "class": "Mammals",
@@ -2864,6 +3280,8 @@ CREATURES: dict[str, dict] = {
         "hands": "narrow grasping hands with long fingers",
         "legs_feet": "powerful springing hind legs",
         "tail": "a very long tail banded in alternating rings",
+        "subtle": "tall rounded lemur ears on top of the head, dark rings around the eyes and "
+                  "grey fur along the neck and forearms",
     },
     "skunk": {
         "class": "Mammals",
@@ -2885,6 +3303,8 @@ CREATURES: dict[str, dict] = {
             "hands": "clawed furred hands",
             "legs_feet": "two furred legs on clawed paws",
         },
+        "subtle": "small black skunk ears on top of the head, a bold white stripe through the "
+                  "hair and black fur along the neck and forearms",
     },
     "beaver": {
         "class": "Mammals",
@@ -2897,6 +3317,8 @@ CREATURES: dict[str, dict] = {
         "hands": "nimble clawed forepaws",
         "legs_feet": "large webbed hind feet",
         "tail": "a wide flat scaly paddle tail",
+        "subtle": "small round beaver ears on top of the head, prominent front teeth and dense "
+                  "brown fur along the neck and forearms",
     },
     "moose": {
         "class": "Mammals",
@@ -2909,6 +3331,8 @@ CREATURES: dict[str, dict] = {
         "hands": "cloven-hoofed hands",
         "legs_feet": "towering stilt-like hind legs ending in cloven hooves",
         "extras": "vast palmate antlers spreading in broad flattened blades",
+        "subtle": "broad palmed moose antlers and moose ears on the head and coarse brown fur "
+                  "along the neck and forearms",
     },
     "bison": {
         "class": "Mammals",
@@ -2921,6 +3345,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad cloven-hoofed hands",
         "legs_feet": "massive pillar legs on cloven hooves under a huge humped, barrel-chested body",
         "tail": "a short tufted tail",
+        "subtle": "short upcurved bison horns on the head and a shaggy dark brown mane over the "
+                  "neck and shoulders",
     },
     "wolverine": {
         "class": "Mammals",
@@ -2943,6 +3369,8 @@ CREATURES: dict[str, dict] = {
             "hands": "wide furred hands with long curved claws",
             "legs_feet": "two stocky furred legs on broad paws",
         },
+        "subtle": "small rounded wolverine ears on top of the head and thick dark brown fur "
+                  "with a pale band along the neck and forearms",
     },
     "alpaca": {
         "class": "Mammals",
@@ -2963,6 +3391,8 @@ CREATURES: dict[str, dict] = {
             "hands": "dark two-fingered padded hands",
             "legs_feet": "two fleece-covered legs",
         },
+        "subtle": "tall spear-shaped alpaca ears on top of the head and a thick cream fleece "
+                  "around the neck and forearms",
     },
     "meerkat": {
         "class": "Mammals",
@@ -2975,6 +3405,8 @@ CREATURES: dict[str, dict] = {
         "hands": "long-clawed digging hands",
         "legs_feet": "slender hind legs built for standing sentry upright",
         "tail": "a thin tapering tail used as a prop",
+        "subtle": "small dark meerkat ears, dark patches around the eyes and short sandy fur "
+                  "along the neck and forearms",
     },
     "poison dart frog": {
         "class": "Reptiles & Amphibians",
@@ -2986,6 +3418,8 @@ CREATURES: dict[str, dict] = {
         "arms": "tiny slender arms",
         "hands": "small round adhesive toe pads",
         "legs_feet": "short folded hind legs with clinging toe discs",
+        "subtle": "glossy bright blue skin with bold black blotches along the temples, neck and "
+                  "forearms",
     },
     "pelican": {
         "class": "Birds",
@@ -2998,6 +3432,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad webbed clawed hands",
         "legs_feet": "short set-back legs on fully webbed feet",
         "wings": "very long broad soaring wings",
+        "subtle": "a short feathered pelican crest at the back of the head, white feathers "
+                  "along the neck and forearms and an orange throat",
     },
     "magpie": {
         "class": "Birds",
@@ -3011,6 +3447,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "slim dark legs with grasping toes",
         "tail": "a very long graduated wedge tail",
         "wings": "short rounded wings",
+        "subtle": "glossy black-and-white magpie feathers with a blue-green sheen over the "
+                  "scalp, neck and forearms",
     },
     "kiwi": {
         "class": "Birds",
@@ -3022,6 +3460,7 @@ CREATURES: dict[str, dict] = {
         "arms": "short shaggy feathered arms",
         "hands": "small three-clawed hands",
         "legs_feet": "short powerful splayed legs with heavy clawed toes",
+        "subtle": "shaggy hairlike brown kiwi plumage around the neck, shoulders and forearms",
     },
     "dodo": {
         # 2.11.0. The massive hooked bill and the bare face are the anatomy no other
@@ -3042,6 +3481,7 @@ CREATURES: dict[str, dict] = {
             "arms": "two stubby feathered arms",
             "legs_feet": "two thick yellow bird legs with heavy clawed toes",
         },
+        "subtle": "soft downy grey dodo feathers over the scalp, neck and forearms",
     },
     "emu": {
         "class": "Birds",
@@ -3061,6 +3501,8 @@ CREATURES: dict[str, dict] = {
             "hands": "three-clawed hands",
             "legs_feet": "two sturdy scaly bird legs",
         },
+        "subtle": "loose shaggy grey-brown emu plumes around the shoulders and forearms and "
+                  "blue skin at the neck",
     },
     "hammerhead shark": {
         "class": "Marine Life",
@@ -3073,6 +3515,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed webbed hands",
         "legs_feet": "a tall sickle dorsal fin above and paired pelvic fins below",
         "tail": "a powerful asymmetric sweeping tail fin",
+        "subtle": "gill slits on the neck, a tall grey dorsal fin between the shoulders and "
+                  "sandpaper grey skin along the temples and forearms",
     },
     "goblin shark": {
         # Closes its 0.98.0 backlog case: protrusible slingshot jaws hung below
@@ -3088,6 +3532,8 @@ CREATURES: dict[str, dict] = {
         "hands": "webbed clawed hands",
         "legs_feet": "a low rounded dorsal fin above small pelvic fins",
         "tail": "a short asymmetric tail fin with a long lower lobe",
+        "subtle": "gill slits on the neck, rows of needle teeth and pale pink shark skin along "
+                  "the neck and forearms",
     },
     "cuttlefish": {
         "class": "Marine Life",
@@ -3107,6 +3553,8 @@ CREATURES: dict[str, dict] = {
             "hands": "smooth hands dotted with small suckers",
             "legs_feet": "two smooth sturdy legs",
         },
+        "subtle": "short arms like a fringe of small tentacles along the jaw and rippling "
+                  "zebra-banded skin along the neck and forearms",
     },
     "kappa": {
         "class": "Mythic & Fantasy",
@@ -3119,6 +3567,8 @@ CREATURES: dict[str, dict] = {
         "hands": "webbed clawed hands",
         "legs_feet": "short bowed legs on webbed feet",
         "extras": "a broad ridged shell carried across the back",
+        "subtle": "a shallow water-filled dish on the crown ringed by lank hair, a turtle shell "
+                  "on the back and damp green skin",
     },
     "qilin": {
         "class": "Mythic & Fantasy",
@@ -3131,6 +3581,8 @@ CREATURES: dict[str, dict] = {
         "hands": "cloven golden hooves",
         "legs_feet": "muscular hind legs on cloven hooves",
         "tail": "a long plumed oxlike tail",
+        "subtle": "a single backswept antler-horn on the forehead, trailing whiskers and "
+                  "jade-gold scales along the neck and forearms",
     },
     "selkie": {
         "class": "Mythic & Fantasy",
@@ -3143,6 +3595,8 @@ CREATURES: dict[str, dict] = {
         "hands": "webbed tapering fingers",
         "legs_feet": "legs merging into a broad seal flipper",
         "tail": "a short splayed fluke",
+        "subtle": "a sleek grey sealskin cloak over the shoulders, wet dark hair and spotted "
+                  "seal skin along the forearms",
     },
     "thunderbird": {
         "class": "Mythic & Fantasy",
@@ -3156,6 +3610,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "heavy scaled legs ending in enormous talons",
         "tail": "a broad fanned storm tail",
         "wings": "immense thunderhead wings spanning far beyond the body",
+        "subtle": "a tall feather crest on the head and dark blue feathers with small arcs of "
+                  "lightning along the neck and forearms",
     },
     "jackalope": {
         "class": "Mythic & Fantasy",
@@ -3169,6 +3625,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "long powerful leaping hind legs",
         "tail": "a short white puff tail",
         "extras": "a pair of branched pronghorn antlers rising between the ears",
+        "subtle": "tall hare ears and small branching antlers on the head and soft brown fur "
+                  "along the neck and forearms",
     },
     "dullahan": {
         "class": "Monsters",
@@ -3181,6 +3639,8 @@ CREATURES: dict[str, dict] = {
         "hands": "gauntleted hands",
         "legs_feet": "high riding boots",
         "extras": "a long black mantle and a whip of knotted spine",
+        "subtle": "a ragged glowing green cut running all the way around the neck, wisps of green "
+                  "flame rising from it, and bloodless grey skin",
     },
     "stone golem": {
         "class": "Monsters",
@@ -3192,6 +3652,8 @@ CREATURES: dict[str, dict] = {
         "arms": "immense boulder-jointed arms",
         "hands": "huge slab hands",
         "legs_feet": "squat pillar legs on flat block feet",
+        "subtle": "skin that turns to cracked grey stone along the neck, shoulders and arms, "
+                  "moss growing in the cracks and a brow of rough rock",
     },
 
     # ======================================================================
@@ -3221,6 +3683,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "sturdy plantigrade hind legs",
         "tail": "a thick tapering muscular tail",
         "extras": "a high-arched hunched back and nostrils fringed with stiff bristles",
+        "subtle": "tall rabbit-like aardvark ears on top of the head and sparse bristly tan "
+                  "hide along the neck and forearms",
     },
     "orangutan": {
         # The class had no red ape: gorilla is black and slab-shouldered,
@@ -3236,6 +3700,8 @@ CREATURES: dict[str, dict] = {
         "hands": "long hooked grasping hands with short thumbs",
         "legs_feet": "short bowed legs on grasping prehensile feet",
         "extras": "a pendulous throat pouch below the jaw",
+        "subtle": "long shaggy orange hair hanging from the shoulders and forearms and an "
+                  "orange beard-like fringe around the face",
     },
     "mandrill": {
         # No palette_pool on purpose: the face IS the colour, so it is written
@@ -3251,6 +3717,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "sturdy legs on long dark feet",
         "tail": "a short upright stub tail",
         "extras": "a flaring white-and-gold mane and a jutting yellow beard",
+        "subtle": "blue ridged cheeks and a scarlet stripe down the nose, and a golden-brown "
+                  "mane around the neck",
     },
     "mole": {
         # Outward-turned spade hands and eyes reduced to pinpricks: no other
@@ -3269,6 +3737,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "small weak hind feet",
         "tail": "a short bare bristled tail",
         "extras": "a fringe of stiff whiskers constantly testing the air",
+        "subtle": "velvety dark grey mole fur along the scalp, neck and forearms and a pink "
+                  "nose",
     },
     "naked mole rat": {
         # Sits beside the mole on purpose: the mole owns velvet fur and spade
@@ -3285,6 +3755,7 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "thin bowed legs on small narrow feet",
         "tail": "a pencil-thin hairless tail",
         "extras": "stiff whisker bristles sprouting along the muzzle and flanks",
+        "subtle": "two long front teeth, tiny ears and loose wrinkled pink skin",
     },
 
     # --- Birds ------------------------------------------------------------
@@ -3302,6 +3773,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "short webbed feet set far back",
         "wings": "immense narrow gliding wings spanning far beyond arm's reach",
         "extras": "a stiff-legged rolling waddle on land",
+        "subtle": "white feathers over the scalp and neck and long dark feathers along the "
+                  "forearms",
     },
     "cassowary": {
         # Third ratite, but the only ornamented one: emu and ostrich are drab
@@ -3326,6 +3799,8 @@ CREATURES: dict[str, dict] = {
             "hands": "dark clawed hands",
             "legs_feet": "two scaled bird legs with dagger-clawed three-toed feet",
         },
+        "subtle": "a tall bony helmet casque on top of the head, bright cobalt-blue skin at the "
+                  "neck and hanging red wattles",
     },
 
     # --- Reptiles & Amphibians -------------------------------------------
@@ -3344,6 +3819,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "squat splayed hind legs on clawed feet",
         "tail": "a long thick tail ridged with a sawtooth crest",
         "extras": "a warty neck ringed with fleshy tubercles",
+        "subtle": "a ridged algae-crusted turtle shell on the back and rough pebbled olive hide "
+                  "along the neck and forearms",
     },
 
     # --- Insects & Arachnids ---------------------------------------------
@@ -3371,6 +3848,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two spined chitin legs",
             "extras": "",
         },
+        "subtle": "two very long thin antennae on the forehead and flat glossy brown plates "
+                  "over the shoulders and forearms",
     },
 
     # --- Marine Life ------------------------------------------------------
@@ -3388,6 +3867,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "legs sheathed in venomous spined fin",
         "tail": "a rounded trailing tail fin",
         "extras": "a crown of erect venomous dorsal spines",
+        "subtle": "a fan of long red-and-white striped spines around the head and shoulders and "
+                  "banded skin along the forearms",
     },
     "horseshoe crab": {
         # Not a crab: no claws leading, no spiral shell, no segmented tail fan.
@@ -3415,6 +3896,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two chitin-plated legs",
             "extras": "",
         },
+        "subtle": "a smooth domed olive-brown horseshoe crab shell worn over the crown and "
+                  "matching chitin plates on the shoulders and forearms",
     },
 
     # ======================================================================
@@ -3461,6 +3944,8 @@ CREATURES: dict[str, dict] = {
             "tail": "",
             "extras": "",
         },
+        "subtle": "two stubby antennae on the forehead and soft green segmented folds with "
+                  "tufts of bristle along the neck and forearms",
     },
     "housefly": {
         # No true fly on the roster before this. Wasp is the nearest winged
@@ -3488,6 +3973,8 @@ CREATURES: dict[str, dict] = {
             "wings": "a pair of clear veined wings on the back",
             "extras": "",
         },
+        "subtle": "two short bristly antennae on the forehead and metallic blue-green bristled "
+                  "plates along the neck and forearms",
     },
     "mosquito": {
         # The second Diptera earns its place on mouthparts, which is where the
@@ -3505,6 +3992,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "very long trailing legs hanging below the body",
         "wings": "a narrow pair of scaled wings blurring with a high whine",
         "extras": "a hunched forward stance with the abdomen tilted up behind the needle",
+        "subtle": "two feathery antennae on the forehead and white-banded dark bristled skin "
+                  "along the neck and forearms",
     },
     "antlion": {
         # The larva, which is what the name means colloquially and the only
@@ -3522,6 +4011,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "short backward-set legs made for reversing into loose ground",
         "tail": "a broad tapering abdomen that anchors below the surface",
         "extras": "sand grains caught throughout the bristles",
+        "subtle": "two curved sickle-shaped jaws framing the chin and sandy bristled hide along "
+                  "the neck and forearms",
     },
     "assassin bug": {
         # The class's first true bug, and the rostrum is the point: a folding
@@ -3549,6 +4040,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two slim chitin legs",
             "extras": "",
         },
+        "subtle": "two thin elbowed antennae on the forehead and spined black-and-red plates "
+                  "over the shoulders and forearms",
     },
     "caddisfly larva": {
         # A wholly new INTEGUMENT: armour the creature builds rather than grows.
@@ -3566,6 +4059,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "short clawed legs that drag the whole case along",
         "tail": "a sealed tapering end to the case",
         "extras": "a mosaic of pebbles, cut leaf sections and grit cemented over every surface",
+        "subtle": "a tube collar of sand grains, pebbles and twigs around the neck and "
+                  "shoulders and soft pale segmented skin at the forearms",
     },
 
     # --- Mammals (additions) ----------------------------------------------
@@ -3592,6 +4087,8 @@ CREATURES: dict[str, dict] = {
             "tail": "",
             "extras": "",
         },
+        "subtle": "large brown okapi ears on top of the head and short brown velvety fur along "
+                  "the neck and forearms",
     },
     "star-nosed mole": {
         "class": "Mammals",
@@ -3605,6 +4102,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "short stout clawed feet",
         "tail": "a short thick bare tail",
         "extras": "the nose tentacles glistening with moisture, in constant motion tasting the air",
+        "subtle": "a ring of small pink fleshy tentacles around the nose and velvety black fur "
+                  "along the neck and forearms",
     },
 
     # --- 1.2.0 ------------------------------------------------------------
@@ -3623,6 +4122,8 @@ CREATURES: dict[str, dict] = {
         "hands": "blunt paws tipped with four curved claws each",
         "legs_feet": "squat telescoping legs ending in clawed pads",
         "extras": "a barrel-shaped body drawn into visible rings, moving in a slow deliberate lumber",
+        "subtle": "plump wrinkled translucent beige folds of skin ringing the neck, shoulders "
+                  "and forearms",
     },
     "ocean sunfish": {
         # The fish class ships "the ones with a shape". This is the most extreme
@@ -3634,10 +4135,12 @@ CREATURES: dict[str, dict] = {
         "head": "a blunt vertical head merging straight into the body, with a small puckered beak-like mouth",
         "eyes": "large round staring eyes set high on the flanks",
         "integument": "thick rough rubbery hide",
-        "arms": "tall narrow fin-like arms raised high",
+        "arms": "long narrow stiff fin-like arms",
         "hands": "stiff rounded fin tips",
         "legs_feet": "a matching tall narrow fin below in place of legs",
-        "extras": "a towering flattened disc of a body ending abruptly in a stiff ruffled rudder instead of a tail",
+        "extras": "a flat disc-shaped body like a tall round shield, ending in a stiff ruffled rudder instead of a tail",
+        "subtle": "a tall fin rising from the back, small fins at the ears and rough "
+                  "silver-grey skin along the neck and forearms",
     },
     "saiga antelope": {
         # Horn shape is an accepted axis here (goat vs stag), but this entry is
@@ -3661,6 +4164,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two long furred legs",
             "tail": "",
         },
+        "subtle": "short ridged amber horns rising straight up from the head, small antelope "
+                  "ears and sandy fur along the neck and forearms",
     },
     "markhor": {
         # Horn GEOMETRY, the axis that already separates goat (curved) from stag
@@ -3685,6 +4190,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two furred legs ending in cloven hooves",
             "tail": "",
         },
+        "subtle": "a pair of tall corkscrew-spiralled horns on the head and long shaggy cream "
+                  "fur around the neck and forearms",
     },
     "secretary bird": {
         # A combination the class does not hold: the raptors (eagle, falcon,
@@ -3707,6 +4214,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two long slender legs in black feathers, with short blunt toes",
             "tail": "",
         },
+        "subtle": "a crest of long black quills fanning back from the crown, orange-red "
+                  "markings around the eyes and pale grey feathers along the neck and forearms",
     },
     "proboscis monkey": {
         # The nose is the whole silhouette. `mandrill` is facial COLOUR; the
@@ -3728,6 +4237,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "sturdy legs ending in long gripping partly webbed toes",
         "tail": "a long thick pale tail",
         "extras": "a heavy rounded pot belly",
+        "subtle": "a very large drooping fleshy nose and short reddish fur along the jaw, neck "
+                  "and forearms",
     },
     # --- 1.5.0, each render-tested against its nearest incumbent before shipping ---
     # (`arachne` was tested too and declined: the anthropomorphic form rendered a man
@@ -3748,6 +4259,8 @@ CREATURES: dict[str, dict] = {
         "hands": "huge curved bear claws",
         "legs_feet": "heavy bear hind legs with broad clawed paws",
         "tail": "a stubby feathered tail",
+        "subtle": "tall feathered owl ear tufts on the head and shaggy brown bear fur mixed "
+                  "with feathers along the neck and forearms",
     },
     # The full-curl horn is the whole identity: `goat` has curved ridged horns and
     # `markhor` corkscrews straight up, so the curl leads the head slot.
@@ -3769,6 +4282,8 @@ CREATURES: dict[str, dict] = {
             "hands": "furred hands with hoof-like nails",
             "legs_feet": "two muscular legs ending in cloven hooves",
         },
+        "subtle": "massive ridged ram horns curling around the ears and short woolly tan fur "
+                  "along the neck and forearms",
     },
     # --- 1.8.0 ---------------------------------------------------------------
     "stegosaurus": {
@@ -3793,6 +4308,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "sturdy scaly legs",
             "tail": "a short tail ending in four bony spikes",
         },
+        "subtle": "a double row of upright diamond-shaped plates down the back and pebbled "
+                  "green hide along the neck and forearms",
     },
     "ankylosaurus": {
         # 2.11.0. The armoured dinosaur: a broad low body under a fused shell of bony
@@ -3822,6 +4339,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "sturdy scaly legs",
             "tail": "a short heavy tail ending in a round bony club",
         },
+        "subtle": "small horns at the back corners of the head and knobbed bony armour plates "
+                  "over the shoulders and forearms",
     },
 
     # ======================================================================
@@ -3840,6 +4359,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "long running legs with clawed feet",
         "tail": "a long whip-thin tail",
         "extras": "a gaping bright yellow mouth",
+        "subtle": "a huge fan-like orange-and-red neck frill spread wide around the head and "
+                  "fine tan scales along the forearms",
     },
     "quetzalcoatl": {
         # A feathered serpent: dragon and wyvern are scaled, naga is bare-scaled, and the
@@ -3854,6 +4375,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "a long coiling feathered serpent body in place of legs",
         "wings": "a pair of broad feathered wings",
         "tail": "a tail ending in a fan of trailing plumes",
+        "subtle": "a fan crown of long iridescent green quetzal plumes on the head and emerald "
+                  "feathered scales along the neck and forearms",
     },
     "leafy sea dragon": {
         # Seahorse has bony rings; this body is covered in leaf-shaped camouflage lobes.
@@ -3866,6 +4389,8 @@ CREATURES: dict[str, dict] = {
         "hands": "delicate frond-tipped hands",
         "legs_feet": "a long tapering frond-sprouting tail in place of legs",
         "wings": "tiny translucent fluttering fins",
+        "subtle": "leafy gold-green fronds growing from the hair, shoulders and forearms and "
+                  "small ridged plates along the neck",
     },
     "giant isopod": {
         # A pill-bug body: arched overlapping segments over many paired legs. The horseshoe
@@ -3888,6 +4413,8 @@ CREATURES: dict[str, dict] = {
             "legs_feet": "two jointed chitin legs",
             "tail": "a short fan-shaped tail plate",
         },
+        "subtle": "two pairs of short antennae on the forehead and overlapping pale lilac "
+                  "armour segments down the shoulders and forearms",
     },
 
     # ======================================================================
@@ -3906,6 +4433,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad blunt-nailed hands",
         "legs_feet": "pillar-like shaggy legs",
         "extras": "a high sloping hump at the shoulders",
+        "subtle": "two curving ivory tusks, small furry ears and thick long reddish-brown fur "
+                  "around the neck, shoulders and forearms",
     },
     "saber-toothed cat": {
         # The fangs: no big cat on the roster has the two long blades past the chin.
@@ -3919,6 +4448,8 @@ CREATURES: dict[str, dict] = {
         "hands": "wide clawed paws",
         "legs_feet": "powerful digitigrade legs",
         "tail": "a short bobbed tail",
+        "subtle": "two long curved saber fangs, round cat ears on top of the head and tawny "
+                  "spotted fur along the neck and forearms",
     },
     "water elemental": {
         # A body of moving water: the crystalline alien is solid and the gaseous
@@ -3932,6 +4463,8 @@ CREATURES: dict[str, dict] = {
         "hands": "dripping hands of water",
         "legs_feet": "a swirling waterspout in place of legs",
         "extras": "droplets and spray flung off the body",
+        "subtle": "hair of flowing clear water sweeping back like a wave and translucent "
+                  "rippling blue skin along the neck and forearms",
     },
 
     # ======================================================================
@@ -3949,6 +4482,8 @@ CREATURES: dict[str, dict] = {
         "hands": "single hooked claws at the wing joints",
         "legs_feet": "scaled rooster legs with long curved spurs",
         "tail": "a long serpentine scaled tail ending in a barbed point",
+        "subtle": "a jagged red rooster comb on top of the head and green-gold feathers turning "
+                  "to dragon scales along the neck and forearms",
     },
     "hippocampus": {
         # Horse above, fish below: the seahorse is a fish and the kelpie keeps its hooves.
@@ -3960,6 +4495,8 @@ CREATURES: dict[str, dict] = {
         "arms": "strong scaled arms with fins at the elbows",
         "hands": "webbed finned hands",
         "legs_feet": "a long coiling scaled fish tail with wide forked fins in place of legs",
+        "subtle": "a mane of flowing translucent blue fins down the head and neck and "
+                  "shimmering fish scales along the forearms",
     },
     "mimic": {
         # A treasure chest that bites. Nothing else here is furniture.
@@ -3973,6 +4510,8 @@ CREATURES: dict[str, dict] = {
         "hands": "clawed splintery hands",
         "legs_feet": "stubby clawed plank-like legs",
         "extras": "gold coins and jewels spilling from the open jaws",
+        "subtle": "a jagged-toothed wooden treasure-chest lid worn like a hood over the head "
+                  "and iron-banded wooden planks along the forearms",
     },
     "tapir": {
         # The short drooping snout and the white saddle; the elephant's trunk is long and
@@ -3987,6 +4526,8 @@ CREATURES: dict[str, dict] = {
         "hands": "broad four-toed hands with hoof-like nails",
         "legs_feet": "short sturdy legs with splayed hoofed toes",
         "tail": "a tiny stub of a tail",
+        "subtle": "small rounded white-tipped tapir ears on top of the head and sleek dark hair "
+                  "with a pale saddle band along the neck and forearms",
     },
     "sea serpent": {
         # The sailor's-map serpent: coils, a dragon's head and a sail of fins. The eel has
@@ -4001,6 +4542,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "an enormously long body rising in looping coils in place of legs",
         "tail": "a tapering tail with a leaf-shaped fin",
         "extras": "a tall spiny sail-like fin running down the back",
+        "subtle": "webbed fin ears, trailing barbels at the jaw and wet blue-green scales along "
+                  "the cheeks, neck and forearms",
     },
     "imp": {
         # Small, thin and gleeful, against the demon's bulk and the goblin's bare back.
@@ -4014,6 +4557,7 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "spindly digitigrade legs with clawed feet",
         "tail": "a long thin tail ending in a spade-shaped tip",
         "extras": "a pair of tiny bat wings far too small for flight",
+        "subtle": "two stubby horns on the forehead, huge pointed ears and smooth red skin",
     },
     "piranha": {
         # The underbite of interlocking teeth on a flat disc of a fish.
@@ -4028,6 +4572,8 @@ CREATURES: dict[str, dict] = {
         "legs_feet": "scaled legs with fin-fringed feet",
         "tail": "a broad notched tail fin",
         "extras": "a stiff dorsal fin along the back",
+        "subtle": "rows of triangular razor teeth, small fins at the ears and glittering "
+                  "red-and-silver scales along the neck and forearms",
     },
 }
 

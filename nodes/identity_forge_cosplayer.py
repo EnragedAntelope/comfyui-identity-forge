@@ -69,7 +69,7 @@ try:
         get_cosplayer_categories,
     )
     from ..data.cosplay_ages import COSPLAY_AGES, DEFAULT_RANGE
-    from ..data.fields import FIELD_DEFINITIONS
+    from ..data.fields import FERAL_POSES, FIELD_DEFINITIONS
     from .identity_forge import (
         group_fields, merge_preset_documents, _FULL_COVER_RE, _SPECIES_GROUP, _FORM_FERAL,
     )
@@ -80,7 +80,7 @@ except ImportError:  # pragma: no cover — standalone/test context
         get_cosplayer_categories,
     )
     from data.cosplay_ages import COSPLAY_AGES, DEFAULT_RANGE
-    from data.fields import FIELD_DEFINITIONS
+    from data.fields import FERAL_POSES, FIELD_DEFINITIONS
     from nodes.identity_forge import (
         group_fields, merge_preset_documents, _FULL_COVER_RE, _SPECIES_GROUP, _FORM_FERAL,
     )
@@ -144,36 +144,6 @@ _FERAL = "feral"
 #: ``anatomy``, keyed by the Creature node's own slot names.
 _FERAL_HEAD_SLOT = "head"
 _FERAL_INTEGUMENT_SLOT = "integument"
-
-#: Default ``pose`` pool for a feral subject, drawn per seed and locked.
-#:
-#: :data:`~data.fields.QUADRUPED_UNPERFORMABLE_POSES` removes the gestures that reach
-#: for arms and hips, but the survivors still include human *stances* -- "in a relaxed
-#: contrapposto stance", "sitting cross-legged", "kneeling gracefully". Culling those
-#: would mean splitting the two largest pose families and repricing them, which is the
-#: expensive kind of change the backlog warns about; authoring a replacement is the
-#: cheap kind, and it is the pattern the pack already uses for exactly this shape of
-#: problem (``scale_prose`` replaces ``height``, a body-paint colour replaces
-#: ``skin_tone``, ``eyes`` replaces ``eye_color``).
-#:
-#: **Bias-free by construction**: nothing is ever drawn from the global ``pose`` pool
-#: for a feral entry, so no family weight moves and no other entry is affected. The
-#: values are body-plan neutral on purpose -- they read on a quadruped, a serpent or a
-#: winged beast alike -- and an entry with an unusual plan overrides them with its own
-#: ``poses`` list.
-#: Every value must complete "He/She/They is ..." -- the pose clause is a bare
-#: ``{subject} is {pose}``, so a noun-absolute ("head lowered and turned toward the
-#: viewer") renders as "He is head lowered ...". Participles only. They also avoid a
-#: possessive: "with the head raised", never "with its head raised", because the
-#: sentence subject is a gendered pronoun and "its" fights it.
-_FERAL_POSES: tuple[str, ...] = (
-    "standing still with the head raised",
-    "standing in full profile with the whole body in frame",
-    "moving forward at an easy pace",
-    "standing with the head lowered and turned toward the viewer",
-    "at rest on the ground with the body settled",
-    "standing square with the head turned to one side",
-)
 
 #: Special Random scopes that filter the pool by a character *attribute* instead of
 #: its franchise category. They are offered ahead of the franchise categories in the
@@ -854,15 +824,18 @@ def build_cosplayer_json(
     encased = covers and not unmask and (covers_body or bool(_FULL_COVER_RE.search(costume)))
     if look_level == _FULL and not feral and not encased:
         fields.setdefault("age", _canon_age(name, seed))
+    # A named skin tone draws a mouth and chin inside a sealed helmet; Unmask keeps it.
+    if encased and entry.get("subject", "").startswith("faceless"):
+        fields.pop("skin_tone", None)
     # Signature held prop → hidden held_item lock (opt-in; off by default).
     if include_prop and entry.get("prop"):
         fields["held_item"] = entry["prop"]
     # Feral pose: authored, seed-picked and locked, so the global pose pool is never
-    # drawn from and no family weight moves (see _FERAL_POSES). An entry may pin its
+    # drawn from and no family weight moves (see FERAL_POSES). An entry may pin its
     # own ``poses`` for an unusual body plan (a serpent cannot walk, a phoenix flies),
     # and an explicit signature ``pose`` still wins over both.
     if feral and "pose" not in fields:
-        fields["pose"] = rng.choice(tuple(entry.get("poses") or _FERAL_POSES))
+        fields["pose"] = rng.choice(tuple(entry.get("poses") or FERAL_POSES))
 
     document: "OrderedDict[str, Any]" = OrderedDict()
     document["_meta"] = OrderedDict([
@@ -1008,7 +981,8 @@ if _COMFY_AVAILABLE:
                 category="conditioning/character",
                 description="Pick or randomize a fictional character and emit JSON to "
                             "seed an IdentityForge node — a random (optionally cross-"
-                            "gender) person cosplaying that character. Chain presets via "
+                            "gender) person cosplaying that character. Wire 'character_json' "
+                            "into its 'archetype_json'. Chain presets via "
                             "the 'upstream' input so Archetype and Cosplayer nodes can "
                             "all stay wired at once.",
                 inputs=[

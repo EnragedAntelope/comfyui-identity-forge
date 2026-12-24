@@ -56,11 +56,9 @@ except ImportError:  # pragma: no cover — exercised only outside ComfyUI
 
 try:
     from ..data.constraints import lock_clash
-    from ..data.cosplayers import COSPLAYERS
     from .identity_forge import FIELD_DEFINITIONS
 except ImportError:  # pragma: no cover — standalone/test context
     from data.constraints import lock_clash
-    from data.cosplayers import COSPLAYERS
     from nodes.identity_forge import FIELD_DEFINITIONS
 
 
@@ -316,41 +314,6 @@ def pin_framing(base: "dict[str, Any]", document: "dict[str, Any]", character_js
         base["seed"] = character_seed(character_json, "framing")
 
 
-#: Rotations that show the costume's back, where a roster entry's ``costume_back``
-#: replaces its front-facing costume text (2.0.0).
-_BACK_OF_COSTUME: "frozenset[str]" = frozenset({_BACK, _REAR_THREE_QUARTER})
-
-
-def back_costume_document(character_json: str) -> "str | None":
-    """The document with its cosplayer's ``costume_back`` swapped in, or None.
-
-    A costume is one free-text string, so a back view used to draw the chest emblem on
-    the back. An entry may carry an opt-in ``costume_back``: the same costume as seen
-    from behind. The resolved document names its cosplayer in ``_meta.cosplay_of``
-    (the key, or "key (franchise)"). The swap replaces the entry's front costume where
-    it appears verbatim in the resolved outfit, so a rolled alternate costume or a
-    downstream outfit that replaced it is left alone.
-    """
-    try:
-        document = json.loads(character_json or "{}")
-    except (ValueError, TypeError):
-        return None
-    meta = document.get("_meta") if isinstance(document, dict) else None
-    label = meta.get("cosplay_of") if isinstance(meta, dict) else None
-    if not isinstance(label, str):
-        return None
-    entry = COSPLAYERS.get(label) or COSPLAYERS.get(label.rsplit(" (", 1)[0]) or {}
-    front, back = entry.get("costume"), entry.get("costume_back")
-    group = document.get(FIELD_DEFINITIONS["outfit_description"]["group"])
-    if not isinstance(group, dict):
-        return None
-    outfit = group.get("outfit_description")
-    if not (front and back and isinstance(outfit, str) and front in outfit):
-        return None
-    group["outfit_description"] = outfit.replace(front, back)
-    return json.dumps(document)
-
-
 def resolve_turnaround(
     character_json: str,
     views_name: str,
@@ -387,14 +350,19 @@ def resolve_turnaround(
         # was part of the pose, so pinning the pose replaced it too.
         base["gaze"] = "None"
 
-    back_document = back_costume_document(character_json)
+    # 2.15.0: "the subject small against open negative space" is no head-and-shoulders
+    # view. Omitted, not redrawn as pin_framing does: the composed shot text is free
+    # text no rule matches, so a redraw could land on another value the framing refuses.
+    distance = _FRAMINGS.get(framing_name, "")
+    if distance:
+        shown = {**document_fields(parse_document(character_json)), "pose": base["pose"]}
+        base.update({name: "None" for name, value in shown.items()
+                     if lock_clash("shot_type", distance, {name: value})})
 
     prompts: "list[str]" = []
     labels: "list[str]" = []
     for position, rotation in enumerate(rotations, start=1):
         view = dict(base)
-        if back_document and rotation in _BACK_OF_COSTUME:
-            view["archetype_json"] = back_document
         # shot_type is already in `base` (as "Random"), so it is overwritten
         # rather than passed alongside — the one field this node owns.
         view["shot_type"] = compose_shot(framing_name, rotation)

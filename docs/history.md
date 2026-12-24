@@ -2154,3 +2154,126 @@ characters and those whose hair, head or skin clearly changed (spiky hair, Gambi
 and others). The other cosplay tiles were not: their new text was accepted with `--rehash`, so
 some still show the older look. To redraw one,
 `python scripts/render_gallery.py --entry "NAME" --save-originals --publish`.
+
+## 2.15.0 - Subtle and Feral creatures, fuller costumes, and a new character batch
+
+**Subtle hybrid shows the creature.** Sampled after 2.14.0, a Subtle centaur and stone golem were
+plain people and a wolf was a tail. The form drops the creature's head and skin and used to list its
+arms and legs instead, which sleeves and trousers contradict. Every creature now has a `subtle` line
+(ears, horns, a patch of scales) spoken early, with only hands, wings and tail after it. Naming more
+of the body is worse, not better: the model then draws the whole animal beside the person, so front
+feet written as hands ("wide webbed forefeet") are dropped too.
+
+**Feral stops describing a person.** A Feral wolf sat "with elbows on knees", a shark stood on two
+legs, and a sunflower folk was an undressed person with petals. Feral now draws an animal pose, drops
+the human build and an animal's upright arm and hand wording, and says "sunflower creature". The
+person-shaped creatures (`PERSON_BODIED`: vampire, orc, fairy, centaur) went the other way: they keep
+their clothes and limbs, and are called "adult fairy woman", because a fairy with no stated age and a
+"delicate elfin head" rendered as a child.
+See architecture.md -> "Feral must stop describing a person".
+
+A centaur, satyr, naga or merfolk in "tailored trousers, in espadrilles" was drawn as a clothed person
+beside the animal. In both the Feral and Anthropomorphic forms, a creature that is an animal from the
+waist down now wears only the upper half of a generated outfit, without shoes, and no longer sits "with
+elbows on knees". See architecture.md -> "An animal below the waist wears no trousers".
+
+**Turnaround framing.** Turnaround pinned its framing without letting go of what that framing
+refuses, so a head-and-shoulders view could also ask for "the subject small against open negative
+space". Measured over 300 views: 60 pose and 42 composition clashes before, none after. The other
+sheets already used `pin_framing`; Turnaround omits the field instead of redrawing it, because its
+composed shot text matches no rule.
+
+**Costumes.** The shortest costume lines were rewritten from reference images. New looks for
+well-known characters: Daenerys (winter coat), Aragorn (King of Gondor), Ichigo (Bankai), Gohan (Great
+Saiyaman), Riku (Keyblade Master), Draco (black suit), Angel (Archangel), Falcon (Captain America),
+Princess Fiona (ogre form), and Kei and Yuri in **Dirty Pair Flash**. Mystique gets
+the white comic gown as an alternate. Snake Eyes is the 1985 visor commando with the
+1982 balaclava and goggles as the alternate, and Miles Morales's hoodie is now its own look. More
+characters have a `costume_back`.
+
+**Views from behind.** `costume_back` was a Turnaround feature, so the main node set to "view from
+directly behind" still described the chest emblem. The swap moved into the engine and covers every
+node with a framing. Sampling it showed the mask was the other half: a mask text that names its eye
+lenses turned Miles Morales's head round and left hair at the nape, and Electro's star mask and chest
+bolts drew him from the front. `mask_back` gives the mask its own text from behind.
+
+**Gallery audit.** Every published cosplay tile was viewed against its current text. Most of the
+wrong ones were old renders of text that has since been fixed, and were drawn again. The rest had a head,
+face or hair feature at the end of the costume text, where the model ignores it: B.A. Baracus's
+mohawk, Mr. Spock's ears, Marv's bandages, Rogue's white streak. Those moved to `anatomy_note`, which
+is spoken before the clothes. A character whose own beard or mustache is described there no longer
+also gets the stock "a neatly groomed mustache". Blackheart is now the comic's demon, not a woman.
+
+**New characters.** Film and television (Lonette from Cool World, Dick Tracy, Jeannie, Lily Munster,
+Alex DeLarge, Austin Powers, Offred, Mork, B.A. Baracus and others), cartoons (Daria, Invader Zim,
+Penelope Pitstop, Space Ghost and others), anime (Senku, Pegasus Seiya, Chi and others) and games
+(Kazuma Kiryu, Professor Layton, Adam Jensen, Joanna Dark, Kim Kitsuragi and others).
+
+**Vault.** One saved file with invalid text no longer breaks the whole Vault Load list.
+
+**Frontend.** The picker button of a node in another tab or subgraph stayed on screen over the open
+graph in Nodes 2.0. The main node has a Help page (`js/docs/IdentityForge.md`); the others use the page
+ComfyUI builds from their tooltips, which a hand-written file would replace. The Registry listing has
+an icon and a banner (`docs/images/`).
+
+**Seeds.** Random people are unchanged. The Cosplayer and Creature nodes' Random picks, Feral poses, and
+the clothes and poses of creatures that are animals below the waist move.
+
+**Dirty Pair Flash.** Kei and Yuri each gain a "Flash uniform" look (the 1994 redesign), written from
+the official cover art: Kei's sleeveless red jacket and two-tone hair, Yuri's white and red bolero
+and lilac hair. Both are 17 in that series, so the look locks 18. Kei's blonde bangs are an
+`anatomy_note`, because no hair colour value holds two colours. Random characters unchanged.
+
+Characters the source puts under 18 render as adults of 18, with the canon outfits and builds
+the source shows.
+
+A mascot described as clothes can also come out as a person looking through a costume. Jake the Dog,
+Kirby, Meowth and the Duolingo Owl kept a human face whatever the mask text said, so they are now drawn as the
+animal itself (`body_plan: "feral"`).
+
+"People only" could return a Snorlax: some mascots and robots (Goofy, Charizard, Meowth, Bowser,
+SpongeBob, C-3PO) carried only `covers_face`, and the filter needs `covers_body` too. They are now
+marked, which also drops the stated human age from them. Minnie Mouse was marked but drew a woman in
+face paint; naming a closed oversized mascot head fixed it, and the person-in-the-costume version
+stays available through the mask switch (**Unmask**), so no character sits on both sides of the filter.
+
+**Giants look giant.** The BFG, Giganta, Mothra and the other giants said
+"fifty feet tall" and were drawn at a normal size. Sampled wording that works puts tiny houses, trees
+and people around the feet, and calls a person a "colossal giant". Titania stands head and shoulders
+above the people near her, not house-high.
+
+**Every size on the `size_scale` control shows.** A size in words drew a normal person however it was
+put. Two causes. The paragraph of face detail pulls the camera to the face, so the four extreme tiers
+(`tiny`, `miniature`, `towering`, `colossal`) leave randomly drawn face, makeup and jewellery detail out
+of the prose (a locked value is still said, and the JSON keeps all of it). And nothing in the picture had
+a known size, so each tier now opens with a line that gives it one. For the small tiers the camera rests on the
+ground and one everyday thing rises out of the frame behind the person: small things for `tiny` (a teapot,
+a backpack, a camping lantern), furniture for `miniature` (a bar stool, a park bench). It suits the place and
+the seed picks it. For the giants it is small cars or rooftops at the feet. The first version stood tiny
+people on a book, coins or a coffee cup and miniature ones on an armchair; the size showed, but every
+picture looked the same, so the object moved to the background and the place, light and floor poses came
+back. The person is always alone and whole in the frame, and a towering one stands (one was sitting on
+nothing). A giant hand or a second person
+rendered well too and was rejected: a character must be able to have the picture to themselves.
+"Miniature", "macro photograph" and "tiny figure" made people look like plastic dolls, so the text says
+"real, living" and the inch-high costumes no longer mention a figure. Tinker Bell, the Smurfs, Ant-Man and
+the other inch-high characters use the `tiny` text, so nothing forces flowers into their scenes. Small
+characters whose own shape shows the size (Yoda, Pikachu) are unchanged.
+
+**A black outfit no longer turns the photo black and white.** The `black monochrome` palette was voiced as
+"monochrome black", which the model read as the style of the photo. It now says "jet-black".
+
+**One face, one mask.** A full cowl written inside the costume, with eyes and hair also described,
+drew Wolverine's bare face under the cowl's own eyes. He and the Rocketeer now use `covers_face` +
+`mask`. A domino mask in the costume text is fine. A sealed helmet described by its visor or eye lenses
+has the same problem: Black Manta, Alphonse Elric, Bo-Katan and others showed a person's face inside it.
+Those now say the head is sealed in, with solid material over the nose, mouth and jaw, and most replace
+"man" or "woman" with a `subject` such as "faceless masked commando". The most reliable wording
+puts the helmet "in place of a head" and says what is below the visor ("only blank metal"): V,
+War Machine, Zero, Reaper and the Scout Trooper needed it.
+
+**Gloves have to be named.** Costumes that never mention hands drew bare ones, so characters who wear
+gloves in canon (Boba Fett, Deadpool, Judge Dredd and others) now say so.
+
+**Duplicates.** Dupli-Kate has her numbered comic suit and a "Three duplicates" look, and Multiple Man
+is new with the same. Quasar's classic red, blue and gold costume is his main look.
