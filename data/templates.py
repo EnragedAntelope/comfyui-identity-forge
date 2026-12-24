@@ -3274,7 +3274,7 @@ ARCHETYPES: dict[str, dict[str, Any]] = {
         "outfit_style": "edgy alternative", "accessories": "no accessories",
         "outfit_description": [
             "full mime makeup, the whole face painted solid white with thin black brows, black-lined eyes, a single painted black teardrop and small dark lips, above a classic mime costume with a black-and-white striped long-sleeve top, black suspenders and trousers, white gloves, and a black beret",
-            "full mime makeup, the whole face painted solid white with high black brows, black vertical lines through the eyes and a red dot on each cheek, above a monochrome mime outfit with a striped boatneck shirt, high-waisted black trousers with suspenders, white gloves, and a jaunty black beret",
+            "full mime makeup, the whole face painted solid white with high black brows, black vertical lines through the eyes and a red dot on each cheek, above a black-and-white mime outfit with a striped boatneck shirt, high-waisted black trousers with suspenders, white gloves, and a jaunty black beret",
         ],
         "makeup_style": "no makeup",
         "expression": ["surprised", "playful", "mischievous"],

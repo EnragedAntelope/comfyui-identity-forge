@@ -113,7 +113,7 @@ def _entry_info(path: Path) -> dict[str, Any]:
     if not source_label:
         try:
             source_label = _source_label((path / _CHARACTER_FILE).read_text(encoding="utf-8"))
-        except OSError:
+        except (OSError, UnicodeDecodeError):  # 2.15.0: one bad file broke the whole list
             pass
     return {
         "name": name,

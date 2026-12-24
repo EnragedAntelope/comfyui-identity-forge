@@ -892,6 +892,19 @@ test("the trigger button still hides for a ghost or collapsed node in its new ti
     const button2 = { style: {} };
     __testing.updateButtonPosition({ pos: [0, 0], size: [100, 100], flags: { collapsed: true } }, button2);
     assert.equal(button2.style.display, "none", "a collapsed node's button must stay hidden");
+
+    // 2.15.0: a node of another workflow tab or a closed subgraph is not in the shown graph.
+    const button3 = { style: {} };
+    const node = { id: 7, pos: [0, 0], size: [100, 100], flags: {}, __identityForgePickerButton: button3 };
+    app.canvas.graph = { getNodeById: () => undefined };
+    __testing.updateButtonPosition(node, button3);
+    assert.equal(button3.style.display, "none", "a node outside the shown graph must not show its button");
+    app.canvas.graph = { getNodeById: () => ({ id: 7 }) }; // another node reusing the id
+    __testing.updateButtonPosition(node, button3);
+    assert.equal(button3.style.display, "none", "another node with the same id is not this one");
+    app.canvas.graph = { getNodeById: (id) => (id === 7 ? node : undefined) };
+    __testing.updateButtonPosition(node, button3);
+    assert.equal(button3.style.display, "flex", "a node in the shown graph shows its button");
   } finally {
     app.canvas = previousCanvas;
   }

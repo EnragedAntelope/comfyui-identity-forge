@@ -225,6 +225,9 @@ _GALLERY_POSE: dict[str, dict[str, str]] = {
 #: draw a cowboy shot.
 _GALLERY_SHOT: dict[str, dict[str, str]] = {
     "archetypes": {"Carhop": "full body shot", "Zoot Suit": "full body shot"},
+    # 2.15.0: an inch-high character needs the whole body and the surface it stands on.
+    "cosplay": dict.fromkeys(("Wasp", "Gadget Hackwrench", "Ernie Keebler",
+                              "Fievel Mousekewitz"), "full body shot"),
 }
 
 #: Front-facing framings that show most of the body and the face (1.5.1).

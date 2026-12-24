@@ -599,9 +599,8 @@ Rules learned from curation passes, kept here rather than in the backlog file so
 outlive any one candidate list.
 
 - **A child character ships only as an adult of 18 in the costume (2.14.0).** Put the name in
-  `MINOR` (`data/cosplay_ages.py`), use ordinary adult builds and heights (`petite`, never
-  child-size wording), and take only modest outfits that are distinctive on their own.
-  Before 2.14.0 such characters were declined outright.
+  `MINOR` (`data/cosplay_ages.py`); every render is an adult of 18, so the canon outfit and build
+  carry over unchanged. Before 2.14.0 such characters were declined outright.
 - **A person in a small-*creature* suit is a different case.** The old child-character rule
   was misapplied to yordles once and had to be reversed. Teemo is not a child - he is a mascot suit: a
   furry animal head and body with a real, describable uniform worn over it. That is the
@@ -796,7 +795,9 @@ Conventions (keep the data coherent):
   covered body may still show the face). Body/demographics stay (the silhouette has a build).
   **Fully encased** (`covers_face` **and** a full shell): the body's `skin_tone` is dropped too —
   the only Body-group skin field `covers_face` doesn't already hide — so a masked droid/armour
-  (Iron Man, 2-1B) reports no stray human skin tone under the plating. **0.65.0: `ethnicity`
+  (Iron Man, 2-1B) reports no stray human skin tone under the plating. Since 2.15.0 the
+  Cosplayer node also leaves out a canon `skin_tone` when such an entry's `subject` starts with
+  "faceless": a named skin tone draws a chin inside a sealed helmet (Unmask restores it). **0.65.0: `ethnicity`
   (Demographics) joins this same gate.** It describes the cosplayer *underneath* the costume,
   which is deliberate elsewhere in the schema (see the Cosplayer node's "Costume only" tooltip —
   body/face/ethnicity randomize freely by design when only the costume is locked), but on an
@@ -829,7 +830,7 @@ Conventions (keep the data coherent):
   skull): use the `covers_face` + `mask` mechanism (head described in `mask`) so no random
   hair/face contradicts the effect, and keep the `an even … coat of …` body-paint phrasing in
   `costume` so the Body-group `skin_tone` is suppressed too (see body-paint note above).
-- **Extreme-size characters** (giants Giganta, Titania, Giant-Man, The BFG, Stay Puft, Hulk…; tiny
+- **Extreme-size characters** (giants Giganta, Giant-Man, The BFG, Stay Puft, Hulk...; tiny
   Tinker Bell, Wasp, Smurfette, The Atom, Yoda, Papa Smurf): set `size_scale` (`"giant"`/`"tiny"`)
   **plus** a hand-authored `scale_prose` phrase — the builder locks `scale_prose` into the `height`
   slot (override=True, beats any `physique.height`), so the scale renders in the **lead sentence**
@@ -839,7 +840,12 @@ Conventions (keep the data coherent):
   of the `costume` prose too. Wording must be **self-contained**: strong scale tokens ("colossal",
   "giantess", "hulking", "fifty feet tall"; "tiny", "fairy-sized", "barely an inch tall") and NEVER
   a reference object ("beside a towering everyday object", "three apples high", "insect-sized") —
-  T2I models render the named object next to the character. The validator enforces the
+  T2I models render the named object next to the character. **Exception, measured in 2.15.0:** a true
+  giant needs *tiny* things around the feet ("so huge that the tiny houses and trees around her only
+  reach her knees and tiny people stand by her feet"), plus a `subject` of "colossal giantess" for a
+  person; "fifty feet tall" alone drew an ordinary-size one. An **inch-high** character uses the
+  engine's `tiny` phrase word for word as its `scale_prose` ("so tiny that everyday things are
+  giant"): that text is the opt-in to `_SCALE_SCENES`, which does the work (below). The validator enforces the
   size_scale↔scale_prose pairing and rejects comparison-object phrases. Tier the language: Hulk is
   enormously-tall-hulking, NOT building-scale; Galactus/Giganta are colossal; Yoda is two-feet-short,
   NOT fairy-scale. **Moogle resolved in 0.65.0** (`"tiny"` / "just under three feet tall") — canon
@@ -878,7 +884,7 @@ rather than restating its lists, so the two producers cannot drift.
 | `costume` | the `integument` slot | colour and material only; it is not clothing |
 | `anatomy` | any other creature slot | `eyes`, `arms`, `hands`, `legs_feet`, `wings`, `tail`, `extras` |
 | `creature_of` | the subject noun | a **bare lowercase noun phrase**, no article and no `with`/`and` clause |
-| `poses` | replaces `_FERAL_POSES` | for a body plan the default pool does not fit (a serpent cannot walk) |
+| `poses` | replaces `FERAL_POSES` | for a body plan the default pool does not fit (a serpent cannot walk) |
 | `scale_prose` | the `height` value | may stand **without** a `size_scale` tier here, uniquely |
 
 **Word `scale_prose` as an appositive here, not a conjunction.** The other 101 tiered
@@ -987,12 +993,34 @@ free-form prose (own render path — not validated against human fields). Rules:
   skeleton", not "anthropomorphic skeleton hybrid": "hybrid" read as a human with
   skeleton traits and rendered a person in a windbreaker (2.4.0). Suppression pops fields
   after the draw, so no seed moves; only prose changes.
+- **Subtle speaks the creature's `subtle` accent (2.15.0).** The form drops the creature
+  head, eyes and skin, which is what makes an animal recognizable, and used to list the
+  arms and legs instead, which sleeves and trousers contradict: a wolf hybrid was a person
+  with a tail. Every entry now has a `subtle` line (ears or horns plus skin texture),
+  carried in the `head` slot, and only hands, wings and tail follow it: "She is part wolf,
+  with grey wolf ears on top of the head ...". A slot the user picks is always voiced. More
+  limbs is not better; with all of them the model drew a whole mantis beside the person.
+- **Feral must stop describing a person (2.15.0).** The slots are written for an upright
+  body, so a Feral shark stood on two legs and a Feral wolf struck a human pose. Feral now
+  draws its pose from `FERAL_POSES`, drops `body_type`, and drops an animal's upright
+  "arms"/"hands" text and finned "legs" (`_UPRIGHT_LIMB_RE`, `_FINNED_LEGS_RE`) unless the
+  user picked that slot. The "folk" plants speak as "sunflower creature": the word "folk"
+  alone drew an undressed person. Creatures whose own body *is* a person's (vampire, orc,
+  fairy, centaur) are listed in `PERSON_BODIED` and keep clothes, build and limbs. A new
+  person-shaped creature belongs in that set.
+- **An animal below the waist wears no trousers (2.15.0).** "The four hooved legs of a horse"
+  beside "tailored trousers, in espadrilles" drew a person in trousers next to half a horse.
+  When a creature's `integument` or `legs_feet` says "from the waist down" or "in place of
+  legs", the engine keeps only the upper garments of a *generated* outfit
+  (`_upper_garments`), drops shoes and legwear, and skips poses that need knees or pockets.
+  Locks and supplied costumes are untouched. Write one of those two phrases into any new
+  creature that needs it. Suits, sets and jumpsuits stay whole.
 - **A creature's `anthro` block rewrites it for the Anthropomorphic form.** Some animals
   render whole beside a person in Anthro form (a stegosaurus with forelegs and hind legs,
   a nautilus shell, a gas cloud). An optional `anthro` dict in the entry gives
   replacement slot text for that form only (`""` drops a slot), plus an optional
   `subject` lead noun ("scaly reptilian humanoid"), carried in `_meta.anthro_subject` so
-  recall keeps it. Feral and Subtle use the normal slots. The text swap happens where a
+  recall keeps it. Feral uses the normal slots. The text swap happens where a
   slot is read, so it adds no draw. Prefer naming body parts on a person-shaped body over
   naming the whole animal; the Krea2T Enhancer in the gallery pipeline does the rest.
   Two engine tables help every creature: `_UPRIGHT_WORDS` (forelegs become arms in this form)
@@ -2349,7 +2377,8 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
   `_SCALE_SHOWING_SHOTS`, `location` to `OUTDOOR_LOCATIONS`, `body_type` away from
   `_STATURE_BODY_TYPES`, and (0.84.0) `pose` away from `FURNITURE_DEPENDENT_POSES` — a
   consequence of the location rule, since forcing the scene outdoors leaves no seat to perch
-  on. `tiny` gets only the light framing rule. It runs inside the randomize
+  on. `tiny` gets only the light framing rule, unless the
+  person has nothing but the scene to show the size (see `_SCALE_SCENES` below). It runs inside the randomize
   loop, which has already skipped every locked field, **so an explicit user lock is never
   narrowed**; an empty result falls back to the unfiltered pool (the 0.63.0 empty-studio-pool
   precedent — warn and keep, never raise).
@@ -2371,6 +2400,18 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
     over seven feet tall" is a very tall person whose scene still works.
   - Ordinary output is untouched (verified: 300 seeds byte-identical across the change). Seeds
     *do* drift for giant/tiny cosplayers.
+  - **`_SCALE_SCENES` (2.15.0): the size comes from the picture, not the claim.** Keyed by the
+    `height` text of the four extreme tiers. `_scale_opener` adds an opening photograph line that gives
+    the picture ONE thing of known size: for the small tiers a camera on the ground and an object
+    rising out of the frame *behind* the person (`_SMALL_BACKDROPS`, by tier and location family, picked
+    on a seed stream of its own); for a giant, cars, rooftops or a tiny town at the feet. Randomly drawn Face, Makeup and Jewelry text leaves the prose, the framing is whole-body,
+    and `_SCALE_BLOCKED_POSES` keeps a giant standing (`_SMALL_BLOCKED_POSES` only drops the
+    poses that need a seat or wall). Measured: with the face paragraph left in,
+    or with the object merely *beside* the person, the same wording drew a normal person every time.
+    The person stays alone: never add a hand or a second person for scale. One fixed prop for every
+    scene is wrong too (it was flowers once). The first version stood tiny people ON a book, coins or a cup: the size
+    showed, but every picture was the same picture. Keep the object in the background. Render-test any
+    new one; some draw a person holding or wearing them. A locked close-up framing or a sheet's composed framing skips all of it.
 - **A constraint re-pick must exclude every rule firing on that field, not just its own
   (0.78.0).** `_apply_constraints` filtered the re-pick pool with only the current rule's
   `excludes_values`, so the replacement it drew was frequently forbidden by a *different* live
@@ -3184,20 +3225,12 @@ subject with no upright two-armed body at all. Measured: **80 of 300 feral rende
 (26.7%)** reached for something the subject does not have — "standing with arms
 crossed" on a six-legged sky bison.
 
-`QUADRUPED_UNPERFORMABLE_POSES` (in `data/fields.py`) drops six gesture families plus
-`seated_perch`, **whole families only**, so the survivors keep their proportional
-shares. It overlaps the `covers_*` rules on purpose: the Creature node's Feral form
-sets none of those flags (it suppresses by group), so without this its beasts kept
-crossing arms. It is derived from the species payload in `generate_character`, so one
-rule covers both producers, and it is **off for Anthropomorphic and Subtle** — which is
-why the 249-entry creature gallery, rendered Anthropomorphic, cannot drift.
-
-The surviving pool still holds human *stances* ("in a relaxed contrapposto stance",
-"sitting cross-legged"). Culling those would mean splitting and repricing the two
-largest pose families — the expensive kind of change the backlog warns about — so a
-feral cosplay entry instead **locks an authored pose** from `_FERAL_POSES`, the same
-replace-the-field pattern `scale_prose` uses for `height`. Nothing is drawn from the
-global pool for those entries, so no family weight moves.
+Since 2.15.0 a feral subject draws no human pose at all: `FERAL_POSES` in
+`data/fields.py` is its whole pool, for the Cosplayer node's feral entries (locked by the
+node, or the entry's own `poses`) and for the Creature node's Feral form (drawn in
+`_draw_pose_and_gaze`). `LEGLESS_FERAL_POSES` replaces it when the creature's final
+`legs_feet` text names nothing to stand on (`_has_legs`). The earlier gate only removed
+the gesture families, which left "sitting with elbows on knees" for a wolf.
 
 ### The vault round-trip was only half-closed (0.95.0)
 
@@ -3645,16 +3678,23 @@ the thinnest style x gender cells (preppy, business casual, athletic, utility wo
   layer, warm-only, bare-top) must answer the same for each value of a pool, so the slot draw
   cannot flip a guard. The cold-only regex is exempt because the season gate filters by it.
 
-### Turnaround back views: `costume_back` (2.0.0)
+### From behind: `costume_back` and `mask_back` (2.0.0, 2.15.0)
 
 A cosplayer entry may carry an optional `costume_back` string: the costume as seen from
-behind (the cape, the back emblem) with any front-only detail left out. The Turnaround's
-back and rear-three-quarter views swap it in for the entry's `costume` text
-(`back_costume_document` in `nodes/identity_forge_turnaround.py`, looked up through
-`_meta.cosplay_of`); every other view and every entry without one is unchanged. It is
-opt-in per entry rather than parsed from the front text, which is the regex-over-prose
-trap. validate_data.py requires a non-empty string on a non-feral entry that has a
-`costume`.
+behind (the cape, the back emblem) with any front-only detail left out. `mask_back` does the
+same for the `mask` text: a mask that names its eye lenses makes the model turn the head, or
+the whole body, round to show them. The engine swaps both into the prose whenever the framing
+is one of `_BACK_VIEW_SHOTS` (`_costume_from_behind` in `nodes/identity_forge.py`), so the main
+node, a replayed character and every sheet node behave alike. Every other framing and every
+entry without the keys is unchanged.
+
+* The swap is prose only. The JSON keeps the front text, so a saved character replayed from
+  the front is right again. `subject_text` also keeps the front, because it carries no camera.
+* The front text is replaced only where it appears verbatim, so an alternate look or a
+  downstream outfit is left alone.
+* They are opt-in per entry rather than parsed from the front text, which is the
+  regex-over-prose trap. validate_data.py requires a non-empty string beside a `costume`
+  (non-feral) and a `mask` respectively.
 
 ### The lead noun: `subject` (2.1.0)
 

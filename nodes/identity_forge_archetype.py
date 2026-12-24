@@ -225,7 +225,8 @@ if _COMFY_AVAILABLE:
                 category="conditioning/character",
                 description="Pick or randomize a themed character archetype (knight, "
                             "sorceress, pirate, pop star, …) and emit JSON to seed an "
-                            "IdentityForge node. Costume colours vary by seed. Chain "
+                            "IdentityForge node: wire 'character_json' into its "
+                            "'archetype_json'. Costume colours vary by seed. Chain "
                             "presets via the 'upstream' input — they stack instead of "
                             "fighting over IdentityForge's single socket.",
                 inputs=[

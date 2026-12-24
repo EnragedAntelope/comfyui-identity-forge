@@ -33,13 +33,6 @@ The gaze field and the noun-expression article both shipped in 2.0.0; the two it
 The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
-**Dirty Pair Flash looks.** Kei and Yuri shipped at 2.14.0 in the 1985 uniforms. The 1994 redesign would
-be an alternate look for each; it needs a reference image first.
-
-**Cosplay tiles older than their text (2.14.0).** The clearly changed characters were redrawn; the
-rest had their new text accepted without a new image (`--rehash`). No urgency: redraw one when its
-look changes enough to notice.
-
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
 abstract or mascot silhouette
@@ -94,6 +87,7 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 
 | Candidate | Why |
 |---|---|
+| Zira, Lestat, Rose DeWitt, Sheryl Nome, Yuko Ichihara, Powerline, the Prince of Persia, the Gatchaman team, Haruhi Suzumiya, Mrs. Doubtfire, the Tramp | **Declined at 2.15.0.** Each is ordinary or period dress, has no one stable look, or repeats a shipped silhouette once the name is gone. |
 | Katsuhiko Jinnai, Makoto Mizuhara, Nanami Jinnai, Princess Fatora, Alielle Relryle, Nahato, Kiriya, Masamichi Fujisawa (El Hazard: The Magnificent World) | **Declined at 2.12.0.** Makoto, Nanami and Jinnai wear ordinary school clothes and Fujisawa a teacher's suit; Fatora is Rune Venus's palace look on Makoto's double, and the rest are supporting robes. The Priestesses, Ifurita, Rune Venus, Queen Diva and Galus shipped and carry the setting. |
 | Ura, the Bugrom soldiers (El Hazard) | **Declined at 2.12.0.** Ura is a cat worn as armour with no look of its own; a Bugrom is the giant-insect silhouette the Creature node already covers. |
 | Naga the Serpent, Cutie Honey (2.12.0) | A string-bikini costume and a transformation defined by nudity. Off the roster's bar whatever the recognition. |
