@@ -33,10 +33,11 @@ class EncasedBodyTests(unittest.TestCase):
         self.assertIn("dark brown skin", render("Black Manta", "", "Full character", 3, "Unmask (show face)")[0])
 
     def test_scale_phrase_is_an_appositive(self):
+        # The scenery is the place's own since 2.16.0; the sentence around it is the point here.
         prose, _ = render("Megatron", "", "Full character", 3)
-        self.assertIn("a man, so huge that the tiny cars and people all around are only ankle-high, with a stocky build.", prose)
+        self.assertRegex(prose, r"a man, so huge that [^,.]+ are only ankle-high, with a stocky build\.")
         prose, _ = render("Megatron", "", "Costume only", 3)
-        self.assertIn("a man, so huge that the tiny cars and people all around are only ankle-high.", prose)
+        self.assertRegex(prose, r"a man, so huge that [^,.]+ are only ankle-high\.")
 
 
 class ArchetypeLockClashTests(unittest.TestCase):

@@ -217,7 +217,7 @@ def _cosplayer_trait_words(entry: dict) -> list[str]:
         if covers_face and covers_body:
             words.append("mascot")
     size_scale = entry.get("size_scale")
-    if size_scale == "giant":
+    if size_scale in ("giant", "large"):
         words.append("giant")
     elif size_scale == "tiny":
         words.append("tiny")

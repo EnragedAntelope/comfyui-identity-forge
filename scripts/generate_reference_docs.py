@@ -45,7 +45,7 @@ def _cosplayer_flags(entry: dict) -> str:
     gender = entry.get("gender", "Any")
     flags.append({"Female": "F", "Male": "M"}.get(gender, "any"))
     if entry.get("size_scale"):
-        flags.append(entry["size_scale"])  # giant / tiny
+        flags.append(entry["size_scale"])  # giant / large / tiny
     if entry.get("body_plan") == "feral":
         # A beast is rendered AS the animal, not as a person in a suit. It sets
         # covers_face too (that is what drops the human head), but printing "masked"
@@ -64,7 +64,7 @@ def build_cosplayers_md() -> str:
     """Roster grouped by broad category, then franchise, then name."""
     lines = [_GENERATED_BANNER, "# Cosplayer reference", ""]
     lines.append(f"**{len(COSPLAYERS)} characters.** Flags: `F`/`M` = source gender, "
-                 "`giant`/`tiny` = size scale, `masked` = full-face covering, "
+                 "`giant`/`large`/`tiny` = size scale, `masked` = full-face covering, "
                  "`beast` = rendered as the animal itself (`body_plan: feral`), "
                  "`looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.")
     lines.append("")

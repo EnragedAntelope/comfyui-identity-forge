@@ -2277,3 +2277,53 @@ gloves in canon (Boba Fett, Deadpool, Judge Dredd and others) now say so.
 
 **Duplicates.** Dupli-Kate has her numbered comic suit and a "Three duplicates" look, and Multiple Man
 is new with the same. Quasar's classic red, blue and gold costume is his main look.
+
+## 2.16.0 - The size objects belong in the scene
+
+2.15.0 made every size on `size_scale` show, with one object of known size per picture. Two complaints
+followed: the same objects over and over (a backpack, a coffee cup or a water bottle was in more than half
+of all tiny pictures), and objects that made no sense (a stack of books in an open field at night, a
+lighthouse with no sea, people standing on water).
+
+**What was tried first and rejected.** A version that replaced the object with terrain (roots, floorboards,
+boulders, treetops) lost the size: on the same seeds, tiny people read as tiny in about 1 picture of 8
+instead of 8 of 8, and with `location` on `None` never. Terrain has no known size. So the mechanism stays
+and the objects changed.
+
+**Every kind of place has its own things** (`data/scale_places.py`). A place is sorted by the words in its
+name, so a location typed by the user is read like a built-in one. With `location` on `None` every kind's
+things are open, because the model builds the scene around the thing. A place whose words say nothing
+("on the moon") gets a wooden table with a teapot, a teacup or a mug: the table explains the thing.
+
+**Each thing names the surface it is on, and the person stands there too.** The first native list still put
+everything on the ground: a teacup on a living-room floor, a coffee cup on a harbor dock, popcorn in the dust
+of a rodeo. Now the camera, the person and the wine glass are all on the bar top. Only what always lies
+there is on the ground: a pine cone in a forest, a shell on a beach, a tennis ball on a court.
+
+**And the thing is part of the place.** A real surface was still not enough: a water bottle on a carousel
+bench, a cup on a stool, a cup on a rock, binoculars in the dirt and one huge potted plant were all rejected. So
+the countryside gets a picnic (a basket, lemonade, strawberries and a flask on a blanket), a city gets a
+cafe table, a garden a garden table, and nothing that grows or crawls is used. Most outdoor places and public
+halls simply have no small things of their own, so a random tiny person is now drawn in a home, a cafe,
+a shop, a workplace or a studio, and a random two-foot person anywhere but the countryside. This drops whole
+location families, as giants already do. A locked place or `location_setting` still wins.
+
+**A giant stands in a whole town.** Two cottages and a lighthouse at the feet look like toys, a barn and
+a tractor too, and trees alone never show the size. "A whole tiny fishing village around the giant's feet" looks
+like a landscape, so every outdoor place names its own town (a ski village, a desert town, an old stone
+town, a city). The parked cars of 2.15.0 are gone: on a ball court they were toys, and on a street the
+giant looked like a big man beside them. On the water's edge the feet are on dry shore. A giant locked indoors has
+the head almost touching the ceiling, and window light no longer turns a typed marketplace into a room.
+
+**Seven to nine feet is `large`, not `giant`.** Hulk, Hagrid, Chewbacca and the others of that height could never be drawn
+indoors. They now use the `large` tier: whole-body framing, no petite build, any location.
+
+**The thing stays with the character.** It was picked by the seed, so recalling a saved character or
+drawing it from another side could swap it. It is now picked by the character and the scene.
+
+**A small creature is not "a grown man".** Plankton and Jiminy Cricket open as what they are.
+
+Not changed on purpose: the inch-high characters keep the engine's `tiny` phrase as their opt-in (tagging
+them by tier instead would shrink a saved Yoda to a few inches), and a colossal character's own scenery
+stays as written, except that "the tiny houses and trees" become those of the place. Random characters
+without a size are byte-identical.

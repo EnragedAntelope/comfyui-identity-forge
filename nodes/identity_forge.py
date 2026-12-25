@@ -39,6 +39,7 @@ try:
     from ..data.fields import (
         FIELD_DEFINITIONS, FIELD_FAMILIES, FIELD_HELP, OUTFIT_DESCRIPTIONS,
         SKIN_TONE_BANDS, ETHNICITY_REGION, OUTDOOR_LOCATIONS, STUDIO_BACKDROPS,
+        INDOOR_ONLY_LIGHTING, OUTDOOR_ONLY_LIGHTING,
         HAIR_DEPENDENT_POSES, GARMENT_DEPENDENT_POSES, HAND_OCCUPIED_POSES,
         FERAL_POSES, LEGLESS_FERAL_POSES, ONE_HAND_POSES,
         FURNITURE_DEPENDENT_POSES,
@@ -56,11 +57,15 @@ try:
     )
     from ..data.cosplayers import COSPLAYERS
     from ..data.creatures import PERSON_BODIED
+    from ..data.scale_places import (
+        INDOOR_PLACES, SCALE_PLACES, WATER_PLACES, scale_place, scale_things,
+    )
     from ..data.templates import COSTUME_SLOTS, LENGTH_SLOTS, fill_costume  # 2.0.0
 except ImportError:  # pragma: no cover — standalone/test context
     from data.fields import (
         FIELD_DEFINITIONS, FIELD_FAMILIES, FIELD_HELP, OUTFIT_DESCRIPTIONS,
         SKIN_TONE_BANDS, ETHNICITY_REGION, OUTDOOR_LOCATIONS, STUDIO_BACKDROPS,
+        INDOOR_ONLY_LIGHTING, OUTDOOR_ONLY_LIGHTING,
         HAIR_DEPENDENT_POSES, GARMENT_DEPENDENT_POSES, HAND_OCCUPIED_POSES,
         FERAL_POSES, LEGLESS_FERAL_POSES, ONE_HAND_POSES,
         FURNITURE_DEPENDENT_POSES,
@@ -78,6 +83,9 @@ except ImportError:  # pragma: no cover — standalone/test context
     )
     from data.cosplayers import COSPLAYERS
     from data.creatures import PERSON_BODIED
+    from data.scale_places import (
+        INDOOR_PLACES, SCALE_PLACES, WATER_PLACES, scale_place, scale_things,
+    )
     from data.templates import COSTUME_SLOTS, LENGTH_SLOTS, fill_costume  # 2.0.0
 
 # ---------------------------------------------------------------------------
@@ -291,7 +299,7 @@ _COVERS_BODY_KEY = "__covers_body__"
 #: but the face still shows — so hair is hidden while Face/Makeup stay).
 _COVERS_HAIR_KEY = "__covers_hair__"
 
-#: Reserved key carrying a cosplayer's ``size_scale`` tier ("giant" / "tiny")
+#: Reserved key carrying a cosplayer's ``size_scale`` tier ("giant" / "large" / "tiny")
 #: through the parsed dict. The Cosplayer node already locks the entry's authored
 #: ``scale_prose`` into the ``height`` slot, but that only states the scale in prose;
 #: the engine needs the tier itself to keep the *scene* coherent with it (see
@@ -792,11 +800,11 @@ _SIZE_SCALE_PHRASES: "OrderedDict[str, str]" = OrderedDict([
 
 #: Tiers that change the subject's *scale* rather than merely their stature, keyed
 #: by both vocabularies that reach this code: the widget's tier names above and the
-#: Cosplayer entry's ``size_scale`` ("giant"/"tiny").
+#: Cosplayer entry's ``size_scale`` ("giant"/"large"/"tiny").
 #:
-#: ``short`` and ``large`` are deliberately in NEITHER set. "well over seven feet
-#: tall" is a very tall *person*; the scene around them still works, so narrowing
-#: their framing or location would cost variety for nothing.
+#: ``short`` and ``large`` are deliberately in NEITHER set. ``large`` (the widget's tier,
+#: and a seven-to-nine-foot character such as Hulk) is a very tall *person* who fits
+#: indoors, so it only drops the framings that hide the body and the petite builds.
 _GIANT_TIERS: frozenset[str] = frozenset({"giant", "towering", "colossal"})
 _TINY_TIERS: frozenset[str] = frozenset({"tiny", "miniature"})
 
@@ -805,86 +813,68 @@ _TINY_TIERS: frozenset[str] = frozenset({"tiny", "miniature"})
 #: Measured in renders: a size claim alone, in any wording, drew a normal person or a
 #: bobblehead, and so did standing *beside* a chair, a door or tall grass. What works for a small
 #: person is a camera on the ground with one ordinary thing rising out of the frame behind them
-#: (:data:`_SMALL_BACKDROPS`), the whole body in frame, and no close-up face detail
-#: (:data:`_SCALE_HIDDEN_GROUPS`). The thing is background: the person stands in their own
-#: place, not on a prop. They are always alone: never add a hand or a crowd for
+#: (``data/scale_places.py``), the whole body in frame, and no close-up face detail
+#: (:data:`_SCALE_HIDDEN_GROUPS`). The thing is background, and the person stands on the surface
+#: it belongs on (the ground, a bar top, a desk), never on the thing. "Resting on the {surface}
+#: behind" keeps it from floating. They are always alone: never add a hand or a crowd for
 #: scale. "Miniature", "macro photograph" and "tiny figure" draw a plastic figurine; say
 #: "real, living".
 _SCALE_SCENES: dict[str, str] = {
     _SIZE_SCALE_PHRASES["tiny"]:
-        "Photo with the camera resting on the ground: a real, living grown {noun} only a few inches "
-        "tall, with normal adult proportions, {stance} on the ground, alone, whole body in frame, "
-        "with a huge blurred ordinary {backdrop} rising out of the top of the picture behind",
+        "Photo with the camera resting on the {surface}: a real, {who} only a few inches tall, "
+        "{proportions}{stance} on the {surface}, alone, whole body in frame, with {thing}",
     _SIZE_SCALE_PHRASES["miniature"]:
-        "Photo with the camera resting on the ground: a real, living grown {noun} only two feet "
-        "tall, with normal adult proportions, {stance} on the ground, alone, whole body in frame, "
-        "with the huge blurred underside of an ordinary empty {backdrop} rising out of the top of "
-        "the picture behind",
+        "Photo with the camera resting on the {surface}: a real, {who} only two feet tall, "
+        "{proportions}{stance} on the {surface}, alone, whole body in frame, with {thing}",
     _SIZE_SCALE_PHRASES["towering"]:
         "Photo from the front and far away of a {giant} {stance} at full height, whole body and "
         "both feet in frame, {ground}",
     _SIZE_SCALE_PHRASES["colossal"]:
         "Photo from the front and far away of a {giant} {stance} at full height, whole body and "
-        "both feet in frame, with a whole tiny town around the {giant}'s feet, its rooftops only "
-        "reaching the ankles",
+        "both feet in frame, {ground}",
 }
 
-#: What rises behind a small person, by ``height`` text and then location family: it belongs to
-#: the place, and the seed picks one so no single object is in every image. Small things make a
-#: ``tiny`` person inches tall; furniture makes a ``miniature`` one about two feet. Each is
-#: render-tested. A bicycle, a parked car, fallen leaves (normal size), a houseplant (squat
-#: body), a handbag, a sneaker and a hiking boot (someone is holding or wearing it) failed.
-_SMALL_BACKDROPS: dict[str, dict[str, tuple[str, ...]]] = {
-    _SIZE_SCALE_PHRASES["tiny"]: {
-        "domestic": ("table lamp", "teapot", "stack of books", "alarm clock"),
-        "food_drink": ("teapot", "paper coffee cup", "salt shaker"),
-        "retail_services": ("shopping basket", "paper coffee cup", "water bottle"),
-        "leisure_fitness": ("water bottle", "backpack", "paper coffee cup"),
-        "civic_institutional": ("stack of books", "backpack", "water bottle"),
-        "work_industrial": ("toolbox", "paper coffee cup", "desk lamp"),
-        "transit_travel": ("suitcase", "backpack", "water bottle"),
-        "urban_outdoor": ("backpack", "water bottle", "paper coffee cup"),
-        "urban_landmark": ("backpack", "camera", "water bottle", "suitcase"),
-        "nature_outdoor": ("backpack", "camping lantern", "water bottle"),
-        "nature_landmark": ("backpack", "camping lantern", "camera"),
-        "studio": ("camera", "desk lamp", "suitcase"),
-        "": ("backpack", "water bottle", "stack of books"),
-    },
-    _SIZE_SCALE_PHRASES["miniature"]: {
-        "domestic": ("armchair", "wooden chair", "dining table"),
-        "food_drink": ("bar stool", "cafe table", "dining table"),
-        "retail_services": ("bar stool", "wooden chair", "shopping cart"),
-        "leisure_fitness": ("wooden bench", "folding chair", "bar stool"),
-        "civic_institutional": ("wooden chair", "wooden bench", "reading table"),
-        "work_industrial": ("office desk", "office chair", "metal stool"),
-        "transit_travel": ("armchair", "wooden bench", "luggage cart"),
-        "urban_outdoor": ("park bench", "cafe table", "picnic table"),
-        "urban_landmark": ("park bench", "cafe table", "folding chair"),
-        "nature_outdoor": ("folding camp chair", "picnic table", "park bench"),
-        "nature_landmark": ("folding camp chair", "picnic table", "park bench"),
-        "studio": ("bar stool", "folding chair", "armchair"),
-        "": ("wooden chair", "folding chair", "bar stool"),
-    },
-}
+#: The scenery a colossal character's own ``scale_prose`` names ("so huge that the tiny houses
+#: and trees all around are only knee-high"). In the prose, a place with a town of its own
+#: names it instead; the stored height keeps the authored words.
+_STOCK_SCENERY_RE = re.compile(
+    r"\bthe tiny (?:houses|buildings|cars) and (?:trees|cars|people)\b(?: all around)?")
 
 
-def _scale_opener(
-    height: str, location: str, gender: str, giant: str, stance: str, seed: int,
-) -> str:
+def _scale_opener(height: str, resolved: dict[str, str], gender: str, giant: str,
+                  creature: str = "") -> str:
     """The opening sentence for an extreme size, or ``""`` for a height with no scene.
 
-    The backdrop has a stream of its own, so picking one moves no other draw.
+    The thing behind a small person is picked by the character and scene, not the seed, so a
+    character recalled from the vault keeps it, and so does every view of a sheet. ``creature``
+    names a small subject that is no human being.
     """
-    noun = _GENDER_NOUN.get(gender, "person")
-    family = _LOCATION_FAMILY.get(location, "")
-    backdrops = _SMALL_BACKDROPS.get(height, {"": ("",)})
+    location, light = resolved.get("location") or "", resolved.get("lighting")
+    place = scale_place(location)
+    things = scale_things(
+        "tiny" if height == _SIZE_SCALE_PHRASES["tiny"] else "miniature", location,
+        indoors=(True if light in INDOOR_ONLY_LIGHTING
+                 else False if light in OUTDOOR_ONLY_LIGHTING else None))
+    pick = random.Random("|".join(
+        resolved.get(f) or "" for f in ("location", "pose", "lighting", "body_type", "eye_color")))
+    spec = SCALE_PLACES.get(place, {})
+    reach = "knees" if height == _SIZE_SCALE_PHRASES["towering"] else "ankles"
+    if "giant" in spec:
+        ground = f"with {spec['giant']} only reaching the {reach}"
+    else:
+        ground = (f"with a whole tiny {spec.get('town', 'town')} around the {giant}'s feet, its "
+                  f"rooftops only reaching the {reach}")
+    if place in WATER_PLACES:
+        ground = f"both feet on the dry shore, {ground}"
+    elif place in INDOOR_PLACES and place != "studio":
+        ground = f"the head almost touching the ceiling, {ground}"
+    thing, surface = pick.choice(things)
     return _SCALE_SCENES.get(height, "").format(
-        noun=noun, giant=giant, stance=stance,
-        backdrop=random.Random(f"{seed}:scale-backdrop").choice(
-            backdrops.get(family) or backdrops[""]),
-        ground=(f"with the rooftops of tiny houses only reaching the {giant}'s knees"
-                if family.startswith("nature")
-                else f"above tiny parked cars that only reach the {giant}'s ankles"))
+        who=(f"living {creature}" if creature
+             else f"living grown {_GENDER_NOUN.get(gender, 'person')}"),
+        proportions="" if creature else "with normal adult proportions, ",
+        giant=giant, ground=ground, thing=thing, surface=surface,
+        stance="posed" if resolved.get("pose") in _SCALE_BLOCKED_POSES else "standing")
 
 
 #: The framings that hold a doll-sized person whole. ``shot_type`` is flat, so this is
@@ -904,11 +894,24 @@ _SCALE_BLOCKED_POSES: frozenset[str] = frozenset(
     pose for family in ("leaning", "seated", "seated_floor", "seated_perch", "gesture")
     for pose in FIELD_FAMILIES["pose"][family]["variants"])
 
-#: The small sizes only lose the poses that need a seat or wall their own size; sitting,
-#: kneeling or lying on the ground still shows the size (render-tested).
+#: The small sizes lose the poses that need a seat or wall their own size, and ``gesture``,
+#: which sat a tiny man on the table edge. Sitting, kneeling or lying on the ground still
+#: shows the size (render-tested).
 _SMALL_BLOCKED_POSES: frozenset[str] = frozenset(
-    pose for family in ("leaning", "seated", "seated_perch")
+    pose for family in ("leaning", "seated", "seated_perch", "gesture")
     for pose in FIELD_FAMILIES["pose"][family]["variants"])
+
+#: Whole ``location`` families a small person is not sent to at random: the thing behind them has
+#: to be part of the place, and a cup on a rock or a bottle by a carousel is only litter. Hand-sized
+#: things live in homes, food places, shops and workplaces; benches and tables also stand in cities.
+_STRAY_PROP_PLACES: dict[str, frozenset[str]] = {
+    size: frozenset(place for family in families
+                    for place in FIELD_FAMILIES["location"][family]["variants"])
+    for size, families in {
+        "inch": ("leisure_fitness", "civic_institutional", "transit_travel", "urban_outdoor",
+                 "urban_landmark", "nature_outdoor", "nature_landmark"),
+        "doll": ("nature_outdoor", "nature_landmark"),
+    }.items()}
 
 #: Framings that can actually carry a change of scale. A subject is only legible as
 #: fifty feet tall when the frame holds enough of the world to compare them against,
@@ -930,6 +933,13 @@ _SCALE_SHOWING_SHOTS: frozenset[str] = frozenset({
     "extreme wide establishing shot",
     "low angle looking up",
     "worm's-eye view from ground",
+})
+
+#: Framings that show a seven-to-nine-foot body, indoors or out.
+_LARGE_SHOWING_SHOTS: frozenset[str] = frozenset({
+    "full body shot", "full body shot with environment visible",
+    "cowboy shot from mid-thigh up", "wide shot with subject at center",
+    "low angle looking up", "worm's-eye view from ground",
 })
 
 #: The mirror problem at the other end: a small subject in an establishing shot is a few
@@ -2469,7 +2479,7 @@ def _live_exclusions(
 
 
 def _scale_class(widget_tier: str, character_tier: str | None) -> str:
-    """Resolve the active scale class: ``"giant"``, ``"tiny"`` or ``""`` (none).
+    """Resolve the active scale class: ``"giant"``, ``"large"``, ``"tiny"`` or ``""`` (none).
 
     Two sources feed this. ``widget_tier`` is the manual ``size_scale`` control on the
     Identity Forge node; ``character_tier`` is a wired Cosplayer entry's own
@@ -2479,7 +2489,7 @@ def _scale_class(widget_tier: str, character_tier: str | None) -> str:
     tiny body, not a contradiction.
 
     Returns ``""`` for ``Auto`` with no wired character, and for the human-plausible
-    ``short`` / ``large`` tiers, so ordinary output is untouched.
+    ``short`` tier, so ordinary output is untouched.
     """
     for tier in (widget_tier, character_tier):
         if not tier:
@@ -2488,16 +2498,19 @@ def _scale_class(widget_tier: str, character_tier: str | None) -> str:
             return "giant"
         if tier in _TINY_TIERS:
             return "tiny"
+        if tier in _SIZE_SCALE_PHRASES:
+            return "large" if tier == "large" else ""
     return ""
 
 
-def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str) -> list[str]:
+def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str,
+                         location: str | None = None) -> list[str]:
     """Narrow a scene/build pool so the render can actually show the subject's scale.
 
     An extreme change of scale is the one thing the prose cannot establish on its own.
     "Colossal and fifty feet tall" is a claim about the *relationship* between the
     subject and everything around them, so it only survives into the image when the
-    frame contains something to measure against. Five fields decide that:
+    frame contains something to measure against. Six fields decide that:
 
     * ``shot_type`` -- must hold a framing that keeps the world in shot, or looks up
       from ground level (:data:`_SCALE_SHOWING_SHOTS`).
@@ -2517,13 +2530,19 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str) -> 
       three rules could keep the surroundings in shot and ``composition`` could then
       throw them out again, which is what "the subject filling most of the frame"
       did on ``Falkor``.
+    * ``lighting`` (2.16.0) -- no window, hearth or ceiling light unless ``location`` is a
+      room: at a place no rule knows ("an alien marketplace", none at all), sunlight through
+      a window drew the giant and the little houses inside a house.
 
-    Only the giant class takes all five; ``tiny`` takes the two framing rules, each in
+    Only the giant class takes all six; ``tiny`` takes the two framing rules, each in
     its own lighter form (:data:`_SHOTS_TOO_WIDE_FOR_TINY`,
-    :data:`_COMPOSITIONS_TOO_WIDE_FOR_TINY`). ``doll`` and ``colossus`` (2.15.0) are a person
-    whose size only the scene can show, see :data:`_SCALE_SCENES`: whole body in frame and
+    :data:`_COMPOSITIONS_TOO_WIDE_FOR_TINY`). ``inch``, ``doll`` and ``colossus`` (2.15.0) are a
+    person whose size only the scene can show, see :data:`_SCALE_SCENES`: whole body in frame and
     no pose that needs a seat (:data:`_SCALE_BLOCKED_POSES`, :data:`_SMALL_BLOCKED_POSES`);
-    ``colossus`` is otherwise ``giant``.
+    ``inch`` (a few inches) and ``doll`` (two feet) also keep out of the places where the thing
+    that shows the size would be litter (:data:`_STRAY_PROP_PLACES`, whole families);
+    ``colossus`` is otherwise ``giant``. ``large`` takes the framing and build rules only: a
+    seven-to-nine-foot person fits in a room.
 
     **This is called from the randomize loop, which has already skipped every locked
     field, so an explicit user lock is never narrowed** -- lock ``location`` to a
@@ -2532,7 +2551,8 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str) -> 
     the user asked for, and the 0.63.0 empty-studio-pool precedent is to keep the
     value rather than raise.
 
-    **BIAS.** All five fields are safe, each for its own reason. ``composition`` is
+    **BIAS.** All six fields are safe, each for its own reason. ``lighting`` loses whole
+    families only (``INDOOR_ONLY_LIGHTING``). ``composition`` is
     flat (no ``FIELD_FAMILIES`` entry, no ``weights`` map), the same property that
     clears ``shot_type`` below. ``shot_type`` and
     ``body_type`` are flat -- no ``FIELD_FAMILIES`` entry, no ``weights`` map -- so a
@@ -2570,7 +2590,16 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str) -> 
         if field_name == "composition":
             return [v for v in pool
                     if v not in _COMPOSITIONS_TOO_TIGHT_FOR_GIANT] or pool
-    elif scale_class == "doll":
+        if field_name == "lighting" and scale_place(location or "") not in INDOOR_PLACES:
+            return [v for v in pool if v not in INDOOR_ONLY_LIGHTING] or pool
+    elif scale_class == "large":
+        if field_name == "shot_type":
+            return [v for v in pool if v in _LARGE_SHOWING_SHOTS] or pool
+        if field_name == "body_type":
+            return [v for v in pool if v not in _STATURE_BODY_TYPES] or pool
+    elif scale_class in ("inch", "doll"):
+        if field_name == "location":
+            return [v for v in pool if v not in _STRAY_PROP_PLACES[scale_class]] or pool
         if field_name == "shot_type":
             return [v for v in pool if v in _TINY_SCENE_SHOTS] or pool
         if field_name == "pose":
@@ -2611,7 +2640,7 @@ def _randomize_fields(
     narrowed ``pose``, which is now drawn last by :func:`_draw_pose_and_gaze`. They
     stay in the signature because callers pass them.
 
-    ``scale_class`` is ``"giant"`` / ``"tiny"`` / ``""`` and narrows the scene and
+    ``scale_class`` is ``"giant"`` / ``"large"`` / ``"tiny"`` / ``""`` and narrows the scene and
     build pools so the render can show the scale (see :func:`_scale_coherent_pool`).
     It is applied inside this loop precisely because the loop has already skipped
     every locked field, so a user's explicit choice is never narrowed.
@@ -2647,7 +2676,8 @@ def _randomize_fields(
         elif field_name == "hair_style":
             pool = _bias_hair_style(pool, resolved.get("ethnicity"), rng)
         if scale_class:
-            pool = _scale_coherent_pool(field_name, pool, scale_class)
+            pool = _scale_coherent_pool(field_name, pool, scale_class,
+                                        resolved.get("location"))
         forced_absent = _maybe_absent(field_name, pool, accessory_density, rng,
                                       presentation)
         if forced_absent is not None:
@@ -2831,7 +2861,7 @@ def _apply_constraints(
                         pool = [v for v in _scale_coherent_pool(
                             trigger,
                             _build_option_pool(trigger, trig_def, gender, resolved),
-                            scale_class,
+                            scale_class, resolved.get("location"),
                         ) if v not in conflicting]
                         if pool:
                             resolved[trigger] = _repick(trigger, trig_def, pool, gender, rng,
@@ -2866,7 +2896,7 @@ def _apply_constraints(
                 pool = [v for v in _scale_coherent_pool(
                     target,
                     _build_option_pool(target, field_def, gender, resolved),
-                    scale_class,
+                    scale_class, resolved.get("location"),
                 ) if v not in forbidden]
                 if pool:
                     resolved[target] = _repick(target, field_def, pool, gender, rng,
@@ -2931,7 +2961,7 @@ def _apply_constraints(
                         pool = [v for v in _scale_coherent_pool(
                             trigger,
                             _build_option_pool(trigger, trig_def, gender, resolved),
-                            scale_class,
+                            scale_class, resolved.get("location"),
                         ) if v not in conflicting]
                         if pool:
                             resolved[trigger] = _repick(trigger, trig_def, pool, gender, rng,
@@ -4417,7 +4447,8 @@ def generate_character(
     )
     scale_scene = locked_clean.get("height") in _SCALE_SCENES
     if scale_scene:
-        scale_class = "colossus" if scale_class == "giant" else "doll"
+        scale_class = ("colossus" if scale_class == "giant" else
+                       "inch" if locked_clean["height"] == _SIZE_SCALE_PHRASES["tiny"] else "doll")
 
     # A Feral subject has no upright two-armed body, so the arm/hip/chin gestures are
     # unperformable (see FERAL_POSES). One derivation for both producers: a
@@ -4841,8 +4872,13 @@ def generate_character(
         if scale_class == "colossus":
             prose_subject = subject_noun or giant
         opener = _scale_opener(
-            locked_clean["height"], resolved.get("location") or "", gender, giant,
-            "posed" if resolved.get("pose") in _SCALE_BLOCKED_POSES else "standing", seed) + ". "
+            locked_clean["height"], resolved, gender, giant,
+            creature=(subject_noun or "creature") if covers_body else "") + ". "
+    elif scale_class == "giant" and prose_fields.get("height"):
+        town = SCALE_PLACES.get(scale_place(resolved.get("location") or ""), {}).get("town")
+        if town:
+            prose_fields = {**prose_fields, "height": _STOCK_SCENERY_RE.sub(
+                f"the tiny houses of {_an(town)} all around", prose_fields["height"])}
     prose = opener + _format_prose(prose_fields, gender, cosplay_label, species,
                           hands_visible=not hands_covered, mask_text=seen_mask,
                           anatomy_note=anatomy_note, presentation=presentation,
@@ -5255,9 +5291,10 @@ if _COMFY_AVAILABLE:
                             "sentence, and overrides a connected Cosplayer's own "
                             "scale, so you can make any character giant or tiny.\n"
                             "'tiny', 'miniature', 'towering' and 'colossal' also pick a "
-                            "scene that shows the size and leave random face detail out "
-                            "of the prompt. Lock the location, framing or a face field "
-                            "and your choice is kept.",
+                            "scene that shows the size, with something of known size that "
+                            "belongs in the place, and leave random face detail out of the "
+                            "prompt. 'large' still fits indoors. Lock the location, framing "
+                            "or a face field and your choice is kept.",
                 ),
                 io.Combo.Input(
                     "hair_color_scope",
