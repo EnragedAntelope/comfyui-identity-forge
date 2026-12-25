@@ -512,8 +512,11 @@ list; the working principles at the top of this file also apply):
 1. **Only if it fits the project.** Add a character when it has a describable, canonical
    *worn look* that suits a character-costume generator. Skip subjects with no real costume
    (e.g. an infant, an off-screen/faceless entity) rather than inventing one.
-2. **No duplicates — but don't just skip a dupe.** Grep the existing keys first (the roster
-   is large). If a character you were asked to add already ships, do **not** silently skip it:
+2. **No duplicates — but don't just skip a dupe.** Grep the existing keys **and** `franchise`
+   values first (the roster is large), and never dismiss a substring match without inspecting
+   every hit (a bare name may sit under a different franchise string — e.g. `Sara Pezzini` under
+   `Witchblade` vs `Image`). If a character you were asked to add already ships, do **not**
+   silently skip it:
    (a) **verify the existing entry is strong, accurate and solid** and tighten it if not, and
    (b) check for any **iconic variant look or alternate costume** that isn't represented yet
    and add it (as a `costumes` alternate, or by enhancing the entry) — e.g. Poison Ivy's

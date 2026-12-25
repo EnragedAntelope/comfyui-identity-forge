@@ -1416,7 +1416,6 @@ const COSPLAYER_FRANCHISES = {
     "Avengelyne",
     "Glory",
     "Lady Supreme",
-    "Sara Pezzini (Witchblade)",
     "Spawn",
     "The Maxx"
   ],

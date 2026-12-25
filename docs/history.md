@@ -2344,29 +2344,39 @@ without a size are byte-identical.
   and `caesar cut` (`barbered_crop`, `"no part"` required).
 - `outerwear`: `varsity jacket`, `chore coat`, and female-only `cape coat`, gated in `OUTERWEAR_SEASONS`
   and `OUTERWEAR_BY_STYLE`.
-- `location`: 11 new venues and landmarks across `food_drink` (jazz club, brewery taproom),
+- `location`: 9 new venues and landmarks across `food_drink` (jazz club),
   `work_industrial` (observatory dome, lighthouse lantern room), `urban_outdoor` (winter Christmas
   market), `nature_outdoor` (outdoor archery range, wooden covered bridge), `urban_landmark`
-  (Sagrada Familia plaza, Gyeongbokgung Palace courtyard), and `nature_landmark` (Lake Louise shore,
-  Milford Sound fjord overlook). Added indoor `observatory` and `lantern room` kinds to
-  `data/scale_places.py`, narrowed `palace` and `beach` regexes to prevent polarity/shore collisions,
+  (Sagrada Familia plaza, Gyeongbokgung Palace courtyard), and `nature_landmark`
+  (Milford Sound fjord overlook). Added indoor `observatory` and `lantern room` kinds to
+  `data/scale_places.py`, narrowed `palace` regex to prevent polarity collisions,
   and added `archery` to `meadow`.
 
 **Roster additions.**
-- 9 archetypes (`Basketball Player`, `Soccer Player`, `Archer`, `Cricket Player`, `Sushi Chef`,
-  `Barbershop Quartet Singer`, `Bowler`, `Cat Burglar`, `Motorcycle Stunt Daredevil`).
+- 10 archetypes (`Basketball Player`, `Soccer Player`, `Volleyball Player`, `Archer`,
+  `Cricket Player`, `Sushi Chef`, `Barbershop Quartet Singer`, `Bowler`, `Cat Burglar`,
+  `Motorcycle Stunt Daredevil`).
 - 13 anatomically distinct creatures (`aye-aye`, `babirusa`, `jerboa`, `hornbill`, `spoonbill`,
   `frigatebird`, `spinosaurus`, `parasaurolophus`, `sawfish`, `clockwork automaton`, `ice elemental`,
   `peryton`, `coral folk`), each with `subtle` accents and `anthro` overrides for non-humanoid species.
-- 15 alternate looks (`costumes` with `costume_names` and `costume_weights: [2, 1]`) on existing
+- 16 alternate looks (`costumes` with `costume_names` and `costume_weights: [2, 1]`) on existing
   flagship characters (Kazuya Mishima, Tifa Lockhart, Cloud Strife, Vegeta, Princess Peach, Bayonetta,
-  Nami, Roronoa Zoro, Mai Shiranui, Nina Williams, Ada Wong, Hulk, She-Hulk, Black Widow, Yoshimitsu).
-- 23 new canon-accurate cosplayers spanning fighting games (Leroy Smith, Shermie, B. Jenet,
+  Nami, Roronoa Zoro, Mai Shiranui, Nina Williams, Ada Wong, Hulk, She-Hulk, Black Widow, Yoshimitsu,
+  and Sara Pezzini's `NYPD Detective` look).
+- 22 new canon-accurate cosplayers spanning fighting games (Leroy Smith, Shermie, B. Jenet,
   Rugal Bernstein with Omega Rugal alternate, Ash Crimson, Kotal Kahn, Ashrah, Nightwolf,
-  G (Street Fighter), F.A.N.G, Haohmaru, Big Band), comics/cartoons/movies (Sara Pezzini (Witchblade),
-  Kuzco, Kronk, Freakazoid, Harvey Birdman, Zorak), and mascots (The Burger King, Smokey Bear,
-  Lucky the Leprechaun, Franken Berry, Jack Box), with corresponding `data/cosplay_ages.py` groups and
-  `_CATEGORY_FRANCHISES` mappings.
+  G (Street Fighter), F.A.N.G, Haohmaru, Big Band), comics/cartoons/movies (Kuzco, Kronk, Freakazoid,
+  Harvey Birdman, Zorak), and mascots (The Burger King, Smokey Bear, Lucky the Leprechaun,
+  Franken Berry, Jack Box), with corresponding `data/cosplay_ages.py` groups and `_CATEGORY_FRANCHISES`
+  mappings. Canon curvy/busty `physique` values updated on Nami (`hourglass`, `very large` bust),
+  Tifa Lockhart, Mai Shiranui, Sara Pezzini, and B. Jenet (`very large` bust), plus Bayonetta,
+  She-Hulk (also `muscular`), and Nina Williams (`large` bust).
+
+**Dedup & lighting polish.** Removed an accidental duplicate `Sara Pezzini (Witchblade)` entry (the
+existing `Sara Pezzini` ships under `Witchblade` and gained the `NYPD Detective` alt instead), dropped
+two near-duplicate locations (`brewery taproom` next to `brewery tank room`, `Lake Louise` next to
+`alpine glacier lake`), and locked `Basketball Player`, `Barbershop Quartet Singer`, and `Cat Burglar`
+to single indoor/outdoor places matching their lighting lists.
 
 Random characters move because of the new `hair_style`, `outerwear`, and `location` options and the
 `transit_vehicle` split.

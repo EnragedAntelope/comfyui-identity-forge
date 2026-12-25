@@ -3,7 +3,7 @@
 
 # Archetype reference
 
-**316 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
+**317 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
 
 - **1940s Factory Worker** [Female] -- vintage retro
 - **1940s Swing Dancer** [Any]
@@ -305,6 +305,7 @@
 - **Viking Shieldmaiden** [Female] -- edgy alternative
 - **Visual Kei** [Any] -- edgy alternative
 - **Volcanologist** -- athletic
+- **Volleyball Player** [Any] -- athletic
 - **Warlock** [Any] -- edgy alternative
 - **Wasteland Survivor** -- edgy alternative
 - **Watchmaker** -- business casual

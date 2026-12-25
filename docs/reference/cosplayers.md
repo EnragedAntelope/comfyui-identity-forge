@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2352 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2351 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
 ## Anime & Manga (463)
 
@@ -836,7 +836,7 @@
 - **Seto Kaiba** (M)
 - **Yami Yugi** (M)
 
-## Comics & Cartoons (305)
+## Comics & Cartoons (304)
 
 ### Adventure Time
 
@@ -1067,7 +1067,6 @@
 - **Avengelyne** (F, prop)
 - **Glory** (F)
 - **Lady Supreme** (F)
-- **Sara Pezzini (Witchblade)** (F)
 - **Spawn** (M, masked)
 - **The Maxx** (M, masked)
 
@@ -1450,7 +1449,7 @@
 
 ### Witchblade
 
-- **Sara Pezzini** (F)
+- **Sara Pezzini** (F, looks: NYPD Detective)
 
 ### Youngblood
 

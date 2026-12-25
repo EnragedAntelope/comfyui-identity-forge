@@ -303,7 +303,7 @@ SCALE_PLACES: dict[str, dict] = {
         "tiny": _on("poolside table", "cocktail glass", "bottle of sunscreen", "glass of lemonade"),
         "miniature": _under("beach chair")},
     "beach": {
-        "words": r"beach|tide|sea(?:side|front|shore)?\b|ocean|island",
+        "words": r"beach|tide|sea(?:side|front)?\b|shore|ocean|island",
         "tiny": _on("sand", "conch shell", "coconut", "plastic beach bucket")
                 + _on("beach towel", "bottle of sunscreen", "vintage portable radio"),
         "miniature": _under("beach chair", "folding camp chair"), "town": "seaside town"},

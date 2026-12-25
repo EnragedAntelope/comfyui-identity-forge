@@ -158,7 +158,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume_weights": [2, 1],
         "signature": {"hair_color": "dark brown", "hair_length": "waist length",
                       "hair_style": "low ponytail", "eye_color": "medium brown"},
-        "physique": {"body_type": "athletic", "height": "short", "skin_tone": "fair"},
+        "physique": {"body_type": "athletic", "bust": "very large", "height": "short", "skin_tone": "fair"},
     },
     "Yuffie Kisaragi": {
         "franchise": "Final Fantasy",
@@ -357,7 +357,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume_weights": [2, 1],
         "signature": {"hair_color": "orange", "hair_length": "slightly past shoulders",
                       "hair_style": "worn down", "eye_color": "medium brown"},
-        "physique": {"body_type": "slender", "height": "tall", "skin_tone": "warm tan"},
+        "physique": {"body_type": "hourglass", "bust": "very large", "height": "tall", "skin_tone": "warm tan"},
     },
     "Nico Robin": {
         "franchise": "One Piece",
@@ -436,7 +436,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume_weights": [2, 1],
         "signature": {"hair_color": "warm brown", "hair_length": "waist length",
                       "hair_style": "high ponytail", "eye_color": "medium brown"},
-        "physique": {"body_type": "curvy", "height": "average height", "skin_tone": "fair"},
+        "physique": {"body_type": "curvy", "bust": "very large", "height": "average height", "skin_tone": "fair"},
         "prop": "a pair of folding paper fans painted with red flowers, one open "
                 "in each hand",
     },
@@ -2170,7 +2170,7 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_texture": "loosely wavy", "eye_color": "emerald"},
         "size_scale": "large",
         "scale_prose": "strikingly tall and statuesque",
-        "physique": {"body_type": "athletic", "height": "very tall"},
+        "physique": {"body_type": "athletic", "fitness_level": "muscular", "bust": "large", "height": "very tall"},
     },
     "Captain Marvel": {
         "franchise": "Marvel",
@@ -2616,7 +2616,7 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "raven black", "hair_length": "hip length",
                       "hair_texture": "sleek straight", "hair_style": "updo",
                       "eye_color": "gray"},
-        "physique": {"body_type": "slender", "height": "very tall", "skin_tone": "fair"},
+        "physique": {"body_type": "slender", "bust": "large", "height": "very tall", "skin_tone": "fair"},
         # 2.4.0: "four ... one in each hand" drew a fan of guns and extra half-arms.
         "prop": "a pair of ornate long-barreled pistols, one in each hand",
     },
@@ -5705,7 +5705,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume_weights": [2, 1],
         "signature": {"hair_color": "light blonde", "hair_length": "long",
                       "hair_style": "low ponytail", "eye_color": "ice blue"},
-        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "physique": {"body_type": "athletic", "bust": "large", "height": "tall", "skin_tone": "fair"},
     },
     "Heihachi Mishima": {
         "franchise": "Tekken",
@@ -13211,9 +13211,20 @@ COSPLAYERS: dict[str, dict] = {
                    "little more than sharp curved plates and a bladed bikini, with a large red "
                    "eye-like gem set into the back of the gauntlet's hand and razor-sharp "
                    "silver tendrils coiling away from the armor's edges",
+        "costumes": [
+            {
+                "costume": "a fitted dark-brown leather detective jacket over a dark fitted top, "
+                           "dark blue jeans, brown leather boots, a gold NYPD detective shield "
+                           "badge clipped at the hip, and an ornate coiled metallic silver "
+                           "gauntlet-bracelet with a red eye-like gem around the right wrist",
+            }
+        ],
+        "costume_names": ["NYPD Detective"],
+        "costume_weights": [2, 1],
         "signature": {"hair_color": "dark brown", "hair_length": "very long",
                       "hair_texture": "curly", "eye_color": "deep blue"},
-        "physique": {"body_type": "voluptuous", "height": "tall", "skin_tone": "fair"},
+        "physique": {"body_type": "voluptuous", "bust": "very large",
+                     "height": "tall", "skin_tone": "fair"},
     },
     "Glory": {
         "franchise": "Image",
@@ -31793,7 +31804,7 @@ COSPLAYERS: dict[str, dict] = {
                    "fingerless gloves with loose gold bracelets, and purple high-heeled boots",
         "signature": {"hair_color": "golden blonde", "hair_length": "mid back",
                       "hair_style": "high ponytail", "eye_color": "bright blue"},
-        "physique": {"body_type": "curvy", "bust": "large",
+        "physique": {"body_type": "curvy", "bust": "very large",
                      "height": "average height", "skin_tone": "fair"},
     },
     "Rugal Bernstein": {
@@ -31928,19 +31939,6 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a dark-shadowed brimmed khaki fedora perched over a heavy brass-and-iron "
                 "respirator visor housing glowing amber optics and brass horn vents",
         "physique": {"body_type": "stocky", "height": "very tall"},
-    },
-    "Sara Pezzini (Witchblade)": {
-        "franchise": "Image",
-        "gender": "Female",
-        "costume": "revealing emerald-green and metallic-silver organic symbiotic armor "
-                   "wrapping the right arm in a spiked living gauntlet, curving sculpted "
-                   "bio-organic torso and hip plates with glowing green tendrils, and "
-                   "matching armored thigh guards and greaves",
-        "signature": {"hair_color": "dark brown", "hair_length": "waist length",
-                      "hair_style": "worn down", "hair_texture": "loosely wavy",
-                      "eye_color": "medium brown"},
-        "physique": {"body_type": "curvy", "bust": "large", "height": "tall",
-                     "skin_tone": "light medium"},
     },
     "Kuzco": {
         "franchise": "The Emperor's New Groove",
