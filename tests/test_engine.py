@@ -3772,8 +3772,9 @@ class ScaleCoherenceTests(unittest.TestCase):
         # towering man sat on nothing. The person never needs a second one in the picture.
         from nodes.identity_forge import (
             _SCALE_BLOCKED_POSES, _SMALL_BLOCKED_POSES, _TINY_SCENE_SHOTS)
-        surfaces = {"tiny": ("huge blurred ordinary",), "miniature": ("huge blurred underside",),
-                    "towering": ("ankles", "knees"), "colossal": ("tiny town",)}
+        surfaces = {"tiny": ("huge blurred ordinary",),
+                    "miniature": ("huge blurred ordinary", "huge blurred underside"),
+                    "towering": ("ankles", "knees"), "colossal": ("ankles",)}
         for tier, words in surfaces.items():
             for seed in range(25):
                 prose, shot, _ = self._scene(seed=seed, gender="Any", locked={}, size_scale=tier)
@@ -3788,14 +3789,125 @@ class ScaleCoherenceTests(unittest.TestCase):
                     self.assertIn(shot["shot_type"], _TINY_SCENE_SHOTS, f"{tier} seed {seed}")
 
     def test_every_place_has_a_finished_scale_opener(self):
-        from nodes.identity_forge import _SCALE_SCENES, _SMALL_BACKDROPS, _scale_opener
-        for table in _SMALL_BACKDROPS.values():
-            self.assertEqual(set(table), set(FIELD_FAMILIES["location"]) | {""})
-        places = [d["variants"][0] for d in FIELD_FAMILIES["location"].values()] + ["my own place", ""]
+        from data.scale_places import WATER_PLACES, scale_place
+        from nodes.identity_forge import _SCALE_SCENES, _scale_opener
+        places = [*FIELD_DEFINITIONS["location"]["female_options"], "my own place", "None", ""]
         for height in _SCALE_SCENES:
             for place in places:
-                text = _scale_opener(height, place, "Female", "colossal giantess", "standing", 1)
+                text = _scale_opener(height, {"location": place}, "Female", "colossal giantess")
                 self.assertNotRegex(text, r"[{}]", f"{height} / {place}")
+                if "far away" in text and scale_place(place) in WATER_PLACES:
+                    self.assertIn("both feet on the dry shore", text, place)
+
+    def test_every_built_in_place_names_things_of_its_own(self):
+        # A kind that holds both a kitchen and a meadow would put a teapot in the grass.
+        from data.scale_places import SCALE_PLACES, scale_place
+        sides: dict[str, set[bool]] = {}
+        for place in FIELD_DEFINITIONS["location"]["female_options"]:
+            kind = scale_place(place)
+            self.assertTrue(kind, f"{place!r} matches no kind in data/scale_places.py")
+            sides.setdefault(kind, set()).add(place in self.outdoor)
+        for kind, found in sides.items():
+            self.assertEqual(len(found), 1, f"{kind} mixes indoor and outdoor places")
+        self.assertEqual(set(sides), set(SCALE_PLACES))
+
+    def test_the_thing_behind_a_small_person_belongs_where_they_are(self):
+        # A stack of books stood in an open field under the stars.
+        from data.scale_places import ANYWHERE, SCALE_PLACES, scale_things
+        for size in ("tiny", "miniature"):
+            field = scale_things(size, "an open field under a starry night sky")
+            self.assertEqual(field, SCALE_PLACES["meadow"][size])
+            self.assertEqual(scale_things(size, "a floating zorbium"), ANYWHERE[size])
+            # No place at all: the model builds the scene around the thing, so all are open,
+            # but a light that says indoors or out keeps the books out of the moonlight.
+            every = {t for spec in SCALE_PLACES.values() for t in spec[size]}
+            self.assertEqual(set(scale_things(size, "None")), every)
+            self.assertNotIn(SCALE_PLACES["study"][size][0], scale_things(size, "None", False))
+            self.assertNotIn(SCALE_PLACES["meadow"][size][-1], scale_things(size, "None", True))
+        for seed in range(20):
+            prose, _, _ = self._scene(
+                seed=seed, gender="Any", size_scale="tiny",
+                locked={"location": "an open field under a starry night sky"})
+            self.assertTrue(any(t in prose for t, _ in SCALE_PLACES["meadow"]["tiny"]), seed)
+
+    def test_a_small_person_is_sent_where_the_thing_is_no_litter(self):
+        # A cup on a rock, a bottle on a carousel, binoculars in the dirt: at random the place is
+        # one where such things live. Whole families, or the frozen weights pile up on the rest.
+        from nodes.identity_forge import _STRAY_PROP_PLACES
+        families = {name: set(fam["variants"])
+                    for name, fam in FIELD_FAMILIES["location"].items()}
+        for tier, size in (("tiny", "inch"), ("miniature", "doll")):
+            blocked = _STRAY_PROP_PLACES[size]
+            for name, places in families.items():
+                self.assertIn(len(places & blocked), (0, len(places)), f"{tier} {name}")
+            for seed in range(40):
+                _, shot, _ = self._scene(seed=seed, gender="Any", locked={}, size_scale=tier)
+                self.assertNotIn(shot["location"], blocked, f"{tier} seed {seed}")
+        for kwargs in ({"locked": {"location": "forest trail"}},
+                       {"locked": {}, "location_setting": "Outdoor"}):
+            _, shot, _ = self._scene(seed=3, gender="Any", size_scale="tiny", **kwargs)
+            self.assertIn(shot["location"], self.outdoor)
+
+    def test_the_thing_stays_with_the_character(self):
+        # Recalling a saved character, or drawing it from another side, swapped the prop.
+        def thing(prose):
+            return re.search(r"with (an? huge .+?|the huge .+?),? rising", prose)[1]
+        for seed in range(12):
+            prose, js = generate_character(seed, "Female", {}, size_scale="tiny")
+            doc = json.loads(js)
+            flat = {k: v for group, fields in doc.items() if isinstance(fields, dict)
+                    and group != "_meta" for k, v in fields.items() if k in FIELD_DEFINITIONS}
+            flat.pop("height")
+            again, _ = generate_character(seed + 1000, "Female", flat, size_scale="tiny")
+            self.assertEqual(thing(prose), thing(again), f"seed {seed}")
+            side, _ = generate_character(
+                seed, "Female", {**flat, "shot_type": "wide shot with subject at center"},
+                size_scale="tiny")
+            if "rising" in side:
+                self.assertEqual(thing(prose), thing(side), f"seed {seed}")
+
+    def test_a_small_creature_is_not_called_a_grown_person(self):
+        locked, label, cf, ch = _node_locked(
+            build_cosplayer_json("Plankton", 0, "Full character"))
+        prose, _ = generate_character(
+            2, "Male", locked, cosplay_label=label, covers_face=cf, covers_hair=ch,
+            covers_body=True, size_scale="tiny")
+        self.assertIn("only a few inches tall", prose)
+        self.assertNotIn("grown man", prose)
+        self.assertNotIn("adult proportions", prose)
+
+    def test_a_giant_gets_window_light_only_in_a_room(self):
+        # "sunlight streaming through a window" at a place no rule knows drew the giant, and the
+        # little houses at the feet, inside a house.
+        from data.fields import INDOOR_ONLY_LIGHTING
+        room = 0
+        for seed in range(80):
+            for place in ("an alien marketplace", "None"):
+                _, shot, _ = self._scene(seed=seed, gender="Any", size_scale="colossal",
+                                         locked={"location": place})
+                self.assertNotIn(shot.get("lighting"), INDOOR_ONLY_LIGHTING, f"{place} {seed}")
+            _, shot, _ = self._scene(seed=seed, gender="Any", size_scale="colossal",
+                                     locked={"location": "sunny suburban kitchen"})
+            room += shot["lighting"] in INDOOR_ONLY_LIGHTING
+        self.assertGreater(room, 0)
+
+    def test_a_giant_character_stands_in_the_scenery_of_the_place(self):
+        # Every giant had tiny houses and trees around the feet, on a dune and at sea too.
+        from data.scale_places import SCALE_PLACES
+        from nodes.identity_forge import _STOCK_SCENERY_RE
+        stock = [n for n, e in COSPLAYERS.items() if e.get("size_scale") == "giant"
+                 and _STOCK_SCENERY_RE.search(e["scale_prose"])]
+        self.assertIn("Godzilla", stock)
+        locked, label, cf, ch = _node_locked(
+            build_cosplayer_json("Godzilla", 0, "Costume only"))
+        for place, kind in (("open meadow", "meadow"), ("rolling desert dune", "desert")):
+            prose, js = generate_character(
+                1, "Any", {**locked, "location": place}, cosplay_label=label, covers_face=cf,
+                covers_hair=ch, character_scale="giant")
+            self.assertIn(f"the tiny houses of a {SCALE_PLACES[kind]['town']}", prose)
+            self.assertNotRegex(prose, _STOCK_SCENERY_RE)
+            self.assertEqual(json.loads(js)["Body"]["height"],
+                             COSPLAYERS["Godzilla"]["scale_prose"])
 
     def test_a_small_person_is_not_tied_to_one_prop_or_pose(self):
         # Every tiny person stood on a book, coins or a cup, and every miniature one on an armchair.
@@ -3803,9 +3915,9 @@ class ScaleCoherenceTests(unittest.TestCase):
             things, poses = set(), set()
             for seed in range(80):
                 prose, shot, _ = self._scene(seed=seed, gender="Any", locked={}, size_scale=tier)
-                things.add(re.search(r"ordinary (.+?) rising", prose)[1])
+                things.add(re.search(r"ordinary (?:empty )?(.+?)(?: resting on|,? rising)", prose)[1])
                 poses.add(shot["pose"])
-            self.assertGreater(len(things), 8, tier)
+            self.assertGreater(len(things), 12, tier)
             self.assertGreater(len(poses), 20, tier)
 
     def test_an_extreme_scale_keeps_close_up_face_detail_out_of_the_prose(self):
@@ -3871,19 +3983,24 @@ class ScaleCoherenceTests(unittest.TestCase):
             self.assertTrue(shot["location"])
             self.assertNotIn(shot["location"], self.outdoor, f"seed {seed}")
 
-    def test_human_plausible_tiers_are_untouched(self):
-        # "well over seven feet tall" is a very tall person, not a change of scale:
-        # narrowing their scene would cost variety for nothing.
-        from nodes.identity_forge import _scale_class
-        for tier in ("short", "large"):
-            self.assertEqual(_scale_class(tier, None), "")
+    def test_a_very_tall_person_still_fits_in_a_room(self):
+        # "well over seven feet tall" is a very tall person, not a change of scale: the place
+        # stays open and only the framing and the build answer to it.
+        from nodes.identity_forge import (
+            _LARGE_SHOWING_SHOTS, _STATURE_BODY_TYPES, _scale_class)
+        self.assertEqual(_scale_class("short", None), "")
+        self.assertEqual(_scale_class("large", None), "large")
+        self.assertEqual(_scale_class("", "large"), "large")
+        self.assertEqual(_scale_class("short", "giant"), "")
+        self.assertTrue(_LARGE_SHOWING_SHOTS <= set(FIELD_DEFINITIONS["shot_type"]["female_options"]))
         indoor = 0
         for seed in range(60):
-            _, shot, _ = self._scene(seed=seed, gender="Any", locked={},
-                                     size_scale="large")
-            if shot["location"] not in self.outdoor:
-                indoor += 1
-        self.assertGreater(indoor, 0)
+            _, shot, body = self._scene(seed=seed, gender="Any", locked={},
+                                        size_scale="large")
+            indoor += shot["location"] not in self.outdoor
+            self.assertIn(shot["shot_type"], _LARGE_SHOWING_SHOTS, f"seed {seed}")
+            self.assertNotIn(body["body_type"], _STATURE_BODY_TYPES, f"seed {seed}")
+        self.assertGreater(indoor, 20)
 
     def test_no_scale_leaves_ordinary_output_byte_identical(self):
         # The whole feature must be inert unless a scale is genuinely in play.
@@ -6039,9 +6156,9 @@ class SizeScaleSuppressionTests(unittest.TestCase):
 
     def test_all_size_scaled_cosplayers_have_valid_size_value(self):
         """Cross-check: every cosplayer that declares ``size_scale`` must use a
-        recognized value ("giant"/"tiny") AND carry a non-empty ``scale_prose``
+        recognized value ("giant"/"large"/"tiny") AND carry a non-empty ``scale_prose``
         the builder can lock into the height slot."""
-        valid = {"giant", "tiny"}
+        valid = {"giant", "large", "tiny"}
         for name, entry in COSPLAYERS.items():
             scale = entry.get("size_scale")
             if scale is not None:
@@ -6221,8 +6338,8 @@ class SpecialRandomScopeTests(unittest.TestCase):
 
     def test_giant_scope_only_returns_giants(self):
         for name in self._pick("Giant characters"):
-            self.assertEqual(COSPLAYERS[name].get("size_scale"), "giant",
-                             f"{name} is not a giant but was picked under the Giant scope")
+            self.assertIn(COSPLAYERS[name].get("size_scale"), ("giant", "large"),
+                          f"{name} is not a giant but was picked under the Giant scope")
 
     def test_tiny_scope_only_returns_tinies(self):
         picked = self._pick("Tiny characters")

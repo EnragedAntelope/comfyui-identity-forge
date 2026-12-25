@@ -1499,7 +1499,7 @@ COSPLAYERS: dict[str, dict] = {
                    "a dorsal fin down the back, on an enormously tall hulking figure of immense proportions",
         "mask": "a massive great-white shark head with rows of jagged teeth and small "
                 "solid black eyes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -1532,7 +1532,7 @@ COSPLAYERS: dict[str, dict] = {
                    "alien skin, on a towering figure of overwhelming size and proportion",
         "mask": "a pink-red alien face with a large third eye set in the forehead, a "
                 "tall white finned crest over the head, and glowing red eyes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and towering",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -2095,7 +2095,7 @@ COSPLAYERS: dict[str, dict] = {
                    "muscled figure",
         "signature": {"hair_color": "emerald green", "hair_length": "slightly past shoulders",
                       "hair_texture": "loosely wavy", "eye_color": "emerald"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "strikingly tall and statuesque",
         "physique": {"body_type": "athletic", "height": "very tall"},
     },
@@ -2818,7 +2818,7 @@ COSPLAYERS: dict[str, dict] = {
                    "enormous muscles, on an enormously tall hulking figure of immense towering proportions",
         "signature": {"hair_color": "near black", "hair_length": "very short",
                       "eye_color": "green"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "athletic", "height": "very tall"},
     },
@@ -2910,7 +2910,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "gold and blue armored battle plate, blue greaves, and the golden Infinity "
                    "Gauntlet, with uniform, all-over deeply ridged purple skin, on an enormously "
                    "tall figure of immense towering proportions",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and imposingly massive",
         "signature": {"eye_color": "pale blue"},
         "physique": {"body_type": "athletic", "height": "very tall"},
@@ -2926,7 +2926,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a hulking glossy pitch-black symbiote bodysuit on an imposingly large figure of "
                    "immense proportions, with a white spider emblem across the chest and clawed hands",
         "mask": "a featureless symbiote head with huge jagged white eye patches",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "athletic", "height": "very tall"},
     },
@@ -4897,7 +4897,7 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a hollow steel knight's helmet with a closed solid steel faceplate, a "
                 "spiked crest and only black darkness and two small round glowing "
                 "eye-lights behind its narrow eye slot",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and broad",
         "physique": {"body_type": "athletic", "height": "very tall"},
     },
@@ -5633,7 +5633,7 @@ COSPLAYERS: dict[str, dict] = {
                    "proportions, with a glowing particle-cannon harness",
         "signature": {"hair_color": "hot pink", "hair_length": "very short",
                       "eye_color": "bright blue"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "strikingly tall and massively muscled",
         "physique": {"body_type": "stocky", "height": "very tall", "skin_tone": "fair"},
     },
@@ -5713,7 +5713,7 @@ COSPLAYERS: dict[str, dict] = {
         "prop": "an enormous rocket-hammer",
         "mask": "a head sealed inside a heavy solid blue steel crusader helmet with a "
                 "closed solid faceplate over the whole face and one narrow glowing eye slit",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and broad",
         "physique": {"body_type": "stocky", "fitness_level": "muscular", "height": "very tall"},
     },
@@ -6126,7 +6126,7 @@ COSPLAYERS: dict[str, dict] = {
                         "figure of immense mass and towering stature, and a clean-shaven bald head",
         "prop": "a diamond-topped walking cane",
         "signature": {"facial_hair": "clean shaven", "eye_color": "blue-gray"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and immensely heavy-set",
         "physique": {"body_type": "stocky", "height": "very tall", "skin_tone": "fair"},
     },
@@ -6163,7 +6163,7 @@ COSPLAYERS: dict[str, dict] = {
                    "ridged bony plates over the brow and spine, pointed finned ears, and a gaunt "
                    "monstrous face, on an imposingly large hulking figure of towering stature",
         "eyes": "pale green",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -6200,7 +6200,7 @@ COSPLAYERS: dict[str, dict] = {
         "covers_face": True,
         "costume": "bulky crimson-and-brown armor over an enormously tall imposing figure of immense proportions",
         "mask": "a huge rounded crimson helmet with narrow eye-slits",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and massive",
         "physique": {"skin_tone": "fair",
                      "body_type": "stocky", "height": "very tall"},
@@ -6214,7 +6214,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "heavy blue-and-grey techno-organic armor with cabling, over smooth, flawless "
                    "blue-grey skin, on a towering figure of overwhelming size and power",
         "signature": {"eye_color": "bright blue"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and massive",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -6245,7 +6245,7 @@ COSPLAYERS: dict[str, dict] = {
         "eyes": "green",
         "signature": {"hair_color": "deep red", "hair_length": "very long",
                       "hair_texture": "wavy"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "so tall and massively muscled that the ordinary people "
                        "standing nearby only reach the shoulders",
         "physique": {"skin_tone": "fair",
@@ -6395,7 +6395,7 @@ COSPLAYERS: dict[str, dict] = {
                    "glowing red power ring worn on the finger, over smooth, flawless deep-red "
                    "skin with bony ridges, on a towering figure of overwhelming size",
         "eyes": "burning red",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and massive",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -6465,7 +6465,7 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "jet black", "hair_length": "long",
                       "hair_style": "worn down", "hair_texture": "sleek straight",
                       "facial_hair": "clean shaven"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
         "prop": "a heavy steel hook trailing a length of thick chain",
@@ -6514,7 +6514,7 @@ COSPLAYERS: dict[str, dict] = {
                    "mesh underlayer, segmented armor, wrist blades, and long dreadlock-like "
                    "tendrils, with a shoulder plasma cannon",
         "mask": "a scarred bio-metal hunter's mask with twin laser sights",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and imposing",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -6538,7 +6538,7 @@ COSPLAYERS: dict[str, dict] = {
                    "torso, articulated limbs, and clawed armored gauntlets",
         "mask": "a featureless chrome helmeted head with a single horizontal red "
                 "eye-slit scanning side to side",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "strikingly tall and imposing",
     },
     "The Terminator": {
@@ -6894,7 +6894,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "towering jet-black plate armor with spiked pauldrons and a "
                    "spiked gauntlet bearing the One Ring",
         "mask": "a spiked black war helm with a narrow burning eye-slit",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and towering",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -7388,7 +7388,7 @@ COSPLAYERS: dict[str, dict] = {
                    "faint glowing seams, on a towering figure of immense tree-like proportions",
         "eyes": "glowing amber",
         "signature": {},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "towering and tree-tall",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -7414,7 +7414,7 @@ COSPLAYERS: dict[str, dict] = {
                    "stone-like skin, on an enormously tall figure of immense towering proportions",
         "eyes": "glowing red Omega energy",
         "signature": {},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and massive",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -7582,7 +7582,7 @@ COSPLAYERS: dict[str, dict] = {
         "covers_body": True,
         "costume": "a towering chrome-and-silver robotic body of articulated plating",
         "mask": "a polished silver robotic face with glowing red eyes and a grim metal mouth",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and imposing",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -8839,7 +8839,7 @@ COSPLAYERS: dict[str, dict] = {
         "eyes": "glowing blue-white",
         "signature": {"hair_color": "platinum white", "hair_length": "very long",
                       "hair_texture": "wavy"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "towering and seven feet tall",
         "physique": {"body_type": "athletic", "height": "very tall"},
     },
@@ -9124,7 +9124,7 @@ COSPLAYERS: dict[str, dict] = {
                    "grey chevron arrowheads, tiny arms, and small clawed feet",
         "mask": "a huge round grey Totoro head with wide round eyes, small pointed ears, "
                 "and a wide fanged grin",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously large and rotund",
         "physique": {"body_type": "plump", "height": "very tall"},
         "prop": "a small closed umbrella held upright in one huge paw",
@@ -9583,7 +9583,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a thick grey rhino-hide armor suit with plated forearms, on a "
                    "towering massively muscled frame",
         "mask": "a grey rhino helmet with a single horn",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and massive",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -9609,7 +9609,7 @@ COSPLAYERS: dict[str, dict] = {
                    "vines and roots and leaves and fungus sprouting from the shoulders",
         "mask": "a craggy face of moss and twisted roots with a broad root-ridged nose and "
                 "deep-set glowing red eyes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -10001,7 +10001,7 @@ COSPLAYERS: dict[str, dict] = {
         "covers_body": True,
         "costume": "a hulking body covered in shaggy off-white fur, with long clawed arms",
         "mask": "a fanged white-furred beast face with curved horns and small dark eyes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -10631,7 +10631,7 @@ COSPLAYERS: dict[str, dict] = {
                    "Lasat body with heavy muscled arms",
         "mask": "a Lasat face covered in purple-gray fur with bold dark stripes, prominent "
                 "sideburns, a heavy brow, and small pointed tusks",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "strikingly tall and imposing",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -10958,7 +10958,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "an even, all-over coat of brown gorilla fur on a towering muscular "
                    "frame, with a red necktie bearing yellow DK initials",
         "mask": "a brown gorilla face with small dark eyes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -11111,7 +11111,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a riveted bronze deep-sea diving suit on a towering hulking frame, with a "
                    "massive arm-mounted drill, with heavy diving gloves",
         "mask": "a round brass porthole diving helmet with glowing yellow portholes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -11831,7 +11831,7 @@ COSPLAYERS: dict[str, dict] = {
         "covers_body": True,  # giant glass pitcher shell, no bare skin
         "costume": "a giant smiling glass pitcher body filled with bright red liquid",
         "mask": "the pitcher's own molded glass face with a huge painted grin",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously large and towering",
         "physique": {"body_type": "plus size", "height": "very tall"},
     },
@@ -13429,7 +13429,7 @@ COSPLAYERS: dict[str, dict] = {
                    "over an immense hulking body of smooth, flawless ashen-grey skin marked with "
                    "dark ritual glyphs",
         "eyes": "glowing red",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
         "prop": "a colossal double-bladed battle axe",
@@ -13629,7 +13629,7 @@ COSPLAYERS: dict[str, dict] = {
                    "Shokan skin",
         "signature": {"hair_color": "jet black", "hair_length": "long", "hair_style": "top knot",
                       "eye_color": "dark brown"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -13694,7 +13694,7 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a large hairless cyclopean head with a single big eye - a white sclera around a "
                 "tiny horizontal rectangular pupil - set beneath a heavy protruding brow, with a "
                 "blocky shape, a heavy chin, and small pointed ears, all in smooth orange skin",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -13763,7 +13763,7 @@ COSPLAYERS: dict[str, dict] = {
                    "wide studded belt",
         "mask": "a snarling white-furred feline beast head with a heavy mane, bared fangs, "
                 "and small fierce eyes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
         "prop": "a massive double-bladed battle axe with a long steel haft",
@@ -14011,7 +14011,7 @@ COSPLAYERS: dict[str, dict] = {
                    "riveted metal patches, over uniform, all-over grey-green stitched skin",
         "bald": True,
         "eyes": "one yellow eye and one pale mismatched eye",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -14061,7 +14061,7 @@ COSPLAYERS: dict[str, dict] = {
                    "snow-white fur, with huge arms, broad shoulders, and large clawed feet",
         "mask": "a broad ape-like white-furred face with a wide flat nose, round dark eyes, "
                 "and a fanged grin",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -14076,7 +14076,7 @@ COSPLAYERS: dict[str, dict] = {
                    "all-over coat of blazing golden fire",
         "mask": "a featureless flaming golden head crowned with cosmic fire and a single "
                 "glowing gem at the brow",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "athletic", "height": "very tall"},
     },
@@ -14090,7 +14090,7 @@ COSPLAYERS: dict[str, dict] = {
                    "and jointed clawed hands",
         "mask": "a carved stone-and-bronze idol head with a stern angular face, a feathered "
                 "crest, and glowing eyes",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -14861,7 +14861,7 @@ COSPLAYERS: dict[str, dict] = {
         # The flowery pink umbrella conceals his broken wand: his one iconic held item.
         "costume": "a long shaggy dark brown moleskin overcoat with enormous pockets over "
                    "a rough brown waistcoat and heavy black boots",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "so tall and broad that the ordinary people standing nearby "
                        "only reach the waist",
         "prop": "a battered flowery pink umbrella",
@@ -14923,7 +14923,7 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a broad gorilla head with a heavy sloping brow, a wide flat nose, and cold "
                 "intelligent amber eyes, clamped under a fitted metallic mind-control helmet "
                 "ringed with electrodes and a pair of short antennae",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "physique": {"body_type": "stocky", "height": "very tall"},
     },
@@ -18324,7 +18324,7 @@ COSPLAYERS: dict[str, dict] = {
                    "dark brown leggings and plain dark boots, over smooth, flawless "
                    "golden-yellow skin",
         "signature": {"hair_color": "light blonde", "hair_length": "very short"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "towering and eight feet tall",
         "physique": {"body_type": "plus size"},
     },
@@ -18427,7 +18427,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a long tan trench coat over a dark shirt, dark trousers, fingerless gloves, and heavy boots",
         "signature": {"hair_color": "near black", "hair_length": "very short",
                       "eye_color": "dark gray", "facial_hair": "five o'clock shadow"},
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "towering and hulking",
         "physique": {"body_type": "stocky", "skin_tone": "pale"},
     },
@@ -19884,7 +19884,7 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Male",
         "covers_face": True,
         "covers_body": True,
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
         "costume": "an even, all-over hide of ridged olive-green reptilian scales "
                    "with a paler underbelly, torn ragged trousers, and heavy "
@@ -21952,7 +21952,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a heavy black leather trench coat with buckled straps over "
                    "an even, all-over coat of grey-green mottled hide, with "
                    "exposed surgical stitching across the chest and forearms",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "hulking and enormously tall",
         "physique": {"body_type": "stocky", "fitness_level": "muscular",
                      "shoulder_width": "very broad"},
@@ -27981,7 +27981,7 @@ COSPLAYERS: dict[str, dict] = {
                 "the center of the bald scalp",
         "prop": "a heavy belt-fed Troika machine gun, a weapon normally bolted to a tripod, "
                 "carried level in one hand",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "so tall and broad that the ordinary soldiers standing nearby "
                        "only reach the chest",
         "physique": {"body_type": "plus size", "height": "very tall",
@@ -28009,7 +28009,7 @@ COSPLAYERS: dict[str, dict] = {
         "prop": "a two-pronged energy sword on a curved hand-forged dark gold-bronze hilt, "
                 "projecting a pair of parallel hook-curved plasma tines that burn pale "
                 "salmon-orange shading to fiery gold and shed rippling arcs of heat",
-        "size_scale": "giant",
+        "size_scale": "large",
         "scale_prose": "towering and nearly eight feet tall",
         "physique": {"body_type": "athletic", "height": "very tall",
                      "shoulder_width": "very broad"},

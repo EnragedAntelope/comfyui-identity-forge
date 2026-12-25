@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2329 characters.** Flags: `F`/`M` = source gender, `giant`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2329 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
 ## Anime & Manga (463)
 
@@ -285,7 +285,7 @@
 
 ### Fullmetal Alchemist
 
-- **Alphonse Elric** (M, giant, masked)
+- **Alphonse Elric** (M, large, masked)
 - **Edward Elric** (M)
 - **Greed** (M)
 - **King Bradley** (M, prop)
@@ -751,7 +751,7 @@
 - **No-Face** (M, masked)
 - **Porco Rosso** (M, masked)
 - **Princess Mononoke** (F, prop)
-- **Totoro** (M, giant, masked, prop)
+- **Totoro** (M, large, masked, prop)
 
 ### Sword Art Online
 
@@ -1072,10 +1072,10 @@
 
 ### Invincible
 
-- **Allen the Alien** (M, giant, masked)
+- **Allen the Alien** (M, large, masked)
 - **Anissa** (F)
 - **Atom Eve** (F)
-- **Battle Beast** (M, giant, masked, prop)
+- **Battle Beast** (M, large, masked, prop)
 - **Dupli-Kate** (F, looks: Three duplicates)
 - **Invincible** (M)
 - **Omni-Man** (M)
@@ -1245,7 +1245,7 @@
 
 ### Sin City
 
-- **Marv** (M, giant)
+- **Marv** (M, large)
 
 ### South Park
 
@@ -1268,7 +1268,7 @@
 - **Rose Quartz** (F)
 - **Spinel** (F)
 - **Steven Universe** (M)
-- **Topaz** (F, giant)
+- **Topaz** (F, large)
 
 ### Strawberry Shortcake
 
@@ -1458,7 +1458,7 @@
 - **Arisia Rrab** (F)
 - **Artemis** (F, prop)
 - **Atom Smasher** (M, giant)
-- **Atrocitus** (M, giant)
+- **Atrocitus** (M, large)
 - **Bane** (M, masked)
 - **Batgirl** (F)
 - **Batman** (M, masked, looks: Classic blue and grey)
@@ -1489,12 +1489,12 @@
 - **Circe** (F)
 - **Cosmic Boy** (M)
 - **Cyborg** (M)
-- **Darkseid** (M, giant)
+- **Darkseid** (M, large)
 - **Dawnstar** (F)
 - **Deadshot** (M, prop)
 - **Deathstroke** (M, masked)
 - **Dee Dee** (F)
-- **Despero** (M, giant, masked)
+- **Despero** (M, large, masked)
 - **Doctor Fate** (M, masked)
 - **Doctor Mid-Nite** (M)
 - **Donna Troy** (F, looks: Darkstar)
@@ -1507,7 +1507,7 @@
 - **Galatea** (F)
 - **Giganta** (F, giant, looks: Pink dress / Leopard two-piece)
 - **Golden Glider** (F)
-- **Gorilla Grodd** (M, giant, masked)
+- **Gorilla Grodd** (M, large, masked)
 - **Grace Choi** (F)
 - **Granny Goodness** (F)
 - **Green Arrow** (M, prop)
@@ -1534,10 +1534,10 @@
 - **Katana** (F, masked, prop)
 - **Katma Tui** (F)
 - **Kid Flash** (M)
-- **Killer Croc** (M, giant, masked)
+- **Killer Croc** (M, large, masked)
 - **Killer Frost** (F)
 - **Kilowog** (M, masked)
-- **King Shark** (M, giant, masked)
+- **King Shark** (M, large, masked)
 - **Kyle Rayner** (M)
 - **Lady Shiva** (F)
 - **Larfleeze** (M, masked)
@@ -1545,7 +1545,7 @@
 - **Liberty Belle** (F)
 - **Lightning Lad** (M)
 - **Livewire** (F)
-- **Lobo** (M, giant, prop)
+- **Lobo** (M, large, prop)
 - **Lois Lane** (F)
 - **Lyssa Drak** (F, prop)
 - **Mad Hatter (Jervis Tetch)** (M)
@@ -1589,7 +1589,7 @@
 - **Static Shock** (M)
 - **Supergirl** (F, looks: Animated series)
 - **Superman** (M, looks: Black suit)
-- **Swamp Thing** (M, giant, masked)
+- **Swamp Thing** (M, large, masked)
 - **Tala** (F, looks: Violet gown)
 - **Talia al Ghul** (F)
 - **Terra (Teen Titans)** (F)
@@ -1994,7 +1994,7 @@
 - **Neville Longbottom** (M)
 - **Nymphadora Tonks** (F)
 - **Ron Weasley** (M)
-- **Rubeus Hagrid** (M, giant, prop)
+- **Rubeus Hagrid** (M, large, prop)
 - **Severus Snape** (M)
 - **Sirius Black** (M)
 
@@ -2049,7 +2049,7 @@
 - **Legolas** (M, prop)
 - **Samwise Gamgee** (M)
 - **Saruman** (M, prop)
-- **Sauron** (M, giant, masked)
+- **Sauron** (M, large, masked)
 - **Shelob** (F, giant, beast)
 - **Tauriel** (F, prop)
 - **Witch-King of Angmar** (M, masked, prop)
@@ -2087,7 +2087,7 @@
 
 ### Marvel
 
-- **Abomination** (M, giant)
+- **Abomination** (M, large)
 - **Agatha Harkness** (F)
 - **Ajak** (F)
 - **Aleta Ogord** (F)
@@ -2095,7 +2095,7 @@
 - **Angel** (M, looks: Archangel)
 - **Angela** (F, prop)
 - **Ant-Man** (M, tiny, masked)
-- **Apocalypse** (M, giant)
+- **Apocalypse** (M, large)
 - **Arishem** (M, giant, masked)
 - **Banshee** (M)
 - **Baron Zemo** (M, masked)
@@ -2143,12 +2143,12 @@
 - **Gilgamesh (Marvel)** (M)
 - **Gorgon** (M)
 - **Green Goblin** (M, masked, prop)
-- **Groot** (M, giant)
+- **Groot** (M, large)
 - **Gwenpool** (F, prop)
 - **Hawkeye** (M, looks: Classic comics, prop)
 - **Hela** (F)
 - **Hellcat** (F)
-- **Hulk** (M, giant)
+- **Hulk** (M, large)
 - **Human Torch** (M, masked)
 - **Iceman** (M)
 - **Ikaris** (M)
@@ -2159,11 +2159,11 @@
 - **Jane Foster Thor** (F, masked, prop)
 - **Jean Grey** (F, looks: Dark Phoenix)
 - **Jubilee** (F)
-- **Juggernaut** (M, giant, masked)
+- **Juggernaut** (M, large, masked)
 - **Justice (New Warriors)** (M)
 - **Kang the Conqueror** (M, masked, looks: Battle armor)
 - **Karnak** (M)
-- **Kingpin** (M, giant, prop)
+- **Kingpin** (M, large, prop)
 - **Kitty Pryde** (F)
 - **Kraven the Hunter** (M, prop)
 - **Kro** (M)
@@ -2223,7 +2223,7 @@
 - **Rachel Summers** (F)
 - **Rage (Marvel)** (M)
 - **Red Skull** (M, masked)
-- **Rhino** (M, giant, masked)
+- **Rhino** (M, large, masked)
 - **Rocket Raccoon** (M, masked, prop)
 - **Rogue** (F)
 - **Sabretooth** (M)
@@ -2235,7 +2235,7 @@
 - **Sersi** (F)
 - **Shanna the She-Devil** (F, prop)
 - **Sharon Carter** (F, prop)
-- **She-Hulk** (F, giant)
+- **She-Hulk** (F, large)
 - **Shriek** (F)
 - **Shuri** (F)
 - **Silk** (F, looks: First webbing costume)
@@ -2260,18 +2260,18 @@
 - **Sunfire (Exiles)** (F)
 - **Sylvie** (F, prop)
 - **Taskmaster** (M, masked, prop)
-- **Thanos** (M, giant)
+- **Thanos** (M, large)
 - **The Thing** (M)
 - **Thena** (F, prop)
 - **Thor** (M, looks: Classic comics, prop)
 - **Tigra** (F)
-- **Titania** (F, giant, looks: Spiked wrestler / Purple leotard)
+- **Titania** (F, large, looks: Spiked wrestler / Purple leotard)
 - **Tony Stark** (M)
 - **Triton** (M)
 - **Typhoid Mary** (F)
-- **Ultron** (M, giant, masked)
+- **Ultron** (M, large, masked)
 - **Valkyrie** (F, prop)
-- **Venom** (M, giant, masked)
+- **Venom** (M, large, masked)
 - **Venus (Marvel)** (F, looks: Green evening gown)
 - **Viper** (F)
 - **Vision** (M)
@@ -2348,7 +2348,7 @@
 
 ### Battlestar Galactica
 
-- **Cylon Centurion** (M, giant, masked)
+- **Cylon Centurion** (M, large, masked)
 - **Number Six** (F)
 
 ### Beetlejuice
@@ -2617,7 +2617,7 @@
 
 ### Kool-Aid
 
-- **Kool-Aid Man** (M, giant, masked)
+- **Kool-Aid Man** (M, large, masked)
 
 ### Labyrinth
 
@@ -2705,7 +2705,7 @@
 
 ### Predator
 
-- **Predator** (M, giant, masked)
+- **Predator** (M, large, masked)
 
 ### Pulp Fiction
 
@@ -3111,12 +3111,12 @@
 - **Tusken Raider** (M, masked, prop)
 - **Unkar Plutt** (M, masked)
 - **Vette** (F)
-- **Wampa** (M, giant, masked)
+- **Wampa** (M, large, masked)
 - **Watto** (M, masked)
 - **Wedge Antilles** (M, prop)
 - **Wicket the Ewok** (M, masked, prop)
 - **Yoda** (M, tiny, masked, prop)
-- **Zeb Orrelios** (M, giant, masked)
+- **Zeb Orrelios** (M, large, masked)
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
@@ -3169,7 +3169,7 @@
 
 ### BioShock
 
-- **Big Daddy** (M, giant, masked)
+- **Big Daddy** (M, large, masked)
 - **Elizabeth (BioShock)** (F, prop)
 - **Splicer** (M, masked)
 
@@ -3269,17 +3269,17 @@
 - **Donovan Baine** (M, prop)
 - **Felicia** (F)
 - **Hsien-Ko** (F, prop)
-- **Huitzil** (M, giant, masked)
+- **Huitzil** (M, large, masked)
 - **Jedah Dohma** (M)
 - **Jon Talbain** (M, masked, prop)
 - **Lilith Aensland** (F)
 - **Lord Raptor** (M)
 - **Morrigan Aensland** (F)
-- **Pyron** (M, giant, masked)
+- **Pyron** (M, large, masked)
 - **Q-Bee** (F, masked)
 - **Rikuo** (M, masked)
-- **Sasquatch** (M, giant, masked)
-- **Victor von Gerdenheim** (M, giant)
+- **Sasquatch** (M, large, masked)
+- **Victor von Gerdenheim** (M, large)
 
 ### Dead Space
 
@@ -3340,7 +3340,7 @@
 
 ### Donkey Kong
 
-- **Donkey Kong** (M, giant, masked)
+- **Donkey Kong** (M, large, masked)
 
 ### Doom
 
@@ -3439,7 +3439,7 @@
 
 ### Gears of War
 
-- **General RAAM** (M, giant, masked, prop)
+- **General RAAM** (M, large, masked, prop)
 
 ### Genshin Impact
 
@@ -3496,7 +3496,7 @@
 
 ### Halo
 
-- **Arbiter** (M, giant, masked, prop)
+- **Arbiter** (M, large, masked, prop)
 - **Cortana** (F)
 - **Master Chief** (M, masked, prop)
 
@@ -3662,12 +3662,12 @@
 
 - **Baraka** (M, masked)
 - **Cassie Cage** (F)
-- **Cetrion** (F, giant)
+- **Cetrion** (F, large)
 - **Cyrax** (M, masked)
 - **D'Vorah** (F)
 - **Ermac** (M, masked)
 - **Frost** (F)
-- **Goro** (M, giant)
+- **Goro** (M, large)
 - **Jade (Mortal Kombat)** (F, prop)
 - **Jax Briggs** (M)
 - **Johnny Cage** (M)
@@ -3730,7 +3730,7 @@
 - **Moira** (F)
 - **Pharah** (F)
 - **Reaper** (M, masked)
-- **Reinhardt** (M, giant, masked, prop)
+- **Reinhardt** (M, large, masked, prop)
 - **Roadhog** (M, masked, prop)
 - **Soldier 76** (M, masked)
 - **Sombra** (F)
@@ -3739,7 +3739,7 @@
 - **Tracer** (F)
 - **Widowmaker** (F, prop)
 - **Winston** (M, masked, prop)
-- **Zarya** (F, giant)
+- **Zarya** (F, large)
 - **Zenyatta** (M, masked)
 
 ### Pac-Man
@@ -3801,7 +3801,7 @@
 - **Jill Valentine** (F, looks: S.T.A.R.S. uniform)
 - **Lady Dimitrescu** (F)
 - **Leon S. Kennedy** (M, looks: R.P.D. uniform)
-- **Nemesis** (M, giant, masked)
+- **Nemesis** (M, large, masked)
 
 ### Samurai Shodown
 
@@ -3835,7 +3835,7 @@
 
 ### Soul Calibur
 
-- **Astaroth** (M, giant, prop)
+- **Astaroth** (M, large, prop)
 - **Cassandra Alexandra** (F, prop)
 - **Cervantes de Leon** (M, prop)
 - **Heishiro Mitsurugi** (M, prop)

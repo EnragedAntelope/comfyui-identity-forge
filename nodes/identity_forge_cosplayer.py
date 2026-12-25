@@ -153,7 +153,7 @@ _FERAL_INTEGUMENT_SLOT = "integument"
 #: ``skin``/``body_paint`` overrides; "Masked" keys off ``covers_face``. Kept in the
 #: node (not the data layer) so ``get_cosplayer_names`` stays a pure franchise filter.
 def _scope_is_giant(entry: dict) -> bool:
-    return entry.get("size_scale") == "giant"
+    return entry.get("size_scale") in ("giant", "large")
 
 
 def _scope_is_tiny(entry: dict) -> bool:
@@ -470,7 +470,7 @@ _COSTUME_JEWELRY_RES: dict[str, re.Pattern] = {
                            re.IGNORECASE),
 }
 
-# Size-scale entries ("giant"/"tiny") pair with a hand-authored ``scale_prose``
+# Size-scale entries ("giant"/"large"/"tiny") pair with a hand-authored ``scale_prose``
 # phrase that REPLACES the human ``height`` value (applied in build_cosplayer_json).
 # ``height``'s gender pools are identical, so the engine's gender gate passes any
 # free text and the lead sentence renders it verbatim ("… with an athletic build,

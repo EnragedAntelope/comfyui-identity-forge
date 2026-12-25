@@ -722,8 +722,8 @@ def validate() -> list[str]:
         # that object next to the character.
         size_scale = entry.get("size_scale")
         scale_prose = entry.get("scale_prose")
-        if size_scale is not None and size_scale not in ("giant", "tiny"):
-            errors.append(f"cosplayer '{name}': size_scale must be 'giant' or 'tiny', got {size_scale!r}")
+        if size_scale is not None and size_scale not in ("giant", "large", "tiny"):
+            errors.append(f"cosplayer '{name}': size_scale must be 'giant', 'large' or 'tiny', got {size_scale!r}")
         if size_scale and (not isinstance(scale_prose, str) or not scale_prose):
             errors.append(f"cosplayer '{name}': size_scale requires a non-empty 'scale_prose'")
         # A feral entry may carry ``scale_prose`` on its own: it states a concrete

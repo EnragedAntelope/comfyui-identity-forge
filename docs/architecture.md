@@ -573,7 +573,7 @@ list; the working principles at the top of this file also apply):
   breakdown the shipped entry already matched. Verify against a primary source and report
   the conflict; a maintainer description with no contradicting source is accepted and marked
   as such in a comment (`Prince Thrakhath`).
-- **Tall is not giant (1.4.0).** `size_scale` is for building-scale or genuinely hulking
+- **Tall is not giant (1.4.0).** `size_scale` is for building-scale (`giant`) or genuinely hulking (`large`)
   canon. `Rosalina` shipped as a seven-foot giant for many releases although canon only
   makes her the tallest human character after Waluigi; the flag came off, which also took
   her out of the `Giant` random_scope and the giant scale gates.
@@ -831,7 +831,8 @@ Conventions (keep the data coherent):
   hair/face contradicts the effect, and keep the `an even … coat of …` body-paint phrasing in
   `costume` so the Body-group `skin_tone` is suppressed too (see body-paint note above).
 - **Extreme-size characters** (giants Giganta, Giant-Man, The BFG, Stay Puft, Hulk...; tiny
-  Tinker Bell, Wasp, Smurfette, The Atom, Yoda, Papa Smurf): set `size_scale` (`"giant"`/`"tiny"`)
+  Tinker Bell, Wasp, Smurfette, The Atom, Yoda, Papa Smurf): set `size_scale` (`"giant"` for building
+  scale, `"large"` for seven to nine feet, which still fits indoors, or `"tiny"`)
   **plus** a hand-authored `scale_prose` phrase — the builder locks `scale_prose` into the `height`
   slot (override=True, beats any `physique.height`), so the scale renders in the **lead sentence**
   in both look levels ("… with an athletic build, colossal and fifty feet tall, and warm tan
@@ -843,11 +844,13 @@ Conventions (keep the data coherent):
   T2I models render the named object next to the character. **Exception, measured in 2.15.0:** a true
   giant needs *tiny* things around the feet ("so huge that the tiny houses and trees around her only
   reach her knees and tiny people stand by her feet"), plus a `subject` of "colossal giantess" for a
-  person; "fifty feet tall" alone drew an ordinary-size one. An **inch-high** character uses the
+  person; "fifty feet tall" alone drew an ordinary-size one. Write "the tiny houses and trees" (or buildings / cars
+  and trees / cars / people): the prose turns those words into the town of the place (`_STOCK_SCENERY_RE`),
+  and any other scenery stays as authored. An **inch-high** character uses the
   engine's `tiny` phrase word for word as its `scale_prose` ("so tiny that everyday things are
   giant"): that text is the opt-in to `_SCALE_SCENES`, which does the work (below). The validator enforces the
   size_scale↔scale_prose pairing and rejects comparison-object phrases. Tier the language: Hulk is
-  enormously-tall-hulking, NOT building-scale; Galactus/Giganta are colossal; Yoda is two-feet-short,
+  `large`, enormously-tall-hulking, NOT building-scale; Galactus/Giganta are colossal; Yoda is two-feet-short,
   NOT fairy-scale. **Moogle resolved in 0.65.0** (`"tiny"` / "just under three feet tall") — canon
   height genuinely varies across FF titles (a ~1ft field critter in some, a ~3ft companion in
   others), so previous revisions deferred it; the user's "should be pretty short" steer settled it
@@ -2396,22 +2399,60 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
   - The tier reaches the engine two ways: the manual `size_scale` widget, and a wired
     Cosplayer entry's own `size_scale` via the reserved `_SCALE_TIER_KEY` (`"__scale_tier__"`),
     which travels exactly like the `covers_*` flags. **The widget wins**, consistent with the
-    height override it already performs. `short` and `large` are in neither tier set — "well
-    over seven feet tall" is a very tall person whose scene still works.
+    height override it already performs. `short` changes nothing. `large` (2.16.0: the widget tier and
+    the seven-to-nine-foot characters) is a very tall person who fits in a room, so it only drops the
+    framings that hide the body and the petite builds; those characters used to be `giant` and could
+    never be drawn indoors.
   - Ordinary output is untouched (verified: 300 seeds byte-identical across the change). Seeds
     *do* drift for giant/tiny cosplayers.
   - **`_SCALE_SCENES` (2.15.0): the size comes from the picture, not the claim.** Keyed by the
     `height` text of the four extreme tiers. `_scale_opener` adds an opening photograph line that gives
     the picture ONE thing of known size: for the small tiers a camera on the ground and an object
-    rising out of the frame *behind* the person (`_SMALL_BACKDROPS`, by tier and location family, picked
-    on a seed stream of its own); for a giant, cars, rooftops or a tiny town at the feet. Randomly drawn Face, Makeup and Jewelry text leaves the prose, the framing is whole-body,
+    rising out of the frame *behind* the person; for a giant, a whole tiny town at the feet. Randomly drawn Face, Makeup and Jewelry text leaves the prose, the framing is whole-body,
     and `_SCALE_BLOCKED_POSES` keeps a giant standing (`_SMALL_BLOCKED_POSES` only drops the
-    poses that need a seat or wall). Measured: with the face paragraph left in,
+    poses that need or draw a seat or wall). Measured: with the face paragraph left in,
     or with the object merely *beside* the person, the same wording drew a normal person every time.
     The person stays alone: never add a hand or a second person for scale. One fixed prop for every
     scene is wrong too (it was flowers once). The first version stood tiny people ON a book, coins or a cup: the size
-    showed, but every picture was the same picture. Keep the object in the background. Render-test any
-    new one; some draw a person holding or wearing them. A locked close-up framing or a sheet's composed framing skips all of it.
+    showed, but every picture was the same picture. Keep the object in the background. A locked close-up framing or a sheet's composed framing skips all of it.
+  - **`data/scale_places.py` (2.16.0): the thing belongs where the person is.** Keying the objects by location
+    *family* put a stack of books in an open field, and a backpack, coffee cup or water bottle in over half
+    of all tiny pictures. `SCALE_PLACES` sorts places by the words in their name, so a built-in location and a
+    typed one go through the same table; a new built-in location must match a kind (test). Two cases have no
+    kind: **no location** opens every kind's things, because the model builds the scene around the thing and
+    nothing can clash (a light that is only possible indoors or outdoors narrows them); **words it cannot
+    read** get `ANYWHERE`. A giant in a place without a town of its own gets a plain tiny town. The pick is
+    seeded by the drawn character and scene, never the seed, so a vault recall and every view of a sheet keep
+    the thing. A subject whose body is not human is "a real, living <subject>", without "grown man" or "adult
+    proportions".
+  - **Each thing names its surface, and the person stands on it too**: "camera resting on the bar top ...
+    standing on the bar top ... with a huge blurred ordinary wine glass resting on the bar top behind". The
+    first version put everything on the ground, so a teacup sat on a living-room floor. Naming the surface twice
+    also stops the thing from floating.
+  - **A giant gets a whole native town, not a few buildings.** "A tiny lighthouse and tiny cottages" and "a
+    tiny red barn and a tiny tractor" drew toys at the feet. "With a whole tiny fishing village around the
+    giant's feet, its rooftops only reaching the ankles" draws a landscape. "The rooftops of a whole tiny town"
+    without "around the feet" moves the town to the horizon and the giant is a normal person on a hill; trees
+    alone never show the size. On water, a beach or a lake the opener says "both feet on the dry shore", or the
+    model stands them on the water. Indoors the head almost touches the ceiling. A giant gets window, hearth or
+    ceiling light only in a room: "sunlight through a window" in a typed marketplace drew the giant, and the
+    little houses, inside a house.
+  - **The thing is part of the place, not left behind in it.** A surface alone was not enough: a water bottle on
+    a carousel bench, a cup on a stool or a rock and binoculars in the dirt all looked like litter. Outdoors the
+    surface brings its own story (a cafe table in a city, a picnic blanket in the country, a garden table). At random
+    a tiny person is only sent to homes, food places, shops, workplaces and studios, a two-foot one anywhere but
+    the countryside (`_STRAY_PROP_PLACES`, whole location families); a lock or `location_setting` still wins.
+  - **Keep a kind narrow.** Every thing of a kind can be drawn in every place of that kind, so check all pairs: a
+    broad kind drew an armchair in an elevator, and could put a church pew in a mosque or a cinema seat in an arcade.
+  - **Adding a thing:** ask whether the place would look wrong WITHOUT such things, and then render it. Failed,
+    do not retry: anything growing or crawling (one huge flower, mushroom, potted plant or snail reads as a
+    monster, not a small person); flat or thin things, which end up standing on edge (a key, scissors, a trowel,
+    a starfish, a skateboard); flying things and feathers (they float); things without a fixed size (a pebble, a
+    crate, a barrel, a tree stump, grass, fallen leaves); things a stranger then wears or holds (a shoe, a hand
+    mirror, a microphone); a soda can (draws a brand); a box of tissues, a milk carton, a dumbbell (drawn as
+    something else); a suitcase lying down or a shopping basket (only knee-high); food or a bag on the ground;
+    a ball away from its own court; and "a small object that belongs here"
+    left to the model.
 - **A constraint re-pick must exclude every rule firing on that field, not just its own
   (0.78.0).** `_apply_constraints` filtered the re-pick pool with only the current rule's
   `excludes_values`, so the replacement it drew was frequently forbidden by a *different* live
