@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2329 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2352 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
 ## Anime & Manga (463)
 
@@ -212,7 +212,7 @@
 - **Maron** (F, looks: Military jacket)
 - **Master Roshi** (M)
 - **Piccolo** (M)
-- **Vegeta** (M)
+- **Vegeta** (M, looks: Majin Vegeta)
 - **Videl** (F)
 - **Whis** (M, prop)
 
@@ -544,11 +544,11 @@
 - **Donquixote Doflamingo** (M)
 - **Franky** (M)
 - **Monkey D. Luffy** (M, looks: Gear 5)
-- **Nami** (F)
+- **Nami** (F, looks: Post-timeskip)
 - **Nico Robin** (F)
 - **Perona** (F, prop)
 - **Portgas D. Ace** (M)
-- **Roronoa Zoro** (M, prop)
+- **Roronoa Zoro** (M, looks: Post-timeskip, prop)
 - **Sanji** (M)
 - **Shanks** (M)
 - **Shirahoshi** (F, giant)
@@ -836,7 +836,7 @@
 - **Seto Kaiba** (M)
 - **Yami Yugi** (M)
 
-## Comics & Cartoons (301)
+## Comics & Cartoons (305)
 
 ### Adventure Time
 
@@ -998,6 +998,10 @@
 
 - **Felix the Cat** (M, masked, prop)
 
+### Freakazoid!
+
+- **Freakazoid** (M)
+
 ### Futurama
 
 - **Amy Wong** (F)
@@ -1031,6 +1035,10 @@
 
 - **Bill Cipher** (M, masked)
 
+### Harvey Birdman, Attorney at Law
+
+- **Harvey Birdman** (M, prop)
+
 ### Hazbin Hotel
 
 - **Alastor** (M, prop)
@@ -1059,6 +1067,7 @@
 - **Avengelyne** (F, prop)
 - **Glory** (F)
 - **Lady Supreme** (F)
+- **Sara Pezzini (Witchblade)** (F)
 - **Spawn** (M, masked)
 - **The Maxx** (M, masked)
 
@@ -1257,6 +1266,7 @@
 ### Space Ghost
 
 - **Space Ghost** (M)
+- **Zorak** (M, masked)
 
 ### Steven Universe
 
@@ -1650,7 +1660,7 @@
 - **Silk Spectre** (F)
 - **The Comedian** (M)
 
-## Disney (116)
+## Disney (118)
 
 ### 101 Dalmatians
 
@@ -1843,6 +1853,8 @@
 
 ### The Emperor's New Groove
 
+- **Kronk** (M, large)
+- **Kuzco** (M)
 - **Yzma** (F, prop)
 
 ### The Hunchback of Notre Dame
@@ -2107,7 +2119,7 @@
 - **Black Cat** (F)
 - **Black Mamba** (F)
 - **Black Panther** (M, masked)
-- **Black Widow** (F)
+- **Black Widow** (F, looks: White snow suit)
 - **Blackheart** (M)
 - **Blade** (M, prop)
 - **Blink** (F, prop)
@@ -2148,7 +2160,7 @@
 - **Hawkeye** (M, looks: Classic comics, prop)
 - **Hela** (F)
 - **Hellcat** (F)
-- **Hulk** (M, large)
+- **Hulk** (M, large, looks: Gladiator Hulk)
 - **Human Torch** (M, masked)
 - **Iceman** (M)
 - **Ikaris** (M)
@@ -2235,7 +2247,7 @@
 - **Sersi** (F)
 - **Shanna the She-Devil** (F, prop)
 - **Sharon Carter** (F, prop)
-- **She-Hulk** (F, large)
+- **She-Hulk** (F, large, looks: Courtroom suit)
 - **Shriek** (F)
 - **Shuri** (F)
 - **Silk** (F, looks: First webbing costume)
@@ -2286,7 +2298,7 @@
 - **Yondu** (M, prop)
 - **Zuras** (M)
 
-## Movies & TV (275)
+## Movies & TV (280)
 
 ### A Clockwork Orange
 
@@ -2387,6 +2399,10 @@
 ### Buffy the Vampire Slayer
 
 - **Buffy Summers** (F, prop)
+
+### Burger King
+
+- **The Burger King** (M, masked)
 
 ### Candyman
 
@@ -2511,6 +2527,8 @@
 ### General Mills
 
 - **Count Chocula** (M)
+- **Franken Berry** (M)
+- **Lucky the Leprechaun** (M)
 
 ### Ghostbusters
 
@@ -2570,6 +2588,10 @@
 ### Indiana Jones
 
 - **Indiana Jones** (M, prop)
+
+### Jack in the Box
+
+- **Jack Box** (M, masked)
 
 ### James Bond
 
@@ -2961,6 +2983,10 @@
 
 - **Quorra** (F)
 
+### U.S. Forest Service
+
+- **Smokey Bear** (M, masked, prop)
+
 ### Ultraman
 
 - **Ultraman** (M, giant, masked)
@@ -3120,7 +3146,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (583)
+## Video Games (595)
 
 ### A Certain Scientific Railgun
 
@@ -3160,7 +3186,7 @@
 
 ### Bayonetta
 
-- **Bayonetta** (F, prop)
+- **Bayonetta** (F, looks: Bayonetta 2, prop)
 - **Jeanne** (F)
 
 ### Beyond Good & Evil
@@ -3403,7 +3429,7 @@
 - **Celes Chere** (F)
 - **Chocobo** (M, beast)
 - **Cindy Aurum** (F, prop)
-- **Cloud Strife** (M, prop)
+- **Cloud Strife** (M, looks: Advent Children, prop)
 - **Fran** (F)
 - **Kain Highwind** (M, masked, prop)
 - **Kefka Palazzo** (M)
@@ -3421,7 +3447,7 @@
 - **Tellah** (M)
 - **Terra Branford** (F, prop)
 - **Tidus** (M)
-- **Tifa Lockhart** (F)
+- **Tifa Lockhart** (F, looks: Advent Children)
 - **Ultros** (M, masked)
 - **Vincent Valentine** (M)
 - **Vivi Ornitier** (M, masked)
@@ -3660,6 +3686,7 @@
 
 ### Mortal Kombat
 
+- **Ashrah** (F, prop)
 - **Baraka** (M, masked)
 - **Cassie Cage** (F)
 - **Cetrion** (F, large)
@@ -3675,9 +3702,11 @@
 - **Kano** (M)
 - **Kenshi** (M, prop)
 - **Kitana** (F, prop)
+- **Kotal Kahn** (M, large, prop)
 - **Kung Lao** (M)
 - **Liu Kang** (M)
 - **Mileena** (F, prop)
+- **Nightwolf** (M, prop)
 - **Nitara** (F)
 - **Noob Saibot** (M, masked)
 - **Quan Chi** (M)
@@ -3794,7 +3823,7 @@
 
 ### Resident Evil
 
-- **Ada Wong** (F)
+- **Ada Wong** (F, looks: Resident Evil 4 Remake)
 - **Albert Wesker** (M)
 - **Chris Redfield** (M)
 - **Claire Redfield** (F)
@@ -3805,6 +3834,7 @@
 
 ### Samurai Shodown
 
+- **Haohmaru** (M, prop)
 - **Nakoruru** (F, prop)
 
 ### Sekiro: Shadows Die Twice
@@ -3823,6 +3853,7 @@
 
 ### Skullgirls
 
+- **Big Band** (M, large, masked)
 - **Cerebella** (F)
 - **Parasoul** (F, prop)
 
@@ -3853,7 +3884,7 @@
 - **Tira** (F, prop)
 - **Voldo** (M, masked, prop)
 - **Xianghua** (F, prop)
-- **Yoshimitsu** (M, masked, prop)
+- **Yoshimitsu** (M, masked, looks: Tekken cyber-ninja, prop)
 
 ### Space Ace
 
@@ -3901,6 +3932,8 @@
 - **Dhalsim** (M)
 - **E. Honda** (M)
 - **Elena** (F)
+- **F.A.N.G** (M)
+- **G (Street Fighter)** (M)
 - **Guile** (M)
 - **Ibuki** (F, prop)
 - **Juri Han** (F)
@@ -3938,7 +3971,7 @@
 - **Luigi** (M)
 - **Mario** (M, looks: Fire Mario)
 - **Pauline** (F)
-- **Princess Peach** (F)
+- **Princess Peach** (F, looks: Mario Kart biker suit)
 - **Rosalina** (F, prop)
 - **Toad** (M, masked)
 - **Waluigi** (M)
@@ -3976,12 +4009,13 @@
 - **Hwoarang** (M)
 - **Jin Kazama** (M, looks: Devil Jin)
 - **Jun Kazama** (F)
-- **Kazuya Mishima** (M)
+- **Kazuya Mishima** (M, looks: Devil Kazuya)
 - **King** (M, masked)
 - **Kunimitsu** (F, masked, prop)
+- **Leroy Smith** (M, prop)
 - **Lili** (F)
 - **Ling Xiaoyu** (F)
-- **Nina Williams** (F)
+- **Nina Williams** (F, looks: Assassin bride)
 - **Paul Phoenix** (M)
 - **Zafina** (F)
 
@@ -3991,7 +4025,9 @@
 
 ### The King of Fighters
 
+- **Ash Crimson** (M)
 - **Athena Asamiya** (F)
+- **B. Jenet** (F)
 - **Benimaru Nikaido** (M)
 - **Chizuru Kagura** (F)
 - **Geese Howard** (M)
@@ -4001,7 +4037,9 @@
 - **Kula Diamond** (F, prop)
 - **Kyo Kusanagi** (M)
 - **Leona Heidern** (F)
-- **Mai Shiranui** (F, prop)
+- **Mai Shiranui** (F, looks: City of the Wolves biker, prop)
+- **Rugal Bernstein** (M, looks: Omega Rugal)
+- **Shermie** (F)
 - **Terry Bogard** (M)
 
 ### The Last of Us

@@ -3,7 +3,7 @@
 
 # Archetype reference
 
-**307 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
+**316 archetypes.** Each is a curated look wired through the Archetype node. `gender` shows a locked gender (blank = either); `outfit` is the archetype's outfit style.
 
 - **1940s Factory Worker** [Female] -- vintage retro
 - **1940s Swing Dancer** [Any]
@@ -35,6 +35,7 @@
 - **Angelic Being** [Any] -- evening formal
 - **Arcane Wizard** [Any] -- bohemian
 - **Archaeologist** [Any] -- casual
+- **Archer** [Any] -- athletic
 - **Arctic Explorer** -- athletic
 - **Artificer** [Any] -- vintage retro
 - **Artist** -- bohemian
@@ -49,9 +50,11 @@
 - **Baker** -- casual
 - **Ballerina** [Female] -- athletic
 - **Ballroom Dancer** [Any]
+- **Barbershop Quartet Singer** [Any] -- vintage retro
 - **Barista** -- casual
 - **Bartender** -- smart casual
 - **Baseball Player** [Any] -- athletic
+- **Basketball Player** [Any] -- athletic
 - **Battle Bard** [Any]
 - **Beauty Pageant Contestant** [Female] -- evening formal
 - **Beekeeper** -- casual
@@ -62,6 +65,7 @@
 - **Biplane Ace** [Any] -- vintage retro
 - **Bollywood Heroine** [Female] -- evening formal
 - **Bosozoku** [Any] -- edgy alternative
+- **Bowler** [Any] -- vintage retro
 - **Boxer** [Any] -- athletic
 - **Bridal Portrait** [Female] -- evening formal
 - **Buddhist Monk** -- casual
@@ -73,6 +77,7 @@
 - **Carhop** [Any] -- vintage retro
 - **Carpenter** -- casual
 - **Cartographer** -- vintage retro
+- **Cat Burglar** [Any] -- edgy alternative
 - **Celestial Cleric** [Any] -- evening formal
 - **Cheerleader** [Any] -- athletic
 - **Chef** [Any] -- casual
@@ -89,6 +94,7 @@
 - **Cottagecore** [Any]
 - **Country Star**
 - **Court Jester** -- edgy alternative
+- **Cricket Player** [Any] -- preppy
 - **Cybergoth** [Any] -- edgy alternative
 - **Cyberpunk Netrunner** -- streetwear
 - **Cyclist** [Any] -- athletic
@@ -189,6 +195,7 @@
 - **Mime** -- edgy alternative
 - **Mongolian Deel** [Any] -- vintage retro
 - **Morris Dancer** [Any] -- vintage retro
+- **Motorcycle Stunt Daredevil** [Any] -- vintage retro
 - **Mountaineer** [Any] -- athletic
 - **Muay Thai Fighter** [Any] -- athletic
 - **Musician** -- streetwear
@@ -251,6 +258,7 @@
 - **Shrine Maiden** [Female] -- evening formal
 - **Skateboarder** -- streetwear
 - **Snow Queen** [Female] -- evening formal
+- **Soccer Player** [Any] -- athletic
 - **Software Developer** -- casual
 - **Soldier** [Any] -- athletic
 - **Sommelier** -- business formal
@@ -268,6 +276,7 @@
 - **Supervillain** -- evening formal
 - **Surfer** [Any] -- resort vacation
 - **Surgeon** -- business casual
+- **Sushi Chef** [Any] -- casual
 - **Swashbuckling Pirate** [Any] -- edgy alternative
 - **Swim Instructor** [Any] -- athletic
 - **Swiss Guard** [Male] -- utility workwear

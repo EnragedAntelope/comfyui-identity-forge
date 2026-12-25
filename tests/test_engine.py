@@ -1650,7 +1650,11 @@ class LandmarkFamilyTests(unittest.TestCase):
     PARENTS = {
         "urban_outdoor": "urban_outdoor", "urban_landmark": "urban_outdoor",
         "nature_outdoor": "nature_outdoor", "nature_landmark": "nature_outdoor",
+        "transit_travel": "transit_travel", "transit_vehicle": "transit_travel",
     }
+    #: The 2.17.0 split of ``transit_travel`` (20 variants) into 12 spacious hubs and
+    #: 8 cramped vehicles/cabins/elevators, keeping exact integer weights (x5 rescale).
+    TRANSIT_SPLIT = {"transit_travel": (12, 20), "transit_vehicle": (8, 20)}
 
     def test_every_family_share_is_unchanged(self):
         from data.fields import LOCATION_FAMILIES
@@ -1659,7 +1663,10 @@ class LandmarkFamilyTests(unittest.TestCase):
         for fam, spec in LOCATION_FAMILIES.items():
             parent = self.PARENTS.get(fam, fam)
             pw, pn = self.BEFORE[parent]
-            if fam in self.PARENTS:
+            if fam in self.TRANSIT_SPLIT:
+                num, den = self.TRANSIT_SPLIT[fam]
+                expected = pw / old_total * num / den
+            elif fam in self.PARENTS:
                 # A split half must hold the parent's share x (its original count / pn).
                 own = (self.ORIGINAL_LANDMARKS[fam] if fam in self.ORIGINAL_LANDMARKS
                        else pn - self.ORIGINAL_LANDMARKS[fam.split("_")[0] + "_landmark"])
@@ -2991,7 +2998,8 @@ class SetAllFieldsTests(unittest.TestCase):
     def test_all_to_none_end_to_end_keeps_costume_and_signature(self):
         # A She-Hulk cosplayer with the reset on: costume + signature hair show,
         # the random-person groups (Body / random Setting fields) are gone.
-        flat = _parse_archetype_json(build_cosplayer_json("She-Hulk", 0, "Costume only"))
+        flat = _parse_archetype_json(
+            build_cosplayer_json("She-Hulk", 0, "Costume only", look="Main look"))
         archetype = {k: v for k, v in flat.items()
                      if k not in _CONTROL_FIELDS and v not in ("Random", "None")}
         locked = resolve_locked_fields({}, archetype, _SET_ALL_NONE)
@@ -3811,6 +3819,14 @@ class ScaleCoherenceTests(unittest.TestCase):
             self.assertEqual(len(found), 1, f"{kind} mixes indoor and outdoor places")
         self.assertEqual(set(sides), set(SCALE_PLACES))
 
+    def test_toolbox_is_not_a_tiny_scale_prop(self):
+        # A toolbox can be drawn as a man-high rolling tool chest, losing the tiny size.
+        from data.scale_places import SCALE_PLACES
+        for kind, spec in SCALE_PLACES.items():
+            for size in ("tiny", "miniature"):
+                for prose, _surface in spec[size]:
+                    self.assertNotIn("toolbox", prose.lower(), f"{kind}/{size}: {prose}")
+
     def test_the_thing_behind_a_small_person_belongs_where_they_are(self):
         # A stack of books stood in an open field under the stars.
         from data.scale_places import ANYWHERE, SCALE_PLACES, scale_things
@@ -3985,22 +4001,38 @@ class ScaleCoherenceTests(unittest.TestCase):
 
     def test_a_very_tall_person_still_fits_in_a_room(self):
         # "well over seven feet tall" is a very tall person, not a change of scale: the place
-        # stays open and only the framing and the build answer to it.
+        # stays open (except cramped vehicles/elevators) and only the framing and build answer.
         from nodes.identity_forge import (
-            _LARGE_SHOWING_SHOTS, _STATURE_BODY_TYPES, _scale_class)
+            _LARGE_BLOCKED_PLACES, _LARGE_SHOWING_SHOTS, _STATURE_BODY_TYPES, _scale_class)
         self.assertEqual(_scale_class("short", None), "")
         self.assertEqual(_scale_class("large", None), "large")
         self.assertEqual(_scale_class("", "large"), "large")
         self.assertEqual(_scale_class("short", "giant"), "")
         self.assertTrue(_LARGE_SHOWING_SHOTS <= set(FIELD_DEFINITIONS["shot_type"]["female_options"]))
+        self.assertIn("the back seat of a taxi", _LARGE_BLOCKED_PLACES)
+        self.assertIn("airplane cabin aisle", _LARGE_BLOCKED_PLACES)
         indoor = 0
-        for seed in range(60):
+        for seed in range(200):
             _, shot, body = self._scene(seed=seed, gender="Any", locked={},
                                         size_scale="large")
             indoor += shot["location"] not in self.outdoor
+            self.assertNotIn(shot["location"], _LARGE_BLOCKED_PLACES, f"seed {seed}")
             self.assertIn(shot["shot_type"], _LARGE_SHOWING_SHOTS, f"seed {seed}")
             self.assertNotIn(body["body_type"], _STATURE_BODY_TYPES, f"seed {seed}")
-        self.assertGreater(indoor, 20)
+        self.assertGreater(indoor, 60)
+        # Explicit user lock still wins even inside a cramped vehicle.
+        _, shot, _ = self._scene(seed=0, gender="Any",
+                                 locked={"location": "the back seat of a taxi"},
+                                 size_scale="large")
+        self.assertEqual(shot["location"], "the back seat of a taxi")
+        # A 7-9 ft cosplayer follows the same rule.
+        hulk_locked, hulk_label, hulk_cf, hulk_ch = _node_locked(
+            build_cosplayer_json("Hulk", 0, "Full character"))
+        for seed in range(40):
+            _, shot, _ = self._scene(seed=seed, gender="Male", locked=hulk_locked,
+                                     cosplay_label=hulk_label, covers_face=hulk_cf,
+                                     covers_hair=hulk_ch, character_scale="large")
+            self.assertNotIn(shot["location"], _LARGE_BLOCKED_PLACES, f"Hulk seed {seed}")
 
     def test_no_scale_leaves_ordinary_output_byte_identical(self):
         # The whole feature must be inert unless a scale is genuinely in play.
@@ -4208,7 +4240,9 @@ class HairStyleFamilyTests(unittest.TestCase):
     #: what justifies their weights (see the next test). Expressed as a share of the
     #: total so the assertion survives a rescale -- 0.83.0 doubled every weight to keep
     #: the braid split's arithmetic integral.
-    _EVERYDAY_RATE_FAMILIES = ("barbered_shag",)
+    #: 2.17.0: `butterfly cut` joined `barbered_shag` in place (3 cuts on 280, factor
+    #: 1.5) and `caesar cut` joined `barbered_crop` in place (4 cuts on 140, factor 4.0).
+    _EVERYDAY_RATE_FAMILIES = ()
 
     #: ``barbered_crop`` is DELIBERATELY priced below the per-variant rate: weight 70
     #: (x2 = 140) over three variants, where the field's rate is ~74.5 (x2 = 149). That
@@ -4221,8 +4255,10 @@ class HairStyleFamilyTests(unittest.TestCase):
     #: draw; a masculine presentation reads its own weight.
     #: 1.6.0: `faux hawk` joined barbered_short in place (5 cuts on 280, factor 2.5);
     #: `barbered_mohawk` is a statement cut at a quarter of the rate (factor 4).
-    _DELIBERATELY_RARE_FAMILIES = {"barbered_crop": 3.0, "hime": 2.0, "barbered_short": 2.5,
-                                   "barbered_mohawk": 4.0}
+    #: 2.17.0: `caesar cut` joined barbered_crop in place (4 cuts on 140, factor 4.0);
+    #: `butterfly cut` joined barbered_shag in place (3 cuts on 280, factor 1.5).
+    _DELIBERATELY_RARE_FAMILIES = {"barbered_crop": 4.0, "hime": 2.0, "barbered_short": 2.5,
+                                   "barbered_shag": 1.5, "barbered_mohawk": 4.0}
 
     def test_split_preserves_every_pre_split_family_share(self):
         """Every PRE-EXISTING family keeps its share, up to one uniform dilution.
@@ -6459,24 +6495,24 @@ class RandomPoolTests(unittest.TestCase):
         # at 1.1.0 (Task 5 roster pass, 1977 -> 1994 cosplayers) and again at
         # 1.2.0 (1994 -> 1999), again at 1.3.0 (1999 -> 2023) and again at
         # 1.4.0 (2023 -> 2052), at 1.5.0 (2052 -> 2057) and at 1.5.1 (2057 -> 2073) and at 1.8.0 (new
-        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0 and at 2.15.0 to
+        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0, at 2.15.0 and at 2.17.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Phantom Lady (Dee Tyler)',
-            (_RANDOM_ANY, 1): 'Dupli-Kate',
-            (_RANDOM_ANY, 2): 'Blanka',
-            (_RANDOM_ANY, 3): 'Jotaro Kujo',
-            (_RANDOM_ANY, 4): 'Jolly Green Giant',
-            (_RANDOM_FEMALE, 0): 'Penelope Pitstop',
-            (_RANDOM_FEMALE, 1): 'Emma Frost',
-            (_RANDOM_FEMALE, 2): 'Black Rock Shooter',
-            (_RANDOM_FEMALE, 3): 'Kitty Pryde',
-            (_RANDOM_FEMALE, 4): 'King (The King of Fighters)',
-            (_RANDOM_MALE, 0): 'Pikachu',
-            (_RANDOM_MALE, 1): 'Donkey Kong',
-            (_RANDOM_MALE, 2): 'Blue Beetle (Ted Kord)',
-            (_RANDOM_MALE, 3): 'Invader Zim',
-            (_RANDOM_MALE, 4): 'Indiana Jones',
+            (_RANDOM_ANY, 0): 'Paul Bunyan',
+            (_RANDOM_ANY, 1): 'Duke',
+            (_RANDOM_ANY, 2): 'Blackheart',
+            (_RANDOM_ANY, 3): 'Johnny Silverhand',
+            (_RANDOM_ANY, 4): 'Jiraiya',
+            (_RANDOM_FEMALE, 0): 'Pebbles Flintstone',
+            (_RANDOM_FEMALE, 1): 'Emilia',
+            (_RANDOM_FEMALE, 2): 'Black Mamba',
+            (_RANDOM_FEMALE, 3): 'Kiss-Shot Acerola-Orion Heart-Under-Blade',
+            (_RANDOM_FEMALE, 4): 'Kimberly (Space Ace)',
+            (_RANDOM_MALE, 0): 'Papyrus',
+            (_RANDOM_MALE, 1): 'Donald Duck',
+            (_RANDOM_MALE, 2): 'Bloodsport',
+            (_RANDOM_MALE, 3): 'Illidan Stormrage',
+            (_RANDOM_MALE, 4): 'Ice King',
         }
         for (character, seed), name in expected.items():
             doc = json.loads(build_cosplayer_json(character, seed))
@@ -9604,7 +9640,7 @@ class RoundTwoSceneGateTests(unittest.TestCase):
         hats = {"wide brim sun hat", "baseball cap", "beret", "woven hat", "flat cap",
                 "bucket hat", "wool beanie", "earmuffs"}
         public = {"food_drink", "retail_services", "civic_institutional", "work_industrial",
-                  "transit_travel"}
+                  "transit_travel", "transit_vehicle"}
         for seed in range(800):
             _, d = _resolved_1_5(seed)
             loc, light = d["location"], d.get("lighting")

@@ -33,6 +33,9 @@ before adding or editing anything; they override "it would be neat to add".
 6. **Best practices always.** Maintain good UI/UX and ease of use, security (validate any
    file paths / user input, no unsafe eval, keep the pack offline and zero-dep), sound
    coding, and clean git/GitHub hygiene (focused commits, no PR unless asked).
+7. **Seed stability is best-effort only.** Never let preserving old seed outputs block a
+   fix, an improvement, or a new feature. Keep drift noted accurately in `docs/history.md`,
+   and refresh baselines/pick tests intentionally when output moves.
 
 ## Repo layout
 
@@ -2450,9 +2453,15 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
     a starfish, a skateboard); flying things and feathers (they float); things without a fixed size (a pebble, a
     crate, a barrel, a tree stump, grass, fallen leaves); things a stranger then wears or holds (a shoe, a hand
     mirror, a microphone); a soda can (draws a brand); a box of tissues, a milk carton, a dumbbell (drawn as
-    something else); a suitcase lying down or a shopping basket (only knee-high); food or a bag on the ground;
+    something else); a suitcase lying down or a shopping basket (only knee-high); a toolbox (can be drawn
+    as a man-high tool chest); food or a bag on the ground;
     a ball away from its own court; and "a small object that belongs here"
     left to the model.
+  - **`large` (7-9 ft) characters skip cramped vehicles and elevators (2.17.0).** `transit_travel` split
+    proportionally 12:8 into `transit_travel` (spacious hubs, hotels, garages) and `transit_vehicle`
+    (subway cars, train compartments, airplane aisles, taxis, cable cars, elevators), rescaling all
+    `LOCATION_FAMILIES` weights x5 for exact integers and unchanged top-level shares. `_LARGE_BLOCKED_PLACES`
+    drops `transit_vehicle` whole for random `large` subjects; an explicit user lock still wins.
 - **A constraint re-pick must exclude every rule firing on that field, not just its own
   (0.78.0).** `_apply_constraints` filtered the re-pick pool with only the current rule's
   `excludes_values`, so the replacement it drew was frequently forbidden by a *different* live

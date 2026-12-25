@@ -366,6 +366,9 @@ const COSPLAYER_FRANCHISES = {
   "Buffy the Vampire Slayer": [
     "Buffy Summers"
   ],
+  "Burger King": [
+    "The Burger King"
+  ],
   "Candyman": [
     "Candyman"
   ],
@@ -1121,6 +1124,9 @@ const COSPLAYER_FRANCHISES = {
   "Forbidden Planet": [
     "Robby the Robot"
   ],
+  "Freakazoid!": [
+    "Freakazoid"
+  ],
   "Friday the 13th": [
     "Jason Voorhees"
   ],
@@ -1196,7 +1202,9 @@ const COSPLAYER_FRANCHISES = {
     "Caitlin Fairchild"
   ],
   "General Mills": [
-    "Count Chocula"
+    "Count Chocula",
+    "Franken Berry",
+    "Lucky the Leprechaun"
   ],
   "Genshin Impact": [
     "Arlecchino",
@@ -1312,6 +1320,9 @@ const COSPLAYER_FRANCHISES = {
     "Severus Snape",
     "Sirius Black"
   ],
+  "Harvey Birdman, Attorney at Law": [
+    "Harvey Birdman"
+  ],
   "Hazbin Hotel": [
     "Alastor",
     "Angel Dust",
@@ -1405,6 +1416,7 @@ const COSPLAYER_FRANCHISES = {
     "Avengelyne",
     "Glory",
     "Lady Supreme",
+    "Sara Pezzini (Witchblade)",
     "Spawn",
     "The Maxx"
   ],
@@ -1438,6 +1450,9 @@ const COSPLAYER_FRANCHISES = {
     "Invincible",
     "Omni-Man",
     "Rex Splode"
+  ],
+  "Jack in the Box": [
+    "Jack Box"
   ],
   "James Bond": [
     "Honey Ryder",
@@ -2033,6 +2048,7 @@ const COSPLAYER_FRANCHISES = {
     "Mork"
   ],
   "Mortal Kombat": [
+    "Ashrah",
     "Baraka",
     "Cassie Cage",
     "Cetrion",
@@ -2048,9 +2064,11 @@ const COSPLAYER_FRANCHISES = {
     "Kano",
     "Kenshi",
     "Kitana",
+    "Kotal Kahn",
     "Kung Lao",
     "Liu Kang",
     "Mileena",
+    "Nightwolf",
     "Nitara",
     "Noob Saibot",
     "Quan Chi",
@@ -2498,6 +2516,7 @@ const COSPLAYER_FRANCHISES = {
     "Samurai Jack"
   ],
   "Samurai Shodown": [
+    "Haohmaru",
     "Nakoruru"
   ],
   "Sanrio": [
@@ -2559,6 +2578,7 @@ const COSPLAYER_FRANCHISES = {
     "Sinbad"
   ],
   "Skullgirls": [
+    "Big Band",
     "Cerebella",
     "Parasoul"
   ],
@@ -2622,7 +2642,8 @@ const COSPLAYER_FRANCHISES = {
     "Ulala"
   ],
   "Space Ghost": [
-    "Space Ghost"
+    "Space Ghost",
+    "Zorak"
   ],
   "Space Pirate Captain Harlock": [
     "Captain Harlock"
@@ -2843,6 +2864,8 @@ const COSPLAYER_FRANCHISES = {
     "Dhalsim",
     "E. Honda",
     "Elena",
+    "F.A.N.G",
+    "G (Street Fighter)",
     "Guile",
     "Ibuki",
     "Juri Han",
@@ -2968,6 +2991,7 @@ const COSPLAYER_FRANCHISES = {
     "Kazuya Mishima",
     "King",
     "Kunimitsu",
+    "Leroy Smith",
     "Lili",
     "Ling Xiaoyu",
     "Nina Williams",
@@ -3044,6 +3068,8 @@ const COSPLAYER_FRANCHISES = {
     "Eric Draven"
   ],
   "The Emperor's New Groove": [
+    "Kronk",
+    "Kuzco",
     "Yzma"
   ],
   "The Fifth Element": [
@@ -3105,7 +3131,9 @@ const COSPLAYER_FRANCHISES = {
     "Rosie the Robot"
   ],
   "The King of Fighters": [
+    "Ash Crimson",
     "Athena Asamiya",
+    "B. Jenet",
     "Benimaru Nikaido",
     "Chizuru Kagura",
     "Geese Howard",
@@ -3116,6 +3144,8 @@ const COSPLAYER_FRANCHISES = {
     "Kyo Kusanagi",
     "Leona Heidern",
     "Mai Shiranui",
+    "Rugal Bernstein",
+    "Shermie",
     "Terry Bogard"
   ],
   "The Last of Us": [
@@ -3365,6 +3395,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Twenty Thousand Leagues Under the Sea": [
     "Captain Nemo"
+  ],
+  "U.S. Forest Service": [
+    "Smokey Bear"
   ],
   "UTAU": [
     "Kasane Teto"

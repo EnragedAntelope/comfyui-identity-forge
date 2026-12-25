@@ -908,10 +908,16 @@ _STRAY_PROP_PLACES: dict[str, frozenset[str]] = {
     size: frozenset(place for family in families
                     for place in FIELD_FAMILIES["location"][family]["variants"])
     for size, families in {
-        "inch": ("leisure_fitness", "civic_institutional", "transit_travel", "urban_outdoor",
-                 "urban_landmark", "nature_outdoor", "nature_landmark"),
+        "inch": ("leisure_fitness", "civic_institutional", "transit_travel", "transit_vehicle",
+                 "urban_outdoor", "urban_landmark", "nature_outdoor", "nature_landmark"),
         "doll": ("nature_outdoor", "nature_landmark"),
     }.items()}
+
+#: Whole ``location`` family kept away from ``large`` (7-9 ft) characters at random:
+#: cramped vehicles, compartments, cabins and elevators. An explicit user lock still wins.
+_LARGE_BLOCKED_PLACES: frozenset[str] = frozenset(
+    FIELD_FAMILIES["location"]["transit_vehicle"]["variants"]
+)
 
 #: Framings that can actually carry a change of scale. A subject is only legible as
 #: fifty feet tall when the frame holds enough of the world to compare them against,
@@ -2560,12 +2566,12 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str,
     passes because ``FURNITURE_DEPENDENT_POSES`` is exactly the ``seated_perch`` family,
     split out at 0.84.0 for this rule -- a WHOLE family, so the other eleven stay
     proportional. ``location`` *is* family-weighted,
-    and it passes because its twelve families bucket perfectly: ``domestic``,
+    and it passes because its thirteen families bucket perfectly: ``domestic``,
     ``food_drink``, ``retail_services``, ``leisure_fitness``, ``civic_institutional``,
-    ``work_industrial`` and ``transit_travel`` are entirely indoor; ``urban_outdoor``,
-    ``urban_landmark``, ``nature_outdoor`` and ``nature_landmark`` are entirely
-    outdoor; ``studio`` is neither and is already excluded by every
-    ``location_setting`` except its own. Filtering to outdoors therefore drops eight
+    ``work_industrial``, ``transit_travel`` and ``transit_vehicle`` are entirely indoor;
+    ``urban_outdoor``, ``urban_landmark``, ``nature_outdoor`` and ``nature_landmark``
+    are entirely outdoor; ``studio`` is neither and is already excluded by every
+    ``location_setting`` except its own. Filtering to outdoors therefore drops nine
     WHOLE families and leaves the surviving four proportional to each other -- the
     whole-unit drop the family-weight rule requires, never the partial cull that
     concentrates a frozen weight. This is also why the shipped
@@ -2593,6 +2599,8 @@ def _scale_coherent_pool(field_name: str, pool: list[str], scale_class: str,
         if field_name == "lighting" and scale_place(location or "") not in INDOOR_PLACES:
             return [v for v in pool if v not in INDOOR_ONLY_LIGHTING] or pool
     elif scale_class == "large":
+        if field_name == "location":
+            return [v for v in pool if v not in _LARGE_BLOCKED_PLACES] or pool
         if field_name == "shot_type":
             return [v for v in pool if v in _LARGE_SHOWING_SHOTS] or pool
         if field_name == "body_type":

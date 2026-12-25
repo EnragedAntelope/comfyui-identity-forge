@@ -190,7 +190,7 @@ SCALE_PLACES: dict[str, dict] = {
         "tiny": _on("counter", "pill bottle", "bottle of cough syrup"),
         "miniature": _under("metal stool", "folding chair"), **_ROOM},
     "palace": {
-        "words": r"palace(?! garden)|throne|great hall|ballroom|opera",
+        "words": r"palace(?! garden| courtyard)|throne|great hall|ballroom|opera",
         "tiny": _on("polished wooden table", "wine glass", "brass candlestick"),
         "miniature": _under("wooden chair", "armchair"), **_ROOM},
     "church": {
@@ -217,8 +217,16 @@ SCALE_PLACES: dict[str, dict] = {
     "workshop": {
         "words": r"workshop|garage|factory|warehouse|machine shop|hardware|repair|basement"
                  r"|blacksmith|hangar|glassblowing|print shop|wheelhouse|key cutting",
-        "tiny": _on("workbench", "toolbox", "paint can", "coffee mug"),
+        "tiny": _on("workbench", "paint can", "coffee mug", "red thermos flask"),
         "miniature": _under("metal stool", "workbench", "wooden stool"), **_ROOM},
+    "observatory": {
+        "words": r"observatory dome",
+        "tiny": _DESK,
+        "miniature": _under("metal stool", "wooden stool"), **_ROOM},
+    "lantern room": {
+        "words": r"lantern room",
+        "tiny": _on("wooden table", "enamel mug", "desk lamp"),
+        "miniature": _under("metal stool", "wooden chair"), **_ROOM},
     "elevator": {
         "words": r"elevator|cruise ship",
         "tiny": _SUITCASE,
@@ -295,7 +303,7 @@ SCALE_PLACES: dict[str, dict] = {
         "tiny": _on("poolside table", "cocktail glass", "bottle of sunscreen", "glass of lemonade"),
         "miniature": _under("beach chair")},
     "beach": {
-        "words": r"beach|tide|sea(?:side|front)?\b|shore|ocean|island",
+        "words": r"beach|tide|sea(?:side|front|shore)?\b|ocean|island",
         "tiny": _on("sand", "conch shell", "coconut", "plastic beach bucket")
                 + _on("beach towel", "bottle of sunscreen", "vintage portable radio"),
         "miniature": _under("beach chair", "folding camp chair"), "town": "seaside town"},
@@ -350,7 +358,7 @@ SCALE_PLACES: dict[str, dict] = {
         "tiny": _PICNIC,
         "miniature": _under("wooden bench", "picnic table"), "town": "mountain village"},
     "meadow": {
-        "words": r"meadow|field|moor\b|grass|prairie|pasture|hillside",
+        "words": r"meadow|field|moor\b|grass|prairie|pasture|hillside|archery",
         "tiny": _PICNIC,
         "miniature": _under("wooden bench", "picnic table"), "town": "country town"},
     "plaza": {

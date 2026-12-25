@@ -69,7 +69,7 @@ _LONG_HAIR_STYLES: list[str] = [
     "top knot", "chignon", "high ponytail", "low ponytail", "side ponytail",
     "braided ponytail", "messy bun", "sleek bun", "ballerina bun", "space buns",
     "pigtails", "high pigtails", "low pigtails", "curled pigtails", "braided pigtails",
-    "half up half down", "twist-out", "afro", "cornrows", "bantu knots",
+    "half up half down", "half-up bun", "twist-out", "afro", "cornrows", "bantu knots",
     # 0.83.0 additions. This slotting is MANDATORY, not optional -- it is the rule
     # `cornrows` and `bantu knots` escaped until 0.72.0. A milkmaid braid crosses the
     # crown, a rope braid twists two sections, a braided bun wraps a braid, twists
@@ -106,7 +106,7 @@ _BARBERED_SHORT_STYLES: list[str] = ["fade", "undercut", "pompadour", "quiff", "
 #: they could not join that family: a crop IS a very short cut, so it is legal at a buzz
 #: and impossible from ear length up, where a fade or quiff is legal at a buzz-adjacent
 #: length and only fails past the shoulders.
-_BARBERED_CROP_STYLES: list[str] = ["crew cut", "textured crop", "high-top fade"]
+_BARBERED_CROP_STYLES: list[str] = ["crew cut", "textured crop", "high-top fade", "caesar cut"]
 
 #: Every length at which a crew cut / textured crop / high-top fade stops describing
 #: the hair. Derived from the pool so a new length cannot silently escape the gate.
@@ -242,7 +242,7 @@ CONSTRAINT_RULES: list[dict] = [
                          # _LONG_HAIR_STYLES on purpose. `hair puff` also stays
                          # legal -- a coil puff at pixie length is a real look.
                          "milkmaid braids", "rope braid", "braided bun",
-                         "bubble ponytail"],
+                         "bubble ponytail", "half-up bun"],
      "reason": "a pixie cut is too short to braid or tie back"},
     # 0.81.0: the barbered cuts. Both groups are excluded as WHOLE families
     # (`barbered_short` = these four, `barbered_shag` = shag), which is the only
@@ -268,7 +268,7 @@ CONSTRAINT_RULES: list[dict] = [
     # A shag is a layered MID-length cut; there is nothing to layer on a crop.
     *[
         {"type": "exclusion", "field": "hair_length", "value": length,
-         "excludes_field": "hair_style", "excludes_values": ["shag", "wolf cut"],
+         "excludes_field": "hair_style", "excludes_values": ["shag", "wolf cut", "butterfly cut"],
          "reason": f"{length} hair is too short to cut into a shag's layers"}
         for length in ("buzzed very short", "very short", "short pixie")
     ],
@@ -732,7 +732,7 @@ _MASCULINE_EXCLUDED_VALUES: dict[str, list[str]] = {
         "milkmaid braids", "waterfall braid", "braided bun", "side braid", "French braid",
         "loose braids", "rope braid", "chignon", "sleek bun", "freshly blown out",
         "blunt bangs", "micro bangs", "wispy bangs", "side ponytail", "bubble ponytail",
-        "hair puff", "braided ponytail",  # braided ponytail 1.5.0 round 4
+        "hair puff", "braided ponytail", "butterfly cut",  # braided ponytail 1.5.0 round 4
     ],
     "hair_length": ["short pixie"],
     "hair_part": ["zigzag part"],  # 1.5.0 round 4
@@ -1218,6 +1218,8 @@ OUTFIT_STYLES_BY_LOCATION_FAMILY: "OrderedDict[str, frozenset[str]]" = OrderedDi
     ("work_industrial", _EVERYDAY_STYLES | {"business casual", "business formal"}),
     ("transit_travel", _EVERYDAY_STYLES | {
         "business casual", "business formal", "athletic", "resort vacation"}),
+    ("transit_vehicle", _EVERYDAY_STYLES | {
+        "business casual", "business formal", "athletic", "resort vacation"}),
     ("urban_outdoor", _EVERYDAY_STYLES | {
         "business casual", "business formal", "athletic", "utility workwear"}),
     ("urban_landmark", _EVERYDAY_STYLES | {
@@ -1274,6 +1276,7 @@ OUTFIT_STYLE_VENUES: dict[str, frozenset[str]] = {
     "poolside cabana": _WATERSIDE | {"smart casual", "cocktail semi-formal"},
     # 2.14.0 venues
     "golf course fairway": frozenset(["athletic", "casual", "preppy", "vintage retro"]),
+    "outdoor archery range with straw targets": frozenset(["athletic", "casual", "utility workwear"]),
     **dict.fromkeys(["baseball diamond with a chain-link backstop",
                      "grassy soccer pitch with white goalposts"], _GYM),
     "groomed ski slope": frozenset(["athletic", "casual", "vintage retro"]),
@@ -1478,6 +1481,7 @@ SEASONS_BY_LOCATION: dict[str, frozenset[str]] = {
     "baseball diamond with a chain-link backstop": frozenset(["spring", "summer", "autumn"]),
     "grassy soccer pitch with white goalposts": frozenset(["spring", "summer", "autumn"]),
     "sailing yacht deck on open water": frozenset(["spring", "summer", "autumn"]),
+    "open-air Christmas market with wooden stalls": frozenset(["winter"]),
 }
 #: Lights that only exist in winter. The SEASON is the trigger (below), not the light:
 #: pinning the season to the light skewed outdoor seasons to 29% winter / 21.5% summer
@@ -1579,9 +1583,10 @@ for _expr in _SAD_EXPRESSIONS + ["deadpan"]:  # deadpan 1.6.0: a blank face is n
 # span the cold half; light jackets are the in-between seasons. Summer has none.
 _HEAVY_COATS = frozenset(["wool overcoat", "parka", "puffer coat", "shearling coat",
                           "duffle coat", "faux fur coat"])
-_MID_COATS = frozenset(["trench coat", "peacoat", "wrap coat", "leather jacket",
+_MID_COATS = frozenset(["trench coat", "peacoat", "wrap coat", "cape coat", "leather jacket",
                         "quilted jacket", "waxed field jacket"])
-_LIGHT_COATS = frozenset(["denim jacket", "bomber jacket", "rain jacket", "windbreaker"])
+_LIGHT_COATS = frozenset(["denim jacket", "bomber jacket", "varsity jacket", "chore coat",
+                          "rain jacket", "windbreaker"])
 #: 1.5.5: sorted() before fromkeys() -- a plain frozenset iterates in Python's
 #: per-process hash order, which only matters here because `OUTERWEAR_SEASONS`
 #: is itself iterated below to APPEND to CONSTRAINT_RULES (rule order would
@@ -1600,37 +1605,38 @@ OUTERWEAR_SEASONS: dict[str, frozenset[str]] = {
 #: set means the style never takes outerwear.
 OUTERWEAR_BY_STYLE: "OrderedDict[str, frozenset[str]]" = OrderedDict([
     ("casual", frozenset([
-        "denim jacket", "bomber jacket", "rain jacket", "quilted jacket", "parka",
-        "puffer coat", "leather jacket", "waxed field jacket", "peacoat", "trench coat",
-        "shearling coat", "duffle coat", "windbreaker"])),
+        "denim jacket", "bomber jacket", "varsity jacket", "chore coat", "rain jacket",
+        "quilted jacket", "parka", "puffer coat", "leather jacket", "waxed field jacket",
+        "peacoat", "trench coat", "shearling coat", "duffle coat", "windbreaker"])),
     ("smart casual", frozenset([
-        "trench coat", "wool overcoat", "peacoat", "leather jacket", "quilted jacket",
-        "wrap coat", "shearling coat", "duffle coat"])),
+        "trench coat", "wool overcoat", "peacoat", "cape coat", "chore coat",
+        "leather jacket", "quilted jacket", "wrap coat", "shearling coat", "duffle coat"])),
     ("business casual", frozenset([
         "trench coat", "wool overcoat", "peacoat", "wrap coat", "quilted jacket",
         "rain jacket"])),
-    ("business formal", frozenset(["wool overcoat", "trench coat", "peacoat", "wrap coat"])),
-    ("evening formal", frozenset(["wool overcoat", "faux fur coat", "wrap coat"])),
+    ("business formal", frozenset(["wool overcoat", "trench coat", "peacoat", "wrap coat", "cape coat"])),
+    ("evening formal", frozenset(["wool overcoat", "faux fur coat", "wrap coat", "cape coat"])),
     ("cocktail semi-formal", frozenset([
-        "wool overcoat", "faux fur coat", "wrap coat", "trench coat", "leather jacket"])),
+        "wool overcoat", "faux fur coat", "wrap coat", "cape coat", "trench coat", "leather jacket"])),
     ("streetwear", frozenset([
-        "puffer coat", "parka", "bomber jacket", "denim jacket", "windbreaker",
-        "leather jacket", "shearling coat"])),
+        "puffer coat", "parka", "bomber jacket", "varsity jacket", "denim jacket",
+        "windbreaker", "leather jacket", "shearling coat"])),
     ("bohemian", frozenset(["shearling coat", "denim jacket", "wrap coat", "leather jacket"])),
-    ("athletic", frozenset(["windbreaker", "rain jacket", "puffer coat"])),
+    ("athletic", frozenset(["windbreaker", "rain jacket", "puffer coat", "varsity jacket"])),
     ("resort vacation", frozenset(["denim jacket"])),
     ("edgy alternative", frozenset([
         "leather jacket", "parka", "bomber jacket", "trench coat", "denim jacket",
         "faux fur coat"])),
     ("preppy", frozenset([
         "waxed field jacket", "quilted jacket", "peacoat", "duffle coat", "trench coat",
-        "wool overcoat", "rain jacket"])),
+        "wool overcoat", "rain jacket", "varsity jacket"])),
     ("vintage retro", frozenset([
         "trench coat", "peacoat", "leather jacket", "wool overcoat", "duffle coat",
-        "faux fur coat", "denim jacket"])),
+        "faux fur coat", "denim jacket", "varsity jacket", "chore coat", "cape coat"])),
     ("loungewear", frozenset()),
     ("utility workwear", frozenset([
-        "parka", "quilted jacket", "waxed field jacket", "rain jacket", "puffer coat"])),
+        "parka", "quilted jacket", "waxed field jacket", "rain jacket", "puffer coat",
+        "chore coat"])),
 ])
 
 
@@ -1745,7 +1751,7 @@ for _loc in sorted(_NO_CEILING_LIGHT_PLACES):
 # keeps `seated` (chairs) and every other family proportional.
 _FLOOR_POSES: list[str] = list(FIELD_FAMILIES["pose"]["seated_floor"]["variants"])
 _FLOOR_FREE_FAMILIES = ("food_drink", "retail_services", "civic_institutional",
-                        "work_industrial", "transit_travel")
+                        "work_industrial", "transit_travel", "transit_vehicle")
 _FLOOR_FREE_PLACES = frozenset([
     "bowling alley", "billiards hall", "casino floor with card tables", "movie theater lobby",
     "independent cinema auditorium", "arcade with glowing cabinets", "indoor ice rink",
@@ -2395,7 +2401,7 @@ for _texture in ("thick and voluminous", "fine and wispy", "loosely curled", "so
 # Parting. A comb over IS a side part; bangs hide the part or dictate it; the crops,
 # cornrows, locs and twists have no parting to describe; very short hair has no room
 # for a centre or zigzag part.
-for _style in ("blunt bangs", "micro bangs", "textured crop", "high-top fade", "cornrows",
+for _style in ("blunt bangs", "micro bangs", "textured crop", "high-top fade", "caesar cut", "cornrows",
                "locs", "two-strand twists", "hair puff", "box braids"):
     CONSTRAINT_RULES.append({
         "type": "requirement", "field": "hair_style", "value": _style,
