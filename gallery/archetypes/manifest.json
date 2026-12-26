@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "archetypes",
-  "generated": "2026-12-22T17:33:39.522034",
-  "version": "2.14.0",
+  "generated": "2026-12-26T13:55:46.667906",
+  "version": "2.17.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -138,10 +138,12 @@
     "2.10.0",
     "2.11.0",
     "2.12.0",
-    "2.14.0"
+    "2.14.0",
+    "2.15.0",
+    "2.17.0"
   ],
-  "total_entries": 307,
-  "entries_with_images": 307,
+  "total_entries": 317,
+  "entries_with_images": 317,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -386,6 +388,14 @@
       "image": "images/Archaeologist.jpeg"
     },
     {
+      "name": "Archer",
+      "has_image": true,
+      "gender": "Any",
+      "group": "athletic",
+      "added": "2.17.0",
+      "image": "images/Archer.jpeg"
+    },
+    {
       "name": "Arctic Explorer",
       "has_image": true,
       "gender": "any",
@@ -498,6 +508,14 @@
       "image": "images/Ballroom Dancer.jpeg"
     },
     {
+      "name": "Barbershop Quartet Singer",
+      "has_image": true,
+      "gender": "Any",
+      "group": "vintage retro",
+      "added": "2.17.0",
+      "image": "images/Barbershop Quartet Singer.jpeg"
+    },
+    {
       "name": "Barista",
       "has_image": true,
       "gender": "any",
@@ -520,6 +538,14 @@
       "group": "athletic",
       "added": "2.14.0",
       "image": "images/Baseball Player.jpeg"
+    },
+    {
+      "name": "Basketball Player",
+      "has_image": true,
+      "gender": "Any",
+      "group": "athletic",
+      "added": "2.17.0",
+      "image": "images/Basketball Player.jpeg"
     },
     {
       "name": "Battle Bard",
@@ -600,6 +626,14 @@
       "group": "edgy alternative",
       "added": "0.42.0",
       "image": "images/Bosozoku.jpeg"
+    },
+    {
+      "name": "Bowler",
+      "has_image": true,
+      "gender": "Any",
+      "group": "vintage retro",
+      "added": "2.17.0",
+      "image": "images/Bowler.jpeg"
     },
     {
       "name": "Boxer",
@@ -688,6 +722,14 @@
       "group": "vintage retro",
       "added": "0.29.0",
       "image": "images/Cartographer.jpeg"
+    },
+    {
+      "name": "Cat Burglar",
+      "has_image": true,
+      "gender": "Any",
+      "group": "edgy alternative",
+      "added": "2.17.0",
+      "image": "images/Cat Burglar.jpeg"
     },
     {
       "name": "Celestial Cleric",
@@ -816,6 +858,14 @@
       "group": "edgy alternative",
       "added": "0.17.0",
       "image": "images/Court Jester.jpeg"
+    },
+    {
+      "name": "Cricket Player",
+      "has_image": true,
+      "gender": "Any",
+      "group": "preppy",
+      "added": "2.17.0",
+      "image": "images/Cricket Player.jpeg"
     },
     {
       "name": "Cybergoth",
@@ -1618,6 +1668,14 @@
       "image": "images/Morris Dancer.jpeg"
     },
     {
+      "name": "Motorcycle Stunt Daredevil",
+      "has_image": true,
+      "gender": "Any",
+      "group": "vintage retro",
+      "added": "2.17.0",
+      "image": "images/Motorcycle Stunt Daredevil.jpeg"
+    },
+    {
       "name": "Mountaineer",
       "has_image": true,
       "gender": "Any",
@@ -2114,6 +2172,14 @@
       "image": "images/Snow Queen.jpeg"
     },
     {
+      "name": "Soccer Player",
+      "has_image": true,
+      "gender": "Any",
+      "group": "athletic",
+      "added": "2.17.0",
+      "image": "images/Soccer Player.jpeg"
+    },
+    {
       "name": "Software Developer",
       "has_image": true,
       "gender": "any",
@@ -2248,6 +2314,14 @@
       "group": "business casual",
       "added": "0.5.0",
       "image": "images/Surgeon.jpeg"
+    },
+    {
+      "name": "Sushi Chef",
+      "has_image": true,
+      "gender": "Any",
+      "group": "casual",
+      "added": "2.17.0",
+      "image": "images/Sushi Chef.jpeg"
     },
     {
       "name": "Swashbuckling Pirate",
@@ -2472,6 +2546,14 @@
       "group": "athletic",
       "added": "0.87.0",
       "image": "images/Volcanologist.jpeg"
+    },
+    {
+      "name": "Volleyball Player",
+      "has_image": true,
+      "gender": "Any",
+      "group": "athletic",
+      "added": "2.17.0",
+      "image": "images/Volleyball Player.jpeg"
     },
     {
       "name": "Warlock",
