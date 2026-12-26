@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-25T12:05:30.950944",
-  "version": "2.16.0",
+  "generated": "2026-12-26T13:41:28.687278",
+  "version": "2.17.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -139,10 +139,11 @@
     "2.11.0",
     "2.12.0",
     "2.14.0",
-    "2.15.0"
+    "2.15.0",
+    "2.17.0"
   ],
-  "total_entries": 2329,
-  "entries_with_images": 2329,
+  "total_entries": 2351,
+  "entries_with_images": 2351,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -1083,6 +1084,14 @@
       "image": "images/Asami Sato.jpeg"
     },
     {
+      "name": "Ash Crimson",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The King of Fighters",
+      "added": "2.17.0",
+      "image": "images/Ash Crimson.jpeg"
+    },
+    {
       "name": "Ash Ketchum",
       "has_image": true,
       "gender": "Male",
@@ -1113,6 +1122,14 @@
       "group": "WarioWare",
       "added": "1.0.0",
       "image": "images/Ashley.jpeg"
+    },
+    {
+      "name": "Ashrah",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Mortal Kombat",
+      "added": "2.17.0",
+      "image": "images/Ashrah.jpeg"
     },
     {
       "name": "Asia Argento",
@@ -1321,6 +1338,14 @@
       "group": "Fire Emblem",
       "added": "0.69.0",
       "image": "images/Azura.jpeg"
+    },
+    {
+      "name": "B. Jenet",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The King of Fighters",
+      "added": "2.17.0",
+      "image": "images/B. Jenet.jpeg"
     },
     {
       "name": "B.A. Baracus",
@@ -1753,6 +1778,14 @@
       "group": "Star Wars",
       "added": "0.20.0",
       "image": "images/Bib Fortuna.jpeg"
+    },
+    {
+      "name": "Big Band",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Skullgirls",
+      "added": "2.17.0",
+      "image": "images/Big Band.jpeg"
     },
     {
       "name": "Big Barda",
@@ -5091,6 +5124,14 @@
       "image": "images/Ezio Auditore.jpeg"
     },
     {
+      "name": "F.A.N.G",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Street Fighter",
+      "added": "2.17.0",
+      "image": "images/F.A.N.G.jpeg"
+    },
+    {
       "name": "Fairy Godmother",
       "has_image": true,
       "gender": "Female",
@@ -5347,6 +5388,14 @@
       "image": "images/Fran.jpeg"
     },
     {
+      "name": "Franken Berry",
+      "has_image": true,
+      "gender": "Male",
+      "group": "General Mills",
+      "added": "2.17.0",
+      "image": "images/Franken Berry.jpeg"
+    },
+    {
       "name": "Frankenstein's Monster",
       "has_image": true,
       "gender": "Male",
@@ -5369,6 +5418,14 @@
       "group": "One Piece",
       "added": "0.74.0",
       "image": "images/Franky.jpeg"
+    },
+    {
+      "name": "Freakazoid",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Freakazoid!",
+      "added": "2.17.0",
+      "image": "images/Freakazoid.jpeg"
     },
     {
       "name": "Fred Flintstone",
@@ -5513,6 +5570,14 @@
       "group": "Dragon Ball",
       "added": "0.16.0",
       "image": "images/Future Trunks.jpeg"
+    },
+    {
+      "name": "G (Street Fighter)",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Street Fighter",
+      "added": "2.17.0",
+      "image": "images/G (Street Fighter).jpeg"
     },
     {
       "name": "G'Kar",
@@ -6435,6 +6500,14 @@
       "image": "images/Hanzo.jpeg"
     },
     {
+      "name": "Haohmaru",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Samurai Shodown",
+      "added": "2.17.0",
+      "image": "images/Haohmaru.jpeg"
+    },
+    {
       "name": "Harley Quinn",
       "has_image": true,
       "gender": "Female",
@@ -6465,6 +6538,14 @@
       "group": "FLCL",
       "added": "1.0.0",
       "image": "images/Haruko Haruhara.jpeg"
+    },
+    {
+      "name": "Harvey Birdman",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Harvey Birdman, Attorney at Law",
+      "added": "2.17.0",
+      "image": "images/Harvey Birdman.jpeg"
     },
     {
       "name": "Hatsune Miku",
@@ -7337,6 +7418,14 @@
       "group": "Mass Effect",
       "added": "0.60.0",
       "image": "images/Jack (Mass Effect).jpeg"
+    },
+    {
+      "name": "Jack Box",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Jack in the Box",
+      "added": "2.17.0",
+      "image": "images/Jack Box.jpeg"
     },
     {
       "name": "Jack Deebs",
@@ -8835,6 +8924,14 @@
       "image": "images/Korra.jpeg"
     },
     {
+      "name": "Kotal Kahn",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mortal Kombat",
+      "added": "2.17.0",
+      "image": "images/Kotal Kahn.jpeg"
+    },
+    {
       "name": "Kotori Itsuka",
       "has_image": true,
       "gender": "Female",
@@ -8889,6 +8986,14 @@
       "group": "Marvel",
       "added": "1.5.1",
       "image": "images/Kro.jpeg"
+    },
+    {
+      "name": "Kronk",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Emperor's New Groove",
+      "added": "2.17.0",
+      "image": "images/Kronk.jpeg"
     },
     {
       "name": "Krusty the Clown",
@@ -8969,6 +9074,14 @@
       "group": "Date A Live",
       "added": "0.69.0",
       "image": "images/Kurumi Tokisaki.jpeg"
+    },
+    {
+      "name": "Kuzco",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The Emperor's New Groove",
+      "added": "2.17.0",
+      "image": "images/Kuzco.jpeg"
     },
     {
       "name": "Kwame",
@@ -9369,6 +9482,14 @@
       "group": "Akame ga Kill",
       "added": "0.77.0",
       "image": "images/Leone.jpeg"
+    },
+    {
+      "name": "Leroy Smith",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Tekken",
+      "added": "2.17.0",
+      "image": "images/Leroy Smith.jpeg"
     },
     {
       "name": "Levi Ackerman",
@@ -9817,6 +9938,14 @@
       "group": "Lucky Luke",
       "added": "2.15.0",
       "image": "images/Lucky Luke.jpeg"
+    },
+    {
+      "name": "Lucky the Leprechaun",
+      "has_image": true,
+      "gender": "Male",
+      "group": "General Mills",
+      "added": "2.17.0",
+      "image": "images/Lucky the Leprechaun.jpeg"
     },
     {
       "name": "Lucy",
@@ -12091,6 +12220,14 @@
       "image": "images/Nightwing.jpeg"
     },
     {
+      "name": "Nightwolf",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Mortal Kombat",
+      "added": "2.17.0",
+      "image": "images/Nightwolf.jpeg"
+    },
+    {
       "name": "Nikaido",
       "has_image": true,
       "gender": "Female",
@@ -14211,6 +14348,14 @@
       "image": "images/Ruby Rose.jpeg"
     },
     {
+      "name": "Rugal Bernstein",
+      "has_image": true,
+      "gender": "Male",
+      "group": "The King of Fighters",
+      "added": "2.17.0",
+      "image": "images/Rugal Bernstein.jpeg"
+    },
+    {
       "name": "Rukia Kuchiki",
       "has_image": true,
       "gender": "Female",
@@ -15219,6 +15364,14 @@
       "image": "images/Sherlock Holmes.jpeg"
     },
     {
+      "name": "Shermie",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The King of Fighters",
+      "added": "2.17.0",
+      "image": "images/Shermie.jpeg"
+    },
+    {
       "name": "Shi (Ana Ishikawa)",
       "has_image": true,
       "gender": "Female",
@@ -15505,6 +15658,14 @@
       "group": "Mortal Kombat",
       "added": "0.16.0",
       "image": "images/Smoke.jpeg"
+    },
+    {
+      "name": "Smokey Bear",
+      "has_image": true,
+      "gender": "Male",
+      "group": "U.S. Forest Service",
+      "added": "2.17.0",
+      "image": "images/Smokey Bear.jpeg"
     },
     {
       "name": "Smurfette",
@@ -16601,6 +16762,14 @@
       "group": "Kill Bill",
       "added": "0.76.0",
       "image": "images/The Bride (Beatrix Kiddo).jpeg"
+    },
+    {
+      "name": "The Burger King",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Burger King",
+      "added": "2.17.0",
+      "image": "images/The Burger King.jpeg"
     },
     {
       "name": "The Cat in the Hat",
@@ -18721,6 +18890,14 @@
       "group": "Futurama",
       "added": "0.59.0",
       "image": "images/Zoidberg.jpeg"
+    },
+    {
+      "name": "Zorak",
+      "has_image": true,
+      "gender": "Male",
+      "group": "Space Ghost",
+      "added": "2.17.0",
+      "image": "images/Zorak.jpeg"
     },
     {
       "name": "Zorg",
