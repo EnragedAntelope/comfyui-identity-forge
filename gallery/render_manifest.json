@@ -129,8 +129,13 @@
         "hash": "70dc0abaa0db6530",
         "rendered": "2026-09-28"
       },
+      "Archer": {
+        "hash": "766a2388bc4f16c4",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Arctic Explorer": {
-        "hash": "30d9ffbae533d617",
+        "hash": "61b1ca2d9fc0852b",
         "rendered": "pre-existing"
       },
       "Artificer": {
@@ -188,6 +193,11 @@
         "published": true,
         "rendered": "2026-12-22"
       },
+      "Barbershop Quartet Singer": {
+        "hash": "86221baed6902e1c",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Barista": {
         "hash": "7a17d0f67289577d",
         "rendered": "pre-existing"
@@ -200,6 +210,11 @@
         "hash": "841a40261db75131",
         "published": true,
         "rendered": "2026-12-22"
+      },
+      "Basketball Player": {
+        "hash": "94dbb1820728f3fd",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Battle Bard": {
         "hash": "ce85dd25ce0c51d0",
@@ -246,6 +261,11 @@
         "hash": "21a6e06b2fc165a8",
         "rendered": "2026-09-28"
       },
+      "Bowler": {
+        "hash": "3738bee9579d95ef",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Boxer": {
         "hash": "cbfd59e50fd08238",
         "published": true,
@@ -261,7 +281,7 @@
         "rendered": "2026-10-31"
       },
       "Butcher": {
-        "hash": "50e2095ce3f2476a",
+        "hash": "1dc2586f381ea7aa",
         "rendered": "pre-existing"
       },
       "Butler": {
@@ -294,6 +314,11 @@
       "Cartographer": {
         "hash": "964372ca94feea2b",
         "rendered": "2026-09-28"
+      },
+      "Cat Burglar": {
+        "hash": "b3fc299425c8dde7",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Celestial Cleric": {
         "hash": "48e13811aee115a8",
@@ -365,6 +390,11 @@
       "Court Jester": {
         "hash": "1d1e50f663666ac4",
         "rendered": "2026-09-28"
+      },
+      "Cricket Player": {
+        "hash": "3e57e8bcd77c86bd",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Cybergoth": {
         "hash": "89575a6aded4f9b6",
@@ -439,7 +469,7 @@
         "rendered": "pre-existing"
       },
       "Electrician": {
-        "hash": "25b29e5c9fe01ecf",
+        "hash": "39b0baf5f2bc24be",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -738,7 +768,7 @@
         "rendered": "2026-10-20"
       },
       "Marching Band Drum Major": {
-        "hash": "f6980978bc4daf4e",
+        "hash": "69cabd6c6d0afacb",
         "rendered": "2026-08-09"
       },
       "Mardi Gras Reveler": {
@@ -782,7 +812,7 @@
         "rendered": "2026-10-28"
       },
       "Medieval Peasant": {
-        "hash": "dd1108454b5632fc",
+        "hash": "9137c3a277313081",
         "rendered": "pre-existing"
       },
       "Metalhead": {
@@ -806,8 +836,13 @@
         "hash": "81db828ea664108c",
         "rendered": "2026-10-19"
       },
+      "Motorcycle Stunt Daredevil": {
+        "hash": "694a41c0a6ee29a9",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Mountaineer": {
-        "hash": "2bf90746522c52e0",
+        "hash": "56d5548f821095fb",
         "published": true,
         "rendered": "2026-10-20"
       },
@@ -944,7 +979,7 @@
         "rendered": "2026-12-22"
       },
       "RCMP Mountie": {
-        "hash": "55e74c38f3ec5f5d",
+        "hash": "06a0664692966b29",
         "rendered": "2026-10-10"
       },
       "Race Car Driver": {
@@ -1018,7 +1053,7 @@
         "rendered": "pre-existing"
       },
       "Royal Guard": {
-        "hash": "ef03e690a590a1b6",
+        "hash": "f7293d3862b97216",
         "rendered": "2026-10-10"
       },
       "Rude Boy": {
@@ -1076,6 +1111,11 @@
       "Snow Queen": {
         "hash": "3e7682dc45090cd4",
         "rendered": "2026-09-28"
+      },
+      "Soccer Player": {
+        "hash": "960d07c98cc2a9e0",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Software Developer": {
         "hash": "e1e3cabf1f73f7d8",
@@ -1136,7 +1176,7 @@
         "rendered": "pre-existing"
       },
       "Supervillain": {
-        "hash": "2dfbaf4c514aacb9",
+        "hash": "b4a0b33655f233d2",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -1148,6 +1188,11 @@
         "hash": "6e90b21df935d20b",
         "published": true,
         "rendered": "2026-10-31"
+      },
+      "Sushi Chef": {
+        "hash": "e4eea150b0e6f937",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Swashbuckling Pirate": {
         "hash": "ae418788a50af899",
@@ -1164,7 +1209,7 @@
         "rendered": "2026-12-22"
       },
       "Tailor": {
-        "hash": "a931d9144f716d67",
+        "hash": "856d07fa88991c2a",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -1194,7 +1239,7 @@
         "rendered": "2026-10-15"
       },
       "Toymaker": {
-        "hash": "32250cd320030111",
+        "hash": "cd1fd69c42760def",
         "rendered": "pre-existing"
       },
       "Train Conductor": {
@@ -1271,6 +1316,11 @@
         "published": true,
         "rendered": "2026-10-31"
       },
+      "Volleyball Player": {
+        "hash": "36d3948198c86cd8",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Warlock": {
         "hash": "6f4e92e3dc524bf1",
         "rendered": "2026-09-28"
@@ -1298,7 +1348,7 @@
         "rendered": "2026-12-22"
       },
       "Whirling Dervish": {
-        "hash": "4daed74002f543af",
+        "hash": "0e2c86b461b8e988",
         "rendered": "2026-08-10"
       },
       "Wild West Gunslinger": {
@@ -1374,7 +1424,7 @@
         "rendered": "2026-12-23"
       },
       "Aayla Secura": {
-        "hash": "94333f2fc504cf70",
+        "hash": "44a6b5e42e89055d",
         "rendered": "pre-existing"
       },
       "Abbey Bominable": {
@@ -1393,11 +1443,11 @@
         "rendered": "2026-12-23"
       },
       "Abomination": {
-        "hash": "4a93d6fe066466a5",
+        "hash": "120bb56f6814b7e9",
         "rendered": "pre-existing"
       },
       "Acheron": {
-        "hash": "2f9ce6c9a498b970",
+        "hash": "56ac3a1109e17cfd",
         "rendered": "2026-09-27"
       },
       "Ada Wong": {
@@ -1446,7 +1496,7 @@
         "rendered": "2026-12-23"
       },
       "Agent Smith": {
-        "hash": "33a8c607c55a5237",
+        "hash": "de5fd4ac1c99788a",
         "rendered": "pre-existing"
       },
       "Ahri": {
@@ -1454,7 +1504,7 @@
         "rendered": "pre-existing"
       },
       "Ahsoka Tano": {
-        "hash": "50b755e404282516",
+        "hash": "cf8750025b9bbe94",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -1486,7 +1536,7 @@
         "rendered": "pre-existing"
       },
       "Akame": {
-        "hash": "9db15895241187a2",
+        "hash": "ce9ad79b9edf8e5e",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -1575,7 +1625,7 @@
         "rendered": "2026-10-24"
       },
       "Aloy": {
-        "hash": "aebdb871cc545ebc",
+        "hash": "e78532c6598b57fd",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -1594,7 +1644,7 @@
         "rendered": "2026-12-22"
       },
       "Alyx Vance": {
-        "hash": "b6dad0f747ccf7d8",
+        "hash": "d9652b4d87fdbe27",
         "rendered": "pre-existing"
       },
       "Amara": {
@@ -1629,7 +1679,7 @@
         "rendered": "2026-08-26"
       },
       "Amy Wong": {
-        "hash": "a54f9fa1773b154d",
+        "hash": "19f2e339f32fe3cd",
         "rendered": "pre-existing"
       },
       "Ana": {
@@ -1638,7 +1688,7 @@
         "rendered": "2026-12-22"
       },
       "Anakaris": {
-        "hash": "b90f25cbdb668931",
+        "hash": "446f6be2502ea93c",
         "rendered": "pre-existing"
       },
       "Anakin Skywalker": {
@@ -1720,7 +1770,7 @@
       "Ant-Man": {
         "hash": "6a4073a5d74d4fd7",
         "published": true,
-        "rendered": "2026-12-23",
+        "rendered": "2026-12-25",
         "seed": 866064096355448618
       },
       "Anya Forger": {
@@ -1738,7 +1788,7 @@
         "rendered": "pre-existing"
       },
       "Aphrodite (Record of Ragnarok)": {
-        "hash": "0cf6ed24d7b3fcc5",
+        "hash": "fe0d2cdbef8f9e4a",
         "rendered": "pre-existing"
       },
       "Aphrodite IX": {
@@ -1760,7 +1810,7 @@
         "rendered": "2026-12-23"
       },
       "April O'Neil": {
-        "hash": "f1e1b597ff054a65",
+        "hash": "b2e382b526dccb43",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -1790,7 +1840,7 @@
         "rendered": "2026-12-23"
       },
       "Arbiter": {
-        "hash": "7feb5cf204ef85b9",
+        "hash": "c2689ff2ae088300",
         "rendered": "2026-09-02"
       },
       "Arcanine": {
@@ -1838,10 +1888,9 @@
         "rendered": "2026-12-23"
       },
       "Arrietty Clock": {
-        "hash": "2ff80d1f4c78f273",
+        "hash": "c07bb3408f53d5a7",
         "published": true,
-        "rendered": "2026-12-23",
-        "seed": 471133389148349428
+        "rendered": "2026-12-25"
       },
       "Arsene Lupin III": {
         "hash": "32d650ba4e97688f",
@@ -1859,7 +1908,7 @@
         "rendered": "2026-10-31"
       },
       "Artemis": {
-        "hash": "df747cc629943770",
+        "hash": "00ecd7e38ced3a2f",
         "rendered": "pre-existing"
       },
       "Arthas Menethil": {
@@ -1886,6 +1935,11 @@
         "published": true,
         "rendered": "2026-12-23"
       },
+      "Ash Crimson": {
+        "hash": "18656eb77ca1b711",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Ash Ketchum": {
         "hash": "359c23cafdec67ea",
         "published": true,
@@ -1896,13 +1950,18 @@
         "rendered": "2026-08-23"
       },
       "Ashe (Overwatch)": {
-        "hash": "e460a42148e5e47a",
+        "hash": "0517cb273c943299",
         "rendered": "pre-existing"
       },
       "Ashley": {
         "hash": "5a2dd33088c94022",
         "published": true,
         "rendered": "2026-12-23"
+      },
+      "Ashrah": {
+        "hash": "512e2e6c3e3f271c",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Asia Argento": {
         "hash": "13a9a5400780fd81",
@@ -2027,13 +2086,18 @@
         "published": true,
         "rendered": "2026-12-23"
       },
+      "B. Jenet": {
+        "hash": "07bd91819f95c148",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "B.A. Baracus": {
         "hash": "535d65fd8c43f04b",
         "published": true,
         "rendered": "2026-12-23"
       },
       "BB-8": {
-        "hash": "16b7dc61a9d4c92b",
+        "hash": "8c356ed62af4d7d3",
         "published": true,
         "rendered": "2026-10-24"
       },
@@ -2188,9 +2252,9 @@
         "rendered": "pre-existing"
       },
       "Bayonetta": {
-        "hash": "221043ab61d7c47b",
+        "hash": "c01d1dde019db343",
         "published": true,
-        "rendered": "2026-11-01"
+        "rendered": "2026-12-26"
       },
       "Bea (Pokemon)": {
         "hash": "3a7218ea9d52e2e7",
@@ -2202,7 +2266,7 @@
         "rendered": "pre-existing"
       },
       "Beast (X-Men)": {
-        "hash": "2c04c49b23d9d641",
+        "hash": "f3059019e86347bd",
         "rendered": "2026-09-30"
       },
       "Beast Boy": {
@@ -2259,7 +2323,7 @@
         "rendered": "2026-12-10"
       },
       "Betty Boop": {
-        "hash": "886d18b3dd3346a9",
+        "hash": "9ef24261a18f9ddf",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2276,6 +2340,11 @@
         "hash": "e9bc8f17ba7461dd",
         "published": true,
         "rendered": "2026-11-01"
+      },
+      "Big Band": {
+        "hash": "34aa64874df43a4d",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Big Barda": {
         "hash": "2ede9e6bbff9d3df",
@@ -2374,7 +2443,7 @@
         "rendered": "2026-12-23"
       },
       "Black Orchid": {
-        "hash": "6639edd0e93efd8f",
+        "hash": "631c44afa17cb6ef",
         "rendered": "2026-09-03"
       },
       "Black Panther": {
@@ -2401,12 +2470,12 @@
         "rendered": "pre-existing"
       },
       "Blackheart": {
-        "hash": "e522f391202758e3",
+        "hash": "99dccd7403e2a9c6",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Blade": {
-        "hash": "b6cce7f3f8fec837",
+        "hash": "b4a22c76413a5178",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2426,7 +2495,7 @@
         "rendered": "2026-12-22"
       },
       "Blaze Fielding": {
-        "hash": "8d14a1733d179a39",
+        "hash": "ec3caf5909f176c3",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2478,7 +2547,7 @@
         "rendered": "pre-existing"
       },
       "Bo-Katan Kryze": {
-        "hash": "d3a00be2ed26ce2c",
+        "hash": "16ab6e6650c7391e",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2544,7 +2613,7 @@
         "rendered": "pre-existing"
       },
       "Brandish": {
-        "hash": "3a6a288406db177c",
+        "hash": "d63f62f1f673e5d8",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2609,7 +2678,7 @@
         "rendered": "2026-12-24"
       },
       "Buckbeak": {
-        "hash": "3508e4e814b01309",
+        "hash": "fd8fb3545f0d6e17",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2793,10 +2862,9 @@
         "rendered": "2026-10-15"
       },
       "Captain Olimar": {
-        "hash": "ca55ff49f2f0a0cd",
+        "hash": "184fddaa69b36e71",
         "published": true,
-        "rendered": "2026-12-23",
-        "seed": 283103733556418854
+        "rendered": "2026-12-25"
       },
       "Captain Phasma": {
         "hash": "2f67725f3c75f84f",
@@ -2859,7 +2927,7 @@
         "rendered": "pre-existing"
       },
       "Cassandra Alexandra": {
-        "hash": "0bf1f6e5f08172cf",
+        "hash": "e25ec0389b332b74",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2892,7 +2960,7 @@
         "rendered": "2026-12-23"
       },
       "Catra": {
-        "hash": "bbf707571c36180b",
+        "hash": "dc1136fe07627eec",
         "published": true,
         "rendered": "2026-10-24"
       },
@@ -2921,7 +2989,7 @@
         "rendered": "pre-existing"
       },
       "Celty Sturluson": {
-        "hash": "c9336697cb7bea8b",
+        "hash": "89fcb1a9a907f96a",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -2940,7 +3008,7 @@
         "rendered": "2026-12-22"
       },
       "Cetrion": {
-        "hash": "9bbb11fbceb8e9b0",
+        "hash": "7b23b7ea2ae70e7d",
         "rendered": "pre-existing"
       },
       "Ch'p": {
@@ -3065,7 +3133,7 @@
         "rendered": "2026-12-11"
       },
       "Chizuru Mizuhara": {
-        "hash": "1a51e3cbc09d6a2a",
+        "hash": "11599f93c36fbbf9",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3075,7 +3143,7 @@
         "rendered": "2026-12-23"
       },
       "Chopper": {
-        "hash": "10d4e289746990fa",
+        "hash": "d6b70413f564da82",
         "rendered": "2026-09-28"
       },
       "Chris Redfield": {
@@ -3110,7 +3178,7 @@
         "rendered": "2026-12-23"
       },
       "Cinder": {
-        "hash": "35cdf23eb87f328a",
+        "hash": "20c2ad609a31fdff",
         "rendered": "2026-09-02"
       },
       "Cinderella": {
@@ -3189,7 +3257,7 @@
         "rendered": "2026-09-29"
       },
       "Columbia": {
-        "hash": "38479ed09fa3aea9",
+        "hash": "4651b1a3a6d2cfa9",
         "rendered": "pre-existing"
       },
       "Commander Borf": {
@@ -3234,7 +3302,7 @@
         "rendered": "2026-12-11"
       },
       "Cosmic Boy": {
-        "hash": "dbdd160602da5956",
+        "hash": "876cb19c5c7c70f1",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3290,7 +3358,7 @@
       "Crysta": {
         "hash": "e8af52bb2ad72b05",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25"
       },
       "Crystal": {
         "hash": "059cf8243ce6c84c",
@@ -3319,7 +3387,7 @@
         "rendered": "2026-12-22"
       },
       "Cyclops": {
-        "hash": "e8cdc37e66a02c94",
+        "hash": "eda896100fe97272",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3531,7 +3599,7 @@
         "rendered": "2026-12-23"
       },
       "Deathstroke": {
-        "hash": "95f41ad49e062f48",
+        "hash": "e20d9b7bcb4829c4",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3550,7 +3618,7 @@
         "rendered": "2026-12-22"
       },
       "Deku": {
-        "hash": "eac566bdeaf34b88",
+        "hash": "a50122d1e43b4be6",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3580,7 +3648,7 @@
         "rendered": "2026-12-11"
       },
       "Dengar": {
-        "hash": "368c98ebeadfd8a2",
+        "hash": "f7f83becb35b1ce3",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -3773,11 +3841,11 @@
         "rendered": "2026-12-23"
       },
       "Doomfist": {
-        "hash": "8271835628f985a3",
+        "hash": "28ef919fec62b035",
         "rendered": "pre-existing"
       },
       "Dora the Explorer": {
-        "hash": "8736dd037aac8c54",
+        "hash": "5386744facf7d523",
         "published": true,
         "rendered": "2026-12-24"
       },
@@ -3796,7 +3864,7 @@
         "rendered": "pre-existing"
       },
       "Dowager Empress Marie": {
-        "hash": "1e1369eb6d160e1b",
+        "hash": "f87adf402ab7e772",
         "rendered": "pre-existing"
       },
       "Dr. Doofenshmirtz": {
@@ -3829,7 +3897,7 @@
         "rendered": "2026-12-23"
       },
       "Dr. Jekyll": {
-        "hash": "cde9ff8a1b121053",
+        "hash": "981b332e58cf826d",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -3842,7 +3910,7 @@
         "rendered": "pre-existing"
       },
       "Dr. Monique Pussycat": {
-        "hash": "58417f099026b58d",
+        "hash": "8cc369633c5ea3b8",
         "rendered": "pre-existing"
       },
       "Dr. Mrs. The Monarch": {
@@ -3875,7 +3943,7 @@
         "rendered": "2026-12-23"
       },
       "Drogon": {
-        "hash": "6aa887ce54466300",
+        "hash": "de668c20b055901d",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3901,7 +3969,7 @@
         "rendered": "2026-08-10"
       },
       "Duolingo Owl": {
-        "hash": "74fd732931ac93da",
+        "hash": "11a09e7ee0d9c070",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3921,7 +3989,7 @@
         "rendered": "2026-12-23"
       },
       "E.T. the Extra-Terrestrial": {
-        "hash": "7f294247fbed0cba",
+        "hash": "985b3ebabb8717e5",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -3978,7 +4046,7 @@
         "rendered": "2026-12-23"
       },
       "Elastigirl": {
-        "hash": "7c51afb10e2c04b0",
+        "hash": "92ca84934a5620d0",
         "published": true,
         "rendered": "2026-10-28"
       },
@@ -3992,7 +4060,7 @@
         "rendered": "pre-existing"
       },
       "Elena": {
-        "hash": "b66535bba2e52f9a",
+        "hash": "d0fa3aa07fcbf1bd",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -4010,7 +4078,7 @@
         "rendered": "2026-12-23"
       },
       "Elise": {
-        "hash": "2b19af04a67c3179",
+        "hash": "bd3d883b0171bc3d",
         "rendered": "pre-existing"
       },
       "Elizabeth (BioShock)": {
@@ -4135,7 +4203,7 @@
         "rendered": "2026-10-28"
       },
       "Eren Yeager": {
-        "hash": "6af6a5e5386e368d",
+        "hash": "ec36d79babb0dc1b",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -4159,13 +4227,13 @@
         "rendered": "pre-existing"
       },
       "Ermac": {
-        "hash": "c1d08469b9ddebd5",
+        "hash": "2181f094cb3df401",
         "rendered": "pre-existing"
       },
       "Ernie Keebler": {
         "hash": "4b574eac37c60161",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25"
       },
       "Erwin Smith": {
         "hash": "759d559b3eba5fcc",
@@ -4185,7 +4253,7 @@
         "rendered": "pre-existing"
       },
       "Etrigan the Demon": {
-        "hash": "35a4cacccf355601",
+        "hash": "700d09436d58ee56",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -4208,7 +4276,7 @@
         "rendered": "pre-existing"
       },
       "Evil-Lyn": {
-        "hash": "3ea2676ad4c12d76",
+        "hash": "d61789446a9c0b55",
         "rendered": "pre-existing"
       },
       "Eyedol": {
@@ -4219,6 +4287,11 @@
       "Ezio Auditore": {
         "hash": "c7826c8eac753770",
         "rendered": "2026-08-09"
+      },
+      "F.A.N.G": {
+        "hash": "fa3d254962c8ad19",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Fairy Godmother": {
         "hash": "8734fdfa4402cc70",
@@ -4260,12 +4333,12 @@
         "rendered": "2026-12-23"
       },
       "Fawkes": {
-        "hash": "a0b7039aa6d3651a",
+        "hash": "944497bbc105ee68",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Faye Valentine": {
-        "hash": "0463cb2cc1b78f88",
+        "hash": "5623a660e520923b",
         "rendered": "pre-existing"
       },
       "Felicia": {
@@ -4299,7 +4372,7 @@
       "Fievel Mousekewitz": {
         "hash": "a6c313d556c9ee1d",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25"
       },
       "Figrin D'an": {
         "hash": "4c0c822e02760041",
@@ -4317,7 +4390,7 @@
         "rendered": "2026-12-23"
       },
       "Fionna": {
-        "hash": "0f063f6ef6677d33",
+        "hash": "be70dd567863bbba",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -4349,7 +4422,7 @@
         "rendered": "2026-08-30"
       },
       "Fleur Delacour": {
-        "hash": "ce8b870f1e7698d2",
+        "hash": "164ab869b5528858",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -4371,6 +4444,11 @@
         "published": true,
         "rendered": "2026-10-31"
       },
+      "Franken Berry": {
+        "hash": "d03713f92c095d24",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Frankenstein's Monster": {
         "hash": "712ea7d29b717dcd",
         "published": true,
@@ -4385,6 +4463,11 @@
         "hash": "eecc05d38b29fb8f",
         "published": true,
         "rendered": "2026-12-23"
+      },
+      "Freakazoid": {
+        "hash": "eba9837036beec89",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Fred Flintstone": {
         "hash": "a3bba36041bb44e0",
@@ -4403,7 +4486,7 @@
         "seed": 241050096180593258
       },
       "Freya": {
-        "hash": "10cacd7801b0c68f",
+        "hash": "aad2f3dbbdeb4a70",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -4446,7 +4529,7 @@
         "rendered": "2026-12-23"
       },
       "Fry": {
-        "hash": "e3cb0599ba26dcb6",
+        "hash": "0f28ff481c79d30d",
         "rendered": "pre-existing"
       },
       "Fubuki (One Punch Man)": {
@@ -4473,6 +4556,11 @@
         "rendered": "2026-12-23",
         "seed": 92876676238162784
       },
+      "G (Street Fighter)": {
+        "hash": "33129e7ee9532d6a",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "G'Kar": {
         "hash": "a307483fb0307a64",
         "published": true,
@@ -4495,7 +4583,7 @@
       "Gadget Hackwrench": {
         "hash": "201d0b9d5304136c",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25"
       },
       "Gaia": {
         "hash": "6bca289dd13486fa",
@@ -4612,7 +4700,7 @@
         "rendered": "2026-12-23"
       },
       "Gengar": {
-        "hash": "c88274d52ce4c833",
+        "hash": "ba5395921e726276",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -4658,7 +4746,7 @@
         "rendered": "pre-existing"
       },
       "Ghostface": {
-        "hash": "ac54b46690c5df51",
+        "hash": "100692afb7221d70",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -4847,7 +4935,7 @@
         "rendered": "pre-existing"
       },
       "Grand Admiral Thrawn": {
-        "hash": "b5ef7695797b4fb9",
+        "hash": "c12da2dba30b3cb4",
         "published": true,
         "rendered": "2026-12-23",
         "seed": 8142904124997098
@@ -4911,7 +4999,7 @@
         "rendered": "2026-12-22"
       },
       "Grogu": {
-        "hash": "eb9f241358738a42",
+        "hash": "96e9df4bf6cc71c0",
         "rendered": "2026-08-24"
       },
       "Groot": {
@@ -4919,7 +5007,7 @@
         "rendered": "pre-existing"
       },
       "Gru": {
-        "hash": "fbdc85ff00063f20",
+        "hash": "4ab78620183749ab",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -5023,13 +5111,18 @@
         "published": true,
         "rendered": "2026-10-31"
       },
+      "Haohmaru": {
+        "hash": "608f3493e0474eaf",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Harley Quinn": {
         "hash": "c242bb834cff6249",
         "published": true,
         "rendered": "2026-12-22"
       },
       "Harry Potter": {
-        "hash": "ec6a8521c41bef18",
+        "hash": "a1a928eaad991a7b",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -5041,6 +5134,11 @@
       "Haruko Haruhara": {
         "hash": "9804db84d4dcea9a",
         "rendered": "2026-08-26"
+      },
+      "Harvey Birdman": {
+        "hash": "23c56764cd06d3d0",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Hatsune Miku": {
         "hash": "dd55ad62a6bde1b8",
@@ -5076,7 +5174,7 @@
         "rendered": "2026-12-22"
       },
       "Hayate": {
-        "hash": "6e5a6621937a4725",
+        "hash": "1c02b75c064731c2",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -5430,12 +5528,12 @@
         "rendered": "2026-12-23"
       },
       "Ino Yamanaka": {
-        "hash": "9f627f226d100643",
+        "hash": "2d0da63440a525e2",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Inosuke Hashibira": {
-        "hash": "f0b482fe3cdc1420",
+        "hash": "be7f8416a5042b17",
         "rendered": "pre-existing"
       },
       "Inspector Gadget": {
@@ -5478,7 +5576,7 @@
         "rendered": "2026-10-31"
       },
       "Irelia": {
-        "hash": "924443f0ebac8acd",
+        "hash": "bdd702c66955a978",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -5501,7 +5599,7 @@
         "rendered": "pre-existing"
       },
       "Isaac Clarke": {
-        "hash": "1535fc5304501921",
+        "hash": "75ad5f960c5e21c4",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -5557,6 +5655,11 @@
         "published": true,
         "rendered": "2026-12-23"
       },
+      "Jack Box": {
+        "hash": "22d2990bcee06769",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Jack Deebs": {
         "hash": "7953451c9832ce3c",
         "rendered": "pre-existing"
@@ -5604,7 +5707,7 @@
         "rendered": "2026-12-23"
       },
       "Jaina Proudmoore": {
-        "hash": "707430a4ce51335e",
+        "hash": "0a99b02573e5b97e",
         "rendered": "pre-existing"
       },
       "Jake the Dog": {
@@ -5666,7 +5769,7 @@
         "rendered": "pre-existing"
       },
       "Jawa": {
-        "hash": "bdc2039b67def5f8",
+        "hash": "c752a3dd57f52b63",
         "rendered": "pre-existing"
       },
       "Jax": {
@@ -5693,7 +5796,7 @@
         "rendered": "2026-12-23"
       },
       "Jeanne": {
-        "hash": "871936c863e781a1",
+        "hash": "81726f15e64d1ae8",
         "rendered": "2026-08-26"
       },
       "Jeanne d'Arc (Fate)": {
@@ -5779,7 +5882,7 @@
       "Jiminy Cricket": {
         "hash": "770530e2e3edc170",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25"
       },
       "Jin Kazama": {
         "hash": "a1b662b705550094",
@@ -5819,7 +5922,7 @@
         "rendered": "pre-existing"
       },
       "Joanna Dark": {
-        "hash": "e1a6a2db4cb7f21c",
+        "hash": "fbe352976ec78069",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -5862,7 +5965,7 @@
         "rendered": "2026-12-22"
       },
       "Joker (Persona)": {
-        "hash": "abe7abab255725d8",
+        "hash": "c0a025af636dbcf5",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -5930,7 +6033,7 @@
         "rendered": "2026-12-23"
       },
       "Judith (Tales)": {
-        "hash": "a76a860c1e9a9edf",
+        "hash": "4af4c4df249fd7df",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -5971,7 +6074,7 @@
         "rendered": "pre-existing"
       },
       "Junko Enoshima": {
-        "hash": "3166e84da3060897",
+        "hash": "e369c1cceb04cd99",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6004,11 +6107,11 @@
         "rendered": "pre-existing"
       },
       "K-2SO": {
-        "hash": "4e98395f6d8217ba",
+        "hash": "d5ce1eb2572dae54",
         "rendered": "pre-existing"
       },
       "KOS-MOS": {
-        "hash": "3a34501591c8f91e",
+        "hash": "b4274160057b46b3",
         "published": true,
         "rendered": "2026-11-18"
       },
@@ -6070,7 +6173,7 @@
         "rendered": "2026-12-15"
       },
       "Kain Highwind": {
-        "hash": "d4650a296f21e51c",
+        "hash": "226234bd3f631254",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6136,7 +6239,7 @@
         "rendered": "pre-existing"
       },
       "Karnak": {
-        "hash": "9c9a7a0a3e01f755",
+        "hash": "c1b4b14e0cffbad6",
         "rendered": "2026-09-28"
       },
       "Kasane Teto": {
@@ -6169,7 +6272,7 @@
         "rendered": "2026-12-23"
       },
       "Kate Takenomiya": {
-        "hash": "862abf7c7a23efc1",
+        "hash": "dabaf85f01d5faee",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6356,7 +6459,7 @@
         "rendered": "2026-12-23"
       },
       "King Shark": {
-        "hash": "892ed12f127dc06c",
+        "hash": "90afaee94488e6b3",
         "rendered": "pre-existing"
       },
       "Kingpin": {
@@ -6403,7 +6506,7 @@
         "rendered": "2026-12-22"
       },
       "Klingon": {
-        "hash": "d069eac4e5bad26c",
+        "hash": "15715fdd4f7ab2b0",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6431,9 +6534,14 @@
         "rendered": "2026-10-24"
       },
       "Korra": {
-        "hash": "cef7ddbfa54cefeb",
+        "hash": "084989c3c6d389b4",
         "published": true,
         "rendered": "2026-12-23"
+      },
+      "Kotal Kahn": {
+        "hash": "9b37cf7a2a5f635c",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Kotori Itsuka": {
         "hash": "36bc42345d35372b",
@@ -6467,6 +6575,11 @@
       "Kro": {
         "hash": "24dd6f24571b96e4",
         "rendered": "2026-09-28"
+      },
+      "Kronk": {
+        "hash": "37bd98c0c2e99bef",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Krusty the Clown": {
         "hash": "4aee417177c8febd",
@@ -6517,6 +6630,11 @@
         "published": true,
         "rendered": "2026-12-23"
       },
+      "Kuzco": {
+        "hash": "d904e0fae8cf6db6",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Kwame": {
         "hash": "2730b919768ad643",
         "published": true,
@@ -6551,7 +6669,7 @@
         "rendered": "2026-12-23"
       },
       "Kyoko Sakura": {
-        "hash": "e60eece94669df36",
+        "hash": "da1e3ad2e80f928d",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6647,7 +6765,7 @@
         "rendered": "2026-12-23"
       },
       "Lara Croft": {
-        "hash": "76bcf3306d81d6ff",
+        "hash": "49b24f9802e15b85",
         "rendered": "pre-existing"
       },
       "Larfleeze": {
@@ -6684,7 +6802,7 @@
         "rendered": "2026-12-23"
       },
       "Leafa": {
-        "hash": "2152a4292757377f",
+        "hash": "1dd41d3107bc16be",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6694,7 +6812,7 @@
         "rendered": "2026-10-31"
       },
       "Leela": {
-        "hash": "2eae8ab8f1a50cb8",
+        "hash": "dc916023ed1cfd66",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6707,7 +6825,7 @@
         "rendered": "pre-existing"
       },
       "Lei Fang": {
-        "hash": "076926bdf5c85fed",
+        "hash": "37941d2c1b22f842",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6717,7 +6835,7 @@
         "rendered": "2026-12-23"
       },
       "Leon (Pokemon)": {
-        "hash": "51119d477c31eeab",
+        "hash": "5a9a4063028d0976",
         "published": true,
         "rendered": "2026-10-28"
       },
@@ -6741,6 +6859,11 @@
         "hash": "c610b0ad726576f5",
         "rendered": "pre-existing"
       },
+      "Leroy Smith": {
+        "hash": "2b3b031af97cc4a4",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Levi Ackerman": {
         "hash": "f3102b96adca145c",
         "published": true,
@@ -6752,7 +6875,7 @@
         "rendered": "2026-12-23"
       },
       "Lexa": {
-        "hash": "0a4d8215eb4f5a39",
+        "hash": "b929497f27cdde4f",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6866,7 +6989,7 @@
         "rendered": "2026-08-26"
       },
       "Lisa Simpson": {
-        "hash": "37e554fd250efeb5",
+        "hash": "0caff3948a16dd40",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -6922,7 +7045,7 @@
         "rendered": "2026-12-23"
       },
       "Lois Lane": {
-        "hash": "6e58a75950a3d8c3",
+        "hash": "8d24c94c8cc83331",
         "rendered": "pre-existing"
       },
       "Loki": {
@@ -6949,7 +7072,7 @@
         "rendered": "2026-10-15"
       },
       "Lord Farquaad": {
-        "hash": "f7daf542c9de3c12",
+        "hash": "a053e1c9187335d6",
         "rendered": "pre-existing"
       },
       "Lord Raptor": {
@@ -7004,6 +7127,11 @@
         "hash": "b3fb90fac6a3e906",
         "published": true,
         "rendered": "2026-12-23"
+      },
+      "Lucky the Leprechaun": {
+        "hash": "1869197bfb4b0c87",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Lucy": {
         "hash": "eea3c8187b2b3306",
@@ -7063,7 +7191,7 @@
         "rendered": "2026-12-23"
       },
       "Luna (Sailor Moon)": {
-        "hash": "9b7a71cca0479087",
+        "hash": "1f8ccff48292ca50",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -7092,7 +7220,7 @@
         "rendered": "pre-existing"
       },
       "Lux": {
-        "hash": "571bec1353a97633",
+        "hash": "a8735452f1197680",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -7111,7 +7239,7 @@
         "rendered": "2026-12-22"
       },
       "M3GAN": {
-        "hash": "52b580eafad44be5",
+        "hash": "58842d5971de18cc",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -7208,8 +7336,9 @@
         "rendered": "2026-12-23"
       },
       "Mai Shiranui": {
-        "hash": "8fe55e246c220fdb",
-        "rendered": "pre-existing"
+        "hash": "0124610612509145",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Maid Marian": {
         "hash": "031c40096cae85f5",
@@ -7264,7 +7393,7 @@
         "rendered": "2026-12-23"
       },
       "Maleficent": {
-        "hash": "5d4141cd2ac0b557",
+        "hash": "756d43c014697673",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -7500,7 +7629,7 @@
         "rendered": "2026-10-31"
       },
       "Medusa": {
-        "hash": "e46efe5396af4361",
+        "hash": "51ac3c00a11441b0",
         "rendered": "2026-09-28"
       },
       "Meg Griffin": {
@@ -7522,7 +7651,7 @@
         "rendered": "2026-10-15"
       },
       "Megara": {
-        "hash": "4a11ae6e48a22950",
+        "hash": "b9ae928f5b8fd5c3",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -7673,7 +7802,7 @@
         "rendered": "pre-existing"
       },
       "Might Guy": {
-        "hash": "acab2250d1fd347c",
+        "hash": "a16051b1f5e346c6",
         "rendered": "pre-existing"
       },
       "Miguel": {
@@ -7696,7 +7825,7 @@
         "rendered": "2026-12-23"
       },
       "Mileena": {
-        "hash": "4720e6dda0ae9c22",
+        "hash": "206cdb7d6c41e40d",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -7720,12 +7849,12 @@
         "rendered": "2026-12-23"
       },
       "Mina Ashiro": {
-        "hash": "5dbfc8754a65a432",
+        "hash": "74232554ed111cbe",
         "published": true,
         "rendered": "2026-12-15"
       },
       "Minato Namikaze": {
-        "hash": "6e49d6db268b15bd",
+        "hash": "add9f2ce38224a90",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -7775,7 +7904,7 @@
         "rendered": "pre-existing"
       },
       "Miriam (Bloodstained)": {
-        "hash": "2093137db102e716",
+        "hash": "6e9b50036fd7a21e",
         "published": true,
         "rendered": "2026-11-18"
       },
@@ -7819,7 +7948,7 @@
         "rendered": "2026-12-23"
       },
       "Mistress Death": {
-        "hash": "1a3449c75d0ea750",
+        "hash": "cbd485a3f05b3d87",
         "rendered": "pre-existing"
       },
       "Misty": {
@@ -7853,7 +7982,7 @@
         "rendered": "2026-10-31"
       },
       "Moana": {
-        "hash": "3eb3d39c7ad7203f",
+        "hash": "08485e4b74c6bd6e",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -8015,12 +8144,12 @@
         "rendered": "2026-12-23"
       },
       "Mr. Hyde": {
-        "hash": "52b8aefc22932d76",
+        "hash": "3f11d89845553c1c",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Mr. Incredible": {
-        "hash": "9dc8b717e59cc80c",
+        "hash": "14a27ad7ff753a40",
         "rendered": "pre-existing"
       },
       "Mr. Krabs": {
@@ -8101,7 +8230,7 @@
         "rendered": "2026-12-23"
       },
       "Mynock": {
-        "hash": "cfab10271e23d608",
+        "hash": "c891eba473df5cac",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -8125,9 +8254,9 @@
         "rendered": "2026-12-23"
       },
       "Nami": {
-        "hash": "1065861f37bd301e",
+        "hash": "4267a7543dbe222c",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-26"
       },
       "Namor": {
         "hash": "8613056bc58cce28",
@@ -8152,7 +8281,7 @@
         "rendered": "pre-existing"
       },
       "Nancy Downs": {
-        "hash": "b31f17c690aa2940",
+        "hash": "85a673997f72827a",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -8336,6 +8465,11 @@
         "hash": "0bd88e9e243239a6",
         "rendered": "pre-existing"
       },
+      "Nightwolf": {
+        "hash": "6ded6baf0c6ff8dd",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Nikaido": {
         "hash": "974dbf6f842357bf",
         "published": true,
@@ -8346,9 +8480,9 @@
         "rendered": "pre-existing"
       },
       "Nina Williams": {
-        "hash": "cb3f01e3ae7356ab",
+        "hash": "b971354f1ab810dc",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-26"
       },
       "Nitara": {
         "hash": "8c31f8624cf6c050",
@@ -8569,7 +8703,7 @@
         "rendered": "pre-existing"
       },
       "Pa'u Zotoh Zhaan": {
-        "hash": "d9709ecae09703b4",
+        "hash": "c9f46d28aee688d8",
         "rendered": "pre-existing"
       },
       "Pac-Man": {
@@ -8625,9 +8759,10 @@
         "rendered": "2026-08-26"
       },
       "Papa Smurf": {
-        "hash": "fc4012aae984cdd4",
+        "hash": "8addb99b85ceae85",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25",
+        "seed": 516887035729974507
       },
       "Papyrus": {
         "hash": "e144ed09fff4bebc",
@@ -8677,7 +8812,7 @@
         "rendered": "2026-12-23"
       },
       "Pee-wee Herman": {
-        "hash": "2b530e3e8a0584af",
+        "hash": "92d6788ed148d3ef",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -8687,7 +8822,7 @@
         "rendered": "2026-12-23"
       },
       "Pegasus Seiya": {
-        "hash": "af20f50548e80eca",
+        "hash": "e1fa499152716def",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -8724,7 +8859,7 @@
         "rendered": "2026-12-22"
       },
       "Peter Pan": {
-        "hash": "70ae66390b331822",
+        "hash": "3b419108d9b23c03",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -8796,10 +8931,10 @@
       "Plankton": {
         "hash": "c3ec1b88eaf65ae5",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25"
       },
       "Plastic Man": {
-        "hash": "4a75f06ca0d980bb",
+        "hash": "274a0df61ad66f45",
         "rendered": "pre-existing"
       },
       "Plo Koon": {
@@ -8904,7 +9039,7 @@
         "rendered": "2026-12-23"
       },
       "Princess Allura": {
-        "hash": "5c76aff51430bcb1",
+        "hash": "45fb708414dbd9ea",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -8966,11 +9101,11 @@
         "rendered": "2026-12-23"
       },
       "Psycho (Borderlands)": {
-        "hash": "3eed073471144f8a",
+        "hash": "31db9b802aefc34a",
         "rendered": "2026-08-10"
       },
       "Psyduck": {
-        "hash": "15d2c265571b9b16",
+        "hash": "274f1708baee7134",
         "published": true,
         "rendered": "2026-12-23",
         "seed": 201437902288242942
@@ -8981,7 +9116,7 @@
         "rendered": "2026-12-22"
       },
       "Punchline": {
-        "hash": "c14c25bef03a8d63",
+        "hash": "36c98360d6402657",
         "rendered": "pre-existing"
       },
       "Punisher": {
@@ -9062,7 +9197,7 @@
         "rendered": "2026-12-23"
       },
       "Queen Marika the Eternal": {
-        "hash": "13e3eb6f81f376af",
+        "hash": "42e1b4821be325d8",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -9071,7 +9206,7 @@
         "rendered": "pre-existing"
       },
       "Qui-Gon Jinn": {
-        "hash": "a7ac5f00b6a6ae44",
+        "hash": "4df2aa9a8bdf567d",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -9112,7 +9247,7 @@
         "rendered": "pre-existing"
       },
       "Rage (Marvel)": {
-        "hash": "397fc62bdfab7b4c",
+        "hash": "5daae49669ed2d72",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -9132,7 +9267,7 @@
         "rendered": "2026-12-23"
       },
       "Raiden": {
-        "hash": "cdd6be2f5c91bebb",
+        "hash": "ccae9ac8a966d0d4",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -9215,12 +9350,12 @@
         "rendered": "pre-existing"
       },
       "Raven": {
-        "hash": "38479a8a38c99e0b",
+        "hash": "29b3ee6f51395865",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Ray Gillette": {
-        "hash": "77fe45bf1d49bd58",
+        "hash": "78f4481b05523969",
         "rendered": "pre-existing"
       },
       "Raya": {
@@ -9256,7 +9391,7 @@
         "rendered": "pre-existing"
       },
       "Red Hood": {
-        "hash": "d28c340103ade25f",
+        "hash": "cf77c649d8bbbbf3",
         "rendered": "pre-existing"
       },
       "Red Hot Riding Hood": {
@@ -9265,7 +9400,7 @@
         "rendered": "2026-12-23"
       },
       "Red Skull": {
-        "hash": "97306d087ab165bf",
+        "hash": "d1aa8885bd483df6",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -9364,7 +9499,7 @@
         "rendered": "pre-existing"
       },
       "Rick Sanchez": {
-        "hash": "5712f27c32f17b0f",
+        "hash": "0af426fbfb4febbb",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -9435,7 +9570,7 @@
         "rendered": "2026-12-23"
       },
       "Robby the Robot": {
-        "hash": "5dd7639aa720fec7",
+        "hash": "60e6686e020daeca",
         "rendered": "2026-08-30"
       },
       "Robin": {
@@ -9457,7 +9592,7 @@
         "rendered": "2026-12-23"
       },
       "Rock Lee": {
-        "hash": "1495cc016b256217",
+        "hash": "f58845169c210b9f",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -9574,13 +9709,18 @@
         "published": true,
         "rendered": "2026-10-31"
       },
+      "Rugal Bernstein": {
+        "hash": "89d2b8bc62a472f2",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Rukia Kuchiki": {
         "hash": "ea60df9cdc8b19ae",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Rumi": {
-        "hash": "d9129d3e8a23a153",
+        "hash": "3166097537907f5c",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -9595,7 +9735,7 @@
         "rendered": "2026-12-23"
       },
       "Rygel XVI": {
-        "hash": "257f832e79c5f54a",
+        "hash": "c66ac4340621140a",
         "rendered": "pre-existing"
       },
       "Ryoko": {
@@ -9783,7 +9923,7 @@
         "rendered": "2026-12-23"
       },
       "Samus Aran (Power Suit)": {
-        "hash": "ce5c144fb59c3c25",
+        "hash": "f35d431a4b385dad",
         "rendered": "2026-08-10"
       },
       "Samwise Gamgee": {
@@ -9808,7 +9948,7 @@
         "rendered": "2026-12-23"
       },
       "Sango": {
-        "hash": "ebd67ec43b1974e1",
+        "hash": "7310079aa2858be2",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -9818,7 +9958,7 @@
         "rendered": "2026-12-23"
       },
       "Sans": {
-        "hash": "d2f2826e1de7dbd5",
+        "hash": "891fd98525654e13",
         "rendered": "2026-08-24"
       },
       "Santa Claus": {
@@ -9832,8 +9972,9 @@
         "rendered": "2026-12-23"
       },
       "Sara Pezzini": {
-        "hash": "690eae985a43aaec",
-        "rendered": "2026-10-15"
+        "hash": "bdd982ff4a03d475",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Sarah Bryant": {
         "hash": "4ebf4e1509d8e515",
@@ -9856,7 +9997,7 @@
         "rendered": "2026-12-23"
       },
       "Saruman": {
-        "hash": "f3728c32e730a41b",
+        "hash": "79188976e20b589d",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -9894,7 +10035,7 @@
         "rendered": "2026-12-23"
       },
       "Saw Gerrera": {
-        "hash": "832a6fa05930f904",
+        "hash": "623e566f5ef00b8e",
         "rendered": "pre-existing"
       },
       "Sayaka Miki": {
@@ -9921,7 +10062,7 @@
         "rendered": "2026-09-15"
       },
       "Scarlet Witch": {
-        "hash": "00be0ad32dce64c4",
+        "hash": "aa3442cce16fcdf9",
         "rendered": "pre-existing"
       },
       "Scarlett": {
@@ -9938,7 +10079,7 @@
         "rendered": "pre-existing"
       },
       "Sciel": {
-        "hash": "d02b42f6831e7d66",
+        "hash": "66e3e53248ae924c",
         "rendered": "2026-08-26"
       },
       "Scorpion": {
@@ -9978,7 +10119,7 @@
         "rendered": "pre-existing"
       },
       "Selene Gallio (Black Queen)": {
-        "hash": "668e22cf7783950e",
+        "hash": "8176badbaafdacb8",
         "rendered": "pre-existing"
       },
       "Selvaria Bles": {
@@ -10122,8 +10263,9 @@
         "rendered": "2026-12-23"
       },
       "She-Hulk": {
-        "hash": "0db0387e37324646",
-        "rendered": "pre-existing"
+        "hash": "19b6388df85be797",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "She-Ra": {
         "hash": "a4699663d4f4ccfd",
@@ -10163,12 +10305,17 @@
         "published": true,
         "rendered": "2026-11-18"
       },
+      "Shermie": {
+        "hash": "7a8fa4c4c8025ce0",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Shi (Ana Ishikawa)": {
         "hash": "1e03634c408ba536",
         "rendered": "pre-existing"
       },
       "Shido Itsuka": {
-        "hash": "53f75b51c509116f",
+        "hash": "6837de6ca5e254e3",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -10183,7 +10330,7 @@
         "rendered": "2026-12-23"
       },
       "Shinobu Kocho": {
-        "hash": "be8bba764bb89b2c",
+        "hash": "ef6835e84a8d403c",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -10193,7 +10340,7 @@
         "rendered": "2026-12-23"
       },
       "Shiva (Record of Ragnarok)": {
-        "hash": "2e8b237fba9b667a",
+        "hash": "0b9e2bb97354d7dc",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -10237,7 +10384,7 @@
         "rendered": "2026-12-23"
       },
       "Silk": {
-        "hash": "de5f8fba88e8db41",
+        "hash": "732096ffe67995a7",
         "rendered": "2026-09-29"
       },
       "Silk Spectre": {
@@ -10263,12 +10410,12 @@
         "rendered": "2026-12-23"
       },
       "Simon Belmont": {
-        "hash": "aa3915d579a7a29e",
+        "hash": "49c603ab1cee6de1",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Sinbad": {
-        "hash": "d088661e0fc11d49",
+        "hash": "98ac2b803f73a172",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -10332,11 +10479,15 @@
         "published": true,
         "rendered": "2026-10-31"
       },
-      "Smurfette": {
-        "hash": "12e349a5d956a9dc",
+      "Smokey Bear": {
+        "hash": "e052d1446d7b3c5d",
         "published": true,
-        "rendered": "2026-12-23",
-        "seed": 440813164915920654
+        "rendered": "2026-12-26"
+      },
+      "Smurfette": {
+        "hash": "2f8c6fcf9787ce3c",
+        "published": true,
+        "rendered": "2026-12-25"
       },
       "Snake Eyes": {
         "hash": "0e98144ec87748ae",
@@ -10435,7 +10586,7 @@
         "rendered": "pre-existing"
       },
       "Sonya Blade": {
-        "hash": "110c61b3580bcb5a",
+        "hash": "0f68f7ce9a5f406c",
         "rendered": "pre-existing"
       },
       "Sophitia Alexandra": {
@@ -10448,7 +10599,7 @@
         "rendered": "2026-12-23"
       },
       "Sorceress": {
-        "hash": "dae37a1812840432",
+        "hash": "47e316999df2be1d",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -10493,11 +10644,11 @@
         "rendered": "2026-12-23"
       },
       "Speedy Gonzales": {
-        "hash": "ee69e1692ed14a69",
+        "hash": "0a7b5e50b38e2567",
         "rendered": "2026-08-24"
       },
       "Spider-Gwen": {
-        "hash": "5aeaa45bf7731aad",
+        "hash": "a32e331a2b82ff2a",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -10507,12 +10658,12 @@
         "rendered": "2026-12-23"
       },
       "Spider-Punk": {
-        "hash": "72f0c8595d666a5e",
+        "hash": "7f995345b5e2a809",
         "published": true,
         "rendered": "2026-12-23"
       },
       "Spider-Woman": {
-        "hash": "48eb26be6244f98a",
+        "hash": "7f76439b92e1150c",
         "rendered": "pre-existing"
       },
       "Spider-Woman (Julia Carpenter)": {
@@ -10546,7 +10697,7 @@
         "rendered": "2026-10-31"
       },
       "Splinter": {
-        "hash": "2e94b805f0b23bdc",
+        "hash": "877c0862638ac0be",
         "rendered": "pre-existing"
       },
       "SpongeBob SquarePants": {
@@ -10697,7 +10848,7 @@
         "rendered": "2026-12-23"
       },
       "Strawberry Shortcake": {
-        "hash": "b2dc944392848c87",
+        "hash": "edb0b79317bd8460",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -10899,7 +11050,7 @@
         "rendered": "2026-08-10"
       },
       "Teela": {
-        "hash": "9b4bde02925a5ca3",
+        "hash": "57ff54d8933955e2",
         "rendered": "pre-existing"
       },
       "Teemo": {
@@ -10946,7 +11097,7 @@
         "rendered": "2026-08-10"
       },
       "Thanos": {
-        "hash": "feb3c8f66c1161c7",
+        "hash": "3862afc3d5e63781",
         "rendered": "pre-existing"
       },
       "The 50 Foot Woman": {
@@ -10957,7 +11108,7 @@
       "The Atom": {
         "hash": "7f2d668005ec06ae",
         "published": true,
-        "rendered": "2026-12-23",
+        "rendered": "2026-12-25",
         "seed": 1063004561138174723
       },
       "The BFG": {
@@ -10974,6 +11125,11 @@
         "hash": "9c3dbb2667d9b3f1",
         "published": true,
         "rendered": "2026-10-28"
+      },
+      "The Burger King": {
+        "hash": "785f40280c4708d5",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "The Cat in the Hat": {
         "hash": "af870d43f7ade1be",
@@ -11054,7 +11210,7 @@
         "rendered": "2026-12-11"
       },
       "The Lorax": {
-        "hash": "45901397b3635102",
+        "hash": "f83623780db67412",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -11096,7 +11252,7 @@
         "rendered": "2026-08-10"
       },
       "The Penguin": {
-        "hash": "ee6ea03e9b85efa1",
+        "hash": "b311dccdb32304e7",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -11182,7 +11338,7 @@
       "Thumbelina": {
         "hash": "6a65ffb266575817",
         "published": true,
-        "rendered": "2026-12-23",
+        "rendered": "2026-12-25",
         "seed": 489384842263412637
       },
       "Thunder (Anissa Pierce)": {
@@ -11209,8 +11365,9 @@
         "rendered": "pre-existing"
       },
       "Tifa Lockhart": {
-        "hash": "cce9ce5c3eb6dbbf",
-        "rendered": "pre-existing"
+        "hash": "f1d945e2b10dd7ae",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "Tigger": {
         "hash": "2d7612bbad29e238",
@@ -11242,7 +11399,7 @@
       "Tinker Bell": {
         "hash": "4c13c3d5d118e432",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25"
       },
       "Tintin": {
         "hash": "e9b3a56b32829105",
@@ -11275,7 +11432,7 @@
         "rendered": "2026-12-23"
       },
       "Tomar-Re": {
-        "hash": "2aec4019f2246e62",
+        "hash": "4650070e331d5a9d",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -11300,7 +11457,7 @@
         "rendered": "2026-12-23"
       },
       "Toothless": {
-        "hash": "5cbb2b9b7368c2b2",
+        "hash": "c566b8c21865b6a8",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -11436,7 +11593,7 @@
         "rendered": "pre-existing"
       },
       "Tzekel-Kan": {
-        "hash": "155cf80d56877aeb",
+        "hash": "350da36d9c689e89",
         "rendered": "pre-existing"
       },
       "Ubel": {
@@ -11463,7 +11620,7 @@
         "rendered": "2026-12-23"
       },
       "Ultron": {
-        "hash": "2ad72f3404167693",
+        "hash": "32c4c939963d6dba",
         "rendered": "2026-09-28"
       },
       "Ultros": {
@@ -11603,7 +11760,7 @@
         "rendered": "pre-existing"
       },
       "Venti": {
-        "hash": "d0af12996bd25c0a",
+        "hash": "a67421358f3b1d0a",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -11613,7 +11770,7 @@
         "rendered": "2026-12-22"
       },
       "Vergil": {
-        "hash": "383e44eed77592fa",
+        "hash": "0da45617c0d76864",
         "rendered": "pre-existing"
       },
       "Verminous Skumm": {
@@ -11707,7 +11864,7 @@
         "rendered": "pre-existing"
       },
       "Vulture": {
-        "hash": "4925157897d75a35",
+        "hash": "2a030633f84884f8",
         "rendered": "pre-existing"
       },
       "WALL-E": {
@@ -11745,9 +11902,10 @@
         "rendered": "2026-10-28"
       },
       "Wasp": {
-        "hash": "f409ef44d7182587",
+        "hash": "537f0071292cb2c6",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-25",
+        "seed": 525681189178174575
       },
       "Watto": {
         "hash": "ef2f6ccdb1992f8c",
@@ -11783,7 +11941,7 @@
         "rendered": "2026-12-23"
       },
       "Wendy Darling": {
-        "hash": "ea021bb7ca97f9e2",
+        "hash": "2aea8230d311c7be",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -11874,7 +12032,7 @@
         "rendered": "2026-09-15"
       },
       "Winter Soldier": {
-        "hash": "2fc7e4f8358d84cf",
+        "hash": "8190f3617a990d8f",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -11921,7 +12079,7 @@
         "rendered": "pre-existing"
       },
       "X-23": {
-        "hash": "1b117f310c2c5306",
+        "hash": "004e1680120129c2",
         "published": true,
         "rendered": "2026-11-01"
       },
@@ -11973,7 +12131,7 @@
         "rendered": "pre-existing"
       },
       "Yelena Belova": {
-        "hash": "b5a69990082abf70",
+        "hash": "4efdb5b63670efc1",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12019,7 +12177,7 @@
         "rendered": "pre-existing"
       },
       "Yoshimitsu": {
-        "hash": "7b30730e90989e0b",
+        "hash": "454b48193499f6e7",
         "rendered": "pre-existing"
       },
       "Yoshino": {
@@ -12215,8 +12373,13 @@
         "hash": "a738c8c5f2568b43",
         "rendered": "pre-existing"
       },
+      "Zorak": {
+        "hash": "6e75fbba562974e5",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "Zorg": {
-        "hash": "da10a9e168837f0b",
+        "hash": "77313d48eb665c07",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -12249,7 +12412,7 @@
     },
     "creatures": {
       "aardvark": {
-        "hash": "5c40a055bab6bc68",
+        "hash": "581b08456cd0858e",
         "rendered": "2026-08-22"
       },
       "albatross": {
@@ -12301,11 +12464,21 @@
         "rendered": "2026-12-22"
       },
       "axolotl": {
-        "hash": "c37161b9a58634c4",
+        "hash": "caee5bdc7ba5b5e6",
         "rendered": "pre-existing"
       },
+      "aye-aye": {
+        "hash": "12bab05c31a8fdc2",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
+      "babirusa": {
+        "hash": "2cf0b5a1a50a233b",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "bamboo folk": {
-        "hash": "50be8769177d9284",
+        "hash": "56359dda46b1c1ae",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12327,7 +12500,7 @@
         "rendered": "pre-existing"
       },
       "beaver": {
-        "hash": "4fac7bb0632b61d1",
+        "hash": "b3ae50779473b418",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12346,7 +12519,7 @@
         "rendered": "2026-08-10"
       },
       "blob alien": {
-        "hash": "b265950a604024c7",
+        "hash": "a511df7e118ca172",
         "rendered": "pre-existing"
       },
       "boar": {
@@ -12434,7 +12607,7 @@
         "rendered": "2026-12-22"
       },
       "chimpanzee": {
-        "hash": "4437dc7c7a3f7298",
+        "hash": "eafd92d235ed2b5c",
         "rendered": "pre-existing"
       },
       "chrome-flesh cyborg": {
@@ -12443,7 +12616,7 @@
         "rendered": "2026-10-28"
       },
       "chupacabra": {
-        "hash": "106ccec2dc88c576",
+        "hash": "a7e845c12b73f498",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12451,6 +12624,11 @@
         "hash": "d7baa2fd5e246bc5",
         "published": true,
         "rendered": "2026-12-23"
+      },
+      "clockwork automaton": {
+        "hash": "570e5789f06f4eb2",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "clownfish": {
         "hash": "ed3905e89fc83771",
@@ -12474,6 +12652,11 @@
         "hash": "ee6cc5fa88e0f809",
         "published": true,
         "rendered": "2026-12-22"
+      },
+      "coral folk": {
+        "hash": "6210cb56fcfcf731",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "cordyceps thrall": {
         "hash": "0c6f1485b8a7f60f",
@@ -12533,7 +12716,7 @@
         "rendered": "2026-12-22"
       },
       "dove": {
-        "hash": "5bd4e06bc24dbf37",
+        "hash": "55b6609d51f5b4f6",
         "rendered": "pre-existing"
       },
       "dragon": {
@@ -12541,7 +12724,7 @@
         "rendered": "pre-existing"
       },
       "dragonfly": {
-        "hash": "f30ca1480c4b7e26",
+        "hash": "a70667f819c5285d",
         "rendered": "pre-existing"
       },
       "dryad": {
@@ -12564,7 +12747,7 @@
         "rendered": "2026-12-22"
       },
       "eldritch horror": {
-        "hash": "2166218e005e6d96",
+        "hash": "1d671d19513b3991",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12617,6 +12800,11 @@
         "hash": "0b3913053d187d6a",
         "rendered": "pre-existing"
       },
+      "frigatebird": {
+        "hash": "e5c57a6232513511",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "frilled lizard": {
         "hash": "d5d838a3735fc1a1",
         "published": true,
@@ -12631,11 +12819,11 @@
         "rendered": "pre-existing"
       },
       "gargoyle": {
-        "hash": "7a6b2a7022ac3e46",
+        "hash": "24ca93b2ecce1b93",
         "rendered": "pre-existing"
       },
       "gaseous alien": {
-        "hash": "ca4e1b11f7347836",
+        "hash": "0eca430ebf3726d7",
         "published": true,
         "rendered": "2026-11-01"
       },
@@ -12644,12 +12832,12 @@
         "rendered": "pre-existing"
       },
       "ghost": {
-        "hash": "dcb9cc9e65d82913",
+        "hash": "a196ce53a6d290c4",
         "published": true,
         "rendered": "2026-11-01"
       },
       "ghoul": {
-        "hash": "a8173a0f341c62bd",
+        "hash": "210b153657ba52f1",
         "published": true,
         "rendered": "2026-10-31"
       },
@@ -12664,7 +12852,7 @@
         "rendered": "2026-12-22"
       },
       "giraffe": {
-        "hash": "e536d965c4483fc6",
+        "hash": "384cc24def81701b",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12696,7 +12884,7 @@
         "rendered": "2026-12-22"
       },
       "grey alien": {
-        "hash": "78691cd218ec8c07",
+        "hash": "8bd684aa49263620",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12741,16 +12929,21 @@
         "rendered": "pre-existing"
       },
       "honeybee": {
-        "hash": "e35ebcfbf0fb7cee",
+        "hash": "d7c065ad1667abba",
         "published": true,
         "rendered": "2026-10-31"
+      },
+      "hornbill": {
+        "hash": "46951b284430124e",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "horned lizard": {
         "hash": "4ab5425c31ce6a17",
         "rendered": "pre-existing"
       },
       "horse": {
-        "hash": "d038e124dd8d192f",
+        "hash": "25fb8abe6d83f36a",
         "rendered": "pre-existing"
       },
       "horseshoe crab": {
@@ -12777,6 +12970,11 @@
         "published": true,
         "rendered": "2026-12-22"
       },
+      "ice elemental": {
+        "hash": "2ce95f4b43b6d0ae",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "iguana": {
         "hash": "cf6340adfb79e509",
         "published": true,
@@ -12801,6 +12999,11 @@
         "hash": "a68705d3c5b2162d",
         "published": true,
         "rendered": "2026-12-22"
+      },
+      "jerboa": {
+        "hash": "34bf06d8b996e48e",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "jiangshi": {
         "hash": "c26a3fa302375de3",
@@ -12847,7 +13050,7 @@
         "rendered": "2026-12-22"
       },
       "komodo dragon": {
-        "hash": "d20e8ea9c5c60e9b",
+        "hash": "53f0b00b6e491590",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12861,7 +13064,7 @@
         "rendered": "2026-12-22"
       },
       "leafy sea dragon": {
-        "hash": "c35f44810e39cea9",
+        "hash": "d4e3164bfcbd4591",
         "published": true,
         "rendered": "2026-12-23",
         "seed": 784403522140910932
@@ -12889,7 +13092,7 @@
         "rendered": "2026-08-09"
       },
       "lion": {
-        "hash": "2a63fc37d622037b",
+        "hash": "b4e070112a4c493d",
         "rendered": "pre-existing"
       },
       "lionfish": {
@@ -12897,7 +13100,7 @@
         "rendered": "2026-08-22"
       },
       "lobster": {
-        "hash": "14015db4f52f2694",
+        "hash": "b79727d89a1ba6ab",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12914,7 +13117,7 @@
         "rendered": "2026-08-10"
       },
       "mallard duck": {
-        "hash": "697813fe3ba19443",
+        "hash": "44e43edd73170b04",
         "rendered": "pre-existing"
       },
       "mandrake": {
@@ -12937,7 +13140,7 @@
         "rendered": "2026-08-10"
       },
       "mantis shrimp": {
-        "hash": "5dcd83cb8a9e9dca",
+        "hash": "bca590ab0fcf8270",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -12975,7 +13178,7 @@
         "rendered": "pre-existing"
       },
       "moose": {
-        "hash": "a4a13cb8d5b7efc9",
+        "hash": "00dc1c9ce99c8901",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -13027,7 +13230,7 @@
         "rendered": "2026-12-22"
       },
       "newt": {
-        "hash": "8b1210c62644294e",
+        "hash": "dd2023215639e1c5",
         "rendered": "pre-existing"
       },
       "nudibranch": {
@@ -13056,11 +13259,11 @@
         "rendered": "2026-12-22"
       },
       "oni": {
-        "hash": "8a38e240702246f9",
+        "hash": "7303ec5366ab52f9",
         "rendered": "pre-existing"
       },
       "orangutan": {
-        "hash": "dfa7c76ad4b86096",
+        "hash": "edcd865357f41795",
         "rendered": "2026-08-22"
       },
       "orc": {
@@ -13073,12 +13276,12 @@
         "rendered": "pre-existing"
       },
       "ostrich": {
-        "hash": "ba9d3603eeaec015",
+        "hash": "a74e043180b8bae6",
         "published": true,
         "rendered": "2026-12-22"
       },
       "otter": {
-        "hash": "04744b87d17e77a6",
+        "hash": "8212aec198e98bb7",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -13088,24 +13291,29 @@
         "rendered": "2026-12-22"
       },
       "owlbear": {
-        "hash": "05c7c362e2d3ae1c",
+        "hash": "58684e4f931c9194",
         "published": true,
         "rendered": "2026-12-22"
       },
       "panda": {
-        "hash": "5dd94f157e6f4f19",
+        "hash": "0bd6c66130dc5f1f",
         "rendered": "pre-existing"
       },
       "pangolin": {
         "hash": "17c5cc40cb949ed7",
         "rendered": "2026-08-09"
       },
+      "parasaurolophus": {
+        "hash": "c9d7a98594fd25ca",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "parrot": {
         "hash": "a87908297b2b89e9",
         "rendered": "pre-existing"
       },
       "peacock": {
-        "hash": "ae4501d167637110",
+        "hash": "11a63fa3c0e71d3d",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -13120,9 +13328,14 @@
         "rendered": "2026-10-31"
       },
       "penguin": {
-        "hash": "4e143f85780576fb",
+        "hash": "9444e7eb39767c55",
         "published": true,
         "rendered": "2026-12-22"
+      },
+      "peryton": {
+        "hash": "67f7222bf3979f98",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "phoenix": {
         "hash": "fe3525a50255755b",
@@ -13148,7 +13361,7 @@
         "rendered": "2026-12-22"
       },
       "poison dart frog": {
-        "hash": "37a3ed3311d41043",
+        "hash": "997d4c8804ffa4b9",
         "rendered": "2026-08-10"
       },
       "porcelain cyborg": {
@@ -13166,7 +13379,7 @@
         "rendered": "2026-09-02"
       },
       "pteranodon": {
-        "hash": "bee34c4dbc365f93",
+        "hash": "f56d837d14c1af25",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -13195,7 +13408,7 @@
         "rendered": "2026-12-22"
       },
       "quetzalcoatl": {
-        "hash": "9f3fcec9ab9d8513",
+        "hash": "6131fcce79f8b02e",
         "published": true,
         "rendered": "2026-12-23"
       },
@@ -13216,7 +13429,7 @@
         "rendered": "2026-12-22"
       },
       "raptor": {
-        "hash": "6546d9addc702c24",
+        "hash": "66f03843df9241ad",
         "rendered": "pre-existing"
       },
       "rat": {
@@ -13230,7 +13443,7 @@
         "rendered": "2026-12-22"
       },
       "raven": {
-        "hash": "53ef863be8c9c494",
+        "hash": "930c546e4a08e56f",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -13252,7 +13465,7 @@
         "rendered": "pre-existing"
       },
       "rooster": {
-        "hash": "cfbb759ba397e597",
+        "hash": "b6748ff50aee66c2",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -13276,6 +13489,11 @@
         "published": true,
         "rendered": "2026-12-23"
       },
+      "sawfish": {
+        "hash": "cd9ee759dcdb25fa",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
       "scarab beetle": {
         "hash": "598a6cf6bb72b3d7",
         "published": true,
@@ -13292,7 +13510,7 @@
         "rendered": "2026-12-23"
       },
       "sea turtle": {
-        "hash": "233a9e88ba26fdc0",
+        "hash": "43863d8b3c039ba1",
         "rendered": "pre-existing"
       },
       "seahorse": {
@@ -13301,11 +13519,11 @@
         "rendered": "2026-12-22"
       },
       "seal": {
-        "hash": "e30d889c2eeb4272",
+        "hash": "e08d0f9979e66d3b",
         "rendered": "pre-existing"
       },
       "secretary bird": {
-        "hash": "8e3ea3c187716d18",
+        "hash": "9835fb8be6b44cac",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -13315,7 +13533,7 @@
         "rendered": "2026-10-28"
       },
       "shark": {
-        "hash": "490affd49abf235e",
+        "hash": "2f37d891b3d22405",
         "rendered": "pre-existing"
       },
       "shoebill": {
@@ -13352,16 +13570,26 @@
         "rendered": "2026-12-22"
       },
       "sphinx": {
-        "hash": "9f26c3ac17ef52b8",
+        "hash": "88e5f3eb2c5a07b7",
         "published": true,
         "rendered": "2026-12-22"
+      },
+      "spinosaurus": {
+        "hash": "385428bc28097d36",
+        "published": true,
+        "rendered": "2026-12-26"
+      },
+      "spoonbill": {
+        "hash": "928f25cfba694dde",
+        "published": true,
+        "rendered": "2026-12-26"
       },
       "squid": {
         "hash": "75dba1d3b4234eb3",
         "rendered": "pre-existing"
       },
       "squirrel": {
-        "hash": "8810f3043952b449",
+        "hash": "1891e49cb797b138",
         "rendered": "pre-existing"
       },
       "stag": {
@@ -13390,7 +13618,7 @@
         "rendered": "2026-11-01"
       },
       "stick insect": {
-        "hash": "4f0c67341647a28f",
+        "hash": "dea149c85097c390",
         "rendered": "2026-08-09"
       },
       "stone golem": {
@@ -13464,7 +13692,7 @@
         "rendered": "2026-12-23"
       },
       "unicorn": {
-        "hash": "418e46de0c84891f",
+        "hash": "aec9238a0f200ff1",
         "published": true,
         "rendered": "2026-12-22"
       },
@@ -13514,7 +13742,7 @@
         "rendered": "2026-12-22"
       },
       "woolly mammoth": {
-        "hash": "5a83730170e8d91e",
+        "hash": "92d8e83cf2565244",
         "published": true,
         "rendered": "2026-12-11"
       },
@@ -13529,7 +13757,7 @@
         "rendered": "2026-12-22"
       },
       "yeti": {
-        "hash": "5c55c052670e5535",
+        "hash": "948c62744284385e",
         "rendered": "2026-08-10"
       },
       "zebra": {
@@ -13554,12 +13782,12 @@
         "rendered": "2026-11-18"
       },
       "Sample 03": {
-        "hash": "0878cad73287e4f6",
+        "hash": "2233e595f0f644a1",
         "published": true,
         "rendered": "2026-11-18"
       },
       "Sample 04": {
-        "hash": "660995e2a43cfeea",
+        "hash": "d90756db2e3e8235",
         "published": true,
         "rendered": "2026-11-18"
       },
@@ -13639,7 +13867,7 @@
         "rendered": "2026-11-18"
       },
       "Sample 20": {
-        "hash": "e7268bf2d287720b",
+        "hash": "a9dd65a286e5bc56",
         "published": true,
         "rendered": "2026-11-18"
       },
@@ -13654,7 +13882,7 @@
         "rendered": "2026-11-18"
       },
       "Sample 23": {
-        "hash": "ee26496c09d3c44d",
+        "hash": "51ae54e73b151b5b",
         "published": true,
         "rendered": "2026-11-18"
       },
@@ -13665,7 +13893,7 @@
       }
     }
   },
-  "generated": "2026-12-25T00:45:07",
+  "generated": "2026-12-26T13:57:41",
   "render": {
     "cfg": 1,
     "enhancer_text_scale": 1.5,

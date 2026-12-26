@@ -57,7 +57,10 @@ The **`creature`** dropdown is the whole scoping control:
 - A creature that is an animal from the waist down (centaur, naga, merfolk, satyr) wears only
   the upper half of a random outfit and no shoes, in either form. Lock a garment to override.
 - **Subtle hybrid** - keeps the human face, skin and clothes, and adds the creature's ears,
-  horns or skin texture plus its hands, wings and tail. Suppresses nothing.
+  horns or skin texture plus its hands, wings and tail. Suppresses nothing. The `subtle`
+  line names head accents only: the hands, wings and tail slots are appended after it, and
+  the human face keeps its own eyes, so naming a limb or an eye colour in `subtle` repeats
+  or contradicts the rest of the sentence.
 - **Random** — rolls one of the three with the seed.
 
 ### Detail & free text

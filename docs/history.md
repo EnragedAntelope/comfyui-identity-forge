@@ -2327,3 +2327,65 @@ Not changed on purpose: the inch-high characters keep the engine's `tiny` phrase
 them by tier instead would shrink a saved Yoda to a few inches), and a colossal character's own scenery
 stays as written, except that "the tiny houses and trees" become those of the place. Random characters
 without a size are byte-identical.
+
+## 2.17.0 - Scale refinements and curated roster additions
+
+**Two scale fixes from 2.16.0 renders.**
+- Replaced `"toolbox"` with `"red thermos flask"` in `SCALE_PLACES["workshop"]["tiny"]` (`data/scale_places.py`):
+  a toolbox can be drawn as a man-high rolling tool chest, erasing the tiny scale cue.
+- Split `LOCATION_FAMILIES["transit_travel"]` (20 variants) proportionally 12:8 into `transit_travel`
+  (spacious hubs, hotels, garages; weight 7749) and `transit_vehicle` (cramped vehicles, cabins,
+  airplanes, taxis, elevators; weight 5166), rescaling all `LOCATION_FAMILIES` weights x5 to preserve
+  exact integer weights and unchanged top-level shares. `_LARGE_BLOCKED_PLACES` keeps random `large`
+  (7-9 ft) characters out of `transit_vehicle` while explicit user locks still win.
+
+**Main node additions (`data/fields.py`, `data/constraints.py`, `data/scale_places.py`).**
+- `hair_style`: `half-up bun` (`half-up`), `butterfly cut` (`barbered_shag`, masculine-excluded),
+  and `caesar cut` (`barbered_crop`, `"no part"` required).
+- `outerwear`: `varsity jacket`, `chore coat`, and female-only `cape coat`, gated in `OUTERWEAR_SEASONS`
+  and `OUTERWEAR_BY_STYLE`.
+- `location`: 9 new venues and landmarks across `food_drink` (jazz club),
+  `work_industrial` (observatory dome, lighthouse lantern room), `urban_outdoor` (winter Christmas
+  market), `nature_outdoor` (outdoor archery range, wooden covered bridge), `urban_landmark`
+  (Sagrada Familia plaza, Gyeongbokgung Palace courtyard), and `nature_landmark`
+  (Milford Sound fjord overlook). Added indoor `observatory` and `lantern room` kinds to
+  `data/scale_places.py`, narrowed `palace` regex to prevent polarity collisions,
+  and added `archery` to `meadow`.
+
+**Roster additions.**
+- 10 archetypes (`Basketball Player`, `Soccer Player`, `Volleyball Player`, `Archer`,
+  `Cricket Player`, `Sushi Chef`, `Barbershop Quartet Singer`, `Bowler`, `Cat Burglar`,
+  `Motorcycle Stunt Daredevil`).
+- 13 anatomically distinct creatures (`aye-aye`, `babirusa`, `jerboa`, `hornbill`, `spoonbill`,
+  `frigatebird`, `spinosaurus`, `parasaurolophus`, `sawfish`, `clockwork automaton`, `ice elemental`,
+  `peryton`, `coral folk`), each with `subtle` accents and `anthro` overrides for non-humanoid species.
+- 16 alternate looks (`costumes` with `costume_names` and `costume_weights: [2, 1]`) on existing
+  flagship characters (Kazuya Mishima, Tifa Lockhart, Cloud Strife, Vegeta, Princess Peach, Bayonetta,
+  Nami, Roronoa Zoro, Mai Shiranui, Nina Williams, Ada Wong, Hulk, She-Hulk, Black Widow, Yoshimitsu,
+  and Sara Pezzini's `NYPD Detective` look).
+- 22 new canon-accurate cosplayers spanning fighting games (Leroy Smith, Shermie, B. Jenet,
+  Rugal Bernstein with Omega Rugal alternate, Ash Crimson, Kotal Kahn, Ashrah, Nightwolf,
+  G (Street Fighter), F.A.N.G, Haohmaru, Big Band), comics/cartoons/movies (Kuzco, Kronk, Freakazoid,
+  Harvey Birdman, Zorak), and mascots (The Burger King, Smokey Bear, Lucky the Leprechaun,
+  Franken Berry, Jack Box), with corresponding `data/cosplay_ages.py` groups and `_CATEGORY_FRANCHISES`
+  mappings. Character builds and descriptions were aligned more closely to canon on Nami, Tifa
+  Lockhart, Mai Shiranui, Sara Pezzini, B. Jenet, Bayonetta, She-Hulk (also `muscular`), and
+  Nina Williams.
+
+**Dedup & lighting polish.** Removed an accidental duplicate `Sara Pezzini (Witchblade)` entry (the
+existing `Sara Pezzini` ships under `Witchblade` and gained the `NYPD Detective` alt instead), dropped
+two near-duplicate draft locations before they shipped (`brewery taproom` next to `brewery tank room`,
+`Lake Louise` next to `alpine glacier lake`), and locked `Basketball Player`, `Barbershop Quartet Singer`,
+and `Cat Burglar` to single indoor/outdoor places matching their lighting lists.
+
+**QA review pass.** Freakazoid keeps its towering hair in `anatomy_note` alone (`covers_hair`,
+no hair-length pin), Harvey Birdman sets `covers_hair` under the cowl, the new props and held
+items read cleanly after "holding", and the new creatures' `subtle` lines stop repeating the
+appended hands, wings, tail or eye colour (aye-aye, jerboa, frigatebird, peryton), with wording
+fixes to hornbill, frigatebird, sawfish and ice elemental. The gallery gate is current: the new
+entries and the characters whose gallery-visible build changed were rendered and published,
+the 15 inch-high tiles redrawn after 2.16.0 (`temp/small-gallery-tiles`) are folded into the
+manifest, and the rest of the shared-pool prose drift was accepted with `--rehash`.
+
+Random characters move because of the new `hair_style`, `outerwear`, and `location` options and the
+`transit_vehicle` split.
