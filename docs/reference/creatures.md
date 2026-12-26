@@ -3,12 +3,14 @@
 
 # Creature reference
 
-**279 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
+**292 creatures.** Each fills a hybrid's anatomy slots; the default colour palette is shown in parentheses.
 
-## Mammals (58)
+## Mammals (61)
 
 - **aardvark** (dull pinkish grey)
 - **alpaca** (creamy fawn)
+- **aye-aye** (dark charcoal brown)
+- **babirusa** (slate grey)
 - **bat** (dusky brown)
 - **bear** (deep brown)
 - **beaver** (rich chestnut)
@@ -28,6 +30,7 @@
 - **hippopotamus** (slate grey)
 - **horse** (chestnut)
 - **hyena** (sandy brown with dark spots)
+- **jerboa** (sandy fawn)
 - **kangaroo** (reddish tan)
 - **koala** (ash grey)
 - **lemur** (soft ash grey)
@@ -66,7 +69,7 @@
 - **woolly mammoth** (russet brown)
 - **zebra** (black-and-white)
 
-## Birds (32)
+## Birds (35)
 
 - **albatross** (chalk white)
 - **cardinal** (vivid crimson)
@@ -80,7 +83,9 @@
 - **emu** (dusty grey-brown)
 - **falcon** (steel-grey)
 - **flamingo** (rosy pink)
+- **frigatebird** (iridescent black)
 - **heron** (slate blue-grey)
+- **hornbill** (glossy black and white)
 - **hummingbird** (iridescent emerald)
 - **kingfisher** (brilliant azure-blue)
 - **kiwi** (muted earth brown)
@@ -97,11 +102,12 @@
 - **rooster** (iridescent black and orange)
 - **secretary bird** (pale grey and black)
 - **shoebill** (slate grey)
+- **spoonbill** (rosy pink)
 - **swan** (pure white)
 - **toucan** (black and white)
 - **vulture** (sooty brown)
 
-## Reptiles & Amphibians (27)
+## Reptiles & Amphibians (29)
 
 - **alligator** (dark olive)
 - **ankylosaurus** (sandy olive)
@@ -118,6 +124,7 @@
 - **komodo dragon** (muddy grey-brown)
 - **monitor lizard** (muddy grey-green)
 - **newt** (olive and orange)
+- **parasaurolophus** (warm olive green)
 - **poison dart frog** (vivid crimson)
 - **pteranodon** (bone white)
 - **python** (tan and brown)
@@ -126,6 +133,7 @@
 - **salamander** (black and gold)
 - **sea turtle** (olive green)
 - **snapping turtle** (muddy brown)
+- **spinosaurus** (olive brown and ochre)
 - **stegosaurus** (mottled olive)
 - **tortoise** (earthy olive)
 - **triceratops** (slate grey-green)
@@ -161,7 +169,7 @@
 - **tardigrade** (translucent amber)
 - **wasp** (black and yellow)
 
-## Marine Life (32)
+## Marine Life (33)
 
 - **anglerfish** (abyssal black)
 - **clownfish** (bright orange)
@@ -188,6 +196,7 @@
 - **orca** (black and white)
 - **piranha** (silver with a red belly)
 - **pufferfish** (sandy beige)
+- **sawfish** (muted olive grey)
 - **seahorse** (sunny yellow)
 - **seal** (silver-grey)
 - **shark** (steel-blue)
@@ -196,8 +205,9 @@
 - **walrus** (ruddy brown)
 - **whale** (slate blue-grey)
 
-## Monsters (22)
+## Monsters (23)
 
+- **clockwork automaton** (burnished brass and copper)
 - **demon** (ember-red)
 - **dullahan** (grave-pale)
 - **eldritch horror** (void-violet)
@@ -241,7 +251,7 @@
 - **radial alien** (pale coral)
 - **reptilian alien** (venom-green)
 
-## Mythic & Fantasy (47)
+## Mythic & Fantasy (49)
 
 - **banshee** (spectral pale grey)
 - **basilisk** (venomous green)
@@ -261,6 +271,7 @@
 - **harpy** (dusky brown)
 - **hippocampus** (pearl and sea-green)
 - **hydra** (bog-green)
+- **ice elemental** (glacial pale cyan)
 - **imp** (brick red)
 - **jackalope** (sandy brown)
 - **kappa** (mossy green)
@@ -276,6 +287,7 @@
 - **oni** (crimson red)
 - **owlbear** (brown-and-cream barred)
 - **pegasus** (pearl white)
+- **peryton** (chestnut and slate brown)
 - **phoenix** (fiery orange-gold)
 - **qilin** (burnished gold)
 - **quetzalcoatl** (emerald green)
@@ -291,12 +303,13 @@
 - **wyvern** (slate grey)
 - **yeti** (snow white)
 
-## Plant & Fungal (17)
+## Plant & Fungal (18)
 
 - **bamboo folk** (jade green)
 - **bramble folk** (thorny dark green)
 - **cactus folk** (sage-green)
 - **carnivorous plant** (venus-green and red)
+- **coral folk** (sunset coral orange)
 - **cordyceps thrall** (ashen grey)
 - **fern folk** (deep forest green)
 - **flower folk** (blossom-pink)

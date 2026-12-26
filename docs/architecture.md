@@ -509,8 +509,11 @@ list; the working principles at the top of this file also apply):
 1. **Only if it fits the project.** Add a character when it has a describable, canonical
    *worn look* that suits a character-costume generator. Skip subjects with no real costume
    (e.g. an infant, an off-screen/faceless entity) rather than inventing one.
-2. **No duplicates — but don't just skip a dupe.** Grep the existing keys first (the roster
-   is large). If a character you were asked to add already ships, do **not** silently skip it:
+2. **No duplicates — but don't just skip a dupe.** Grep the existing keys **and** `franchise`
+   values first (the roster is large), and never dismiss a substring match without inspecting
+   every hit (a bare name may sit under a different franchise string — e.g. `Sara Pezzini` under
+   `Witchblade` vs `Image`). If a character you were asked to add already ships, do **not**
+   silently skip it:
    (a) **verify the existing entry is strong, accurate and solid** and tighten it if not, and
    (b) check for any **iconic variant look or alternate costume** that isn't represented yet
    and add it (as a `costumes` alternate, or by enhancing the entry) — e.g. Poison Ivy's
@@ -1971,7 +1974,7 @@ Two traps this run surfaced:
 join `OUTDOOR_LOCATIONS` (indoor is *derived*, so a miss silently buckets it indoors and starts
 drawing window light on a canyon rim), and **no family may span the indoor/outdoor boundary** —
 the giant-scale filter narrows `location` to outdoors and stays bias-free only because that
-drops seven whole families.
+drops nine whole families.
 
 **Do not re-add `server room with blinking racks`.** It shipped from 0.29.0 and was deliberately
 removed at 0.78.0 (`b201007`) as too dull; it is the one obvious-looking `work_industrial` gap
@@ -2389,20 +2392,22 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
     flat — no `FIELD_FAMILIES` entry, no `weights` map — so narrowing them stays uniform.
     `location` **is** family-weighted and passes only because its families bucket perfectly:
     `domestic`, `food_drink`, `retail_services`, `leisure_fitness`, `civic_institutional`,
-    `work_industrial` and `transit_travel` are entirely indoor; `urban_outdoor` and
-    `nature_outdoor` entirely outdoor. Filtering to outdoors drops seven WHOLE families and
-    leaves the surviving two proportional (20 : 15) — the whole-unit drop the family-weight
-    rule demands, never a partial cull. `ScaleCoherenceTests.test_the_location_filter_drops_
-    whole_families` pins this: **a location added to a family that spans the indoor/outdoor
-    boundary would silently turn this coherence rule into a distribution bug**, and that test
-    is the only thing that would catch it.
+    `work_industrial`, `transit_travel` and `transit_vehicle` are entirely indoor;
+    `urban_outdoor`, `urban_landmark`, `nature_outdoor` and `nature_landmark` entirely
+    outdoor (`studio` is neither and drops out too). Filtering to outdoors drops nine WHOLE
+    families and leaves the surviving four proportional - the whole-unit drop the
+    family-weight rule demands, never a partial cull. `ScaleCoherenceTests.test_the_
+    location_filter_drops_whole_families` pins this: **a location added to a family that
+    spans the indoor/outdoor boundary would silently turn this coherence rule into a
+    distribution bug**, and that test is the only thing that would catch it.
   - The tier reaches the engine two ways: the manual `size_scale` widget, and a wired
     Cosplayer entry's own `size_scale` via the reserved `_SCALE_TIER_KEY` (`"__scale_tier__"`),
     which travels exactly like the `covers_*` flags. **The widget wins**, consistent with the
     height override it already performs. `short` changes nothing. `large` (2.16.0: the widget tier and
-    the seven-to-nine-foot characters) is a very tall person who fits in a room, so it only drops the
-    framings that hide the body and the petite builds; those characters used to be `giant` and could
-    never be drawn indoors.
+    the seven-to-nine-foot characters) is a very tall person who fits in a room, so it drops only the
+    framings that hide the body and the petite builds (2.17.0: plus the `transit_vehicle` family - a
+    random large person never lands in a cramped car, cabin or elevator); those characters used to be
+    `giant` and could never be drawn indoors.
   - Ordinary output is untouched (verified: 300 seeds byte-identical across the change). Seeds
     *do* drift for giant/tiny cosplayers.
   - **`_SCALE_SCENES` (2.15.0): the size comes from the picture, not the claim.** Keyed by the
@@ -2450,9 +2455,15 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
     a starfish, a skateboard); flying things and feathers (they float); things without a fixed size (a pebble, a
     crate, a barrel, a tree stump, grass, fallen leaves); things a stranger then wears or holds (a shoe, a hand
     mirror, a microphone); a soda can (draws a brand); a box of tissues, a milk carton, a dumbbell (drawn as
-    something else); a suitcase lying down or a shopping basket (only knee-high); food or a bag on the ground;
+    something else); a suitcase lying down or a shopping basket (only knee-high); a toolbox (can be drawn
+    as a man-high tool chest); food or a bag on the ground;
     a ball away from its own court; and "a small object that belongs here"
     left to the model.
+  - **`large` (7-9 ft) characters skip cramped vehicles and elevators (2.17.0).** `transit_travel` split
+    proportionally 12:8 into `transit_travel` (spacious hubs, hotels, garages) and `transit_vehicle`
+    (subway cars, train compartments, airplane aisles, taxis, cable cars, elevators), rescaling all
+    `LOCATION_FAMILIES` weights x5 for exact integers and unchanged top-level shares. `_LARGE_BLOCKED_PLACES`
+    drops `transit_vehicle` whole for random `large` subjects; an explicit user lock still wins.
 - **A constraint re-pick must exclude every rule firing on that field, not just its own
   (0.78.0).** `_apply_constraints` filtered the re-pick pool with only the current rule's
   `excludes_values`, so the replacement it drew was frequently forbidden by a *different* live
@@ -3509,10 +3520,10 @@ arcade/karaoke/casino/bowling/skating/cinema and music/performance venues, 5 `ur
 night-street members, 3 signage-dense `urban_landmark` members (`Times Square`, `Shibuya
 Crossing`, `the Bund waterfront in Shanghai`), and one `retail_services` addition (`tattoo
 parlor`, added because the shipped `Tattoo Artist` archetype locks it and the pairing is as
-iconic as a nightclub). `NEON_STREET_LOCATIONS` gates `neon_street` to `urban_outdoor` ∪ any
-outdoor `transit_travel` member — **computed, not hand-listed** (currently just `urban_outdoor`,
-32 locations, since no `transit_travel` member ships outdoors today), so a new outdoor transit
-location is picked up automatically. `bokeh` deliberately never appears in `FIXTURE_LIGHTING` —
+iconic as a nightclub). `NEON_STREET_LOCATIONS` gates `neon_street` to `urban_outdoor` plus any
+outdoor `transit_travel` or `transit_vehicle` member - **computed, not hand-listed** (currently
+just `urban_outdoor`, since neither transit family ships an outdoor member today), so a new outdoor
+transit location is picked up automatically. `bokeh` deliberately never appears in `FIXTURE_LIGHTING` —
 it is a light quality with no fixture claim, so it stays broadly legal. `data/constraints.py`
 needed no changes: its existing generic loop over `FIXTURE_LIGHTING` already turns any new entry
 into a per-location exclusion rule.
