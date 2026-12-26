@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "creatures",
-  "generated": "2026-12-23T18:39:06.356957",
-  "version": "2.15.0",
+  "generated": "2026-12-26T13:47:05.766275",
+  "version": "2.17.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -139,10 +139,11 @@
     "2.11.0",
     "2.12.0",
     "2.14.0",
-    "2.15.0"
+    "2.15.0",
+    "2.17.0"
   ],
-  "total_entries": 279,
-  "entries_with_images": 279,
+  "total_entries": 292,
+  "entries_with_images": 292,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -241,6 +242,22 @@
       "group": "Reptiles & Amphibians",
       "added": "0.17.0",
       "image": "images/axolotl.jpeg"
+    },
+    {
+      "name": "aye-aye",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mammals",
+      "added": "2.17.0",
+      "image": "images/aye-aye.jpeg"
+    },
+    {
+      "name": "babirusa",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mammals",
+      "added": "2.17.0",
+      "image": "images/babirusa.jpeg"
     },
     {
       "name": "bamboo folk",
@@ -499,6 +516,14 @@
       "image": "images/cicada.jpeg"
     },
     {
+      "name": "clockwork automaton",
+      "has_image": true,
+      "gender": "any",
+      "group": "Monsters",
+      "added": "2.17.0",
+      "image": "images/clockwork automaton.jpeg"
+    },
+    {
       "name": "clownfish",
       "has_image": true,
       "gender": "any",
@@ -537,6 +562,14 @@
       "group": "Insects & Arachnids",
       "added": "0.93.0",
       "image": "images/cockroach.jpeg"
+    },
+    {
+      "name": "coral folk",
+      "has_image": true,
+      "gender": "any",
+      "group": "Plant & Fungal",
+      "added": "2.17.0",
+      "image": "images/coral folk.jpeg"
     },
     {
       "name": "cordyceps thrall",
@@ -787,6 +820,14 @@
       "image": "images/fox.jpeg"
     },
     {
+      "name": "frigatebird",
+      "has_image": true,
+      "gender": "any",
+      "group": "Birds",
+      "added": "2.17.0",
+      "image": "images/frigatebird.jpeg"
+    },
+    {
       "name": "frilled lizard",
       "has_image": true,
       "gender": "any",
@@ -1011,6 +1052,14 @@
       "image": "images/honeybee.jpeg"
     },
     {
+      "name": "hornbill",
+      "has_image": true,
+      "gender": "any",
+      "group": "Birds",
+      "added": "2.17.0",
+      "image": "images/hornbill.jpeg"
+    },
+    {
       "name": "horned lizard",
       "has_image": true,
       "gender": "any",
@@ -1067,6 +1116,14 @@
       "image": "images/hyena.jpeg"
     },
     {
+      "name": "ice elemental",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mythic & Fantasy",
+      "added": "2.17.0",
+      "image": "images/ice elemental.jpeg"
+    },
+    {
       "name": "iguana",
       "has_image": true,
       "gender": "any",
@@ -1105,6 +1162,14 @@
       "group": "Marine Life",
       "added": "0.14.0",
       "image": "images/jellyfish.jpeg"
+    },
+    {
+      "name": "jerboa",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mammals",
+      "added": "2.17.0",
+      "image": "images/jerboa.jpeg"
     },
     {
       "name": "jiangshi",
@@ -1627,6 +1692,14 @@
       "image": "images/pangolin.jpeg"
     },
     {
+      "name": "parasaurolophus",
+      "has_image": true,
+      "gender": "any",
+      "group": "Reptiles & Amphibians",
+      "added": "2.17.0",
+      "image": "images/parasaurolophus.jpeg"
+    },
+    {
       "name": "parrot",
       "has_image": true,
       "gender": "any",
@@ -1665,6 +1738,14 @@
       "group": "Birds",
       "added": "0.15.0",
       "image": "images/penguin.jpeg"
+    },
+    {
+      "name": "peryton",
+      "has_image": true,
+      "gender": "any",
+      "group": "Mythic & Fantasy",
+      "added": "2.17.0",
+      "image": "images/peryton.jpeg"
     },
     {
       "name": "phoenix",
@@ -1923,6 +2004,14 @@
       "image": "images/satyr.jpeg"
     },
     {
+      "name": "sawfish",
+      "has_image": true,
+      "gender": "any",
+      "group": "Marine Life",
+      "added": "2.17.0",
+      "image": "images/sawfish.jpeg"
+    },
+    {
       "name": "scarab beetle",
       "has_image": true,
       "gender": "any",
@@ -2057,6 +2146,22 @@
       "group": "Mythic & Fantasy",
       "added": "0.15.0",
       "image": "images/sphinx.jpeg"
+    },
+    {
+      "name": "spinosaurus",
+      "has_image": true,
+      "gender": "any",
+      "group": "Reptiles & Amphibians",
+      "added": "2.17.0",
+      "image": "images/spinosaurus.jpeg"
+    },
+    {
+      "name": "spoonbill",
+      "has_image": true,
+      "gender": "any",
+      "group": "Birds",
+      "added": "2.17.0",
+      "image": "images/spoonbill.jpeg"
     },
     {
       "name": "squid",
