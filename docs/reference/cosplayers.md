@@ -3,9 +3,9 @@
 
 # Cosplayer reference
 
-**2351 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2366 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
-## Anime & Manga (463)
+## Anime & Manga (469)
 
 ### Akame ga Kill
 
@@ -72,7 +72,7 @@
 - **Kenpachi Zaraki** (M, prop)
 - **Nelliel Tu Odelschwanck** (F)
 - **Orihime Inoue** (F)
-- **Rangiku Matsumoto** (F, prop)
+- **Rangiku Matsumoto** (F, looks: World of the Living casual, prop)
 - **Renji Abarai** (M)
 - **Rukia Kuchiki** (F, prop)
 - **Sosuke Aizen** (M)
@@ -105,7 +105,7 @@
 
 ### Code Geass
 
-- **C.C.** (F)
+- **C.C.** (F, looks: Black Knights uniform / Pilot suit)
 - **Kallen Stadtfeld** (F)
 - **Lelouch vi Britannia** (M)
 - **Zero (Code Geass)** (M, masked)
@@ -167,7 +167,7 @@
 - **Giyu Tomioka** (M)
 - **Inosuke Hashibira** (M, masked)
 - **Kyojuro Rengoku** (M, prop)
-- **Mitsuri Kanroji** (F)
+- **Mitsuri Kanroji** (F, prop)
 - **Muzan Kibutsuji** (M)
 - **Nezuko Kamado** (F)
 - **Shinobu Kocho** (F)
@@ -251,8 +251,13 @@
 - **Mirajane Strauss** (F)
 - **Natsu Dragneel** (M)
 
+### Fate/EXTRA
+
+- **Francis Drake** (F, prop)
+
 ### Fate/Grand Order
 
+- **Ishtar** (F, prop)
 - **Jeanne d'Arc (Fate)** (F, prop)
 - **Mash Kyrielight** (F, prop)
 - **Scathach** (F, prop)
@@ -538,13 +543,14 @@
 
 ### One Piece
 
-- **Boa Hancock** (F)
+- **Boa Hancock** (F, looks: Marineford purple qipao)
 - **Brook** (M, masked, prop)
+- **Charlotte Linlin** (F, giant, prop)
 - **Charlotte Smoothie** (F, giant, prop)
 - **Donquixote Doflamingo** (M)
 - **Franky** (M)
 - **Monkey D. Luffy** (M, looks: Gear 5)
-- **Nami** (F, looks: Post-timeskip)
+- **Nami** (F, looks: Post-timeskip / Wano kunoichi / Whole Cake Island, prop)
 - **Nico Robin** (F)
 - **Perona** (F, prop)
 - **Portgas D. Ace** (M)
@@ -716,6 +722,14 @@
 
 - **Maka Albarn** (F, prop)
 
+### Space Battleship Yamato
+
+- **Yuki Mori** (F)
+
+### Space Dandy
+
+- **Honey** (F)
+
 ### Space Pirate Captain Harlock
 
 - **Captain Harlock** (M, prop)
@@ -752,6 +766,10 @@
 - **Porco Rosso** (M, masked)
 - **Princess Mononoke** (F, prop)
 - **Totoro** (M, large, masked, prop)
+
+### Super Sonico
+
+- **Super Sonico** (F, looks: Stage idol, prop)
 
 ### Sword Art Online
 
@@ -836,7 +854,7 @@
 - **Seto Kaiba** (M)
 - **Yami Yugi** (M)
 
-## Comics & Cartoons (304)
+## Comics & Cartoons (309)
 
 ### Adventure Time
 
@@ -952,6 +970,7 @@
 ### Danny Phantom
 
 - **Danny Phantom** (M)
+- **Maddie Fenton** (F, prop)
 - **Sam Manson** (F)
 
 ### Daria
@@ -970,6 +989,7 @@
 ### Dexter's Laboratory
 
 - **Dexter** (M, prop)
+- **Dexter's Mom** (F)
 
 ### Dick Tracy
 
@@ -982,6 +1002,14 @@
 ### East of West
 
 - **Crow (East of West)** (F, masked, prop)
+
+### Empowered
+
+- **Empowered** (F)
+
+### Extreme Dinosaurs
+
+- **Chedra Bodzak** (F, prop)
 
 ### Family Guy
 
@@ -1029,7 +1057,7 @@
 
 ### Gen13
 
-- **Caitlin Fairchild** (F)
+- **Caitlin Fairchild** (F, looks: Classic Gen13 suit)
 
 ### Gravity Falls
 
@@ -1359,6 +1387,10 @@
 - **Buttercup** (F)
 - **Mojo Jojo** (M, masked)
 
+### The Secret Saturdays
+
+- **Drew Saturday** (F, prop)
+
 ### The Shadow
 
 - **The Shadow** (M, prop)
@@ -1475,7 +1507,7 @@
 - **Big Barda** (F, prop)
 - **Bizarro** (M)
 - **Black Adam** (M)
-- **Black Canary** (F)
+- **Black Canary** (F, looks: Classic Justice League / Rebirth tactical)
 - **Black Manta** (M, masked)
 - **Black Orchid** (F)
 - **Blackfire** (F)
@@ -1544,7 +1576,7 @@
 - **Katma Tui** (F)
 - **Kid Flash** (M)
 - **Killer Croc** (M, large, masked)
-- **Killer Frost** (F)
+- **Killer Frost** (F, looks: Rebirth JLA)
 - **Kilowog** (M, masked)
 - **King Shark** (M, large, masked)
 - **Kyle Rayner** (M)
@@ -1611,12 +1643,12 @@
 - **Thunder (Anissa Pierce)** (F)
 - **Tomar-Re** (M, masked)
 - **Two-Face** (M, prop)
-- **Vixen** (F)
+- **Vixen** (F, looks: Justice League Detroit)
 - **Volcana** (F)
 - **Waverider** (M)
 - **Wildcat** (M, masked)
 - **Wonder Girl (Cassie Sandsmark)** (F)
-- **Wonder Woman** (F, looks: Golden Eagle armor, prop)
+- **Wonder Woman** (F, looks: Golden Eagle armor / Rebirth battle skirt, prop)
 - **Zatanna Zatara** (F)
 - **Zatara** (M)
 
@@ -1659,7 +1691,7 @@
 - **Silk Spectre** (F)
 - **The Comedian** (M)
 
-## Disney (118)
+## Disney (119)
 
 ### 101 Dalmatians
 
@@ -1838,6 +1870,7 @@
 
 ### Star vs. the Forces of Evil
 
+- **Hekapoo** (F, prop)
 - **Star Butterfly** (F, prop)
 
 ### Tangled
@@ -1866,7 +1899,7 @@
 
 - **Dash** (M)
 - **Edna Mode** (F)
-- **Elastigirl** (F)
+- **Elastigirl** (F, looks: Devtech suit (Incredibles 2) / Glory Days classic)
 - **Frozone** (M)
 - **Mr. Incredible** (M)
 - **Syndrome** (M)
@@ -2094,7 +2127,7 @@
 
 - **Zorro** (M, prop)
 
-## Marvel (198)
+## Marvel (199)
 
 ### Marvel
 
@@ -2115,7 +2148,7 @@
 - **Binary** (F)
 - **Bishop** (M, prop)
 - **Black Bolt** (M)
-- **Black Cat** (F)
+- **Black Cat** (F, looks: Heist evening gown / Tactical stealth, prop)
 - **Black Mamba** (F)
 - **Black Panther** (M, masked)
 - **Black Widow** (F, looks: White snow suit)
@@ -2126,7 +2159,7 @@
 - **Cable** (M, prop)
 - **Captain America** (M, prop)
 - **Captain Carter** (F, prop)
-- **Captain Marvel** (F, looks: Classic black leotard)
+- **Captain Marvel** (F, looks: Classic black leotard / 1977 Ms. Marvel / Binary)
 - **Carnage** (M, masked)
 - **Colossus** (M, masked)
 - **Crystal** (F)
@@ -2142,13 +2175,13 @@
 - **Druig** (M)
 - **Electro** (M, masked)
 - **Elektra** (F, prop)
-- **Emma Frost** (F)
+- **Emma Frost** (F, looks: White Queen (Hellfire Club) / Diamond form)
 - **Enchantress (Marvel)** (F)
 - **Falcon** (M, looks: Captain America)
 - **Firestar** (F)
 - **Galactus** (M, giant, masked)
 - **Gambit** (M, prop)
-- **Gamora** (F)
+- **Gamora** (F, looks: White Guardians armor / Classic hooded, prop)
 - **Ghost Rider** (M, masked)
 - **Giant-Man** (M, giant, masked)
 - **Gilgamesh (Marvel)** (M)
@@ -2174,6 +2207,7 @@
 - **Justice (New Warriors)** (M)
 - **Kang the Conqueror** (M, masked, looks: Battle armor)
 - **Karnak** (M)
+- **Karolina Dean** (F)
 - **Kingpin** (M, large, prop)
 - **Kitty Pryde** (F)
 - **Kraven the Hunter** (M, prop)
@@ -2192,7 +2226,7 @@
 - **Magneto** (M)
 - **Makkari** (F)
 - **Mantis** (F)
-- **Mary Jane Watson** (F)
+- **Mary Jane Watson** (F, looks: Jackpot / Spinneret)
 - **Maximus** (M, looks: Crowned)
 - **Medusa** (F, looks: Masked metallic suit)
 - **Miles Morales** (M, masked, looks: Hoodie over the suit)
@@ -2205,7 +2239,7 @@
 - **Moondragon** (F)
 - **Moonstone** (F)
 - **Morgan le Fay** (F)
-- **Ms. Marvel (Kamala Khan)** (F)
+- **Ms. Marvel (Kamala Khan)** (F, looks: X-Men mutant suit)
 - **Ms. Marvel (Sharon Ventura)** (F)
 - **Multiple Man** (M, looks: Three duplicates)
 - **Mysterio** (M, masked)
@@ -2215,7 +2249,7 @@
 - **Namorita** (F)
 - **Nebula** (F)
 - **Nick Fury** (M)
-- **Nico Minoru** (F, prop)
+- **Nico Minoru** (F, looks: Midnight Suns, prop)
 - **Night Thrasher** (M, masked, prop)
 - **Nightcrawler** (M)
 - **Nocturne** (F)
@@ -2226,7 +2260,7 @@
 - **Photon (Monica Rambeau)** (F)
 - **Polaris** (F)
 - **Professor X** (M)
-- **Psylocke** (F, looks: Ninja leotard, prop)
+- **Psylocke** (F, looks: Ninja leotard / Captain Britain / Outback armor, prop)
 - **Punisher** (M)
 - **Pyro** (M, prop)
 - **Quasar** (M, looks: Modern black suit)
@@ -2236,7 +2270,7 @@
 - **Red Skull** (M, masked)
 - **Rhino** (M, large, masked)
 - **Rocket Raccoon** (M, masked, prop)
-- **Rogue** (F)
+- **Rogue** (F, looks: Classic hooded green / X-Treme trench coat)
 - **Sabretooth** (M)
 - **Sandman (Spider-Man)** (M)
 - **Satana** (F)
@@ -2246,7 +2280,7 @@
 - **Sersi** (F)
 - **Shanna the She-Devil** (F, prop)
 - **Sharon Carter** (F, prop)
-- **She-Hulk** (F, large, looks: Courtroom suit)
+- **She-Hulk** (F, large, looks: Courtroom suit / Fantastic Four)
 - **Shriek** (F)
 - **Shuri** (F)
 - **Silk** (F, looks: First webbing costume)
@@ -2267,7 +2301,7 @@
 - **Star-Lord** (M, prop)
 - **Starfox** (M)
 - **Stature** (F, giant)
-- **Storm** (F, looks: Punk mohawk)
+- **Storm** (F, looks: Punk mohawk / 90s white suit / Classic 1975)
 - **Sunfire (Exiles)** (F)
 - **Sylvie** (F, prop)
 - **Taskmaster** (M, masked, prop)
@@ -2509,7 +2543,7 @@
 - **Klytus** (M, masked)
 - **Ming the Merciless** (M)
 - **Prince Vultan** (M)
-- **Princess Aura** (F)
+- **Princess Aura** (F, looks: Scarlet Mongo gown)
 
 ### Forbidden Planet
 
@@ -3145,7 +3179,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (595)
+## Video Games (597)
 
 ### A Certain Scientific Railgun
 
@@ -3609,7 +3643,7 @@
 - **Leona (League of Legends)** (F, prop)
 - **Lux** (F, prop)
 - **Mel Medarda** (F)
-- **Miss Fortune** (F, prop)
+- **Miss Fortune** (F, looks: Captain Fortune / Arcade, prop)
 - **Morgana** (F)
 - **Neeko** (F)
 - **Nidalee** (F, prop)
@@ -3665,7 +3699,7 @@
 ### Metal Gear
 
 - **EVA (Metal Gear)** (F, prop)
-- **Quiet** (F)
+- **Quiet** (F, looks: XOF fatigues / Sniper Wolf homage, prop)
 - **Raiden (Metal Gear)** (M, prop)
 - **Solid Snake** (M)
 - **The Boss** (F, prop)
@@ -3704,7 +3738,7 @@
 - **Kotal Kahn** (M, large, prop)
 - **Kung Lao** (M)
 - **Liu Kang** (M)
-- **Mileena** (F, prop)
+- **Mileena** (F, looks: Kahnum armor (MKX) / Royal princess (MK1), prop)
 - **Nightwolf** (M, prop)
 - **Nitara** (F)
 - **Noob Saibot** (M, masked)
@@ -3724,7 +3758,7 @@
 
 ### NieR
 
-- **Kaine** (F, prop)
+- **Kaine** (F, looks: Kabuki DLC, prop)
 
 ### NieR: Automata
 
@@ -3769,6 +3803,10 @@
 - **Winston** (M, masked, prop)
 - **Zarya** (F, large)
 - **Zenyatta** (M, masked)
+
+### P.N.03
+
+- **Vanessa Z. Schneider** (F)
 
 ### Pac-Man
 
@@ -3834,6 +3872,7 @@
 ### Samurai Shodown
 
 - **Haohmaru** (M, prop)
+- **Iroha** (F, prop)
 - **Nakoruru** (F, prop)
 
 ### Sekiro: Shadows Die Twice

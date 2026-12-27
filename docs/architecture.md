@@ -677,7 +677,7 @@ outlive any one candidate list.
 gender, used only to scope the `Random — female/male` picks; the *person's* gender is the
 IdentityForge widget, so crossplay works), `costume`. Optional: `signature` / `physique`
 `{field: value}` maps (values **must** be valid `FIELD_DEFINITIONS` options — `validate_data`
-enforces), `covers_face` + `mask`, `covers_hair`, `body_paint`, `prop`, `eyes` (free-text
+enforces), `covers_face` + `mask`, `covers_hair`, `covers_skin`, `body_paint`, `prop`, `eyes` (free-text
 eye-colour override), and `skin` (free-text body-paint skin-colour anchor).
 
 Conventions (keep the data coherent):
@@ -822,6 +822,19 @@ Conventions (keep the data coherent):
   marker (Pikachu, Eevee, Porg, Loth-Cat) are missed entirely. Audit against **rendered output**,
   then judge each hit by material. `Maui` is the trap: his "an even, all-over coat of bold dark
   tribal **tattoos**" is a human body, not a pelt.
+- **Fully covered masked suits (`covers_skin`, 2.18.0):** a masked character in a head-to-toe
+  cloth, spandex, leather or flight suit (not a hard shell) has no visible skin, so a
+  randomized `skin_tone` or `ethnicity` beside the closed mask is a stray human trait - the
+  same failure as the encased rule above, minus the hard shell. `covers_skin` hides exactly
+  those two (`_SKIN_HIDDEN_FIELDS` in `nodes/identity_forge.py`) in both look levels without
+  setting `covers_body`, so build/height survive and the entry stays in `"People only"`.
+  `Unmask (show face)` clears it and a widget lock still wins; body paint runs afterwards and
+  re-plants its colour anchor (Emma Frost's `Diamond form` keeps its crystalline skin).
+  `_covers_all_skin` in `nodes/identity_forge_cosplayer.py` auto-detects the unambiguous
+  cases from a conservative phrase list plus a full-head-mask phrase (and treats `covers_body`
+  / full-shell entries as covered); ambiguous entries opt in with `"covers_skin": True`,
+  which is also a per-look override for an alternate costume. A look that shows skin (bare
+  arms, an open jaw) keeps `skin_tone` and `ethnicity`.
 - **Hood / cowl / lekku (`covers_hair`):** a head covering that fully encloses the scalp while the
   **face still shows** (a snug cowl, a jester hood, a Twi'lek's lekku) has no visible hair, so a
   randomized "Her hair is …" line only fights the look. The `covers_hair: True` entry key drops the
@@ -1051,7 +1064,7 @@ User additions are first-class (0.46.1):
   share (previously they appeared in the widget but could never randomize).
 - The cosplayer loader follows the built-in schema: optional `mask` / `prop` / `eyes` / `skin`
   keys are **omitted** when unused, never stored as `""`; the advanced bool flags
-  (`covers_body`, `covers_hair`, `bald`, `body_paint`) are copied only when explicitly `true`
+  (`covers_body`, `covers_hair`, `covers_skin`, `bald`, `body_paint`) are copied only when explicitly `true`
   (0.47.0), mirroring built-ins which never carry a `False` flag.
 - A custom value used inside a user archetype should also be listed under `fields` so it is a
   real option (the shipped example demonstrates this with Sky Pirate).

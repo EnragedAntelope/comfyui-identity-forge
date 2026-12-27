@@ -118,6 +118,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Daria Morgendorffer", "Dexter", "Senku Ishigami", "Pegasus Seiya",
         "Saori Kido", "Chi", "Hikaru Shidou", "Ness", "Alex DeLarge",
         "Ash Crimson", "Kuzco",
+        "Karolina Dean", "Ishtar",
     ),
     # 18 to about 21 in the source.
     "YOUNG": (
@@ -151,6 +152,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Alita", "Raya", "Ibuki", "Kim Wu",
         "Scarlett O'Hara", "Guybrush Threepwood",
         "Shermie", "B. Jenet",
+        "Yuki Mori",
     ),
     # Middle-aged in the source.
     "MATURE": (
@@ -192,6 +194,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Dark Helmet", "Sweeney Todd",
         "Rugal Bernstein", "G (Street Fighter)", "F.A.N.G", "Big Band",
         "Harvey Birdman",
+        "Dexter's Mom", "Maddie Fenton",
     ),
     # Old in the source.
     "ELDER": (
@@ -207,6 +210,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Immortan Joe",
         "Uncle Sam",
         "Leroy Smith",
+        "Charlotte Linlin",
     ),
 }
 
