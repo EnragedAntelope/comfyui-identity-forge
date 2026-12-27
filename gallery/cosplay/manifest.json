@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-26T13:41:28.687278",
-  "version": "2.17.0",
+  "generated": "2026-12-27T13:48:46.181810",
+  "version": "2.18.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -140,10 +140,11 @@
     "2.12.0",
     "2.14.0",
     "2.15.0",
-    "2.17.0"
+    "2.17.0",
+    "2.18.0"
   ],
-  "total_entries": 2351,
-  "entries_with_images": 2351,
+  "total_entries": 2366,
+  "entries_with_images": 2366,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -2980,12 +2981,28 @@
       "image": "images/Charlie Morningstar.jpeg"
     },
     {
+      "name": "Charlotte Linlin",
+      "has_image": true,
+      "gender": "Female",
+      "group": "One Piece",
+      "added": "2.18.0",
+      "image": "images/Charlotte Linlin.jpeg"
+    },
+    {
       "name": "Charlotte Smoothie",
       "has_image": true,
       "gender": "Female",
       "group": "One Piece",
       "added": "0.63.0",
       "image": "images/Charlotte Smoothie.jpeg"
+    },
+    {
+      "name": "Chedra Bodzak",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Extreme Dinosaurs",
+      "added": "2.18.0",
+      "image": "images/Chedra Bodzak.jpeg"
     },
     {
       "name": "Cheetah",
@@ -4124,6 +4141,14 @@
       "image": "images/Dexter Jettster.jpeg"
     },
     {
+      "name": "Dexter's Mom",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Dexter's Laboratory",
+      "added": "2.18.0",
+      "image": "images/Dexter's Mom.jpeg"
+    },
+    {
       "name": "Dhalsim",
       "has_image": true,
       "gender": "Male",
@@ -4524,6 +4549,14 @@
       "image": "images/Dream of the Endless.jpeg"
     },
     {
+      "name": "Drew Saturday",
+      "has_image": true,
+      "gender": "Female",
+      "group": "The Secret Saturdays",
+      "added": "2.18.0",
+      "image": "images/Drew Saturday.jpeg"
+    },
+    {
       "name": "Drogon",
       "has_image": true,
       "gender": "Male",
@@ -4906,6 +4939,14 @@
       "group": "Star Wars",
       "added": "0.7.0",
       "image": "images/Emperor Palpatine.jpeg"
+    },
+    {
+      "name": "Empowered",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Empowered",
+      "added": "2.18.0",
+      "image": "images/Empowered.jpeg"
     },
     {
       "name": "Enchantress (Marvel)",
@@ -5386,6 +5427,14 @@
       "group": "Final Fantasy",
       "added": "1.0.0",
       "image": "images/Fran.jpeg"
+    },
+    {
+      "name": "Francis Drake",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Fate/EXTRA",
+      "added": "2.18.0",
+      "image": "images/Francis Drake.jpeg"
     },
     {
       "name": "Franken Berry",
@@ -6668,6 +6717,14 @@
       "image": "images/Heishiro Mitsurugi.jpeg"
     },
     {
+      "name": "Hekapoo",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Star vs. the Forces of Evil",
+      "added": "2.18.0",
+      "image": "images/Hekapoo.jpeg"
+    },
+    {
       "name": "Hela",
       "has_image": true,
       "gender": "Female",
@@ -6938,6 +6995,14 @@
       "group": "Star Wars",
       "added": "0.21.0",
       "image": "images/Hondo Ohnaka.jpeg"
+    },
+    {
+      "name": "Honey",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Space Dandy",
+      "added": "2.18.0",
+      "image": "images/Honey.jpeg"
     },
     {
       "name": "Honey Lemon",
@@ -7308,6 +7373,14 @@
       "image": "images/Iroh.jpeg"
     },
     {
+      "name": "Iroha",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Samurai Shodown",
+      "added": "2.18.0",
+      "image": "images/Iroha.jpeg"
+    },
+    {
       "name": "Iron Fist",
       "has_image": true,
       "gender": "Male",
@@ -7354,6 +7427,14 @@
       "group": "Animal Crossing",
       "added": "0.98.0",
       "image": "images/Isabelle.jpeg"
+    },
+    {
+      "name": "Ishtar",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Fate/Grand Order",
+      "added": "2.18.0",
+      "image": "images/Ishtar.jpeg"
     },
     {
       "name": "Issei Hyoudou",
@@ -8426,6 +8507,14 @@
       "group": "Marvel",
       "added": "1.5.1",
       "image": "images/Karnak.jpeg"
+    },
+    {
+      "name": "Karolina Dean",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Marvel",
+      "added": "2.18.0",
+      "image": "images/Karolina Dean.jpeg"
     },
     {
       "name": "Kasane Teto",
@@ -10194,6 +10283,14 @@
       "group": "Naruto",
       "added": "0.16.0",
       "image": "images/Madara Uchiha.jpeg"
+    },
+    {
+      "name": "Maddie Fenton",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Danny Phantom",
+      "added": "2.18.0",
+      "image": "images/Maddie Fenton.jpeg"
     },
     {
       "name": "Madeline",
@@ -16380,6 +16477,14 @@
       "image": "images/Sung Jinwoo.jpeg"
     },
     {
+      "name": "Super Sonico",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Super Sonico",
+      "added": "2.18.0",
+      "image": "images/Super Sonico.jpeg"
+    },
+    {
       "name": "Supergirl",
       "has_image": true,
       "gender": "Female",
@@ -17756,6 +17861,14 @@
       "image": "images/Vanessa Ives.jpeg"
     },
     {
+      "name": "Vanessa Z. Schneider",
+      "has_image": true,
+      "gender": "Female",
+      "group": "P.N.03",
+      "added": "2.18.0",
+      "image": "images/Vanessa Z. Schneider.jpeg"
+    },
+    {
       "name": "Vanir",
       "has_image": true,
       "gender": "Male",
@@ -18594,6 +18707,14 @@
       "group": "Touhou Project",
       "added": "2.1.0",
       "image": "images/Yukari Yakumo.jpeg"
+    },
+    {
+      "name": "Yuki Mori",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Space Battleship Yamato",
+      "added": "2.18.0",
+      "image": "images/Yuki Mori.jpeg"
     },
     {
       "name": "Yumeko Jabami",
