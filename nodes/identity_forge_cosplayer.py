@@ -480,13 +480,60 @@ _COSTUME_JEWELRY_RES: dict[str, re.Pattern] = {
 # it later.
 
 
+#: Conservative auto-detect for full-skin-covered masked costumes that are not
+#: hard shells (so they keep visible build/height and stay in "People only",
+#: while hiding stray skin_tone and ethnicity under the closed mask). Entries
+#: with ambiguous prose may opt in explicitly with ``"covers_skin": True``.
+_FULL_SKIN_COSTUME_RE = re.compile(
+    r"\b(?:skintight .{0,25}(?:bodysuit|spider suit)|symbiote bodysuit|"
+    r"full glossy black leather bodysuit|scale-mail suit|mandalorian armou?r|"
+    r"stormtrooper armou?r|plastoid armou?r|deep-sea diving suit|cryo-suit|"
+    r"boiler suit|fire-retardant suit|ninja bodysuit|shadow ninja uniform|"
+    r"stealth suit|praetor combat armou?r|armou?red tactical bodysuit|"
+    r"bladed silver armou?r plates|hooded .{0,20}(?:jumpsuit|overcoat|robe|parka))\b",
+    re.IGNORECASE,
+)
+_EXPOSED_SKIN_RE = re.compile(
+    r"\bbare\b|sleeveless|tank top|shorts\b|half-?mask|domino|open[- ]face|"
+    r"fingerless|open only at|leaving (?:only |the )?(?:nose|mouth|jaw|chin|lower face|a grim mouth)|"
+    r"lower face (?:bare|visible|exposed)|exposed (?:chin|jaw|mouth|lower face|arm|chest|belly|midriff)|"
+    r"above a bare|chest cutout|open[- ]jaw|beneath the mask",
+    re.IGNORECASE,
+)
+_FULL_HEAD_MASK_RE = re.compile(
+    r"\b(?:full-head|full-face|enclosing the whole head|covering the whole head|"
+    r"covering the whole face|completely covered|in place of a head|"
+    r"featureless .{0,25}(?:head|mask)|dome helmet|diving helmet|"
+    r"stormtrooper helmet|snowtrooper helmet|trooper helmet|armou?red helmet|"
+    r"war helm|samurai helmet and faceplate|gas mask|respirator|"
+    r"balaclava|hood and mask|ninja mask and hood|ninja hood and face wrap|"
+    r"parka hood drawn tight|wrapped completely in white gauze|"
+    r"pig's head mask|mirror-chrome head|black spherical head|"
+    r"shadowed hood|lost in deep shadow|rebreather grille|"
+    r"skull-shaped mask|purple cloth mask covering the whole head|"
+    r"sith face mask|burlap sack mask|rounded crimson helmet|"
+    r"horned purple cosmic helmet|black leather hood laced tight|"
+    r"ant-faced mask|matte black mask bearing)\b",
+    re.IGNORECASE,
+)
+
+
+def _covers_all_skin(entry: dict, costume: str, mask: str, full_shell: bool) -> bool:
+    """Whether a masked look covers the wearer's skin head-to-toe."""
+    if full_shell or entry.get("covers_skin"):
+        return True
+    if _EXPOSED_SKIN_RE.search(f"{costume} {mask}"):
+        return False
+    return bool(_FULL_SKIN_COSTUME_RE.search(costume) and _FULL_HEAD_MASK_RE.search(mask))
+
+
 #: Per-look keys an alternate costume may override (everything else stays shared at
 #: entry level). Deliberately excludes ``size_scale``/``scale_prose``/``physique``/
 #: ``franchise``/``gender`` so a giant stays giant (and the same person-underneath) no
 #: matter which costume is rolled -- the alternates vary only the *worn look*.
 _LOOK_OVERRIDE_KEYS = (
     "costume", "signature", "mask", "anatomy_note", "covers_face", "covers_body",
-    "covers_hair", "prop", "prop_costume", "body_paint", "skin", "eyes",
+    "covers_hair", "covers_skin", "prop", "prop_costume", "body_paint", "skin", "eyes",
 )
 
 
@@ -822,11 +869,16 @@ def build_cosplayer_json(
         fields.update(entry.get("physique", {}))
     # A masked full shell shows nobody to have an age (see _ENCASED_HIDDEN_FIELDS).
     encased = covers and not unmask and (covers_body or bool(_FULL_COVER_RE.search(costume)))
+    # Full head-to-toe masked coverage (hard shell OR fabric/spandex suit) hides human
+    # skin_tone and ethnicity so neither leaks beside a closed mask.
+    hides_skin = covers and not unmask and _covers_all_skin(entry, costume, head_text or "", encased)
     if look_level == _FULL and not feral and not encased:
         fields.setdefault("age", _canon_age(name, seed))
-    # A named skin tone draws a mouth and chin inside a sealed helmet; Unmask keeps it.
-    if encased and entry.get("subject", "").startswith("faceless"):
+    # Drop human skin_tone/ethnicity on fully covered masked looks (body paint runs
+    # below and re-plants its exotic colour anchor; Unmask keeps the canon tone).
+    if hides_skin:
         fields.pop("skin_tone", None)
+        fields.pop("ethnicity", None)
     # Signature held prop → hidden held_item lock (opt-in; off by default).
     if include_prop and entry.get("prop"):
         fields["held_item"] = entry["prop"]
@@ -847,6 +899,8 @@ def build_cosplayer_json(
         ("covers_body", covers_body),
         ("covers_hair", covers_hair),
     ])
+    if hides_skin:
+        document["_meta"]["covers_skin"] = True
     if head_text:
         document["_meta"]["mask"] = head_text
     # One sentence about the BODY, voiced ahead of the clothing exactly as the mask

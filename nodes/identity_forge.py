@@ -299,6 +299,11 @@ _COVERS_BODY_KEY = "__covers_body__"
 #: but the face still shows — so hair is hidden while Face/Makeup stay).
 _COVERS_HAIR_KEY = "__covers_hair__"
 
+#: Reserved key carrying a cosplayer's ``covers_skin`` flag (full head-to-toe fabric/suit
+#: coverage without hard-shell armour — hides skin_tone & ethnicity without dropping
+#: body build/height or moving the character out of "People only").
+_COVERS_SKIN_KEY = "__covers_skin__"
+
 #: Reserved key carrying a cosplayer's ``size_scale`` tier ("giant" / "large" / "tiny")
 #: through the parsed dict. The Cosplayer node already locks the entry's authored
 #: ``scale_prose`` into the ``height`` slot, but that only states the scale in prose;
@@ -313,7 +318,7 @@ _SCALE_TIER_KEY = "__scale_tier__"
 #: this closes (Iron Man's faceplate rendering over a Hogwarts uniform, Godzilla's
 #: scale on Hermione, a masked cosplayer suppressing an archetype's whole face).
 _COSTUME_META_KEYS: tuple[str, ...] = (
-    "covers_face", "covers_body", "covers_hair", "mask", "size_scale",
+    "covers_face", "covers_body", "covers_hair", "covers_skin", "mask", "size_scale",
     "anatomy_note", "subject",
 )
 
@@ -483,6 +488,12 @@ _ENCASED_HIDDEN_FIELDS: frozenset[str] = frozenset({
     "skin_tone", "ethnicity", "age", "body_type", "height", "bust", "waist", "hips",
     "shoulder_width", "neck_length", "posture", "fitness_level",
 })
+
+#: Skin/demographic fields dropped when a character is fully masked AND covered
+#: head-to-toe in cloth/spandex/flight-suit/gear (``covers_skin``): keeps visible
+#: body build, height and "People only" classification while preventing stray
+#: human skin tones and ethnicities under a closed mask (Spider-Man, Deadpool, ...).
+_SKIN_HIDDEN_FIELDS: frozenset[str] = frozenset({"skin_tone", "ethnicity"})
 
 #: Control fields: read from their toggle, never randomized, never described.
 _CONTROL_FIELDS: frozenset[str] = frozenset(
@@ -4090,6 +4101,7 @@ def _format_json(
     mask_text: str | None = None, anatomy_note: str | None = None, size_scale: str = "",
     omitted: "list[str] | None" = None,
     subject_noun: str | None = None,
+    covers_skin: bool = False,
 ) -> str:
     """Build a JSON document: ``_meta`` plus fields nested by group.
 
@@ -4156,6 +4168,8 @@ def _format_json(
         meta["covers_body"] = True
     if covers_hair:
         meta["covers_hair"] = True
+    if covers_skin:
+        meta["covers_skin"] = True
     if mask_text:
         meta["mask"] = mask_text
     if anatomy_note:
@@ -4269,6 +4283,7 @@ def generate_character(
     anatomy_note: str | None = None,
     subject_noun: str | None = None,
     with_subject: Literal[False] = False,
+    covers_skin: bool = False,
 ) -> tuple[str, str]: ...
 
 
@@ -4296,6 +4311,7 @@ def generate_character(
     anatomy_note: str | None = None,
     subject_noun: str | None = None,
     with_subject: Literal[True],
+    covers_skin: bool = False,
 ) -> tuple[str, str, str]: ...
 
 
@@ -4323,6 +4339,7 @@ def generate_character(
     anatomy_note: str | None = None,
     subject_noun: str | None = None,
     with_subject: bool,
+    covers_skin: bool = False,
 ) -> tuple[str, str] | tuple[str, str, str]: ...
 
 
@@ -4353,6 +4370,7 @@ def generate_character(
     anatomy_note: str | None = None,
     subject_noun: str | None = None,
     with_subject: bool = False,  # APPENDED (1.8.0): also return the subject-only prose
+    covers_skin: bool = False,   # APPENDED (2.18.0): hide skin_tone/ethnicity on full-covered masked suits
 ) -> tuple[str, str] | tuple[str, str, str]:
     """Engine entry point. Returns ``(prose, json_output)``, or
     ``(prose, json_output, subject)`` when ``with_subject`` is true.
@@ -4755,6 +4773,10 @@ def generate_character(
         for field in _ENCASED_HIDDEN_FIELDS:
             if field not in locked_clean:
                 resolved.pop(field, None)
+    elif covers_face and covers_skin:
+        for field in _SKIN_HIDDEN_FIELDS:
+            if field not in locked_clean:
+                resolved.pop(field, None)
 
     # A studio / solid backdrop wants clean, even studio light — a scene-specific
     # value ("neon-lit street", "dappled forest canopy") on a green screen reads
@@ -4908,6 +4930,7 @@ def generate_character(
         # which is the precedence _scale_class applies a few lines above.
         size_scale=(size_scale if size_scale != _SIZE_SCALE_AUTO else character_scale),
         omitted=omitted,
+        covers_skin=covers_skin,
     )
     if with_subject:
         # `resolved`, not `prose_fields`: the framing is scene, so the subject keeps
@@ -5067,6 +5090,8 @@ def _parse_archetype_json(raw: str) -> dict[str, Any]:
                 flat[_COVERS_BODY_KEY] = "1"
             if meta.get("covers_hair"):
                 flat[_COVERS_HAIR_KEY] = "1"
+            if meta.get("covers_skin"):
+                flat[_COVERS_SKIN_KEY] = "1"
             tier = meta.get("size_scale")
             if isinstance(tier, str) and tier:
                 flat[_SCALE_TIER_KEY] = tier
@@ -5129,6 +5154,7 @@ def run_identity_forge(kwargs: dict[str, Any]) -> tuple[str, str, str]:
     subject_noun = archetype.pop(_SUBJECT_NOUN_KEY, None)
     covers_body = bool(archetype.pop(_COVERS_BODY_KEY, None))
     covers_hair = bool(archetype.pop(_COVERS_HAIR_KEY, None))
+    covers_skin = bool(archetype.pop(_COVERS_SKIN_KEY, None))
     character_scale = archetype.pop(_SCALE_TIER_KEY, "") or ""
     modifiers = archetype.pop(_MODIFIERS_KEY, None)
     species = archetype.pop(_SPECIES_KEY, None)
@@ -5212,6 +5238,7 @@ def run_identity_forge(kwargs: dict[str, Any]) -> tuple[str, str, str]:
         anatomy_note=anatomy_note,
         subject_noun=subject_noun,
         with_subject=True,
+        covers_skin=covers_skin,
     )
     return prose, json_output, subject
 

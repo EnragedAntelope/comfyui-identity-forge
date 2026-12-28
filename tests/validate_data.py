@@ -62,7 +62,7 @@ def _options(field: str) -> set[str]:
 #: test module intentionally has no import-time dependency on the node layer).
 _LOOK_OVERRIDE_KEYS = frozenset({
     "costume", "signature", "mask", "anatomy_note", "covers_face", "covers_body",
-    "covers_hair", "prop", "prop_costume", "body_paint", "skin", "eyes",
+    "covers_hair", "covers_skin", "prop", "prop_costume", "body_paint", "skin", "eyes",
 })
 
 

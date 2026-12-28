@@ -696,6 +696,7 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Danny Phantom": [
     "Danny Phantom",
+    "Maddie Fenton",
     "Sam Manson"
   ],
   "Daria": [
@@ -818,7 +819,8 @@ const COSPLAYER_FRANCHISES = {
     "Vergil"
   ],
   "Dexter's Laboratory": [
-    "Dexter"
+    "Dexter",
+    "Dexter's Mom"
   ],
   "Dick Tracy": [
     "Dick Tracy"
@@ -958,6 +960,9 @@ const COSPLAYER_FRANCHISES = {
     "Rennala, Queen of the Full Moon",
     "Starscourge Radahn"
   ],
+  "Empowered": [
+    "Empowered"
+  ],
   "Encanto": [
     "Bruno Madrigal",
     "Isabela Madrigal",
@@ -978,6 +983,9 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Evil Dead": [
     "Ash Williams"
+  ],
+  "Extreme Dinosaurs": [
+    "Chedra Bodzak"
   ],
   "F-Zero": [
     "Captain Falcon"
@@ -1026,7 +1034,11 @@ const COSPLAYER_FRANCHISES = {
     "Rygel XVI",
     "Scorpius"
   ],
+  "Fate/EXTRA": [
+    "Francis Drake"
+  ],
   "Fate/Grand Order": [
+    "Ishtar",
     "Jeanne d'Arc (Fate)",
     "Mash Kyrielight",
     "Scathach",
@@ -1809,6 +1821,7 @@ const COSPLAYER_FRANCHISES = {
     "Justice (New Warriors)",
     "Kang the Conqueror",
     "Karnak",
+    "Karolina Dean",
     "Kingpin",
     "Kitty Pryde",
     "Kraven the Hunter",
@@ -2185,6 +2198,7 @@ const COSPLAYER_FRANCHISES = {
   "One Piece": [
     "Boa Hancock",
     "Brook",
+    "Charlotte Linlin",
     "Charlotte Smoothie",
     "Donquixote Doflamingo",
     "Franky",
@@ -2251,6 +2265,9 @@ const COSPLAYER_FRANCHISES = {
     "Winston",
     "Zarya",
     "Zenyatta"
+  ],
+  "P.N.03": [
+    "Vanessa Z. Schneider"
   ],
   "Pac-Man": [
     "Pac-Man"
@@ -2516,6 +2533,7 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Samurai Shodown": [
     "Haohmaru",
+    "Iroha",
     "Nakoruru"
   ],
   "Sanrio": [
@@ -2637,8 +2655,14 @@ const COSPLAYER_FRANCHISES = {
     "Kimberly (Space Ace)",
     "Space Ace"
   ],
+  "Space Battleship Yamato": [
+    "Yuki Mori"
+  ],
   "Space Channel 5": [
     "Ulala"
+  ],
+  "Space Dandy": [
+    "Honey"
   ],
   "Space Ghost": [
     "Space Ghost",
@@ -2819,6 +2843,7 @@ const COSPLAYER_FRANCHISES = {
     "Zuckuss"
   ],
   "Star vs. the Forces of Evil": [
+    "Hekapoo",
     "Star Butterfly"
   ],
   "StarCraft": [
@@ -2925,6 +2950,9 @@ const COSPLAYER_FRANCHISES = {
     "Waluigi",
     "Wario",
     "Yoshi"
+  ],
+  "Super Sonico": [
+    "Super Sonico"
   ],
   "Sweeney Todd": [
     "Sweeney Todd"
@@ -3265,6 +3293,9 @@ const COSPLAYER_FRANCHISES = {
     "Destruction of the Endless",
     "Dream of the Endless",
     "Mervyn Pumpkinhead"
+  ],
+  "The Secret Saturdays": [
+    "Drew Saturday"
   ],
   "The Seven Deadly Sins": [
     "Diane",

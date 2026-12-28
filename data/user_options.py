@@ -86,7 +86,9 @@ Reload the node / restart ComfyUI to apply. Notes:
 * **Advanced cosplayer flags (all optional).** ``"covers_body": true`` — a full
   hard suit/armour hides bare skin, so worn jewellery/nails are suppressed
   (independent of the mask). ``"covers_hair": true`` — a hood/cowl encloses the
-  scalp while the face shows, so randomized hair is dropped. ``"bald": true`` —
+  scalp while the face shows, so randomized hair is dropped. ``"covers_skin": true``
+  hides skin_tone and ethnicity on a fully masked head-to-toe cloth/spandex suit
+  (build and height stay). ``"bald": true`` —
   a fully hairless head (also clears facial hair). ``"body_paint": true`` — the
   character's skin *is* the costume colour (e.g. painted aliens); add an
   optional ``"skin": "warm green"`` string to name the paint colour explicitly
@@ -389,7 +391,7 @@ def apply_user_cosplayers(cosplayers: dict[str, dict], path: Path | None = None)
     head covering in ``mask`` — see the module docstring), an optional ``prop``
     (a signature held item, emitted only when the Cosplayer node's prop toggle is
     on), and ``signature`` / ``physique`` to empty maps. The advanced flags
-    ``covers_body`` / ``covers_hair`` / ``bald`` / ``body_paint`` (bools) and
+    ``covers_body`` / ``covers_hair`` / ``covers_skin`` / ``bald`` / ``body_paint`` (bools) and
     ``skin`` (body-paint colour text) are honoured when present and omitted
     otherwise, matching the built-in schema — see the module docstring for what
     each does. A user entry whose name matches a built-in overrides it. Returns
@@ -452,7 +454,7 @@ def apply_user_cosplayers(cosplayers: dict[str, dict], path: Path | None = None)
                              "name per alternate in costumes).", name)
         # Advanced bool flags, likewise omitted unless explicitly true so user
         # records mirror the built-in shape (built-ins never carry a False flag).
-        for flag in ("covers_body", "covers_hair", "bald", "body_paint"):
+        for flag in ("covers_body", "covers_hair", "covers_skin", "bald", "body_paint"):
             if entry.get(flag) is True:
                 record[flag] = True
         cosplayers[name] = record

@@ -1281,6 +1281,9 @@ class CosplayerTests(unittest.TestCase):
             doc = json.loads(build_cosplayer_json(plain, seed, look_level="Full character"))
             self.assertTrue(DEFAULT_RANGE[0] <= int(doc["Demographics"]["age"])
                             <= DEFAULT_RANGE[1])
+        for name, expected in (("Super Sonico", "18"), ("Drew Saturday", "38")):
+            doc = json.loads(build_cosplayer_json(name, 2, look_level="Full character"))
+            self.assertEqual(doc["Demographics"]["age"], expected, name)
 
     def test_visible_skin_is_stated_for_full_character(self):
         # M. Bison came out with a random complexion. A built-in entry whose skin shows
@@ -2799,6 +2802,19 @@ class UserPresetExtensionTests(unittest.TestCase):
         self.assertEqual(oc["physique"], {})            # default
         self.assertNotIn("No Costume", store)
         self.assertEqual(store["Bad Gender"]["gender"], "Female")
+
+    def test_cosplayer_copies_advanced_flags_and_covers_skin(self):
+        from data.user_options import apply_user_cosplayers
+        store = {}
+        f = self._write({"cosplayers": {
+            "Masked": {"costume": "a skintight suit", "covers_face": True,
+                       "covers_skin": True, "covers_body": "true", "body_paint": False},
+        }})
+        apply_user_cosplayers(store, path=f)
+        rec = store["Masked"]
+        self.assertTrue(rec["covers_skin"])
+        self.assertNotIn("covers_body", rec)
+        self.assertNotIn("body_paint", rec)
 
     def test_covers_face_requires_the_literal_true(self):
         # 1.5.5: was bool(entry.get("covers_face", False)), so the STRING "false"
@@ -5076,11 +5092,12 @@ class HandColorReinforcementTests(unittest.TestCase):
     only when the hands actually show -- gloves / a full shell hide them."""
 
     def test_hands_reinforced_for_body_paint(self):
-        # She-Hulk has bare hands: the green is restated on them in both look levels.
+        # She-Hulk's main look has bare hands: the green is restated on them in both
+        # look levels (her gloved Fantastic Four alternate suppresses hand skin).
         for look in ("Costume only", "Full character"):
             for seed in range(6):
                 locked, label, cf, ch = _node_locked(
-                    build_cosplayer_json("She-Hulk", 0, look))
+                    build_cosplayer_json("She-Hulk", 0, look, look=_LOOK_MAIN))
                 prose, _ = generate_character(seed, "Female", locked, cosplay_label=label,
                                               covers_face=cf, covers_hair=ch)
                 self.assertIn("hands have the same rich green skin", prose,
@@ -6498,16 +6515,16 @@ class RandomPoolTests(unittest.TestCase):
         # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0, at 2.15.0 and at 2.17.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Paul Bunyan',
-            (_RANDOM_ANY, 1): 'Duke',
+            (_RANDOM_ANY, 0): 'Pain (Nagato)',
+            (_RANDOM_ANY, 1): 'Drew Saturday',
             (_RANDOM_ANY, 2): 'Blackheart',
-            (_RANDOM_ANY, 3): 'Johnny Silverhand',
-            (_RANDOM_ANY, 4): 'Jiraiya',
-            (_RANDOM_FEMALE, 0): 'Pebbles Flintstone',
-            (_RANDOM_FEMALE, 1): 'Emilia',
+            (_RANDOM_ANY, 3): 'Jinx (League of Legends)',
+            (_RANDOM_ANY, 4): 'Jigsaw',
+            (_RANDOM_FEMALE, 0): 'Orion',
+            (_RANDOM_FEMALE, 1): 'Elora',
             (_RANDOM_FEMALE, 2): 'Black Mamba',
-            (_RANDOM_FEMALE, 3): 'Kiss-Shot Acerola-Orion Heart-Under-Blade',
-            (_RANDOM_FEMALE, 4): 'Kimberly (Space Ace)',
+            (_RANDOM_FEMALE, 3): 'Kei (Dirty Pair)',
+            (_RANDOM_FEMALE, 4): 'Kate Takenomiya',
             (_RANDOM_MALE, 0): 'Papyrus',
             (_RANDOM_MALE, 1): 'Donald Duck',
             (_RANDOM_MALE, 2): 'Bloodsport',
@@ -6519,6 +6536,146 @@ class RandomPoolTests(unittest.TestCase):
             self.assertEqual(
                 doc["_meta"]["cosplay_of"], name,
                 f"{character!r} seed {seed} drifted from its 1.1.0 pick")
+
+
+class FullCostumeSkinEthnicityTests(unittest.TestCase):
+    """2.18.0: head-to-toe masked suits hide human skin_tone and ethnicity."""
+
+    def test_full_costume_masked_entries_hide_skin_and_ethnicity(self):
+        from nodes.identity_forge import run_identity_forge
+        for name in (
+            "Spider-Man", "Deadpool", "Boba Fett", "Stormtrooper",
+            "Katana", "Pinocchio", "Doctor Fate", "Moon Knight",
+            "Electro", "Ghostface", "Snake Eyes", "Red Skull",
+            "Reverse-Flash", "Wildcat", "Nite Owl", "The Tick",
+            "Ant-Man", "Giant-Man", "Soldier 76", "Kunimitsu",
+            "Firestorm", "Orko", "Rhino", "Vanir", "Jhin", "Jack-O' Valentine",
+        ):
+            for mode in ("Costume only", "Full character"):
+                cj = build_cosplayer_json(name, seed=1, look_level=mode)
+                _, js, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+                doc = json.loads(js)
+                self.assertIsNone(doc.get("Body", {}).get("skin_tone"), f"{name} ({mode})")
+                self.assertIsNone(doc.get("Demographics", {}).get("ethnicity"), f"{name} ({mode})")
+
+    def test_every_covers_skin_entry_hides_standard_skin_and_ethnicity(self):
+        from nodes.identity_forge import run_identity_forge, _STANDARD_SKIN_TONES
+        standard = set(_STANDARD_SKIN_TONES)
+        checked = 0
+        for name in COSPLAYERS:
+            if not COSPLAYERS[name].get("covers_face"):
+                continue
+            for mode in ("Costume only", "Full character"):
+                cj = build_cosplayer_json(name, seed=1, look_level=mode)
+                if not json.loads(cj)["_meta"].get("covers_skin"):
+                    continue
+                checked += 1
+                _, js, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+                doc = json.loads(js)
+                tone = doc.get("Body", {}).get("skin_tone")
+                self.assertTrue(tone is None or tone not in standard,
+                                f"{name} ({mode}): {tone!r}")
+                self.assertIsNone(doc.get("Demographics", {}).get("ethnicity"),
+                                  f"{name} ({mode})")
+        self.assertGreater(checked, 600)
+
+    def test_fabric_masked_heroes_keep_build_and_people_pool(self):
+        from nodes.identity_forge import run_identity_forge
+        for name in ("Spider-Man", "Deadpool"):
+            for mode in ("Costume only", "Full character"):
+                cj = build_cosplayer_json(name, seed=1, look_level=mode)
+                _, js, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+                doc = json.loads(js)
+                self.assertIn("body_type", doc.get("Body", {}), f"{name} ({mode})")
+                self.assertIn("height", doc.get("Body", {}), f"{name} ({mode})")
+            self.assertFalse(_scope_is_mascot(COSPLAYERS[name]), name)
+            self.assertFalse(_scope_is_feral(COSPLAYERS[name]), name)
+
+    def test_full_costume_masked_alternate_looks_hide_skin(self):
+        from nodes.identity_forge import run_identity_forge
+        for name, look in (
+            ("Miles Morales", "Hoodie over the suit"),
+            ("Princess Leia Organa", "Boushh disguise"),
+        ):
+            cj = build_cosplayer_json(name, seed=1, look_level="Costume only", look=look)
+            _, js, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+            doc = json.loads(js)
+            self.assertTrue(doc["_meta"].get("covers_skin"), f"{name} {look}")
+            self.assertIsNone(doc.get("Body", {}).get("skin_tone"), f"{name} {look}")
+            self.assertIsNone(doc.get("Demographics", {}).get("ethnicity"), f"{name} {look}")
+
+    def test_diamond_form_hides_hair_and_keeps_its_skin_anchor(self):
+        from nodes.identity_forge import run_identity_forge
+        cj = build_cosplayer_json("Emma Frost", seed=1, look_level="Full character",
+                                  look="Diamond form")
+        prose, js, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+        doc = json.loads(js)
+        self.assertTrue(doc["_meta"].get("covers_hair"))
+        self.assertNotIn("Hair", doc)
+        self.assertEqual(doc["Body"]["skin_tone"], "translucent faceted crystalline diamond")
+        self.assertNotIn("platinum blonde", prose)
+        self.assertIn("diamond", prose)
+
+    def test_nami_tattoo_lives_only_on_post_timeskip_looks(self):
+        expected = {
+            _LOOK_MAIN: None,
+            "Post-timeskip": "a small blue pinwheel-and-tangerine tattoo on the left shoulder",
+            "Wano kunoichi": None,
+            "Whole Cake Island": "a small blue pinwheel-and-tangerine tattoo on the left shoulder",
+        }
+        for look, note in expected.items():
+            doc = json.loads(build_cosplayer_json(
+                "Nami", seed=1, look_level="Full character", look=look))
+            self.assertEqual(doc["_meta"].get("anatomy_note"), note, look)
+
+    def test_covers_skin_survives_a_prompt_json_round_trip(self):
+        from nodes.identity_forge import run_identity_forge
+        cj = build_cosplayer_json("Spider-Man", seed=1, look_level="Costume only")
+        prose, saved, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+        recalled, recalled_json, _ = run_identity_forge(
+            {"seed": 9999, "archetype_json": saved})
+        doc = json.loads(recalled_json)
+        self.assertEqual(recalled, prose)
+        self.assertTrue(doc["_meta"].get("covers_skin"))
+        self.assertIsNone(doc.get("Body", {}).get("skin_tone"))
+        self.assertIsNone(doc.get("Demographics", {}).get("ethnicity"))
+
+    def test_prop_costume_swaps_the_worn_hat_for_the_held_cutlass(self):
+        # Charlotte Linlin's bicorne is Napoleon; the sword form must not leave the
+        # hat on the head at the same time.
+        off = json.loads(build_cosplayer_json(
+            "Charlotte Linlin", seed=1, look_level="Full character"))
+        on = json.loads(build_cosplayer_json(
+            "Charlotte Linlin", seed=1, look_level="Full character", include_prop=True))
+        self.assertIn("bicorne", off["Clothing"]["outfit_description"])
+        self.assertNotIn("bicorne", on["Clothing"]["outfit_description"])
+        self.assertIn("cutlass", on["Setting & Shot"]["held_item"])
+
+    def test_unmask_restores_skin_tone(self):
+        from nodes.identity_forge import run_identity_forge
+        for name, expected_tone in (("Spider-Man", "fair"), ("Boba Fett", "tan")):
+            cj = build_cosplayer_json(
+                name, seed=1, look_level="Full character", mask_mode=_MASK_OFF)
+            _, js, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+            doc = json.loads(js)
+            self.assertEqual(doc.get("Body", {}).get("skin_tone"), expected_tone, name)
+
+    def test_bare_skin_masked_entries_keep_skin_tone(self):
+        from nodes.identity_forge import run_identity_forge
+        for name in ("Inosuke Hashibira", "Shao Kahn"):
+            for mode in ("Costume only", "Full character"):
+                cj = build_cosplayer_json(name, seed=1, look_level=mode)
+                _, js, _ = run_identity_forge({"seed": 1, "archetype_json": cj})
+                doc = json.loads(js)
+                self.assertIsNotNone(doc.get("Body", {}).get("skin_tone"), f"{name} ({mode})")
+
+    def test_widget_lock_overrides_skin_suppression(self):
+        from nodes.identity_forge import run_identity_forge
+        cj = build_cosplayer_json("Spider-Man", seed=1, look_level="Costume only")
+        _, js, _ = run_identity_forge(
+            {"seed": 1, "archetype_json": cj, "skin_tone": "tan"})
+        doc = json.loads(js)
+        self.assertEqual(doc.get("Body", {}).get("skin_tone"), "tan")
 
 
 class ArticleTests(unittest.TestCase):
@@ -7842,6 +7999,12 @@ class ChainedPresetPrecedenceTests(unittest.TestCase):
             build_cosplayer_json("Ginny Weasley", 0)))
         self.assertNotIn("size_scale", merged["_meta"])
         self.assertNotIn("height", merged.get("Body", {}))
+
+    def test_downstream_costume_drops_upstream_covers_skin(self):
+        merged = json.loads(merge_preset_documents(
+            build_cosplayer_json("Spider-Man", 0),
+            build_cosplayer_json("Ginny Weasley", 0)))
+        self.assertNotIn("covers_skin", merged["_meta"])
 
     def test_archetype_downstream_of_a_cosplayer_drops_every_costume_key(self):
         # The Archetype node emits none of the five, so before the fix a masked
