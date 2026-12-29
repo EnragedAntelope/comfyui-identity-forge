@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-28T21:08:21.497816",
-  "version": "2.19.0",
+  "generated": "2026-12-29T08:28:49.468766",
+  "version": "2.20.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -141,10 +141,11 @@
     "2.14.0",
     "2.15.0",
     "2.17.0",
-    "2.18.0"
+    "2.18.0",
+    "2.20.0"
   ],
-  "total_entries": 2365,
-  "entries_with_images": 2365,
+  "total_entries": 2366,
+  "entries_with_images": 2366,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -13907,6 +13908,14 @@
       "group": "Tex Avery Cartoons",
       "added": "2.15.0",
       "image": "images/Red Hot Riding Hood.jpeg"
+    },
+    {
+      "name": "Red She-Hulk",
+      "has_image": true,
+      "gender": "Female",
+      "group": "Marvel",
+      "added": "2.20.0",
+      "image": "images/Red She-Hulk.jpeg"
     },
     {
       "name": "Red Skull",
