@@ -1,8 +1,7 @@
 name: CI
+# No push trigger on purpose (2.20.1): main only takes pull requests, and a merge that
+# bumps the version runs this through publish_action.yml, so a push run was a duplicate.
 on:
-  push:
-    branches:
-      - main
   pull_request:
   workflow_dispatch:
   # Lets publish_action.yml gate on this same workflow (1.8.0).
@@ -12,8 +11,8 @@ on:
 permissions:
   contents: read
 
-# A new push to a PR cancels the run for the commit it replaces. Everything else (main,
-# and the call from publish_action.yml) gets a group of its own and always finishes.
+# A new push to a PR cancels the run for the commit it replaces. Everything else (a
+# manual run, the call from publish_action.yml) gets its own group and always finishes.
 concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true

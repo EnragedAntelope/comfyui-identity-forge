@@ -2534,6 +2534,8 @@ marginals baseline did not change either. `tests/test_rule_index.py` compares th
 **Also.** `scripts/run_tests.py` runs the suite on every core. `render_gallery.py` builds each node's
 schema once instead of three times per roster entry. Of 1,137 tests, two went: one repeated the full
 gallery check another test makes, one was a copy of a vault test. No seed count was lowered.
+CI no longer runs on a push to `main`: 37 of the last 40 pushes bumped the version, so the publish
+gate ran the same jobs on the same commit.
 
 **Declined.** Running only the tests a diff touches: a value in `data/` can move any field of any
 character, so the diff cannot say which sweeps are safe to skip. Sharing generated characters between
