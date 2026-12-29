@@ -2294,7 +2294,7 @@
 - **Spider-Man** (M, masked, looks: Black suit)
 - **Spider-Punk** (M, masked, prop)
 - **Spider-Woman** (F)
-- **Spider-Woman (Julia Carpenter)** (F)
+- **Spider-Woman (Julia Carpenter)** (F, looks: Web-line suit)
 - **Spiral** (F, prop)
 - **Sprite** (M, looks: Eternals (2021))
 - **Squirrel Girl** (F)

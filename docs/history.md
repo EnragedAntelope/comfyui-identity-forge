@@ -2460,12 +2460,14 @@ comic pages and game screenshots, not descriptions, and every look was test-rend
   gloves and boots; the being made from her power
   (Captain Marvel #34, 2021) is the look `Energy being`. Captain Marvel's own look of that name showed neither,
   so it is now `Cosmic power-up`; the old name still loads.
-- `Spider-Woman (Julia Carpenter)`: copper hair, not dark brown.
-- Removed as near-copies of the main look: `Living vines` (Poison Ivy), `Purple leotard` (Titania),
-  `Classic suit` (Julia Carpenter). Titania's `Spiked wrestler` is replaced by the new main look. A
+- `Spider-Woman (Julia Carpenter)`: the main look is the classic suit from the comics (white-lensed
+  half mask, spider emblem, long white gloves and thigh-high boots); the old main look is `Web-line suit`.
+  Copper hair and blue eyes, not brown and brown.
+- Removed as near-copies of the main look: `Living vines` (Poison Ivy) and `Purple leotard`
+  (Titania). Titania's `Spiked wrestler` is replaced by the new main look. A
   workflow that saved one of these gets the main look and a log line.
 
 Random characters (plain node) are unchanged. *Random look (by seed)* picks differently for
-`Spider-Gwen`, `Gabimaru`, `Big Bertha`, `Titania`, `Poison Ivy`, `Binary` and Julia Carpenter, whose
-number of looks changed. A Random Cosplayer pick shifts because the roster has one entry fewer, and under
+`Spider-Gwen`, `Gabimaru`, `Big Bertha`, `Titania`, `Poison Ivy` and `Binary`, whose number of looks
+changed, and for Julia Carpenter, whose two looks swapped places. A Random Cosplayer pick shifts because the roster has one entry fewer, and under
 *People only* also because the mascots with a human version joined.

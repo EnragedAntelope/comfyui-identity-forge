@@ -19262,11 +19262,24 @@ COSPLAYERS: dict[str, dict] = {
     "Spider-Woman (Julia Carpenter)": {
         "franchise": "Marvel",
         "gender": "Female",
-        "costume": "a glossy skin-tight black bodysuit with a large white spider "
-                   "emblem spanning the chest and shoulders, white web-line "
-                   "patterning down the arms and legs, and white gloves",
+        # The black-and-white suit of Secret Wars (1984) on.
+        "costume": "a black half mask over the upper face with large opaque white lenses, the hair "
+                   "flowing free behind it, a skin-tight black full-body catsuit with black "
+                   "sleeves and black leggings, a large white long-legged spider emblem "
+                   "spanning the chest, plain white opera gloves pulled up over the sleeves, "
+                   "and plain white thigh-high boots pulled up over the leggings",
+        "unmasked_costume": "a skin-tight black full-body catsuit with black sleeves and black "
+                            "leggings, a large white long-legged spider emblem spanning the "
+                            "chest, plain white opera gloves pulled up over the sleeves, and "
+                            "plain white thigh-high boots pulled up over the leggings",
+        "costumes": [
+            "a glossy skin-tight black bodysuit with a large white spider "
+            "emblem spanning the chest and shoulders, white web-line "
+            "patterning down the arms and legs, and white gloves",
+        ],
+        "costume_names": ["Web-line suit"],
         "signature": {"hair_color": "copper", "hair_length": "long",
-                      "hair_texture": "loosely wavy", "eye_color": "dark brown"},
+                      "hair_texture": "loosely wavy", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
     },
     "Nova Terra": {
