@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "gallery": "cosplay",
-  "generated": "2026-12-27T15:35:04.766127",
-  "version": "2.18.0",
+  "generated": "2026-12-28T20:46:31.145513",
+  "version": "2.19.0",
   "releases": [
     "0.5.0",
     "0.5.1",
@@ -143,8 +143,8 @@
     "2.17.0",
     "2.18.0"
   ],
-  "total_entries": 2366,
-  "entries_with_images": 2366,
+  "total_entries": 2365,
+  "entries_with_images": 2365,
   "entries_missing_images": 0,
   "missing": [],
   "entries": [
@@ -13075,14 +13075,6 @@
       "group": "Squid Game",
       "added": "0.87.0",
       "image": "images/Pink Guard.jpeg"
-    },
-    {
-      "name": "Pink Guard (Squid Game)",
-      "has_image": true,
-      "gender": "Male",
-      "group": "Squid Game",
-      "added": "1.4.0",
-      "image": "images/Pink Guard (Squid Game).jpeg"
     },
     {
       "name": "Pinocchio",
