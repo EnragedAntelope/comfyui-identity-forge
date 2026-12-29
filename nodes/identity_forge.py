@@ -22,6 +22,8 @@ from __future__ import annotations
 import logging
 
 from collections import OrderedDict
+from collections.abc import Iterator
+import heapq
 import json
 import random
 import re
@@ -51,7 +53,8 @@ try:
         FABRIC_WORD_RE, PATTERN_ADJECTIVES,
     )
     from ..data.constraints import (
-        CONSTRAINT_RULES, LEGWEAR_BY_STYLE, _GATED_LEGWEAR,
+        CONSTRAINT_RULES, RULES_BY_FIELD, RULES_BY_TARGET, RULES_BY_TRIGGER,
+        LEGWEAR_BY_STYLE, _GATED_LEGWEAR,
         OUTERWEAR_BY_STYLE, OUTERWEAR_SEASONS, FOOTWEAR_BY_STYLE, _LOCATION_FAMILY,
         _BATHING_PLACES,
     )
@@ -77,7 +80,8 @@ except ImportError:  # pragma: no cover — standalone/test context
         FABRIC_WORD_RE, PATTERN_ADJECTIVES,
     )
     from data.constraints import (
-        CONSTRAINT_RULES, LEGWEAR_BY_STYLE, _GATED_LEGWEAR,
+        CONSTRAINT_RULES, RULES_BY_FIELD, RULES_BY_TARGET, RULES_BY_TRIGGER,
+        LEGWEAR_BY_STYLE, _GATED_LEGWEAR,
         OUTERWEAR_BY_STYLE, OUTERWEAR_SEASONS, FOOTWEAR_BY_STYLE, _LOCATION_FAMILY,
         _BATHING_PLACES,
     )
@@ -1650,8 +1654,9 @@ def _pick_family_weighted(
     # up in milkmaid braids or a chignon. A missing key keeps the base weight.
     overrides = (MASCULINE_FAMILY_WEIGHTS.get(field_name, {})
                  if presentation == "Masculine" else {})
+    in_pool = set(pool)
     families = [
-        (overrides.get(name, fam["weight"]), [v for v in fam["variants"] if v in pool])
+        (overrides.get(name, fam["weight"]), [v for v in fam["variants"] if v in in_pool])
         for name, fam in field_families.items()
     ]
     families = [(weight, variants) for weight, variants in families if weight > 0 and variants]
@@ -2334,8 +2339,8 @@ def _values_that_exclude(
     targets: a locked ``gaze`` keeps the ``pose`` drawn before it from contradicting it.
     """
     banned: set[str] = set()
-    for rule in CONSTRAINT_RULES:
-        if rule["type"] != "exclusion" or rule["field"] != field:
+    for rule in RULES_BY_FIELD.get(field, ()):
+        if rule["type"] != "exclusion":
             continue
         if rule.get("presentation_gated") and presentation != "Masculine":
             continue
@@ -2475,22 +2480,63 @@ def _cap_adornments(resolved: dict[str, str], locked: set[str], presentation: st
             excess -= 1
 
 
+def _rules_against(
+    target: str, resolved: dict[str, str], presentation: str | None
+) -> Iterator[dict]:
+    """Every rule about ``target`` whose trigger currently holds.
+
+    A presentation-gated trim counts only for a Masculine presentation: a
+    Feminine/"Any" wardrobe leaves the feminine-coded pool intact.
+    """
+    by_trigger = RULES_BY_TARGET.get(target, {})
+    for trigger in resolved.items():
+        for rule in by_trigger.get(trigger, ()):
+            if presentation == "Masculine" or not rule.get("presentation_gated"):
+                yield rule
+
+
+def _firing_rules(resolved: dict[str, str], presentation: str | None) -> Iterator[dict]:
+    """One pass over CONSTRAINT_RULES: each rule whose trigger holds *when its turn comes*.
+
+    The caller edits ``resolved`` between rules, and an edit can arm or disarm any rule
+    later in the list. Output must stay identical to walking the whole list in order,
+    because every seed depends on it (``RuleIndexTests`` compares the two). Trigger
+    values are concrete option values (e.g. "no makeup") and match exactly; the
+    "absence" notion applies only to prose rendering, never to whether a rule fires.
+    """
+    waiting: list[int] = []  # heap of list positions
+    seen: dict[str, str] = {}
+    last = -1
+    while True:
+        if resolved != seen:
+            for trigger in resolved.items() - seen.items():
+                for i in RULES_BY_TRIGGER.get(trigger, ()):
+                    if i > last:
+                        heapq.heappush(waiting, i)
+            seen = dict(resolved)
+        if not waiting:
+            return
+        i = heapq.heappop(waiting)
+        rule = CONSTRAINT_RULES[i]
+        # Already had its turn (queued twice), or disarmed by an edit since it was queued.
+        if i == last or resolved.get(rule["field"]) != rule["value"]:
+            continue
+        last = i
+        if presentation == "Masculine" or not rule.get("presentation_gated"):
+            yield rule
+
+
 def _live_exclusions(
     field: str, resolved: dict[str, str], presentation: str | None = None
 ) -> set[str]:
     """Every value of ``field`` banned by an exclusion rule whose trigger currently holds.
 
     Shared by `_apply_constraints` (the union it re-picks against) and the post-loop
-    repairs, which would otherwise re-open a value the loop closed. A presentation-gated
-    trim counts only for a Masculine presentation, exactly as in the loop.
+    repairs, which would otherwise re-open a value the loop closed.
     """
     banned: set[str] = set()
-    for rule in CONSTRAINT_RULES:
-        if rule["type"] != "exclusion" or rule.get("excludes_field") != field:
-            continue
-        if rule.get("presentation_gated") and presentation != "Masculine":
-            continue
-        if resolved.get(rule["field"]) == rule["value"]:
+    for rule in _rules_against(field, resolved, presentation):
+        if rule["type"] == "exclusion":
             banned.update(rule["excludes_values"])
     return banned
 
@@ -2736,14 +2782,8 @@ def _requirement_pins(
     male-makeup rule is gated off and ``makeup_style`` genuinely randomizes -- does
     allow the repair.
     """
-    for rule in CONSTRAINT_RULES:
-        if rule["type"] != "requirement" or rule.get("requires_field") != field:
-            continue
-        if rule.get("presentation_gated") and presentation != "Masculine":
-            continue
-        if resolved.get(rule["field"]) == rule["value"]:
-            return True
-    return False
+    return any(rule["type"] == "requirement"
+               for rule in _rules_against(field, resolved, presentation))
 
 
 def _conflicting_trigger_values(
@@ -2784,9 +2824,7 @@ def _conflicting_trigger_values(
     candidate that was about to be (wrongly) chosen.
     """
     conflicting: set[str] = set()
-    for rule in CONSTRAINT_RULES:
-        if rule["field"] != trigger:
-            continue
+    for rule in RULES_BY_FIELD.get(trigger, ()):
         if rule.get("presentation_gated") and presentation != "Masculine":
             continue
         if rule["type"] == "exclusion":
@@ -2844,17 +2882,7 @@ def _apply_constraints(
     for _ in range(_MAX_CONSTRAINT_ITERATIONS):
         changed = False
 
-        for rule in CONSTRAINT_RULES:
-            # A masculine-default trim only fires when the man reads Masculine; a
-            # Feminine/"Any" wardrobe leaves the feminine-coded pool intact.
-            if rule.get("presentation_gated") and presentation != "Masculine":
-                continue
-            # Trigger values are concrete option values (e.g. "no makeup",
-            # "Natural only"); match exactly. The "absence" notion applies only
-            # to prose rendering, never to whether a rule fires.
-            if resolved.get(rule["field"]) != rule["value"]:
-                continue
-
+        for rule in _firing_rules(resolved, presentation):
             if rule["type"] == "exclusion":
                 target = rule["excludes_field"]
                 excluded = set(rule["excludes_values"])

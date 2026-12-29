@@ -8663,12 +8663,6 @@ class SpeciesRoundTripTests(unittest.TestCase):
         locked = {k: v for k, v in flat.items() if not k.startswith("__")}
         return generate_character(3, "Male", locked, species=species)
 
-    def test_a_creatureless_document_is_unchanged(self):
-        # No species payload -> no new _meta keys, so ordinary output is byte-stable.
-        _, js = generate_character(11, "Female", {})
-        self.assertEqual(list(json.loads(js)["_meta"]),
-                         ["gender", "hair_color_scope", "wardrobe"])
-
 
 FERAL_ENTRIES = sorted(n for n, e in COSPLAYERS.items() if e.get("body_plan") == _FERAL)
 

@@ -1086,8 +1086,18 @@ User additions are first-class (0.46.1):
   archetype value must be a real field option; mask rules; creature structure (allowed keys:
   `class`, `palette`, `palette_pool`, slots; non-empty strings, `palette_pool` a non-empty list
   of strings); studio-backdrop/skin-tone/ethnicity affinity maps.
-- `python -m unittest discover -s tests -t . -v` — engine + creature + vault (headless). The
-  `-t .` is load-bearing: see "Frontend smoke tests" below.
+- `python scripts/run_tests.py` — engine + creature + vault (headless), one process per core.
+  It runs exactly what `python -m unittest discover -s tests -t . -v` finds, and fails if a
+  discovered test did not run. That single-process form still works; its `-t .` is
+  load-bearing: see "Frontend smoke tests" below.
+- **Test cost:** nearly all of it is seed sweeps, so the cost of one `generate_character` call
+  is the cost of the suite. If the suite slows down, profile that call and read
+  `run_tests.py --slowest 20` before cutting seeds or tests. There is no "only the tests a diff
+  touches" mode on purpose: one value in `data/` can move any field of any character, so
+  a diff cannot tell which sweeps are safe to skip.
+- **Tests must not share state** through a file in the repo or a module global left changed:
+  each may run in any process, in any order. Put expensive shared setup in `setUpClass`, which
+  the runner keeps together.
 - `npm run test:frontend` — jsdom tests against the real, unmodified `js/*.js` files. See
   "Frontend smoke tests" below for what this layer is and its honest limits.
 - **Version:** bump `pyproject.toml` on every functional commit — **minor** for feature/content,
@@ -1101,7 +1111,9 @@ User additions are first-class (0.46.1):
   `tests/frontend/fixtures/nodes.json` from live `define_schema()` output; rerun and commit
   after any schema change. `--check` is CI-enforced.
 - **CI:** `.github/workflows/ci.yml` runs `validate_data.py`, the unittest suite, all three
-  `--check` generators, and (in a separate job) the frontend jsdom suite on every push/PR.
+  `--check` generators, and (in a separate job) the frontend jsdom suite on every PR. There is
+  no run on a push to `main` (2.20.1): a merge that bumps the version runs it once, as the
+  publish gate below, and one that does not was already tested on its PR.
   Since 1.8.0 it is callable (`workflow_call`), every job has a 30-minute cap, a Windows leg
   runs the suite with autocrlf off, and `publish_action.yml` runs it first: `publish-node`
   `needs: ci`, with no new write scope.

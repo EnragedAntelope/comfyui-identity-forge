@@ -43,6 +43,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _datetime
+import functools
 import hashlib
 import importlib.util
 import json
@@ -403,7 +404,7 @@ def entry_hash(kind: str, name: str, reroll: int = 0) -> str:
     published images that no longer match what the node emits. The prose covers
     the entry's own text too, plus the gallery pins. ``reroll`` is the tile's
     recorded seed shift (see :func:`record_reroll`). Costs a full resolve per
-    entry, about 17 s for the whole roster.
+    entry, a few seconds for the whole roster.
 
     A local ``user_options.json`` merges into the data layer at import and can
     move prose, so ``--check`` is only meaningful in a tree without one (CI is).
@@ -546,11 +547,18 @@ def _unwrap(output: Any) -> tuple:
     raise RenderError(f"Cannot read node output of type {type(output).__name__}")
 
 
+@functools.cache
+def _schema_inputs(node_class: Any) -> tuple:
+    """A node's inputs, built once: the full roster asks for them thousands of times,
+    and building the dropdowns cost more than resolving the prose did."""
+    return tuple(node_class.define_schema().inputs)
+
+
 def _check_options(node_class: Any, pinned: dict[str, Any]) -> None:
     """Fail loudly if a pinned widget value is no longer one of the node's options."""
     options = {
         spec.id: list(spec.options)
-        for spec in node_class.define_schema().inputs
+        for spec in _schema_inputs(node_class)
         if getattr(spec, "options", None)
     }
     for key, value in pinned.items():
@@ -570,7 +578,7 @@ def _forge_kwargs(forge_class: Any, character_json: str, seed: int) -> dict[str,
     added to the pack is carried at its default of ``"Random"`` automatically.
     """
     kwargs: dict[str, Any] = {"seed": seed, "archetype_json": character_json}
-    for spec in forge_class.define_schema().inputs:
+    for spec in _schema_inputs(forge_class):
         if spec.id in kwargs:
             continue
         kwargs[spec.id] = FORGE_WIDGETS.get(spec.id, "Random")
@@ -598,7 +606,7 @@ def resolve_prose(kind: str, name: str, reroll: int = 0) -> str:
     if kind == "people":
         widgets = PEOPLE[name]["widgets"]
         _check_options(IdentityForge, widgets)
-        forge_kwargs = {spec.id: spec.default for spec in IdentityForge.define_schema().inputs
+        forge_kwargs = {spec.id: spec.default for spec in _schema_inputs(IdentityForge)
                         if hasattr(spec, "default")}
         forge_kwargs.update(seed=seed, archetype_json="", **widgets)
         return _forged_prose(IdentityForge, forge_kwargs, kind, name)
