@@ -8977,14 +8977,9 @@
         "rendered": "pre-existing"
       },
       "Pink Guard": {
-        "hash": "7aa33e31a10c33c5",
-        "published": true,
-        "rendered": "2026-12-23"
-      },
-      "Pink Guard (Squid Game)": {
-        "hash": "df84d65730f0f688",
-        "published": true,
-        "rendered": "2026-12-22"
+        "hash": "8a45c5f1adebe767",
+        "published": false,
+        "rendered": "2026-12-28"
       },
       "Pinocchio": {
         "hash": "26ff29b88f316ff0",
@@ -13987,7 +13982,7 @@
       }
     }
   },
-  "generated": "2026-12-28T18:05:54",
+  "generated": "2026-12-28T19:38:44",
   "render": {
     "cfg": 1,
     "enhancer_text_scale": 1.5,

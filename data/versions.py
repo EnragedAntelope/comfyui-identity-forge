@@ -1779,7 +1779,6 @@ ADDED_IN: dict[str, dict[str, str]] = {
         'Pillsbury Doughboy': "0.51.0",
         'Pinhead': "0.16.0",
         'Pink Guard': "0.87.0",
-        'Pink Guard (Squid Game)': "1.4.0",
         'Pinocchio': "0.53.0",
         'Pippi Longstocking': "0.18.0",
         'Pizzazz': "0.76.0",

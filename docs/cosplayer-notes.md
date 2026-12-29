@@ -70,6 +70,14 @@ source shows, with no outfit or body-type restriction.
 
 Do not leave any of these at the end of `costume`: the model draws the clothes and an ordinary face.
 
+### A mascot's human version (2.19.0)
+
+A popular full-suit mascot may carry a look named `Human version`: the character's own clothes on
+an ordinary person. Set `"covers_face": False, "covers_body": False`, name the ears (headband, cap
+or raised hood) first, then the clothes, and put makeup in `signature` for a woman. Painted noses
+and whiskers go last in `costume`. No fur, tail-only or bare looks, no word "mascot", and only
+characters people recognise from the clothes alone: robots, armour and monsters do not qualify.
+
 ### An unusual body: `anatomy_note`
 
 A count or a body plan buried in the `He wears …` garment list does not reach the

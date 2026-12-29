@@ -2694,7 +2694,6 @@ const COSPLAYER_FRANCHISES = {
   "Squid Game": [
     "Front Man",
     "Pink Guard",
-    "Pink Guard (Squid Game)",
     "Seong Gi-hun"
   ],
   "Star Fox": [
@@ -3628,8 +3627,6 @@ const MASK_LABELS = {
 /** 2.19.0 look names, old to new. Mirrors _RENAMED_LOOKS in the Python node. */
 const RENAMED_LOOKS = {
   "Masked metallic suit": "Metallic violet suit",
-  "Triangle mask": "Triangle soldier",
-  "Square mask": "Square manager",
   "Golden Age gown": "Golden Age",
 };
 /** Big Bertha's old alternate: now the main look with the mask toggle off. */

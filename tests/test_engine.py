@@ -1422,6 +1422,34 @@ class CosplayerTests(unittest.TestCase):
                      if re.search(r"\b(?:un)?mask(?:ed)?\b", look, re.I)]
         self.assertEqual(offenders, [])
 
+    def test_a_mascots_human_look_is_an_ordinary_person(self):
+        """No suit, head or suit frame, in either look level; a seed roll keeps the suit."""
+        from nodes.identity_forge_cosplayer import (
+            _COSTUME_ONLY, _FULL, _is_human_look, _look_names)
+
+        found = [(name, _look_names(entry)[i])
+                 for name, entry in COSPLAYERS.items()
+                 for i, alt in enumerate(entry.get("costumes") or ())
+                 if _is_human_look(entry, alt)]
+        self.assertIn(("Minnie Mouse", "Human version"), found)
+        for name, look in found:
+            entry = COSPLAYERS[name]
+            for level in (_COSTUME_ONLY, _FULL):
+                with self.subTest(name=name, level=level):
+                    text = build_cosplayer_json(name, 3, look_level=level, look=look)
+                    document = json.loads(text)
+                    meta = document["_meta"]
+                    self.assertFalse(meta["covers_face"] or meta["covers_body"])
+                    for key in ("mask", "subject", "size_scale", "covers_skin"):
+                        self.assertNotIn(key, meta)
+                    self.assertIn(document.get("Body", {}).get("height"), (None, "None"))
+                    self.assertNotIn(entry["mask"], text)
+                    self.assertNotRegex(document["Clothing"]["outfit_description"],
+                                        r"mascot|all-over|\bfur\b")
+            for seed in range(6):
+                self.assertEqual(
+                    _pick_look(entry, random.Random(seed))["costume"], entry["costume"])
+
     def test_looks_renamed_in_2_19_0_keep_their_outfit(self):
         from nodes.identity_forge_cosplayer import IdentityForgeCosplayer
 
@@ -1432,8 +1460,6 @@ class CosplayerTests(unittest.TestCase):
             return document["Clothing"]["outfit_description"], document["_meta"].get("mask")
         for character, old, new in (
                 ("Medusa", "Masked metallic suit", "Metallic violet suit"),
-                ("Pink Guard (Squid Game)", "Triangle mask", "Triangle soldier"),
-                ("Pink Guard (Squid Game)", "Square mask", "Square manager"),
                 ("Catwoman", "Golden Age gown", "Golden Age")):
             self.assertEqual(outfit(character, old), outfit(character, new))
             self.assertNotEqual(outfit(character, old), outfit(character, "Main look"))

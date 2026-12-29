@@ -3827,6 +3827,11 @@ name from `costume_names` (one per `costumes` item). `_pick_look(entry, rng, loo
   `_RENAMED_LOOKS` and its JS mirror `RENAMED_LOOKS` (2.19.0), so old workflows keep the outfit.
 - **A look is a different outfit.** With and without a mask is the `mask` toggle's job; a test
   refuses a look name that says "mask", "masked" or "unmasked".
+- **A mascot's `Human version` (2.19.0)** is a dict alternate that sets `covers_face` and
+  `covers_body` to False on an entry that has both. `_is_human_look` recognises it by that, and
+  `_pick_look` then drops `physique`, `size_scale`, `scale_prose` and `subject`, which describe
+  the suit. It is worn only when picked by name: every seed roll skips it, or a workflow saved
+  before 2.13.0 and the *Mascot suits only* filter would hand back a person.
 - **The mask dropdown shows labels, not its stored values (2.19.0):** `options.getOptionLabel`
   on the widget, which both renderers read. Relabel a combo this way; renaming a stored value
   breaks saved workflows and API prompts.

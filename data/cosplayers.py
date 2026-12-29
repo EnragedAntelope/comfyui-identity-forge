@@ -5605,6 +5605,16 @@ COSPLAYERS: dict[str, dict] = {
         "size_scale": "tiny",
         "scale_prose": "tiny and barely over a foot tall",
         "physique": {"body_type": "plump", "height": "very petite"},
+        "costumes": [
+            {
+                "costume": "a bright yellow hoodie with the hood up and topped with two long pointed "
+                           "ears tipped in black, yellow joggers, yellow high-top sneakers, and a "
+                           "jagged brown-and-yellow lightning-bolt tail, with a round red circle "
+                           "painted on each cheek",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Charizard": {
         "franchise": "Pokemon",
@@ -9913,6 +9923,19 @@ COSPLAYERS: dict[str, dict] = {
                 "with two large round black ears, a molded peach muzzle, a small black "
                 "nose, big cartoon eyes with long lashes and a big red polka-dot bow",
         "physique": {"body_type": "petite and slim", "height": "very petite"},
+        "costumes": [
+            {
+                "costume": "a black headband with two large round black mouse ears and a big red "
+                           "polka-dot bow, a red knee-length dress with white polka dots and short "
+                           "puffed sleeves, white gloves, black tights, and yellow heeled shoes, with "
+                           "a small black mouse nose painted on",
+                "covers_face": False, "covers_body": False,
+                "signature": {"makeup_style": "soft glam", "eyeliner": "dramatic winged",
+                              "lashes": "bold thick mascara", "blush": "rosy blush",
+                              "lips_makeup": "classic red"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Mary Poppins": {
         "franchise": "Mary Poppins",
@@ -9963,6 +9986,16 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a grey rabbit face with a small pink nose, large violet eyes, buck "
                 "teeth, a white muzzle, and tall upright grey ears with pink insides",
         "physique": {"body_type": "athletic", "height": "petite"},
+        "costumes": [
+            {
+                "costume": "a headband with tall upright grey rabbit ears with pink insides, a blue "
+                           "ZPD police uniform shirt with a badge, dark blue trousers, a black utility "
+                           "belt, black boots, and a small round white tail",
+                "covers_face": False, "covers_body": False,
+                "signature": {"makeup_style": "soft natural makeup"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Star Butterfly": {
         "franchise": "Star vs. the Forces of Evil",
@@ -11503,6 +11536,16 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a blue hedgehog head with six swept-back spiky quills and large "
                 "connected green eyes",
         "physique": {"body_type": "slim", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a bright blue zip-up hoodie over a cream T-shirt, bright blue trousers, "
+                           "white gloves, and red-and-white running shoes with gold buckles",
+                "covers_face": False, "covers_body": False,
+                "signature": {"hair_color": "electric blue", "hair_length": "ear length",
+                              "hair_style": "windswept", "eye_color": "green"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Bowser": {
         "franchise": "Super Mario",
@@ -11549,6 +11592,14 @@ COSPLAYERS: dict[str, dict] = {
                    "with gold trim, puffy white plush trousers, white mitten hands and brown "
                    "shoes",
         "physique": {"body_type": "stocky", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a round white mushroom-cap hat with large red spots, a blue vest with gold "
+                           "trim over a white T-shirt, baggy white trousers, and brown shoes",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Wario": {
         "franchise": "Super Mario",
@@ -11696,6 +11747,15 @@ COSPLAYERS: dict[str, dict] = {
                 "buck teeth",
         "physique": {"body_type": "lean", "height": "tall"},
         "prop": "a half-eaten orange carrot",
+        "costumes": [
+            {
+                "costume": "a headband with very long upright grey rabbit ears, a light grey suit "
+                           "jacket over a white T-shirt, light grey trousers, white gloves, and white "
+                           "sneakers",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Daffy Duck": {
         "franchise": "Looney Tunes",
@@ -11742,6 +11802,16 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a black mouse head with two large round ears, a peach face, and cheerful "
                 "eyes",
         "physique": {"body_type": "slim", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a black skullcap topped with two large round black mouse ears, a black "
+                           "long-sleeved T-shirt, red shorts with two large white buttons on the "
+                           "front, white gloves, and big yellow shoes, with a small black mouse nose "
+                           "painted on",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Donald Duck": {
         "franchise": "Mickey Mouse & Friends",
@@ -11753,6 +11823,14 @@ COSPLAYERS: dict[str, dict] = {
                    "trousers",
         "mask": "a white duck head with an orange bill and blue eyes",
         "physique": {"body_type": "stocky", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a blue sailor cap with a black ribbon, a blue sailor shirt with gold "
+                           "buttons and a large red bow tie, white trousers, and bright orange shoes",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Goofy": {
         "franchise": "Mickey Mouse & Friends",
@@ -11763,6 +11841,15 @@ COSPLAYERS: dict[str, dict] = {
                    "hat, white gloves, and oversized brown shoes",
         "mask": "a black dog face with long droopy ears, two buck teeth, and kind eyes",
         "physique": {"body_type": "lean", "height": "very tall"},
+        "costumes": [
+            {
+                "costume": "a tall green hat with two long floppy black dog ears hanging from its "
+                           "sides, an orange turtleneck under a black vest, blue trousers, white "
+                           "gloves, and oversized brown shoes",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Maid Marian": {
         "franchise": "Robin Hood (1973)",
@@ -11844,6 +11931,14 @@ COSPLAYERS: dict[str, dict] = {
                 "eyes, and a wide toothy mouth, carried on a four-armed body: an upper "
                 "pair of arms at the shoulders and a smaller second pair below them",
         "physique": {"body_type": "stocky", "height": "petite"},
+        "costumes": [
+            {
+                "costume": "a blue hoodie with a pale blue front and two large notched koala-like ears "
+                           "on its raised hood, blue joggers, and white sneakers",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Gru": {
         "franchise": "Despicable Me",
@@ -11900,6 +11995,15 @@ COSPLAYERS: dict[str, dict] = {
                    "with stripes, and black shoes, on a square porous yellow sponge body",
         "mask": "a square porous yellow face with big blue eyes and prominent buck teeth",
         "physique": {"body_type": "slim", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a bright yellow cardigan dotted with round sponge holes over a white shirt "
+                           "with a red tie, square-cut brown shorts with a black belt, white knee "
+                           "socks with one red and one blue stripe, and polished black shoes",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Patrick Star": {
         "franchise": "Nickelodeon",
@@ -12211,6 +12315,14 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a round golden-yellow bear face with small black eyes",
         "physique": {"body_type": "plump", "height": "short"},
         "prop": "a round earthenware honey pot",
+        "costumes": [
+            {
+                "costume": "a headband with two small round golden-yellow bear ears, a red knitted "
+                           "sweater, golden-yellow corduroy trousers, and brown boots",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Tigger": {
         "franchise": "Winnie the Pooh",
@@ -12221,6 +12333,15 @@ COSPLAYERS: dict[str, dict] = {
                    "springy coiled tail",
         "mask": "an orange-and-black tiger face with large eyes and a wide grin",
         "physique": {"body_type": "athletic", "height": "average height"},
+        "costumes": [
+            {
+                "costume": "an orange hoodie with bold black tiger stripes, a cream front and two "
+                           "small round ears on its raised hood, matching orange striped trousers, a "
+                           "long springy striped tail, and black sneakers",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Eeyore": {
         "franchise": "Winnie the Pooh",
@@ -14430,6 +14551,16 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a wide grinning cat head with an enormous toothy smile, large bright "
                 "yellow eyes, and pink-and-purple striped fur",
         "physique": {"body_type": "chubby", "height": "average height"},
+        "costumes": [
+            {
+                "costume": "a headband with two pointed magenta cat ears, a magenta-pink sweater "
+                           "banded with broad purple stripes, purple trousers, a long pink-and-purple "
+                           "striped tail, and purple shoes, with thin black whiskers drawn on the "
+                           "cheeks",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
 
     # --- Beauty and the Beast (Belle / Gaston already present) -----------
@@ -15625,6 +15756,17 @@ COSPLAYERS: dict[str, dict] = {
                    "rabbit arms and legs, furry tan rabbit paws for hands, and a fluffy "
                    "rabbit tail",
         "physique": {"body_type": "athletic", "height": "average height"},
+        "costumes": [
+            {
+                "costume": "a headband with very long upright tan rabbit ears, a purple-and-white Tune "
+                           "Squad basketball jersey numbered 10 with matching shorts, white "
+                           "wristbands, and white high-top sneakers",
+                "covers_face": False, "covers_body": False,
+                "signature": {"hair_color": "golden blonde", "hair_length": "mid back",
+                              "hair_style": "high ponytail", "makeup_style": "soft natural makeup"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Anastasia": {
         "franchise": "Anastasia",
@@ -22320,6 +22462,15 @@ COSPLAYERS: dict[str, dict] = {
                    "even, all-over coat of white fur",
         "prop": "a large gold pocket watch on a chain",
         "physique": {"body_type": "slim", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a headband with tall upright white rabbit ears, round spectacles, a "
+                           "mustard yellow waistcoat over a white ruffled shirt with a red bow tie, a "
+                           "burgundy tailcoat, grey trousers, white gloves, and black shoes",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
 
     # === v0.77.0 franchise-lead audit: Fantasy & Literature =============
@@ -22336,6 +22487,15 @@ COSPLAYERS: dict[str, dict] = {
                    "tail",
         "prop": "a red and white striped umbrella",
         "physique": {"body_type": "lean", "height": "very tall"},
+        "costumes": [
+            {
+                "costume": "a very tall red-and-white striped stovepipe hat, a large red bow tie over "
+                           "a black turtleneck, black trousers, white gloves, black shoes, and a long "
+                           "black tail, with a small black nose and thin whiskers painted on",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Glinda": {
         "franchise": "The Wizard of Oz",
@@ -23032,6 +23192,17 @@ COSPLAYERS: dict[str, dict] = {
                    "skirt, a pink bow at the tail, and purple heeled shoes, over "
                    "an even, all-over coat of white feathers",
         "physique": {"body_type": "petite and slim", "height": "petite"},
+        "costumes": [
+            {
+                "costume": "a headband with one oversized pink bow, a lilac blouse with puffed sleeves "
+                           "and a matching flared skirt, a chunky gold bangle, white tights, and "
+                           "purple heeled shoes",
+                "covers_face": False, "covers_body": False,
+                "signature": {"makeup_style": "soft glam", "eye_makeup": "rosy mauve",
+                              "lashes": "dramatic falsies", "lips_makeup": "pink"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Fairy Godmother": {
         "franchise": "Cinderella",
@@ -23128,6 +23299,15 @@ COSPLAYERS: dict[str, dict] = {
                    "striped tie and grey trousers, over an even, all-over coat "
                    "of russet fox fur with a long bushy tail",
         "physique": {"body_type": "lean", "height": "average height"},
+        "costumes": [
+            {
+                "costume": "a headband with two pointed russet fox ears tipped in black, a pale green "
+                           "short-sleeved Hawaiian shirt with a loosened striped tie, grey trousers, "
+                           "brown shoes, and a long bushy russet fox tail",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
 
     # === Record of Ragnarok ==============================================
@@ -24371,12 +24551,28 @@ COSPLAYERS: dict[str, dict] = {
     "Pink Guard": {
         "franchise": "Squid Game",
         "gender": "Male",
+        # A masked uniform: filed Male by the same convention as `Stormtrooper`,
+        # though the guards are mixed-gender. The rank symbol is the only thing that
+        # varies, so the triangle and square ranks ride as mask-only alternates.
         "covers_face": True,
-        "costume": "a fuchsia-pink hooded jumpsuit zipped to the throat, a black belt at the "
-                   "waist, and black boots, with black gloves",
-        # One shape, stated. Offering alternatives inside a single string renders
-        # all of them at once.
-        "mask": "a smooth matte black mask bearing a single white circle at its centre",
+        "covers_hair": True,
+        "mask": "a black ant-faced mask with mandible lines across the lower half and a white "
+                "circle at the brow",
+        "costume": "a hooded hot pink boiler suit zipped to the throat, a black belt, black "
+                   "gloves and black boots",
+        # A dict alternate must carry its own `costume` (validate_data enforces it),
+        # so the uniform is restated and only the rank symbol changes.
+        "costumes": [
+            {"costume": "a hooded hot pink boiler suit zipped to the throat, a black belt, "
+                        "black gloves and black boots",
+             "mask": "a black ant-faced mask with mandible lines across the lower half and a "
+                     "white triangle at the brow"},
+            {"costume": "a hooded hot pink boiler suit zipped to the throat, a black belt, "
+                        "black gloves and black boots",
+             "mask": "a black ant-faced mask with mandible lines across the lower half and a "
+                     "white square at the brow"},
+        ],
+        "costume_names": ["Triangle soldier", "Square manager"],
         "physique": {"body_type": "athletic", "height": "average height"},
     },
 
@@ -26255,6 +26451,17 @@ COSPLAYERS: dict[str, dict] = {
                 "ears, rosy blush spots on the cheeks, and a gentle open-mouth smile",
         "prop": "a toy hammer",
         "physique": {"body_type": "petite and slim", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a headband with two floppy golden-yellow dog ears, a green tartan dress "
+                           "with a white collar and cuffs, white knee socks, and black shoes",
+                "covers_face": False, "covers_body": False,
+                "signature": {"hair_color": "golden blonde", "hair_length": "shoulder length",
+                              "hair_style": "top knot", "makeup_style": "soft natural makeup",
+                              "blush": "rosy blush"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Bill Cipher": {
         "franchise": "Gravity Falls",
@@ -26811,6 +27018,18 @@ COSPLAYERS: dict[str, dict] = {
                 "a red hairband, large bright green eyes, and a small black nose",
         "physique": {"body_type": "slim", "height": "short"},
         "prop": "a huge red-and-white mallet",
+        "costumes": [
+            {
+                "costume": "a red headband with two small pink hedgehog ears, a flared red dress with "
+                           "white trim at the hem, white gloves with gold bangles, and tall "
+                           "red-and-white boots",
+                "covers_face": False, "covers_body": False,
+                "signature": {"makeup_style": "soft glam", "hair_color": "hot pink",
+                              "hair_length": "chin length bob", "eye_color": "green",
+                              "lips_makeup": "pink"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Rouge the Bat": {
         "franchise": "Sonic the Hedgehog",
@@ -26824,6 +27043,18 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a white bat head with tall pointed ears, teal eyes shaded by "
                 "violet lids, and a tiny black nose",
         "physique": {"body_type": "slim", "height": "average height"},
+        "costumes": [
+            {
+                "costume": "a headband with two tall pointed white bat ears, a black jumpsuit with a "
+                           "large pink heart-shaped front panel, long white gloves, tall white boots "
+                           "with pink hearts at the toe, and small black bat wings on the back",
+                "covers_face": False, "covers_body": False,
+                "signature": {"hair_color": "white", "hair_length": "chin length bob",
+                              "makeup_style": "bold glam", "eye_makeup": "colorful bold eyeshadow",
+                              "lips_makeup": "pink"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Elora": {
         "franchise": "Spyro",
@@ -29183,33 +29414,6 @@ COSPLAYERS: dict[str, dict] = {
                    "bare feet",
         "signature": {"body_type": "athletic", "height": "average height"},
     },
-    "Pink Guard (Squid Game)": {
-        "franchise": "Squid Game",
-        "gender": "Male",
-        # A masked uniform: filed Male by the same convention as `Stormtrooper`,
-        # though the guards are mixed-gender. The rank symbol is the only thing that
-        # varies, so the triangle and square ranks ride as mask-only alternates.
-        "covers_face": True,
-        "covers_hair": True,
-        "mask": "a black ant-faced mask with mandible lines across the lower half and a white "
-                "circle at the brow",
-        "costume": "a hooded hot pink boiler suit zipped to the throat, a black belt, black "
-                   "gloves and black boots",
-        # A dict alternate must carry its own `costume` (validate_data enforces it),
-        # so the uniform is restated and only the rank symbol changes.
-        "costumes": [
-            {"costume": "a hooded hot pink boiler suit zipped to the throat, a black belt, "
-                        "black gloves and black boots",
-             "mask": "a black ant-faced mask with mandible lines across the lower half and a "
-                     "white triangle at the brow"},
-            {"costume": "a hooded hot pink boiler suit zipped to the throat, a black belt, "
-                        "black gloves and black boots",
-             "mask": "a black ant-faced mask with mandible lines across the lower half and a "
-                     "white square at the brow"},
-        ],
-        "costume_names": ["Triangle soldier", "Square manager"],
-        "physique": {"body_type": "athletic", "height": "average height"},
-    },
     "Jinu": {
         "franchise": "KPop Demon Hunters",
         "gender": "Male",
@@ -29597,6 +29801,15 @@ COSPLAYERS: dict[str, dict] = {
         "size_scale": "tiny",
         "scale_prose": "tiny and about three feet tall",
         "physique": {"body_type": "chubby", "height": "very petite"},
+        "costumes": [
+            {
+                "costume": "a yellow knit beanie with large round silver-rimmed goggles on a black "
+                           "strap pushed up over it, a bright yellow long-sleeved T-shirt, blue denim "
+                           "dungarees with a single front pocket, black rubber gloves, and black boots",
+                "covers_face": False, "covers_body": False,
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     # --- The Invisibles (Vertigo) ---------------------------------------
     "Lord Fanny": {
@@ -30084,6 +30297,17 @@ COSPLAYERS: dict[str, dict] = {
                 "yellow oval nose, three black whiskers on each cheek, and a red bow over "
                 "the left ear",
         "physique": {"body_type": "plump", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a white headband with two pointed white cat ears and a red bow over the "
+                           "left ear, blue denim overalls over a plain yellow T-shirt, and white sneakers, "
+                           "with three thin black whiskers drawn on each cheek",
+                "covers_face": False, "covers_body": False,
+                "signature": {"makeup_style": "soft natural makeup", "blush": "soft pink blush",
+                              "lips_makeup": "pink"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Kuromi": {
         "franchise": "Sanrio",
@@ -30096,6 +30320,18 @@ COSPLAYERS: dict[str, dict] = {
                 "mischievous grin, inside a black jester hood with two long floppy ear "
                 "points and a pink skull emblem on the front",
         "physique": {"body_type": "petite and slim", "height": "short"},
+        "costumes": [
+            {
+                "costume": "a black jester hood with two long floppy ear points and a pink skull "
+                           "emblem on the front, a short-sleeved black dress with white ruffled trim, "
+                           "black-and-purple striped tights, chunky black boots, and a thin black "
+                           "devil tail with a pointed tip",
+                "covers_face": False, "covers_body": False,
+                "signature": {"makeup_style": "gothic dark makeup", "eye_makeup": "smoky black",
+                              "eyeliner": "bold cat eye"},
+            },
+        ],
+        "costume_names": ["Human version"],
     },
     "Domo-kun": {
         # NHK's mascot, worn as a suit at events: the mascot route.

@@ -543,8 +543,6 @@ _LOOK_OVERRIDE_KEYS = (
 #: RENAMED_LOOKS in js/identity_forge_cosplayer.js.
 _RENAMED_LOOKS = {
     "Masked metallic suit": "Metallic violet suit",
-    "Triangle mask": "Triangle soldier",
-    "Square mask": "Square manager",
     "Golden Age gown": "Golden Age",
 }
 #: Big Bertha's old alternate: the main look with the mask toggle off.
@@ -567,6 +565,14 @@ def _looks_by_character() -> dict[str, list[str]]:
             if entry.get("costumes")}
 
 
+def _is_human_look(entry: dict, alternate: object) -> bool:
+    """Whether ``alternate`` shows a mascot-suit character as a person in its clothes."""
+    return (bool(entry.get("covers_face") and entry.get("covers_body"))
+            and isinstance(alternate, dict)
+            and not alternate.get("covers_face", True)
+            and not alternate.get("covers_body", True))
+
+
 def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dict:
     """Return ``entry`` with one costume from its ``costumes`` pool applied.
 
@@ -576,12 +582,22 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
     wear, or asks for an ``rng`` pick per seed (the default, and what every release
     before 2.13.0 always did); a name this entry lacks gives the main look. Shared
     keys (size_scale, physique, franchise, gender) are never per-look, so scale and
-    the person underneath are stable across costumes.
+    the person underneath are stable across costumes. The exception is a mascot's
+    human look (:func:`_is_human_look`): those keys describe the suit, so it drops them.
+    It is worn only when asked for by name: the roll skips it, so workflows older than
+    2.13.0 and the Random scopes (Mascot, Tiny) keep the suit they were promised.
 
     Returns ``entry`` unchanged (and consumes no RNG) when there are no alternates, so
     the 900+ single-costume entries reproduce their existing seeds exactly.
     """
     alternates = entry.get("costumes")
+    if look == _LOOK_RANDOM and any(_is_human_look(entry, alt) for alt in alternates or ()):
+        kept = [i for i, alt in enumerate(alternates) if not _is_human_look(entry, alt)]
+        weights = entry.get("costume_weights")
+        entry = {**entry, "costumes": [alternates[i] for i in kept]}
+        if weights:
+            entry["costume_weights"] = [weights[0], *(weights[i + 1] for i in kept)]
+        alternates = entry["costumes"]
     if not alternates:
         return entry
     pool: list[dict] = [{"costume": entry["costume"]}]
@@ -597,6 +613,9 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
         chosen = pool[1 + names.index(look)] if look in names else pool[0]
     merged = dict(entry)
     merged.pop("costumes", None)
+    if _is_human_look(entry, chosen):
+        for key in ("physique", "size_scale", "scale_prose", "subject"):
+            merged.pop(key, None)
     # Overlay only the keys the chosen look actually sets; absent keys fall back to the
     # entry-level value already in ``merged`` (a plain-string alternate sets only
     # ``costume``). A face-visible alternate of a masked character sets

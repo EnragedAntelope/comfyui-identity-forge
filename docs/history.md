@@ -2405,10 +2405,10 @@ Random characters (plain node) are unchanged; Cosplayer Random picks move due to
 **Mask-only looks folded into the toggle.** Looks named for a mask were checked one by one.
 Same outfit with or without the mask, so the look is gone and the `mask` toggle does it:
 `Spider-Gwen` (`Masked`), `Gabimaru` (`Masked`), `Big Bertha` (`No mask`). Really different
-outfits, so renamed: `Medusa` `Masked metallic suit` to `Metallic violet suit`,
-`Pink Guard (Squid Game)` `Triangle mask` / `Square mask` to `Triangle soldier` /
-`Square manager` (the shapes are ranks: circle worker, triangle soldier, square manager). Old
-names still load, in saved workflows and API prompts (`_RENAMED_LOOKS`). **Changed on purpose:**
+outfits, so renamed: `Medusa` `Masked metallic suit` to `Metallic violet suit`, and the Pink
+Guard's `Triangle mask` / `Square mask` to `Triangle soldier` / `Square manager` (the shapes are
+ranks: circle worker, triangle soldier, square manager). `Medusa`'s old name still loads, in
+saved workflows and API prompts (`_RENAMED_LOOKS`). **Changed on purpose:**
 `Spider-Gwen` and `Gabimaru` now wear the mask by default, because "Default" means mask on for
 every other character; pick *Unmasked (show face)* for the bare face. New key
 `unmasked_costume` covers a mask that lives in the costume text.
@@ -2432,5 +2432,18 @@ one run per look, then restores the character and costume.
 purple dress, open-faced purple cat-eared cap, high-collared green cape, green gloves and boots, wavy dark
 hair past the shoulders.
 
+**One Pink Guard.** The roster had `Pink Guard` and `Pink Guard (Squid Game)`. The second one's
+text (closer to the show, with the rank looks) now ships as `Pink Guard`. The suffixed name is
+gone with no alias, by the maintainer's choice; a workflow that saved it must pick again.
+
+**Human versions of the mascots.** For a full mascot suit *Costume only* and *Full character*
+look nearly the same, because the suit hides the person. Well-known mascots people really dress
+up as (Minnie Mouse, Hello Kitty, Pikachu, Sonic and others) have a `Human version` look: an
+ordinary person in the character's clothes, with an ears headband or hat and makeup.
+*Costume only* was not redefined for them: it means "random person in the costume" everywhere
+else, and every saved mascot workflow would have changed. For the same reason a seed roll (*Random look
+(by seed)*, a Random character) never picks a human version; choose it by name or with *Queue all
+looks*. See architecture.md -> "Choosing a look".
+
 Random characters (plain node) are unchanged. *Random look (by seed)* picks differently for
-`Spider-Gwen`, `Gabimaru` and `Big Bertha`, which have one look fewer.
+`Spider-Gwen`, `Gabimaru` and `Big Bertha`, which have one look fewer. A Random character shifts only because the roster has one entry fewer.
