@@ -1672,25 +1672,49 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a form-fitting bodysuit of overlapping leaves and vines, smooth, flawless "
                    "vivid green skin from head to toe including the face, with bold red lips "
                    "and tiny leaves entwined in the hair",
-        # Alternates keep the iconic green body-paint (all popular Ivy looks are green) and
-        # only vary the outfit; the phrase "smooth, flawless vivid green skin" is retained
-        # verbatim so the body-paint anchor colour stays "vivid green" across every look.
+        # The phrase "smooth, flawless vivid green skin" is the body-paint anchor, kept
+        # verbatim in every green look. The Silver Age and New 52 looks have human skin, so
+        # they leave it out and `physique` supplies the tone.
         "costumes": [
             "a strapless leotard of overlapping green leaves with a high leafy collar and "
             "leafy cuffs, over smooth, flawless vivid green skin, with bold red lips and small "
             "leaves woven through the hair",
-            "a bodysuit woven from living leaves and curling vines, over smooth, flawless "
-            "vivid green skin, with bold red lips and leaves entwined in the hair",
-            # Arkhamverse (Arkham Asylum / City) look: a corset of red and green leaves
-            # laced with thorny vines over pale green skin, torn dark leggings.
-            "a tightly-laced bodice of layered red and green leaves wound with thorny vines, "
-            "torn dark green leggings, and vine wraps climbing the arms, over smooth, flawless "
-            "vivid green skin, with dark red lips and leaves threaded through the hair",
+            # Arkham Asylum: the inmate shirt.
+            "a dark red long-sleeved inmate shirt with a pointed collar, the sleeves rolled to the "
+            "elbow, fastened by only two buttons over the chest and hanging open below to bare "
+            "the midriff, low shorts covered in overlapping green leaves, bare feet, and thin vines around the forearms and calves, "
+            "over smooth, flawless vivid green skin, "
+            "with small leaves tangled in the hair",
+            {   # Batman #181 (1966) to the 1980s
+                "costume": "a strapless corset-like one-piece with a full bodice of overlapping "
+                           "dark green ivy leaves, jagged leaf tips along the hem, light green tights, green leaf cuffs at the wrists, "
+                           "pointed green pixie shoes, a crown of green ivy leaves, and classic "
+                           "red lipstick",
+                "signature": {"hair_color": "bright red", "hair_length": "shoulder length",
+                              "hair_texture": "wavy", "eye_color": "green"},
+            },
+            {
+                "costume": "a black full-body catsuit closed up to a high collar, black gloves, "
+                           "the suit overgrown with patches of yellow-green moss and creeping leafy vines, "
+                           "a red-mouthed Venus flytrap growing on each shoulder, and dark green "
+                           "lipstick",
+                "signature": {"hair_color": "deep red", "hair_length": "very long",
+                              "hair_texture": "sleek straight", "eye_color": "green"},
+            },
+            # Queen Ivy (Fear State, 2021)
+            "a crown of thorny branches and gold leaves, a long cream wrap robe printed with pale "
+            "green clover leaves with wide draped sleeves and a trailing hem, and thorny vines "
+            "winding up the legs, over smooth, flawless vivid green skin, with dark red lips",
+            # The 2022 solo series
+            "an open oversized tan trench coat over a dark green turtleneck, worn brown work "
+            "trousers and muddy hiking boots, over smooth, flawless vivid green skin, with small "
+            "mushrooms and wildflowers growing in the hair",
         ],
-        "costume_names": ["Classic leaf leotard", "Living vines", "Arkham"],
+        "costume_names": ["Classic leaf leotard", "Arkham", "Silver Age", "New 52", "Queen Ivy",
+                          "Road trip"],
         "signature": {"hair_color": "bright red", "hair_length": "waist length",
                       "hair_style": "worn down", "eye_color": "green"},
-        "physique": {"body_type": "voluptuous", "height": "tall"},
+        "physique": {"body_type": "voluptuous", "height": "tall", "skin_tone": "fair"},
     },
     "Catwoman": {
         "franchise": "DC",
@@ -2269,7 +2293,7 @@ COSPLAYERS: dict[str, dict] = {
                            "collar, a long flowing red neck scarf, black opera gloves, black "
                            "thigh-high boots, and a black domino mask",
             },
-            # Cosmic Binary form (white-and-red suit, blazing flame-crowned hair).
+            # Carol lit up with cosmic power, still human; the red-skinned form is "Binary".
             {
                 "costume": "a sleek white-and-crimson cosmic suit with golden star-trimmed "
                            "cuffs and boots, the hair and fists blazing with swirling white-gold "
@@ -2279,7 +2303,7 @@ COSPLAYERS: dict[str, dict] = {
                               "hair_style": "windswept"},
             },
         ],
-        "costume_names": ["Classic black leotard", "1977 Ms. Marvel", "Binary"],
+        "costume_names": ["Classic black leotard", "1977 Ms. Marvel", "Cosmic power-up"],
         "costume_weights": [2, 1, 1, 1],
         "signature": {"hair_color": "golden blonde", "hair_length": "slightly past shoulders",
                       "hair_style": "worn down", "eye_color": "bright blue"},
@@ -6694,17 +6718,57 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Female",
         "anatomy_note": "a strong jaw, bold features and the hugely muscled arms, shoulders and "
                         "thighs of a champion bodybuilder",
-        "costume": "a purple-and-white sleeveless high-cut costume with white gloves and boots",
+        "costume": "a purple domino mask over the eyes and upper face, a "
+                   "form-fitting deep violet-purple long-sleeved one-piece bodysuit with a deep "
+                   "plunging V-neckline showing the upper chest and collarbone and high-cut hips "
+                   "that leave the legs bare, rows of small sharp purple spikes along the outer "
+                   "edges of the forearms and upper arms, a wide metallic gold belt with jagged crown-like "
+                   "points along its top and bottom edges, bare hands, and dark purple thigh-high "
+                   "boots with flared folded cuffs",
+        "unmasked_costume": "a form-fitting deep violet-purple long-sleeved one-piece bodysuit "
+                            "with a deep plunging V-neckline showing the upper chest and "
+                            "collarbone and high-cut hips that leave the legs bare, rows of "
+                            "small sharp purple spikes "
+                            "along the outer edges of the forearms and upper arms, a wide "
+                            "metallic gold belt with jagged crown-like points along its top and "
+                            "bottom edges, bare hands, and dark purple thigh-high boots with "
+                            "flared folded cuffs",
         "costumes": [
-            "a purple mask worn over the eyes and upper face with the long hair flowing free "
-            "above it, a purple sleeveless wrestling bodysuit with jagged spiked "
-            "shoulder pieces",
-            "a high-cut purple leotard with white trim, white gloves and thigh-high white boots",
+            "a black headband, a sleeveless bright purple wrestling leotard with a black panel "
+            "down the front, a wide black utility belt, black wrist gauntlets and knee-high "
+            "black wrestling boots",
+            {   # Black Bolt #8 (2017)
+                "costume": "a purple mask over the eyes, segmented blue-violet body armor with a "
+                           "black center panel and gold trim, heavy shoulder and upper-arm plates "
+                           "covered in short spikes, magenta gauntlets, gray armored leggings, "
+                           "violet knee guards and armored boots",
+                "unmasked_costume": "segmented blue-violet body armor with a black center panel "
+                                    "and gold trim, heavy shoulder and upper-arm plates covered "
+                                    "in short spikes, magenta gauntlets, gray armored leggings, "
+                                    "violet knee guards and armored boots",
+            },
+            {   # Gamma Flight #3 (2021)
+                "costume": "a black high-cut sleeveless bodysuit with a dark green yoke and "
+                           "high collar edged in gold, a gold eight-pointed star badge at each "
+                           "shoulder, and black boots",
+                "signature": {"hair_color": "deep red", "hair_length": "very long",
+                              "hair_texture": "sleek straight"},
+            },
+            {   # She-Hulk #1 (2022)
+                "costume": "a cropped dark purple leather moto jacket with silver studs and spikes "
+                           "on the shoulders and cuffs, a fitted low-cut pink tank top, a spiked "
+                           "black choker, high-waisted blue denim jeans, a wide angular gold "
+                           "metal waist belt, chunky cuffed dark purple combat boots, bold eye "
+                           "makeup and dark lipstick, and oversized designer sunglasses pushed "
+                           "up on the head",
+                "signature": {"hair_color": "strawberry blonde", "hair_length": "very long",
+                              "hair_texture": "beachy waves"},
+            },
         ],
-        "costume_names": ["Spiked wrestler", "Purple leotard"],
-        "eyes": "green",
-        "signature": {"hair_color": "deep red", "hair_length": "very long",
-                      "hair_texture": "wavy"},
+        "costume_names": ["Wrestling leotard", "Spiked armor", "Gamma Flight", "Street glam"],
+        "eyes": "blue",
+        "signature": {"hair_color": "copper", "hair_length": "very long",
+                      "hair_texture": "thick and voluminous"},
         "size_scale": "large",
         "scale_prose": "so tall and massively muscled that the ordinary people "
                        "standing nearby only reach the shoulders",
@@ -9112,10 +9176,22 @@ COSPLAYERS: dict[str, dict] = {
     "Binary": {
         "franchise": "Marvel",
         "gender": "Female",
+        # Carol Danvers' first cosmic form (Uncanny X-Men #164).
         "costume": "an opaque white full-length superhero bodysuit with a high collar, flaming "
                    "red side panels and two red stars on the chest, red gloves and boots, hair "
                    "transformed into flowing solar flames, and a radiant aura of cosmic fire, "
                    "over smooth, flawless glowing red skin",
+        "costumes": [
+            {   # The separate being made from her power (Captain Marvel #34, 2021)
+                "costume": "a dark crimson bodysuit filled with glittering stars like a night "
+                           "sky, a white front panel with a cluster of small red stars across "
+                           "the chest, white legs, hair that is a towering mane of orange and "
+                           "yellow fire, and flames trailing from the hands, over smooth, "
+                           "flawless glowing red skin",
+                "eyes": "blank glowing yellow",
+            },
+        ],
+        "costume_names": ["Energy being"],
         "covers_hair": True,
         "eyes": "burning starlight",
         "physique": {"body_type": "athletic", "height": "tall"},
@@ -19181,8 +19257,7 @@ COSPLAYERS: dict[str, dict] = {
         "prop": "Mjolnir, a short-handled squared war hammer",
     },
     # Julia Carpenter, the second Spider-Woman (Arachne). One character, so one entry:
-    # 1.8.0 folded the separate "Julia Carpenter" entry in as the alternate look. She is a
-    # different character from the Jessica Drew "Spider-Woman" already in the roster.
+    # She is a different character from the Jessica Drew "Spider-Woman" in the roster.
     "Spider-Woman (Julia Carpenter)": {
         "franchise": "Marvel",
         "gender": "Female",
@@ -19192,14 +19267,6 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "dark brown", "hair_length": "long",
                       "hair_texture": "loosely wavy", "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
-        "costumes": [
-            {   # The classic Spider-Woman II suit
-                "costume": "a matte black bodysuit with a large white spider emblem "
-                           "spanning the chest and back, white elbow-length gloves, and "
-                           "white thigh-high boots",
-            },
-        ],
-        "costume_names": ["Classic suit"],
     },
     "Nova Terra": {
         "franchise": "StarCraft",

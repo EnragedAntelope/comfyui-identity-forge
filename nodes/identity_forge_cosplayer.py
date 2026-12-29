@@ -223,7 +223,7 @@ _SPECIAL_SCOPES: "dict[str, Any]" = {
 
 
 def _pool_is_people(entry: dict) -> bool:
-    return not (_scope_is_mascot(entry) or _scope_is_feral(entry))
+    return not _pool_is_mascot_or_beast(entry) or _human_look_name(entry) is not None
 
 
 def _pool_is_mascot_or_beast(entry: dict) -> bool:
@@ -236,8 +236,8 @@ def _pool_is_mascot_or_beast(entry: dict) -> bool:
 #: scope + pool together. Reuses `_scope_is_mascot`/`_scope_is_feral` rather than new
 #: detection logic, so it self-maintains as the roster grows exactly like those two
 #: random_scope entries do. "All characters" applies no filter and reproduces
-#: pre-1.1.0 picks seed-for-seed; the other two are exact complements of each other
-#: over any fixed scope. Mirrored verbatim by the Phase 4 picker modal (a later,
+#: pre-1.1.0 picks seed-for-seed; together the other two cover any fixed scope. They
+#: overlap only on mascots with a human look (2.19.0), which "People only" wears. Mirrored verbatim by the Phase 4 picker modal (a later,
 #: separate task) -- do not rename any of the three strings.
 _POOL_ALL = "All characters"
 _POOL_PEOPLE = "People only — no mascot suits or beasts"
@@ -544,6 +544,7 @@ _LOOK_OVERRIDE_KEYS = (
 _RENAMED_LOOKS = {
     "Masked metallic suit": "Metallic violet suit",
     "Golden Age gown": "Golden Age",
+    "Binary": "Cosmic power-up",
 }
 #: Big Bertha's old alternate: the main look with the mask toggle off.
 _UNMASKED_LOOK = "No mask"
@@ -573,6 +574,14 @@ def _is_human_look(entry: dict, alternate: object) -> bool:
             and not alternate.get("covers_body", True))
 
 
+def _human_look_name(entry: dict) -> "str | None":
+    """The name of a mascot's human look, or ``None`` for an entry without one."""
+    for name, alternate in zip(_look_names(entry), entry.get("costumes") or ()):
+        if _is_human_look(entry, alternate):
+            return name
+    return None
+
+
 def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dict:
     """Return ``entry`` with one costume from its ``costumes`` pool applied.
 
@@ -584,8 +593,9 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
     keys (size_scale, physique, franchise, gender) are never per-look, so scale and
     the person underneath are stable across costumes. The exception is a mascot's
     human look (:func:`_is_human_look`): those keys describe the suit, so it drops them.
-    It is worn only when asked for by name: the roll skips it, so workflows older than
-    2.13.0 and the Random scopes (Mascot, Tiny) keep the suit they were promised.
+    It is worn only when asked for by name (as the "People only" pool does): the roll
+    skips it, so workflows older than 2.13.0 and the Random scopes (Mascot, Tiny) keep the
+    suit they were promised.
 
     Returns ``entry`` unchanged (and consumes no RNG) when there are no alternates, so
     the 900+ single-costume entries reproduce their existing seeds exactly.
@@ -825,9 +835,9 @@ def build_cosplayer_json(
 
     ``random_pool`` (default ``"All characters"``) is a positive attribute filter
     that composes with ``random_scope`` rather than replacing it -- "People only —
-    no mascot suits or beasts" and "Mascot suits and beasts only" are exact
-    complements of each other over any fixed scope. It is ignored when a specific
-    character is selected. "All characters" applies no filter and reproduces
+    no mascot suits or beasts" and "Mascot suits and beasts only" split any fixed
+    scope; a mascot with a human look is in both, and "People only" draws it as that
+    person. It is ignored when a specific character is selected. "All characters" applies no filter and reproduces
     pre-1.1.0 output seed-for-seed.
 
     ``look`` picks which costume a specific character wears: ``"Main look"``, an
@@ -842,8 +852,10 @@ def build_cosplayer_json(
     # Resolve the character, then pick one of its costumes (a no-op for the common
     # single-costume entry). Rebinding ``entry`` to the merged look means every read
     # below transparently sees the chosen costume and its per-look overrides.
-    entry = _pick_look(get_cosplayer(name), rng,
-                       _LOOK_RANDOM if character in _RANDOM_POOLS else look)
+    entry = get_cosplayer(name)
+    if character in _RANDOM_POOLS:
+        look = (random_pool == _POOL_PEOPLE and _human_look_name(entry)) or _LOOK_RANDOM
+    entry = _pick_look(entry, rng, look)
 
     covers = bool(entry.get("covers_face", False))
     # A full hard suit / armour / robot shell / exoskeleton hides the body's skin,
@@ -1182,7 +1194,9 @@ if _COMFY_AVAILABLE:
                         tooltip="Narrows the 'Random — …' picks to a positive "
                                 "attribute, composing with 'random_scope' above "
                                 "(e.g. a franchise scope + 'People only' keeps that "
-                                "franchise's mascots and beasts out of the roll). "
+                                "franchise's mascots and beasts out of the roll, "
+                                "except mascots with a 'Human version', which are "
+                                "drawn as that person). "
                                 "'All characters' applies no filter. No effect when "
                                 "a specific character is picked.",
                     ),

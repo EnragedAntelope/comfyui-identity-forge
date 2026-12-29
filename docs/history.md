@@ -2443,7 +2443,27 @@ ordinary person in the character's clothes, with an ears headband or hat and mak
 *Costume only* was not redefined for them: it means "random person in the costume" everywhere
 else, and every saved mascot workflow would have changed. For the same reason a seed roll (*Random look
 (by seed)*, a Random character) never picks a human version; choose it by name or with *Queue all
-looks*. See architecture.md -> "Choosing a look".
+looks*. The exception is `random_pool` on *People only*: that filter now includes these mascots and
+draws the human version. See architecture.md -> "Choosing a look".
+
+**Looks redrawn from reference art.** `Titania`, `Poison Ivy` and `Binary` were checked against
+comic pages and game screenshots, not descriptions, and every look was test-rendered.
+- `Titania`: the main look was a purple-and-white suit found in none of the art. It is now the 1984 one (purple
+  mask, purple long-sleeved suit with spiked arms, jagged gold belt, purple boots), with blue eyes
+  and copper hair. Looks: `Wrestling leotard`, `Spiked armor` (Black Bolt #8), `Gamma Flight`,
+  `Street glam` (She-Hulk #1, 2022). The Gamma Flight uniform is black and green, not purple and gold.
+- `Poison Ivy`: `Arkham` was a leaf bodice; it is now the Arkham Asylum inmate shirt. New `Silver Age` and
+  `New 52` (human skin, from `physique`, which the green paint overrides elsewhere), `Queen Ivy` and
+  `Road trip`. Left out as repeats of a shipped look: Post-Crisis (the Silver Age leaves again), The Long
+  Halloween, Hush / Gotham City Sirens (`Classic leaf leotard`) and Rebirth (the main look).
+- `Binary`: the main look is Carol Danvers' form (Uncanny X-Men #164); the being made from her power
+  (Captain Marvel #34, 2021) is the look `Energy being`. Captain Marvel's own look of that name showed neither,
+  so it is now `Cosmic power-up`; the old name still loads.
+- Removed as near-copies of the main look: `Living vines` (Poison Ivy), `Purple leotard` (Titania),
+  `Classic suit` (Julia Carpenter). Titania's `Spiked wrestler` is replaced by the new main look. A
+  workflow that saved one of these gets the main look and a log line.
 
 Random characters (plain node) are unchanged. *Random look (by seed)* picks differently for
-`Spider-Gwen`, `Gabimaru` and `Big Bertha`, which have one look fewer. A Random character shifts only because the roster has one entry fewer.
+`Spider-Gwen`, `Gabimaru`, `Big Bertha`, `Titania`, `Poison Ivy`, `Binary` and Julia Carpenter, whose
+number of looks changed. A Random Cosplayer pick shifts because the roster has one entry fewer, and under
+*People only* also because the mascots with a human version joined.

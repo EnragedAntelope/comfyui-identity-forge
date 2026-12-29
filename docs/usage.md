@@ -306,7 +306,8 @@ appears under `character` (2.13.0). It lists only that character's looks:
 
 - **Main look** - the best-known one, and the default.
 - **Human version** (well-known mascots) - a person in the character's clothes with ears and
-  makeup, instead of the suit. Worn only when picked; the seed never rolls it.
+  makeup, instead of the suit. Worn when picked, or by a `Random` character with `random_pool`
+  on *People only*; the seed never rolls it otherwise.
 - **Random look (by seed)** - a different outfit as the seed changes, which is what every
   release before 2.13.0 always did. Workflows saved before then load on it, so their output
   does not change.

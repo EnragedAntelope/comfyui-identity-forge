@@ -77,7 +77,7 @@ from nodes.identity_forge_cosplayer import (
     _looks_by_character, _pick_look, _resolve_character, _SPECIAL_SCOPES,
     _FRANCHISE_SCOPES, _PREDICATE_SCOPES, _FRANCHISE_SCOPE_MINIMUM,
     _FRANCHISE_SCOPE_PREFIX, _FERAL,
-    _POOL_ALL, _POOL_PEOPLE, _POOL_MASCOT, _LOOK_MAIN,
+    _POOL_ALL, _POOL_PEOPLE, _POOL_MASCOT, _LOOK_MAIN, _POOL_PREDICATES, _human_look_name,
     _scope_is_mascot, _scope_is_feral,
     _RANDOM_ANY, _RANDOM_FEMALE, _RANDOM_MALE,
 )
@@ -1409,8 +1409,9 @@ class CosplayerTests(unittest.TestCase):
         with_it = [n for n, e in COSPLAYERS.items() if e.get("unmasked_costume")]
         self.assertTrue({"Big Bertha", "Gabimaru", "Spider-Gwen"} <= set(with_it))
         for name in with_it:
-            on, off = (json.loads(build_cosplayer_json(name, 0, mask_mode=mode))["Clothing"]
-                       ["outfit_description"] for mode in (_MASK_DEFAULT, _MASK_OFF))
+            on, off = (json.loads(build_cosplayer_json(
+                name, 0, mask_mode=mode, look=_LOOK_MAIN))["Clothing"]["outfit_description"]
+                       for mode in (_MASK_DEFAULT, _MASK_OFF))
             self.assertEqual(on, COSPLAYERS[name]["costume"])
             self.assertEqual(off, COSPLAYERS[name]["unmasked_costume"])
             self.assertNotIn("mask", off)
@@ -1460,7 +1461,8 @@ class CosplayerTests(unittest.TestCase):
             return document["Clothing"]["outfit_description"], document["_meta"].get("mask")
         for character, old, new in (
                 ("Medusa", "Masked metallic suit", "Metallic violet suit"),
-                ("Catwoman", "Golden Age gown", "Golden Age")):
+                ("Catwoman", "Golden Age gown", "Golden Age"),
+                ("Captain Marvel", "Binary", "Cosmic power-up")):
             self.assertEqual(outfit(character, old), outfit(character, new))
             self.assertNotEqual(outfit(character, old), outfit(character, "Main look"))
         self.assertEqual(outfit("Big Bertha", "No mask"),
@@ -5059,7 +5061,7 @@ class BodyPaintLipColorTests(unittest.TestCase):
     costume prose, which survives the body-paint makeup suppression."""
 
     def test_poison_ivy_keeps_red_lips_on_green_body(self):
-        locked, label, cf, ch = _node_locked(build_cosplayer_json("Poison Ivy", 0, "Costume only"))
+        locked, label, cf, ch = _node_locked(build_cosplayer_json("Poison Ivy", 0, "Costume only", look=_LOOK_MAIN))
         for seed in range(20):
             text, js = generate_character(seed, "Female", locked, cosplay_label=label,
                                           covers_face=cf, covers_hair=ch)
@@ -5077,7 +5079,7 @@ class SkinColorAnchorTests(unittest.TestCase):
     def test_auto_derived_colour_in_opening_sentence(self):
         # Poison Ivy: "...and vivid green skin." in the lead sentence, both look levels.
         for look in ("Costume only", "Full character"):
-            locked, label, cf, ch = _node_locked(build_cosplayer_json("Poison Ivy", 0, look))
+            locked, label, cf, ch = _node_locked(build_cosplayer_json("Poison Ivy", 0, look, look=_LOOK_MAIN))
             prose, _ = generate_character(0, "Female", locked, cosplay_label=label,
                                           covers_face=cf, covers_hair=ch)
             lead = prose.split(". ")[0]
@@ -5101,7 +5103,7 @@ class SkinColorAnchorTests(unittest.TestCase):
 
     def test_survives_set_all_none(self):
         # The anchor is a wired value, so the "set all to none" reset keeps it.
-        flat = _parse_archetype_json(build_cosplayer_json("Poison Ivy", 0, "Full character"))
+        flat = _parse_archetype_json(build_cosplayer_json("Poison Ivy", 0, "Full character", look=_LOOK_MAIN))
         label = flat.pop(_COSPLAY_LABEL_KEY, None)
         cf = bool(flat.pop(_COVERS_FACE_KEY, None))
         ch = bool(flat.pop(_COVERS_HAIR_KEY, None))
@@ -5125,7 +5127,7 @@ class FaceColorReinforcementTests(unittest.TestCase):
         for look in ("Costume only", "Full character"):
             for seed in range(6):
                 locked, label, cf, ch = _node_locked(
-                    build_cosplayer_json("Poison Ivy", 0, look))
+                    build_cosplayer_json("Poison Ivy", 0, look, look=_LOOK_MAIN))
                 prose, _ = generate_character(seed, "Female", locked, cosplay_label=label,
                                               covers_face=cf, covers_hair=ch)
                 self.assertIn("face has the same vivid green skin", prose, f"{look} seed {seed}")
@@ -5133,7 +5135,7 @@ class FaceColorReinforcementTests(unittest.TestCase):
     def test_face_reinforced_under_set_all_none(self):
         # Even with the reset on (only wired hair/eyes/anchor survive), the face is
         # still described (green eyes, red lips) so the colour is restated on it.
-        flat = _parse_archetype_json(build_cosplayer_json("Poison Ivy", 0, "Full character"))
+        flat = _parse_archetype_json(build_cosplayer_json("Poison Ivy", 0, "Full character", look=_LOOK_MAIN))
         label = flat.pop(_COSPLAY_LABEL_KEY, None)
         cf = bool(flat.pop(_COVERS_FACE_KEY, None))
         ch = bool(flat.pop(_COVERS_HAIR_KEY, None))
@@ -6519,14 +6521,26 @@ class RandomPoolTests(unittest.TestCase):
         self.assertEqual(_POOL_PEOPLE, "People only — no mascot suits or beasts")
         self.assertEqual(_POOL_MASCOT, "Mascot suits and beasts only")
 
+    def assert_drawn_as_a_person(self, doc, seed):
+        """Not a mascot or beast, or a mascot wearing its human look (2.19.0)."""
+        name = doc["_meta"]["cosplay_of"]
+        if self._is_mascot_or_beast(COSPLAYERS[name]):
+            self.assertIsNotNone(_human_look_name(COSPLAYERS[name]), f"{name} (seed {seed})")
+            self.assertFalse(doc["_meta"]["covers_body"], f"{name} (seed {seed})")
+
     def test_people_only_excludes_mascots_and_ferals(self):
         for seed in range(250):
-            doc = json.loads(build_cosplayer_json(
-                _RANDOM_MALE, seed, random_pool=_POOL_PEOPLE))
-            name = doc["_meta"]["cosplay_of"]
-            self.assertFalse(
-                self._is_mascot_or_beast(COSPLAYERS[name]),
-                f"{name} (seed {seed}) is a mascot/feral entry under 'People only'")
+            self.assert_drawn_as_a_person(json.loads(build_cosplayer_json(
+                _RANDOM_MALE, seed, random_pool=_POOL_PEOPLE)), seed)
+
+    def test_people_only_draws_human_versions_and_other_pools_never_do(self):
+        # Scoped to the mascots, so every "People only" pick is a human version.
+        for pool, suited in ((_POOL_PEOPLE, False), (_POOL_ALL, True), (_POOL_MASCOT, True)):
+            for seed in range(60):
+                doc = json.loads(build_cosplayer_json(
+                    _RANDOM_ANY, seed, random_scope="Mascot / full-suit", random_pool=pool))
+                self.assertEqual(doc["_meta"]["covers_body"], suited,
+                                 f"{doc['_meta']['cosplay_of']} {pool} (seed {seed})")
 
     def test_mascot_pool_returns_only_mascots_and_ferals(self):
         for seed in range(250):
@@ -6552,8 +6566,7 @@ class RandomPoolTests(unittest.TestCase):
                 _RANDOM_ANY, seed, random_scope=category, random_pool=_POOL_PEOPLE))
             name = doc["_meta"]["cosplay_of"]
             entry = COSPLAYERS[name]
-            self.assertFalse(self._is_mascot_or_beast(entry),
-                             f"{name} (seed {seed}) leaked a mascot/feral entry")
+            self.assert_drawn_as_a_person(doc, seed)
             self.assertEqual(
                 get_cosplayer_category(entry.get("franchise", "")), category,
                 f"{name} (seed {seed}) escaped the '{category}' scope")
@@ -6572,18 +6585,15 @@ class RandomPoolTests(unittest.TestCase):
             self.assertEqual(entry.get("franchise"), "Pokemon",
                              f"{name} (seed {seed}) escaped the Pokemon franchise scope")
 
-    def test_people_and_mascot_pools_are_exact_complements(self):
-        # Exhaustive, not sampled: for a fixed scope, "People only" and "Mascot
-        # suits and beasts only" must partition the in-scope roster exactly --
-        # union is the whole scope, intersection is empty.
-        category = "Anime & Manga"
-        names = [n for n, e in COSPLAYERS.items()
-                 if get_cosplayer_category(e.get("franchise", "")) == category]
-        self.assertTrue(names, "sanity: category must be non-empty")
-        people = {n for n in names if not self._is_mascot_or_beast(COSPLAYERS[n])}
-        mascot = {n for n in names if self._is_mascot_or_beast(COSPLAYERS[n])}
-        self.assertEqual(people | mascot, set(names))
-        self.assertEqual(people & mascot, set())
+    def test_people_and_mascot_pools_split_the_roster(self):
+        # Exhaustive, not sampled: every character is in one pool, and in both only
+        # when a mascot has a human look.
+        people = {n for n, e in COSPLAYERS.items() if _POOL_PREDICATES[_POOL_PEOPLE](e)}
+        mascot = {n for n, e in COSPLAYERS.items() if _POOL_PREDICATES[_POOL_MASCOT](e)}
+        self.assertEqual(people | mascot, set(COSPLAYERS))
+        self.assertEqual(people & mascot,
+                         {n for n, e in COSPLAYERS.items() if _human_look_name(e)})
+        self.assertIn("Minnie Mouse", people & mascot)
 
     def test_all_characters_reproduces_pre_1_1_0_picks_seed_for_seed(self):
         # Originally pinned against build_cosplayer_json output from immediately

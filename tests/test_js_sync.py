@@ -193,7 +193,7 @@ class RosterTraitsMatchBackendScopes(unittest.TestCase):
         gen = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gen)
         from nodes.identity_forge_cosplayer import (
-            _SPECIAL_SCOPES, _pool_is_mascot_or_beast, _pool_is_people)
+            _SPECIAL_SCOPES, _human_look_name, _pool_is_mascot_or_beast, _pool_is_people)
 
         # The committed literal, not the imported COSPLAYERS (which merges a
         # maintainer's private user_options.json).
@@ -209,7 +209,9 @@ class RosterTraitsMatchBackendScopes(unittest.TestCase):
             self.assertEqual(got, expected, f"{name}: roster traits != backend scopes")
             # the two random_pool values are derived from mascot/beast
             self.assertEqual(_pool_is_mascot_or_beast(entry), bool(got & {"mascot", "beast"}))
-            self.assertEqual(_pool_is_people(entry), not (got & {"mascot", "beast"}))
+            # The picker leaves out mascots with a human look: a card gives the suit.
+            self.assertEqual(_pool_is_people(entry) and _human_look_name(entry) is None,
+                             not (got & {"mascot", "beast"}))
 
 
 class RosterJsonSizeTests(unittest.TestCase):

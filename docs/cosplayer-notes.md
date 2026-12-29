@@ -199,7 +199,10 @@ character picked by name ([usage.md](usage.md#choosing-a-costume)).
 with `random_scope` rather than replacing it — `random_scope` stays single-select, so
 "Franchise: Marvel" + "People only" stays reachable as scope + pool together. Three values:
 `All characters` (default, no filter), `People only — no mascot suits or beasts`, and
-`Mascot suits and beasts only` (the exact complement of "People only" over any fixed scope).
+`Mascot suits and beasts only` (everything else in the scope). A mascot with a
+[human version](#a-mascots-human-version-2190) is in both: "People only" draws it as that person,
+every other Random pick draws the suit (2.19.0). The picker's *People only* filter still hides these
+mascots, because their card starts on the suit.
 It reuses `_scope_is_mascot` / `_scope_is_feral` — the same predicates the "Mascot / full-suit"
 and "Beast / non-humanoid" scopes use — so it self-maintains as the roster grows and needs no
 new detection logic. Only the source gender is ever relaxed to fill an empty (gender, scope,

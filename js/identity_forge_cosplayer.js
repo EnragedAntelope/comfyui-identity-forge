@@ -3628,6 +3628,7 @@ const MASK_LABELS = {
 const RENAMED_LOOKS = {
   "Masked metallic suit": "Metallic violet suit",
   "Golden Age gown": "Golden Age",
+  "Binary": "Cosmic power-up",
 };
 /** Big Bertha's old alternate: now the main look with the mask toggle off. */
 const UNMASKED_LOOK = "No mask";
