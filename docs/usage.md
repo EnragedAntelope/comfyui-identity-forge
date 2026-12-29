@@ -126,7 +126,9 @@ optional sections:
   each look is on a random roll: one
   positive number per look, the main costume first), `"costume_back"` and `"mask_back"` (the
   costume and mask seen from behind, used when `shot_type` is a view from behind and by the
-  Turnaround's back views) and `"subject"` (a lead noun for a non-human
+  Turnaround's back views), `"unmasked_costume"` (the costume with its mask off, for the
+  unmasked setting) and `"unmasked_face"` (what the face under a full mask shows, such as
+  `"a deep scar across the left cheek"`) and `"subject"` (a lead noun for a non-human
   head, such as `"pig-headed alien"`). Word a full-body colour skin-native - `"smooth, flawless <colour> skin"` -
   not as "body paint"/"dye", which t2i models render as a streaky coat over a human tone; the
   skin-native marker is auto-detected, so the flag is only needed for other phrasings. See the
@@ -340,6 +342,9 @@ picks the character wearing it. Every name is in [the reference list](reference/
   node can take, then puts your original pick back. Each run uses the rest of the workflow as it
   stands, so a seed set to randomize gives each one a new person. **Queue random** (2.8.0), beside
   it, queues a single run with one random matching entry and does not ask first.
+- **Queue all looks (2.19.0)** is on the card of a character with alternate looks (or press L
+  on the focused card): it queues one run per look, the main one first, then puts your original
+  character and costume back.
 - **Star your favourites (2.6.0).** Click the star on a card (or press S on the focused card),
   then tick **Starred only** to see just those. Stars are kept in this browser, shared by all
   three pickers, and work with every other filter and with Queue each.

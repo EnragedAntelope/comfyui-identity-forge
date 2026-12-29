@@ -244,7 +244,7 @@ for a ready-to-run workflow.
 - **A mask hides the face — unless you say otherwise.** A full-mask character (Spider-Man, a
   Mandalorian helmet) drops the randomized face, hair, makeup and expression so nothing
   contradicts it; lock any of those widgets yourself and it renders anyway. The Cosplayer
-  `Unmask` toggle reveals the head under the suit.
+  `mask` toggle reveals the head under the suit (the canon face in *Full character*).
 - **Gender & crossplay.** The person's `gender` is independent of any character's — pair `Any`
   with `wardrobe: Any` for fully mixed-gender output; locked / preset values always win. Full
   mechanics: [docs/usage.md](docs/usage.md#controls).

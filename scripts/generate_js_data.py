@@ -283,7 +283,8 @@ def _cosplayer_roster_entry(
         haystack_parts.extend(aliases)
     # 2.5.0: every other piece of descriptive text is searchable too, including
     # each alternate look in `costumes`.
-    for key in ("eyes", "subject", "skin", "costume_back", "prop_costume", "anatomy",
+    for key in ("eyes", "subject", "skin", "costume_back", "prop_costume",
+                "unmasked_costume", "unmasked_face", "anatomy",
                 "costumes", "costume_names"):
         haystack_parts.extend(_text_leaves(entry.get(key)))
     roster = {

@@ -1381,6 +1381,66 @@ class CosplayerTests(unittest.TestCase):
             build_cosplayer_json("2B", 0, mask_mode=_MASK_OFF),
         )
 
+    def test_full_character_unmasked_shows_the_canon_face(self):
+        """2.19.0: the identity under the mask, only there; Costume only stays random."""
+        def doc(level, mode, name="Batman"):
+            return json.loads(build_cosplayer_json(name, 3, level, mode))
+        full = doc("Full character", _MASK_OFF)
+        self.assertEqual(full["Hair"]["hair_color"], "raven black")
+        self.assertEqual(full["Face"]["eye_color"], "bright blue")
+        self.assertNotIn("Hair", doc("Costume only", _MASK_OFF))
+        scars = COSPLAYERS["Deadpool"]["unmasked_face"]
+        self.assertEqual(doc("Full character", _MASK_OFF, "Deadpool")["_meta"]["anatomy_note"], scars)
+        for level, mode in (("Full character", _MASK_DEFAULT), ("Costume only", _MASK_OFF)):
+            self.assertNotIn("anatomy_note", doc(level, mode, "Deadpool")["_meta"])
+
+    def test_the_canon_face_never_leaks_through_the_mask(self):
+        from nodes.identity_forge import IdentityForge
+        for name, entry in COSPLAYERS.items():
+            if not (entry.get("covers_face") and "hair_color" in entry.get("physique", {})):
+                continue
+            node = IdentityForge.execute(
+                seed=5, archetype_json=build_cosplayer_json(name, 5, "Full character"))
+            resolved = json.loads(node.args[1])
+            self.assertFalse({"Hair", "Face"} & set(resolved), name)
+
+    def test_unmasked_costume_takes_a_small_mask_off(self):
+        """2.19.0: a domino or half mask in the costume text answers the same toggle."""
+        with_it = [n for n, e in COSPLAYERS.items() if e.get("unmasked_costume")]
+        self.assertTrue({"Big Bertha", "Gabimaru", "Spider-Gwen"} <= set(with_it))
+        for name in with_it:
+            on, off = (json.loads(build_cosplayer_json(name, 0, mask_mode=mode))["Clothing"]
+                       ["outfit_description"] for mode in (_MASK_DEFAULT, _MASK_OFF))
+            self.assertEqual(on, COSPLAYERS[name]["costume"])
+            self.assertEqual(off, COSPLAYERS[name]["unmasked_costume"])
+            self.assertNotIn("mask", off)
+
+    def test_no_look_is_just_the_mask_toggle(self):
+        """An outfit with and without its mask is one look plus the toggle."""
+        offenders = [f"{name}: {look}" for name, entry in COSPLAYERS.items()
+                     for look in entry.get("costume_names", [])
+                     if re.search(r"\b(?:un)?mask(?:ed)?\b", look, re.I)]
+        self.assertEqual(offenders, [])
+
+    def test_looks_renamed_in_2_19_0_keep_their_outfit(self):
+        from nodes.identity_forge_cosplayer import IdentityForgeCosplayer
+
+        def outfit(character, costume, **kwargs):
+            out = IdentityForgeCosplayer.execute(
+                character=character, seed=1, costume=costume, **kwargs)
+            document = json.loads(out.args[0])
+            return document["Clothing"]["outfit_description"], document["_meta"].get("mask")
+        for character, old, new in (
+                ("Medusa", "Masked metallic suit", "Metallic violet suit"),
+                ("Pink Guard (Squid Game)", "Triangle mask", "Triangle soldier"),
+                ("Pink Guard (Squid Game)", "Square mask", "Square manager"),
+                ("Catwoman", "Golden Age gown", "Golden Age")):
+            self.assertEqual(outfit(character, old), outfit(character, new))
+            self.assertNotEqual(outfit(character, old), outfit(character, "Main look"))
+        self.assertEqual(outfit("Big Bertha", "No mask"),
+                         outfit("Big Bertha", "Main look", mask=_MASK_OFF))
+        self.assertIsNotNone(outfit("Spider-Gwen", "Masked")[1])
+
     def test_every_covers_face_entry_has_a_mask(self):
         for name, entry in COSPLAYERS.items():
             if entry.get("covers_face"):
@@ -7512,7 +7572,7 @@ class NewRosterEntryTests(unittest.TestCase):
         self.assertNotIn("scabbard", held["Clothing"]["outfit_description"])
 
     def test_alternate_looks_actually_roll(self):
-        for name, expected in (("Yuzuriha", 3), ("Gabimaru", 2), ("Fern", 2)):
+        for name, expected in (("Yuzuriha", 3), ("Fern", 2)):
             looks = {
                 json.loads(build_cosplayer_json(name, seed))["Clothing"]["outfit_description"]
                 for seed in range(40)

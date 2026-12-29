@@ -3465,9 +3465,10 @@ def _costume_from_behind(outfit: str, mask: str | None, shot: str,
         return outfit, mask
     entry = (COSPLAYERS.get(cosplay_label)
              or COSPLAYERS.get(cosplay_label.rsplit(" (", 1)[0]) or {})
-    front, back = entry.get("costume"), entry.get("costume_back")
-    if front and back:
-        outfit = outfit.replace(front, back)
+    back = entry.get("costume_back")
+    for front in (entry.get("costume"), entry.get("unmasked_costume")):
+        if front and back:
+            outfit = outfit.replace(front, back)
     if mask and mask == entry.get("mask"):
         mask = entry.get("mask_back", mask)
     return outfit, mask

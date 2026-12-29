@@ -331,7 +331,7 @@
 ### Hell's Paradise
 
 - **Akaginu** (F)
-- **Gabimaru** (M, looks: Masked)
+- **Gabimaru** (M)
 - **Yamada Asaemon Sagiri** (F, prop)
 - **Yuzuriha** (F, looks: Black kunoichi garb / Green cheongsam)
 
@@ -1522,7 +1522,7 @@
 - **Captain Boomerang** (M, prop)
 - **Captain Cold** (M, prop)
 - **Cassandra Cain** (F, masked)
-- **Catwoman** (F, looks: Purple catsuit / Batman Returns / Golden Age gown, prop)
+- **Catwoman** (F, looks: Purple catsuit / Batman Returns / Golden Age, prop)
 - **Ch'p** (M, masked)
 - **Cheetah** (F, masked)
 - **Chemo** (M, giant, masked)
@@ -2144,7 +2144,7 @@
 - **Banshee** (M)
 - **Baron Zemo** (M, masked)
 - **Beast (X-Men)** (M, masked)
-- **Big Bertha** (F, looks: No mask)
+- **Big Bertha** (F)
 - **Binary** (F)
 - **Bishop** (M, prop)
 - **Black Bolt** (M)
@@ -2228,7 +2228,7 @@
 - **Mantis** (F)
 - **Mary Jane Watson** (F, looks: Jackpot / Spinneret)
 - **Maximus** (M, looks: Crowned)
-- **Medusa** (F, looks: Masked metallic suit)
+- **Medusa** (F, looks: Metallic violet suit)
 - **Miles Morales** (M, masked, looks: Hoodie over the suit)
 - **Mister Fantastic** (M)
 - **Mister Sinister** (M)
@@ -2290,7 +2290,7 @@
 - **Songbird** (F)
 - **Spectrum** (F)
 - **Speedball** (M)
-- **Spider-Gwen** (F, looks: Masked)
+- **Spider-Gwen** (F, masked)
 - **Spider-Man** (M, masked, looks: Black suit)
 - **Spider-Punk** (M, masked, prop)
 - **Spider-Woman** (F)
@@ -2821,7 +2821,7 @@
 
 - **Front Man** (M, masked)
 - **Pink Guard** (M, masked)
-- **Pink Guard (Squid Game)** (M, masked, looks: Triangle mask / Square mask)
+- **Pink Guard (Squid Game)** (M, masked, looks: Triangle soldier / Square manager)
 - **Seong Gi-hun** (M)
 
 ### Star Trek

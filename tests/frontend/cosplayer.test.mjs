@@ -195,7 +195,9 @@ test("configure pads a 9-value (1.1.0, pre-costume) widgets_values, keeping the 
 
 // --- costume (2.13.0) --------------------------------------------------------
 
-const LOOKS = { Joker: ["Arkham", "Joker (2019)"], "Harley Quinn": ["Arkham"] };
+const LOOKS = {
+  Joker: ["Arkham", "Joker (2019)"], "Harley Quinn": ["Arkham"], Medusa: ["Metallic violet suit"],
+};
 
 /** A node whose definition carries the look lists, as ComfyUI's object_info does. */
 async function createCostumeNode() {
@@ -255,6 +257,30 @@ test("costume keeps a choice the next character also has, else returns to the ma
   pick("Chun-Li");
   pick("Joker");
   assert.equal(costume.value, "Main look", "a hidden choice is not silently kept");
+});
+
+test("a look renamed in 2.19.0 loads under its new name; 'No mask' becomes the toggle", async () => {
+  const load = async (character, costumeValue) => {
+    const { node, costume, FakeNodeType } = await createCostumeNode();
+    FakeNodeType.prototype.configure.call(node, {
+      widgets_values: [character, "Any", "Costume only", "Default", "No prop", 7, "fixed",
+        "All characters", costumeValue],
+      properties: { if_widget_order: "schema" },
+    });
+    return [costume.value, widgetNamed(node, "mask").value];
+  };
+  assert.deepEqual(await load("Medusa", "Masked metallic suit"), ["Metallic violet suit", "Default"]);
+  assert.deepEqual(await load("Big Bertha", "No mask"), ["Main look", "Unmask (show face)"]);
+  assert.deepEqual(await load("Joker", "gone since"), ["Main look", "Default"]);
+});
+
+test("the mask dropdown shows clearer labels but stores the old values (2.19.0)", async () => {
+  const { node } = await createCostumeNode();
+  const mask = widgetNamed(node, "mask");
+  assert.deepEqual(optionsOf(mask), ["Default", "Unmask (show face)"], "stored values never change");
+  assert.deepEqual(optionsOf(mask).map(mask.options.getOptionLabel),
+    ["Default (mask on, if any)", "Unmasked (show face)"]);
+  assert.equal(mask.options.getOptionLabel("other"), "other");
 });
 
 test("a stretched node keeps its height when costume comes and goes", async () => {

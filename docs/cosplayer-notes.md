@@ -28,10 +28,15 @@ JSON — so a random face never gets described fighting the mask. Leave both off
 whenever the face is visible (an open cowl, a domino mask, a body-painted but
 visible face like Hulk).
 
-The node's **`mask`** widget controls this per render: **Default** keeps the mask
-on, while **Unmask (show face)** drops the mask *and* clears `covers_face`,
-so the randomized head/hair shows under the suit — a helmet-off look (Tony Stark in
-the Iron Man armor). It is a no-op for face-visible characters, and for feral
+The node's **`mask`** widget controls this per render: **Default (mask on, if any)** keeps
+the mask on, while **Unmasked (show face)** drops the mask *and* clears `covers_face`, so
+the head and hair show under the suit - a helmet-off look (Tony Stark in the Iron Man
+armor). (An API prompt sends the stored values, `Default` and `Unmask (show face)`.) With
+*Full character* the face is the character's own where it is known (Bruce Wayne's black hair
+and blue eyes, Deadpool's scars); with *Costume only* it is a random cosplayer's, as ever.
+The same outfit with and without its mask is one look plus this toggle, never two looks;
+that includes a small mask worn in the costume text (Big Bertha's domino mask, Gabimaru's
+pulled-up collar), which `unmasked_costume` takes off. The toggle is a no-op for face-visible characters, and for feral
 entries (beasts and non-humanoid droids such as R2-D2): there is no person inside,
 and a human head on a droid body is the render the feral route exists to prevent. A
 humanoid robot on the suit route (C-3PO, Lumiere) does unmask, as a cosplayer with the

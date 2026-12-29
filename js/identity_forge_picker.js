@@ -909,6 +909,14 @@ class IdentityForgePicker {
         this.renderGrid();
       }
       return;
+    } else if ((event.key === "l" || event.key === "L") && !/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) {
+      const entry = this.visible[this.focusIndex];
+      if (entry && this.looksWidget(entry)) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.queueLooks(entry);
+      }
+      return;
     } else if (event.key === "Enter") {
       const entry = this.visible[this.focusIndex];
       if (entry) {
@@ -1046,14 +1054,29 @@ class IdentityForgePicker {
     return this.visible.filter((entry) => entry.kind === this.config.kind);
   }
 
+  /** The `costume` widget when `entry` has looks this node can queue, else null. */
+  looksWidget(entry) {
+    if (entry.kind !== this.config.kind || !entry.looks?.length) return null;
+    return findWidget(this.config.node, "costume") || null;
+  }
+
+  /** Queue the main look and every alternate of one character (2.19.0). */
+  queueLooks(entry) {
+    const looks = ["Main look", ...entry.looks];
+    if (!confirm("Queue " + looks.length + " runs, one for each look of " + entry.name + "?")) return;
+    return this.queueEach(looks.map(() => entry), false, looks);
+  }
+
   /**
    * Queue one run per matching entry, then restore the node's own pick.
    * Each app.queuePrompt() call snapshots the graph, so setting the widget and
-   * awaiting the call in turn gives one job per character.
+   * awaiting the call in turn gives one job per character. `looks`, when given, is
+   * the costume each run wears.
    */
-  async queueEach(entries = this.queueableEntries(), ask = true) {
+  async queueEach(entries = this.queueableEntries(), ask = true, looks = null) {
     const node = this.config.node;
     const widget = findWidget(node, this.config.targetWidgetName);
+    const costume = looks && findWidget(node, "costume");
     if (!entries.length || !widget || this._queueing) return;
     if (typeof app.queuePrompt !== "function") {
       alert("This ComfyUI frontend does not expose app.queuePrompt, so runs cannot be queued from here.");
@@ -1063,11 +1086,13 @@ class IdentityForgePicker {
     if (ask && !confirm("Queue " + entries.length + " " + noun + ", one for each matching entry?")) return;
     this._queueing = true;
     const original = widget.value;
+    const originalLook = costume?.value;
     const button = this.queueAllButton;
     let queued = 0;
     try {
       for (const entry of entries) {
         widget.value = entry.name;
+        if (costume) costume.value = looks[queued];
         // false = ComfyUI was already building another prompt and only queued ours
         // for later, when the widget would hold a different name. Stop rather than
         // queue the wrong character.
@@ -1078,7 +1103,8 @@ class IdentityForgePicker {
     } catch (error) {
       console.error("[IdentityForgePicker] queueing failed", error);
     } finally {
-      setWidgetValue(node, widget, original);
+      setWidgetValue(node, widget, original); // resets `costume` to this character's list
+      if (costume) costume.value = originalLook;
       this.resyncFranchiseFilter();
       if (typeof node.setDirtyCanvas === "function") node.setDirtyCanvas(true, true);
       this._queueing = false;
@@ -1306,6 +1332,20 @@ class IdentityForgePicker {
       span.textContent = "+" + entry.looks.length + (entry.looks.length === 1 ? " look" : " looks");
       span.title = "Also: " + entry.looks.join(", ") + ". Pick the character, then choose under costume.";
       chips.appendChild(span);
+    }
+    if (this.looksWidget(entry)) {
+      const queueLooks = document.createElement("button");
+      queueLooks.type = "button";
+      queueLooks.tabIndex = -1; // keyboard users press L on the focused card instead
+      queueLooks.className = "if-picker-chip if-picker-queue-looks";
+      queueLooks.textContent = "Queue all looks";
+      queueLooks.title = "Queue one run for each look of " + entry.name +
+        ", the main one included (or press L), then put your current pick back.";
+      queueLooks.addEventListener("click", (event) => {
+        event.stopPropagation(); // queueing is not picking
+        this.queueLooks(entry);
+      });
+      chips.appendChild(queueLooks);
     }
 
     const star = document.createElement("button");

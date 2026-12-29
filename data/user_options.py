@@ -82,7 +82,8 @@ Reload the node / restart ComfyUI to apply. Notes:
   the node's default mode, but kept separate so its ``Unmask (show face)`` toggle
   can drop the mask and reveal the random head under the suit. Omit both
   ``covers_face`` and ``mask`` whenever the face is visible (an open cowl, body
-  paint, a domino mask).
+  paint, a domino mask); a small mask named in ``costume`` can still come off with
+  the toggle if ``"unmasked_costume"`` gives the same text without it.
 * **Advanced cosplayer flags (all optional).** ``"covers_body": true`` — a full
   hard suit/armour hides bare skin, so worn jewellery/nails are suppressed
   (independent of the mask). ``"covers_hair": true`` — a hood/cowl encloses the
@@ -421,7 +422,8 @@ def apply_user_cosplayers(cosplayers: dict[str, dict], path: Path | None = None)
         # Optional free-text keys follow the built-in schema: OMITTED when unused,
         # never stored as "" (validate_data treats an empty string as an error and
         # a present-but-empty 'mask' as a mask/covers_face mismatch).
-        for optional_key in ("mask", "prop", "eyes", "skin", "costume_back", "mask_back"):
+        for optional_key in ("mask", "prop", "eyes", "skin", "costume_back", "mask_back",
+                             "unmasked_costume", "unmasked_face"):
             value = entry.get(optional_key)
             if isinstance(value, str) and value:
                 record[optional_key] = value

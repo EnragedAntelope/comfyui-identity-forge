@@ -89,6 +89,15 @@ Curation rules (so the data stays coherent with the engine):
   ``covers_face`` so the randomized head/hair shows under the suit. ``mask`` reads
   naturally as one more worn item appended after the costume (lowercase, with an
   article); face-visible characters have no ``mask``.
+* **The face under the mask (2.19.0).** For a masked character with a known civilian
+  identity, ``physique`` also carries the canon hair, eyes and facial hair. The engine
+  drops them while the mask is on, so they show only with Full character + unmasked.
+  ``"unmasked_face"`` adds what no field can say (scars, an eyepatch): a noun phrase
+  voiced after "has", same rules as ``anatomy_note``.
+* **Same outfit with and without the mask (2.19.0)** is ONE look, never an alternate in
+  ``costumes``. When ``mask`` alone cannot express it (a domino or half mask written
+  into ``costume``, a hood that comes down), add ``"unmasked_costume"``: the same
+  costume text with the mask removed, worn when the toggle is set to unmasked.
 * **Plain ASCII only.** Costume text and the character name reach the prompt, so
   avoid em/en dashes, smart quotes and ellipses (use ``-``, ``'``, ``...``);
   some text-to-image tokenizers mangle them.
@@ -1302,6 +1311,9 @@ COSPLAYERS: dict[str, dict] = {
                    "plating, a yellow-green midsection, and a wide cylindrical energy "
                    "cannon fused in place of one forearm",
         "signature": {"body_type": "athletic", "height": "tall"},
+        "physique": {"hair_color": "golden blonde", "hair_length": "very long",
+                     "eye_color": "bright blue", "hair_style": "high ponytail",
+                     "skin_tone": "fair"},
     },
     "Zero Suit Samus": {
         "franchise": "Metroid",
@@ -1693,11 +1705,17 @@ COSPLAYERS: dict[str, dict] = {
             # Batman Returns crudely-stitched black vinyl look.
             "a glossy black vinyl catsuit roughly stitched together with white thread, a "
             "stitched cat-eared cowl, and vivid red lips",
-            # 1940s Golden-Age debut look: slinky emerald evening gown with a long green cape.
-            "a slinky floor-length emerald-green evening gown with a deep plunging neckline, "
-            "long green satin gloves, and a long flowing green hooded cape",
+            # The definitive 1940s look (Earth-Two): purple dress, green cape, open-faced cowl.
+            {"costume": "a form-fitting knee-length short-sleeved purple dress, a smooth skin-tight "
+                        "purple skullcap with two short pointed cat ears, dipping to a point over "
+                        "the forehead and fitted like a swim cap over the head and ears, with the "
+                        "face bare and long hair flowing out below it, a long flowing green cape "
+                        "with a tall stiff upright collar, a belt, green gloves, and green boots",
+             "signature": {"hair_color": "near black", "hair_length": "slightly past shoulders",
+                           "hair_texture": "wavy", "hair_style": "worn down",
+                           "eye_color": "green"}},
         ],
-        "costume_names": ["Purple catsuit", "Batman Returns", "Golden Age gown"],
+        "costume_names": ["Purple catsuit", "Batman Returns", "Golden Age"],
         "signature": {"hair_color": "near black", "hair_length": "chin length bob",
                       "hair_style": "worn down", "eye_color": "green"},
         "physique": {"body_type": "lean", "height": "average height", "skin_tone": "olive"},
@@ -2384,15 +2402,13 @@ COSPLAYERS: dict[str, dict] = {
     "Spider-Gwen": {
         "franchise": "Marvel",
         "gender": "Female",
-        "costume_back": "a skintight full-length bodysuit, black from the waist down to the ankles and white over the shoulders and upper arms, a white hood hanging down the back, pink and blue web lining inside the hood and along the arms, and teal ballet slippers",
-        "costume": "a skintight full-length bodysuit, black from the waist down to the ankles and white over the chest, shoulders and upper arms, a white hood hanging down behind the neck, pink and blue web lining inside the hood and along the arms, and teal ballet slippers",
-        "costumes": [
-            {"costume": "a skintight full-length bodysuit, black from the waist down to the ankles and white over the chest, shoulders and upper arms, a white hood raised over the head, pink and blue web lining inside the hood and along the arms, and teal ballet slippers",
-             "covers_face": True,
-             "mask": "a full-head white mask under a raised white hood, with large white eye lenses "
-                     "ringed in pink and black"},
-        ],
-        "costume_names": ["Masked"],
+        "covers_face": True,
+        "costume_back": "a skintight full-length bodysuit, black from the waist down to the ankles and white over the shoulders and upper arms, a white hood, pink and blue web lining inside the hood and along the arms, and teal ballet slippers",
+        "costume": "a skintight full-length bodysuit, black from the waist down to the ankles and white over the chest, shoulders and upper arms, a white hood, pink and blue web lining inside the hood and along the arms, and teal ballet slippers",
+        "unmasked_costume": "a skintight full-length bodysuit, black from the waist down to the ankles and white over the chest, shoulders and upper arms, a white hood hanging down behind the neck, pink and blue web lining inside the hood and along the arms, and teal ballet slippers",
+        "mask": "a full-head white mask under a raised white hood, with large white eye lenses "
+                "ringed in pink and black",
+        "mask_back": "a raised white hood covering the whole back of the head",
         "signature": {"hair_color": "light blonde", "hair_length": "jaw length",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "short", "skin_tone": "fair"},
@@ -3011,7 +3027,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume_back": "a skintight red and blue bodysuit with black webbing lines across the red, a large red spider emblem on the back, red gloves, and red boots",
         "mask": "a full-head red spider mask covered in black webbing lines, with large white teardrop eye lenses",
         "physique": {"skin_tone": "fair",
-                     "body_type": "lean", "height": "average height"},
+                     "body_type": "lean", "height": "average height",
+                     "hair_color": "medium brown", "hair_length": "very short",
+                     "eye_color": "hazel"},
     },
     "Iron Man": {
         "franchise": "Marvel",
@@ -3022,7 +3040,10 @@ COSPLAYERS: dict[str, dict] = {
                    "circular arc reactor in the chest and articulated armored gauntlets "
                    "and boots",
         "mask": "a faceplate with narrow glowing eye slits",
-        "physique": {"body_type": "athletic", "height": "average height"},
+        "physique": {"body_type": "athletic", "height": "average height",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "bright blue", "facial_hair": "van dyke",
+                     "skin_tone": "fair"},
     },
     "Tony Stark": {
         "franchise": "Marvel",
@@ -3125,8 +3146,10 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a skintight red and black bodysuit with black side panels, leg holsters, "
                    "and ammo pouches and belts, with black gloves",
         "mask": "a full-head red and black mask with white teardrop eye patches",
-        "physique": {"body_type": "athletic", "height": "average height"},
+        "physique": {"body_type": "athletic", "height": "average height",
+                     "hair_length": "bald", "eye_color": "bright blue"},
         "prop": "twin steel katanas, one gripped in each hand",
+        "unmasked_face": "severe burn scars over the entire face and scalp, the skin pitted, ridged and blotchy",
     },
     "Black Panther": {
         "franchise": "Marvel",
@@ -3139,7 +3162,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a fully enclosed matte-black panther helmet covering the whole head and "
                 "face, with small pointed cat ears and angular silver-rimmed white eye "
                 "lenses",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "jet black", "hair_length": "buzzed very short",
+                     "eye_color": "dark brown", "skin_tone": "dark brown"},
     },
     "Doctor Strange": {
         "franchise": "Marvel",
@@ -3197,7 +3222,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a featureless symbiote head with huge jagged white eye patches",
         "size_scale": "large",
         "scale_prose": "enormously tall and hulking",
-        "physique": {"body_type": "athletic", "height": "very tall"},
+        "physique": {"body_type": "athletic", "height": "very tall",
+                     "hair_color": "strawberry blonde", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Daredevil": {
         "franchise": "Marvel",
@@ -3213,7 +3240,9 @@ COSPLAYERS: dict[str, dict] = {
                 "with blank dark-red eye panels sewn flush into the leather, leaving the "
                 "nose, mouth and jaw bare, with two short devil horns on the forehead",
         "physique": {"skin_tone": "fair",
-                     "body_type": "lean", "height": "average height"},
+                     "body_type": "lean", "height": "average height",
+                     "hair_color": "auburn", "hair_length": "very short",
+                     "eye_color": "bright blue"},
         "prop": "a red billy club with a short cable paid out from its handle",
     },
     "Punisher": {
@@ -3246,7 +3275,10 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a hooded green cloak over silver metallic plate armor, a wide brown "
                    "belt, and gauntlets",
         "mask": "a riveted steel mask with narrow eye slits",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "dark brown", "hair_length": "ear length",
+                     "eye_color": "dark brown"},
+        "unmasked_face": "deep jagged scars across the face",
     },
     "Gambit": {
         "franchise": "Marvel",
@@ -3297,7 +3329,9 @@ COSPLAYERS: dict[str, dict] = {
         "covers_face": True,
         "costume": "a black studded leather jacket with chains",
         "mask": "a bare flaming skull wreathed in orange fire for a head",
-        "physique": {"body_type": "lean", "height": "tall"},
+        "physique": {"body_type": "lean", "height": "tall",
+                     "hair_color": "strawberry blonde", "hair_length": "ear length",
+                     "eye_color": "bright blue"},
     },
     "Blade": {
         "franchise": "Marvel",
@@ -3349,7 +3383,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume_weights": [2, 1],
         "costume_back": "a long scalloped black cape draped down the back over a dark grey armored bodysuit, a yellow utility belt, and black gauntlets with fin blades",
         "mask": "a black cowl with pointed bat ears",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "raven black", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Bruce Wayne": {
         "franchise": "DC",
@@ -3372,7 +3408,9 @@ COSPLAYERS: dict[str, dict] = {
                 "only at the eyes, mouth and chin, with small golden wing bolts over the "
                 "ears",
         "physique": {"skin_tone": "fair",
-                     "body_type": "lean", "height": "average height"},
+                     "body_type": "lean", "height": "average height",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Green Lantern": {
         "franchise": "DC",
@@ -3607,7 +3645,8 @@ COSPLAYERS: dict[str, dict] = {
                    "mask",
         "mask": "a black luchador wrestling mask covering the whole head, with white "
                 "trim outlining the eye openings and the mouth opening",
-        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "warm tan"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "warm tan",
+                     "hair_length": "bald", "eye_color": "dark brown"},
     },
     "Deathstroke": {
         "covers_skin": True,
@@ -3621,7 +3660,10 @@ COSPLAYERS: dict[str, dict] = {
                    "the back, with dark armored gloves",
         "mask": "a full-head mask split down the middle, one half orange with a single eye hole and the other half solid black",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "white", "hair_length": "very short",
+                     "eye_color": "bright blue", "facial_hair": "goatee"},
+        "unmasked_face": "a black eyepatch over the right eye",
     },
     "Black Adam": {
         "franchise": "DC",
@@ -3692,9 +3734,12 @@ COSPLAYERS: dict[str, dict] = {
                    "panel, a wide belt with two small control boxes, tall black boots, and "
                    "a flowing black cape",
         "mask": "a glossy black domed helmet and skull-like mask with triangular eye lenses",
-        "physique": {"body_type": "athletic", "height": "very tall"},
+        "physique": {"body_type": "athletic", "height": "very tall",
+                     "hair_length": "bald", "eye_color": "pale blue",
+                     "skin_tone": "very pale"},
         "prop": "an ignited lightsaber with a deep red energy blade and a black "
                 "ribbed hilt",
+        "unmasked_face": "a deep jagged scar across the scalp and another down the cheek, sunken dark-ringed eyes, and deathly white wrinkled skin",
     },
     "Obi-Wan Kenobi": {
         "franchise": "Star Wars",
@@ -3775,7 +3820,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a weathered green helmet enclosing the whole head, with a black T-shaped "
                 "visor and a rangefinder stalk on one side",
         "physique": {"skin_tone": "tan",
-                     "body_type": "athletic", "height": "average height"},
+                     "body_type": "athletic", "height": "average height",
+                     "hair_color": "dark brown", "hair_length": "buzzed very short",
+                     "eye_color": "dark brown"},
     },
     "The Mandalorian": {
         "franchise": "Star Wars",
@@ -3788,7 +3835,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "full polished silver beskar plate armor over a full-length dark flight suit with long sleeves, a jetpack, and "
                    "a brown half-cape, with brown leather gloves",
         "mask": "a smooth silver T-visor helmet",
-        "physique": {"body_type": "athletic", "height": "average height"},
+        "physique": {"body_type": "athletic", "height": "average height",
+                     "hair_color": "dark brown", "hair_length": "ear length",
+                     "eye_color": "dark brown", "facial_hair": "mustache"},
         "prop": "an Amban phase-pulse blaster - a long rifle with a forked prong at the muzzle "
                 "and a slim scope",
     },
@@ -4086,7 +4135,10 @@ COSPLAYERS: dict[str, dict] = {
         "prop": "a kunai spear trailing a length of chain",
         "mask": "a yellow and black ninja mask and hood",
         "physique": {"skin_tone": "light",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "jet black", "hair_length": "long",
+                     "eye_color": "dark brown", "hair_style": "top knot",
+                     "facial_hair": "short beard"},
     },
     "Sub-Zero": {
         "franchise": "Mortal Kombat",
@@ -4595,7 +4647,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "full matte olive-green Mjolnir power armor with heavy plated shoulders "
                    "and gauntlets",
         "mask": "a helmet with a golden-orange reflective visor",
-        "physique": {"body_type": "athletic", "height": "very tall"},
+        "physique": {"body_type": "athletic", "height": "very tall",
+                     "hair_color": "medium brown", "hair_length": "buzzed very short",
+                     "eye_color": "bright blue"},
         "prop": "an MA5 assault rifle with a boxy top-mounted magazine and a digital "
                 "ammo counter",
     },
@@ -4622,7 +4676,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a belted tan trench coat, a brown fedora, and fingerless gloves",
         "mask": "a white full-face mask covered in shifting black inkblot patterns",
         "physique": {"skin_tone": "fair",
-                     "body_type": "average", "height": "average height"},
+                     "body_type": "average", "height": "average height",
+                     "hair_color": "copper", "hair_length": "very short",
+                     "eye_color": "dark brown", "freckles_density": "scattered"},
     },
     "Optimus Prime": {
         "franchise": "Transformers",
@@ -4787,7 +4843,9 @@ COSPLAYERS: dict[str, dict] = {
         "covers_face": True,
         "costume": "a bare muscular torso, baggy dark hakama, and shaggy fur leg wrappings",
         "mask": "a snarling wild boar's head worn over the face",
-        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "light"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "light",
+                     "hair_color": "black with colored tips",
+                     "hair_length": "shoulder length", "eye_color": "emerald"},
     },
     "Giyu Tomioka": {
         "franchise": "Demon Slayer",
@@ -5754,7 +5812,9 @@ COSPLAYERS: dict[str, dict] = {
                    "it, a long light-brown braid down the back, and a long three-pronged steel "
                    "claw strapped to one hand",
         "mask": "a white kabuki-style face mask",
-        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light",
+                     "hair_color": "warm brown", "hair_length": "very long",
+                     "eye_color": "bright blue", "hair_style": "braided ponytail"},
     },
     "Sagat": {
         "franchise": "Street Fighter",
@@ -5831,7 +5891,8 @@ COSPLAYERS: dict[str, dict] = {
         "covers_face": True,
         "costume": "a gray-and-black ninja outfit wreathed in faint curling smoke",
         "mask": "a gray ninja mask covering the lower face",
-        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "silver", "hair_length": "long"},
     },
     "Shang Tsung": {
         "franchise": "Mortal Kombat",
@@ -6023,7 +6084,10 @@ COSPLAYERS: dict[str, dict] = {
                 "middle and only blank bone-white plate below it down past the chin, under "
                 "the raised hood",
         "physique": {"skin_tone": "warm brown",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "near black", "hair_length": "buzzed very short",
+                     "eye_color": "dark brown", "facial_hair": "goatee"},
+        "unmasked_face": "old scars across the face",
     },
     "Genji": {
         "franchise": "Overwatch",
@@ -6060,7 +6124,10 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a face-concealing combat mask with a glowing red visor, below short "
                 "swept-back snow-white hair",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "white", "hair_length": "very short",
+                     "eye_color": "bright blue", "hair_style": "slicked back"},
+        "unmasked_face": "two long scars across the face",
     },
     "Reinhardt": {
         "franchise": "Overwatch",
@@ -6077,7 +6144,11 @@ COSPLAYERS: dict[str, dict] = {
                 "closed solid faceplate over the whole face and one narrow glowing eye slit",
         "size_scale": "large",
         "scale_prose": "enormously tall and broad",
-        "physique": {"body_type": "stocky", "fitness_level": "muscular", "height": "very tall"},
+        "physique": {"body_type": "stocky", "fitness_level": "muscular", "height": "very tall",
+                     "hair_color": "silver", "hair_length": "ear length",
+                     "eye_color": "bright blue", "hair_style": "slicked back",
+                     "facial_hair": "full beard"},
+        "unmasked_face": "a vertical scar through a clouded left eye",
     },
     "Ana": {
         "franchise": "Overwatch",
@@ -6435,7 +6506,9 @@ COSPLAYERS: dict[str, dict] = {
                    "burning brighter on the chest",
         "mask": "a head of living yellow-orange flame with glowing white eyes and no "
                 "solid features",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "The Thing": {
         "franchise": "Marvel",
@@ -6457,7 +6530,9 @@ COSPLAYERS: dict[str, dict] = {
                 "face and neck, with huge pointed ears, solid yellow eyes and a wide toothy "
                 "grin, under a long drooping purple stocking cap",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "auburn", "hair_length": "very short",
+                     "eye_color": "green", "hair_texture": "wavy"},
         "prop": "a jack-o'-lantern pumpkin bomb, an orange grinning gourd with a lit fuse",
     },
     "Doctor Octopus": {
@@ -6480,7 +6555,9 @@ COSPLAYERS: dict[str, dict] = {
                 "opening anywhere, thick green mist swirling inside it and completely "
                 "hiding the face",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "average height"},
+                     "body_type": "athletic", "height": "average height",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Kingpin": {
         "franchise": "Marvel",
@@ -6518,7 +6595,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a long dark military coat with a thick brown fur collar and fur cuffs, worn open over a purple-and-black fitted combat suit, black gloves, and tall black boots",
         "mask": "a snug purple cloth mask covering the whole head and face, with two plain eye slits",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "average height"},
+                     "body_type": "athletic", "height": "average height",
+                     "hair_length": "bald", "eye_color": "bright blue"},
+        "unmasked_face": "a face of melted, burn-scarred skin",
     },
     "Abomination": {
         "franchise": "Marvel",
@@ -6571,7 +6650,9 @@ COSPLAYERS: dict[str, dict] = {
         "size_scale": "large",
         "scale_prose": "enormously tall and massive",
         "physique": {"skin_tone": "fair",
-                     "body_type": "stocky", "height": "very tall"},
+                     "body_type": "stocky", "height": "very tall",
+                     "hair_color": "copper", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Apocalypse": {
         "bald": True,
@@ -6666,7 +6747,9 @@ COSPLAYERS: dict[str, dict] = {
                    "poking from the cuffs",
         "mask": "a stitched burlap sack mask with a frayed noose around the neck",
         "physique": {"skin_tone": "fair",
-                     "body_type": "very slim", "height": "tall"},
+                     "body_type": "very slim", "height": "tall",
+                     "hair_color": "medium brown", "hair_length": "ear length",
+                     "eye_color": "hazel"},
     },
     "Mr. Freeze": {
         "franchise": "DC",
@@ -6676,7 +6759,8 @@ COSPLAYERS: dict[str, dict] = {
                    "control panel, with bulky silver gauntlets",
         "mask": "a clear glass dome helmet over a bald pale-blue head with round glowing red goggles",
         "physique": {"skin_tone": "very pale",
-                     "body_type": "stocky", "height": "tall"},
+                     "body_type": "stocky", "height": "tall",
+                     "hair_length": "bald", "eye_color": "ice blue"},
         "prop": "a heavy blue freeze gun with a coiled hose",
     },
     "Sinestro": {
@@ -6872,7 +6956,9 @@ COSPLAYERS: dict[str, dict] = {
         "size_scale": "giant",
         "scale_prose": "so huge that the tiny buildings and cars all around are only "
                        "knee-high and tiny people look up from the ground",
-        "physique": {"body_type": "athletic", "height": "very tall"},
+        "physique": {"body_type": "athletic", "height": "very tall",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue", "skin_tone": "fair"},
     },
 
     # --- Movie sci-fi, action & monster icons ----------------------------
@@ -6896,7 +6982,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a full suit of matte gunmetal cybernetic police armor with exposed "
                    "servos and a holstered sidearm",
         "mask": "a sleek steel helmet leaving only a stern jaw exposed",
-        "physique": {"body_type": "stocky", "height": "tall"},
+        "physique": {"body_type": "stocky", "height": "tall",
+                     "hair_length": "bald", "eye_color": "bright blue", "skin_tone": "fair"},
+        "unmasked_face": "dark bare metal plating over the back and top of the skull",
     },
     "Cylon Centurion": {
         "franchise": "Battlestar Galactica",
@@ -7063,7 +7151,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a heavy suit of green Praetor combat armor with battle scoring, with heavy "
                    "armored gauntlets",
         "mask": "a green armored helmet with a dark angular visor",
-        "physique": {"body_type": "stocky", "height": "very tall"},
+        "physique": {"body_type": "stocky", "height": "very tall",
+                     "hair_color": "dark brown", "hair_length": "buzzed very short",
+                     "skin_tone": "fair"},
     },
     "Agent 47": {
         "franchise": "Hitman",
@@ -7476,7 +7566,9 @@ COSPLAYERS: dict[str, dict] = {
                 "metal all the way down to the collar, with one narrow black T-shaped visor "
                 "and only blank silver metal around it",
         "physique": {"skin_tone": "tan",
-                     "body_type": "athletic", "height": "average height"},
+                     "body_type": "athletic", "height": "average height",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "dark brown"},
     },
     "Cad Bane": {
         "franchise": "Star Wars",
@@ -7675,7 +7767,9 @@ COSPLAYERS: dict[str, dict] = {
         "size_scale": "tiny",
         "scale_prose": "so tiny that everyday things are giant",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "average height"},
+                     "body_type": "athletic", "height": "average height",
+                     "hair_color": "auburn", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Hawkeye": {
         "franchise": "Marvel",
@@ -7706,7 +7800,9 @@ COSPLAYERS: dict[str, dict] = {
                 "down to the collar, with two narrow glowing red eye slits and only blank "
                 "grey metal below them",
         "physique": {"skin_tone": "dark brown",
-                     "body_type": "stocky", "height": "tall"},
+                     "body_type": "stocky", "height": "tall",
+                     "hair_color": "near black", "hair_length": "buzzed very short",
+                     "eye_color": "dark brown"},
     },
     "Falcon": {
         "franchise": "Marvel",
@@ -7801,7 +7897,9 @@ COSPLAYERS: dict[str, dict] = {
                    "flame-wreathed collar",
         "mask": "a head wholly engulfed in roaring orange flame",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "auburn", "hair_length": "ear length",
+                     "eye_color": "bright blue"},
     },
     "Fire": {
         "franchise": "DC",
@@ -7857,7 +7955,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a head sealed inside a smooth blue-and-black beetle helmet with no opening "
                 "anywhere, blank glossy blue over the nose, mouth and jaw, with two large "
                 "solid glowing yellow eye shapes",
-        "physique": {"body_type": "lean", "height": "average height"},
+        "physique": {"body_type": "lean", "height": "average height",
+                     "hair_color": "dark brown", "hair_length": "ear length",
+                     "eye_color": "dark brown", "skin_tone": "warm tan"},
     },
     "Blue Beetle (Ted Kord)": {
         "franchise": "DC",
@@ -7885,7 +7985,9 @@ COSPLAYERS: dict[str, dict] = {
                    "gauntlets",
         "mask": "a golden hawk-beaked helmet",
         "physique": {"skin_tone": "fair",
-                     "body_type": "stocky", "height": "very tall"},
+                     "body_type": "stocky", "height": "very tall",
+                     "hair_color": "warm brown", "hair_length": "very short",
+                     "eye_color": "bright blue"},
         "prop": "a heavy spiked mace",
     },
     "The Atom": {
@@ -7949,7 +8051,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a glistening red symbiote body of corded muscle and tendrils with "
                    "black web patterns and bladed limbs",
         "mask": "a writhing red symbiote head with a fanged maw and white eye patches",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "bright red", "hair_length": "ear length",
+                     "eye_color": "bright green", "skin_tone": "pale"},
     },
     "Ultron": {
         "franchise": "Marvel",
@@ -7981,7 +8085,9 @@ COSPLAYERS: dict[str, dict] = {
             },
         ],
         "costume_names": ["Battle armor"],
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "dark brown", "hair_length": "very short",
+                     "eye_color": "dark brown", "skin_tone": "fair"},
     },
     "Taskmaster": {
         "covers_skin": True,
@@ -7992,7 +8098,9 @@ COSPLAYERS: dict[str, dict] = {
                    "with orange gloves and boots",
         "mask": "a white skull-faced mask under a brown hood",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "dark brown", "hair_length": "very short",
+                     "eye_color": "dark brown"},
         "prop": "a sword and a round shield",
     },
     "Mister Sinister": {
@@ -8015,7 +8123,8 @@ COSPLAYERS: dict[str, dict] = {
                 "open only at the eyes, mouth and chin, with a big white bullseye target on "
                 "the forehead",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_length": "bald", "eye_color": "bright blue"},
     },
 
     # --- Popular villains (DC) -------------------------------------------
@@ -8045,7 +8154,9 @@ COSPLAYERS: dict[str, dict] = {
                 "except two glowing red eye holes, with small red lightning bolts at the "
                 "ears",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "average height"},
+                     "body_type": "athletic", "height": "average height",
+                     "hair_color": "strawberry blonde", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Captain Cold": {
         "franchise": "DC",
@@ -8070,7 +8181,8 @@ COSPLAYERS: dict[str, dict] = {
                 "solid red lenses side by side across its front and only blank black metal "
                 "below them",
         "physique": {"skin_tone": "dark brown",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_length": "bald", "eye_color": "nearly black"},
     },
     "Bizarro": {
         "franchise": "DC",
@@ -8228,8 +8340,11 @@ COSPLAYERS: dict[str, dict] = {
                 "completely covers the head, face, chin and jaw, with no opening anywhere, "
                 "a sealed black lower-face plate over the mouth and chin, and one wide "
                 "solid gunmetal visor band of horizontal ribs across the eyes",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue", "skin_tone": "fair"},
         "prop": "a drawn katana",
+        "unmasked_face": "severe scars across the whole face",
     },
     "Cobra Commander": {
         "covers_skin": True,
@@ -8340,7 +8455,9 @@ COSPLAYERS: dict[str, dict] = {
                    "spiked gauntlets",
         "mask": "a steel samurai helmet and faceplate with a menacing visor",
         "physique": {"skin_tone": "light",
-                     "body_type": "stocky", "height": "very tall"},
+                     "body_type": "stocky", "height": "very tall",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "dark brown"},
     },
     "April O'Neil": {
         "franchise": "TMNT",
@@ -9481,7 +9598,9 @@ COSPLAYERS: dict[str, dict] = {
                    "boots",
         "mask": "a white porcelain mask covering the entire face with red lips and black "
                 "markings forming a Cheshire-cat grin",
-        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "olive"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "olive",
+                     "hair_color": "raven black", "hair_length": "very long",
+                     "eye_color": "bright green", "hair_texture": "thick and voluminous"},
     },
     "Lois Lane": {
         "franchise": "DC",
@@ -9925,7 +10044,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a full-head white cloth mask wrapping the whole face under the hood, "
                 "featureless except for two blank glowing white eyes, with no skin showing",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "dark brown", "hair_length": "very short",
+                     "eye_color": "dark brown"},
         "prop": "a silver crescent-moon throwing dart",
     },
     "Iron Fist": {
@@ -9972,7 +10093,9 @@ COSPLAYERS: dict[str, dict] = {
                 "down to the nose, with solid glowing eye slots and a red star on the brow, "
                 "leaving the mouth and chin bare",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "warm brown", "hair_length": "very short",
+                     "eye_color": "dark brown"},
     },
     "Sandman (Spider-Man)": {
         "franchise": "Marvel",
@@ -10012,7 +10135,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a grey rhino helmet with a single horn",
         "size_scale": "large",
         "scale_prose": "enormously tall and massive",
-        "physique": {"body_type": "stocky", "height": "very tall"},
+        "physique": {"body_type": "stocky", "height": "very tall",
+                     "hair_color": "dark brown", "hair_length": "very short",
+                     "eye_color": "dark brown", "skin_tone": "fair"},
     },
     "Electro": {
         "covers_skin": True,
@@ -10024,7 +10149,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a green bodysuit with jagged yellow lightning bolts down the chest and sides, yellow gloves and yellow boots, crackling with blue-white electricity",
         "mask": "a full-head green mask covering all the hair, with a huge flat yellow lightning-bolt star radiating out around the face",
         "physique": {"skin_tone": "fair",
-                     "body_type": "lean", "height": "average height"},
+                     "body_type": "lean", "height": "average height",
+                     "hair_color": "strawberry blonde", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
 
     # --- DC (more) --------------------------------------------------------
@@ -10120,7 +10247,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a baggy bright yellow zoot suit over a white shirt, a wide white tie with black spots, a long hanging watch chain, and a bright yellow wide-brimmed fedora with a black feather in the band",
         "mask": "a smooth bright-green bald head with an enormous toothy grin and "
                 "bulging white eyes",
-        "physique": {"body_type": "lean", "height": "average height"},
+        "physique": {"body_type": "lean", "height": "average height",
+                     "hair_color": "dark brown", "hair_length": "ear length",
+                     "eye_color": "dark brown"},
     },
 
     # --- Star Wars (more) -------------------------------------------------
@@ -10617,7 +10746,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a polished mirror-chrome stormtrooper helmet with a sharp angular crest "
                 "and a dark visor",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue"},
         "prop": "a chrome blaster rifle",
     },
     "Snowtrooper": {
@@ -10970,7 +11101,9 @@ COSPLAYERS: dict[str, dict] = {
                 "metal all the way down to the collar, with one opaque black visor band and "
                 "only blank gold metal below it",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "average height"},
+                     "body_type": "athletic", "height": "average height",
+                     "hair_color": "medium brown", "hair_length": "shoulder length",
+                     "eye_color": "green"},
         "prop": "a pair of blaster pistols",
     },
     "Dexter Jettster": {
@@ -11500,7 +11633,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a glossy red racing helmet with a golden falcon emblem on the brow and an "
                 "opaque black visor completely covering the eyes",
         "physique": {"skin_tone": "light medium",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "dark brown", "hair_length": "very short"},
+        "unmasked_face": "a small scar above the left eye",
     },
     "Pac-Man": {
         # 2.1.0, feral route: as a suit entry every render was a person inside a
@@ -12632,7 +12767,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a head sealed inside a brown owl cowl with no opening anywhere except "
                 "two large round goggle lenses",
         "physique": {"skin_tone": "fair",
-                     "body_type": "average", "height": "average height"},
+                     "body_type": "average", "height": "average height",
+                     "hair_color": "warm brown", "hair_length": "very short",
+                     "eye_color": "dark brown"},
     },
     "Silk Spectre": {
         "franchise": "Watchmen",
@@ -12655,7 +12792,9 @@ COSPLAYERS: dict[str, dict] = {
                    "flowing golden cape",
         "mask": "a gleaming full-face golden helm with narrow eye slits",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Hourman": {
         "franchise": "DC",
@@ -12691,7 +12830,9 @@ COSPLAYERS: dict[str, dict] = {
                    "and a matching green fedora",
         "mask": "a WWI-style gas mask with round glass lenses and a hanging filter canister",
         "physique": {"skin_tone": "fair",
-                     "body_type": "average", "height": "average height"},
+                     "body_type": "average", "height": "average height",
+                     "hair_color": "dark brown", "hair_length": "very short",
+                     "eye_color": "dark brown"},
         "prop": "a brass gas gun shaped like an oversized pistol",
     },
     "Jay Garrick": {
@@ -12714,7 +12855,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a head sealed inside a black cat cowl with no opening anywhere except "
                 "two narrow white eye slits, with pointed ears and short whiskers",
         "physique": {"skin_tone": "fair",
-                     "body_type": "stocky", "height": "tall"},
+                     "body_type": "stocky", "height": "tall",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "bright blue"},
     },
     "Starman (Ted Knight)": {
         "franchise": "DC",
@@ -13218,17 +13361,14 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Female",
         # Ashley Crawford -- immense heavyset build (7'4", 750 lbs), canary-yellow leotard, yellow
         # elbow gloves and knee-high boots, and a black domino mask. The domino leaves the face
-        # visible (so no covers_face); a mask-less variant in costumes[] makes it effectively
-        # removable per seed (see worklog -- the Unmask toggle is only for full-face coverings).
+        # visible (so no covers_face); the mask toggle takes it off via unmasked_costume.
         "costume": "a canary-yellow high-cut superhero leotard with a wide belt, matching yellow "
                    "elbow-length gloves and knee-high boots, and a black domino mask, worn on an "
                    "enormously large, powerfully heavyset body of towering height and immense girth",
-        "costumes": [
+        "unmasked_costume":
             "a canary-yellow high-cut superhero leotard with a wide belt, matching yellow "
             "elbow-length gloves and knee-high boots, worn on an enormously large, powerfully "
             "heavyset body of towering height and immense girth",
-        ],
-        "costume_names": ["No mask"],
         "signature": {"hair_color": "strawberry blonde", "hair_length": "long",
                       "hair_texture": "thick and voluminous", "eye_color": "bright blue"},
         "physique": {"body_type": "plus size", "height": "very tall", "skin_tone": "fair"},
@@ -13309,14 +13449,14 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "deep red", "hair_length": "hip length",
                       "hair_texture": "thick and voluminous", "eye_color": "bright green"},
         # 1.5.1: the classic masked look (maintainer-supplied). A domino mask leaves the
-        # face visible, so it rides as an alternate costume (the Big Bertha pattern).
+        # face visible, so it rides as an alternate costume.
         "costumes": [
             "a form-fitting metallic violet full-body suit with a high collar, an angular "
             "gold crown-like emblem across the upper chest, a sleek purple domino mask, and "
             "an immense mane of prehensile deep-red hair that flows several times the body's "
             "own length and moves like living tendrils",
         ],
-        "costume_names": ["Masked metallic suit"],
+        "costume_names": ["Metallic violet suit"],
         "physique": {"body_type": "slender", "height": "tall", "skin_tone": "fair"},
     },
     "Black Bolt": {
@@ -14878,7 +15018,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a deep blue dragon-shaped steel helmet whose pointed snout visor covers "
                 "the eyes and nose, with two long horns sweeping back and only the mouth "
                 "and chin showing",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "golden blonde", "hair_length": "waist length",
+                     "hair_style": "low ponytail", "skin_tone": "fair"},
         "prop": "a long steel lance with a leaf-shaped blade",
     },
     "Rosa Farrell": {
@@ -17923,7 +18065,9 @@ COSPLAYERS: dict[str, dict] = {
                    "black coat, armored gloves, and heavy boots",
         "mask": "a black executioner's hood fully enclosing the head with a narrow visor slit "
                 "across the eyes",
-        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "dark brown", "hair_length": "buzzed very short",
+                     "eye_color": "dark brown"},
     },
     "Apollo (WildStorm)": {
         "franchise": "WildStorm",
@@ -17967,7 +18111,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a green trench coat over a black turtleneck and slacks, fingerless gloves, "
                    "and a hi-tech bandolier harness slung across the chest",
         "mask": "a red cloth mask covering the whole face, with narrow eye and mouth slits",
-        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "golden blonde", "hair_length": "jaw length",
+                     "eye_color": "bright blue"},
         "prop": "a pair of high-tech pistols, one in each hand",
     },
     "The Darkness (Jackie Estacado)": {
@@ -18084,21 +18230,20 @@ COSPLAYERS: dict[str, dict] = {
         # "Gabimaru the Hollow", Iwagakure shinobi and the protagonist. The messy
         # fringe over the right eye is not field-mappable, so it is described here
         # alongside the locked hair colour -- the same shape the Iori Yagami entry uses.
-        # Alternate is his battle-ready look with the turtleneck drawn up; that covers
-        # only the lower face, so it is NOT covers_face (the eyes and brow still show).
-        "costume": "a dark blue-grey shinobi robe with long frayed sleeves over a matching "
+        # The turtleneck drawn up over the nose is his battle mask; it covers only the
+        # lower face, so it is NOT covers_face (the eyes and brow still show). The mask
+        # toggle takes it off via unmasked_costume.
+        "costume": "a tight black cloth ninja mask covering the nose and mouth, pulled up from a "
+                   "high black turtleneck, a dark blue-grey shinobi robe with long frayed sleeves "
+                   "over a matching tattsuke-bakama gathered at the shin, a frayed white sash "
+                   "knotted at the waist, black hand wraps, and straw waraji sandals, with messy "
+                   "white hair falling across the right eye",
+        "unmasked_costume":
+                   "a dark blue-grey shinobi robe with long frayed sleeves over a matching "
                    "tattsuke-bakama gathered at the shin, a frayed white sash knotted at "
                    "the waist, black hand wraps, and straw waraji sandals, with messy "
                    "white hair falling across the right eye and old blade scars across the "
                    "forearms",
-        "costumes": [
-            "a dark blue-grey shinobi robe with long frayed sleeves over a matching "
-            "tattsuke-bakama gathered at the shin, a frayed white sash knotted at the "
-            "waist, black hand wraps, straw waraji sandals, and a high black turtleneck "
-            "drawn up over the nose to mask the lower face, with messy white hair falling "
-            "across the right eye",
-        ],
-        "costume_names": ["Masked"],
         "eyes": "sharp pale yellow",
         "signature": {"hair_color": "white", "hair_length": "ear length",
                       "hair_style": "natural and unstyled", "facial_hair": "clean shaven"},
@@ -18983,6 +19128,7 @@ COSPLAYERS: dict[str, dict] = {
                 "badly burn-scarred face",
         "physique": {"body_type": "athletic", "height": "tall"},
         "prop": "a pair of hooked swords",
+        "unmasked_face": "a badly burn-scarred face",
     },
     "Ermac": {
         "covers_skin": True,
@@ -19394,7 +19540,8 @@ COSPLAYERS: dict[str, dict] = {
                    "bag of sports gear slung across the back",
         "mask": "a white hockey goalie mask with narrow eye slots",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "jet black", "hair_length": "shoulder length"},
         "prop": "a hockey stick and a baseball bat",
     },
     "Mai (Avatar)": {
@@ -19730,7 +19877,9 @@ COSPLAYERS: dict[str, dict] = {
                 "crown down into the tall collar, with gold edging and sharp swept-back "
                 "points at the crown",
         "physique": {"skin_tone": "light",
-                     "body_type": "slim", "height": "tall"},
+                     "body_type": "slim", "height": "tall",
+                     "hair_color": "jet black", "hair_length": "ear length",
+                     "eye_color": "violet-gray"},
     },
     "Makise Kurisu": {
         "franchise": "Steins;Gate",
@@ -20253,7 +20402,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "an orange parka hood drawn tight around the head, leaving only a "
                 "narrow slit showing the eyes",
         "physique": {"skin_tone": "fair",
-                     "body_type": "slim", "height": "short"},
+                     "body_type": "slim", "height": "short",
+                     "hair_color": "golden blonde", "hair_length": "ear length",
+                     "eye_color": "bright blue", "hair_style": "tousled bedhead"},
     },
     "Tina Belcher": {
         "franchise": "Bob's Burgers",
@@ -20397,7 +20548,9 @@ COSPLAYERS: dict[str, dict] = {
                         "seamless black armored bodysuit and a yellow utility belt, with black "
                         "gloves",
         "mask": "a blank black full-face fabric mask stitched shut across the mouth, covering the whole face, nose and chin, with opaque white eye lenses and two short bat ears",
-        "physique": {"body_type": "lean", "height": "average height"},
+        "physique": {"body_type": "lean", "height": "average height",
+                     "hair_color": "jet black", "hair_length": "ear length",
+                     "eye_color": "dark brown"},
     },
     "Red Hood": {
         "covers_skin": True,
@@ -20413,7 +20566,10 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a smooth crimson full-face helmet with narrow blacked-out eye "
                 "slots",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "raven black", "hair_length": "very short",
+                     "eye_color": "bright blue"},
+        "unmasked_face": "a single white streak at the front of the hair",
     },
     "Killer Croc": {
         "franchise": "DC",
@@ -21911,7 +22067,9 @@ COSPLAYERS: dict[str, dict] = {
         "prop": "a drawn straight-bladed ninjato",
         "physique": {"skin_tone": "light",
                      "body_type": "athletic", "height": "tall",
-                     "fitness_level": "muscular"},
+                     "fitness_level": "muscular",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "dark brown"},
     },
     "Scarlett": {
         "franchise": "G.I. Joe",
@@ -22506,7 +22664,9 @@ COSPLAYERS: dict[str, dict] = {
                    "gauntlets and sabatons",
         "prop": "an immense rune-carved greatsword edged in blue light",
         "physique": {"body_type": "athletic", "height": "very tall",
-                     "fitness_level": "muscular", "shoulder_width": "very broad"},
+                     "fitness_level": "muscular", "shoulder_width": "very broad",
+                     "hair_color": "white", "hair_length": "very long",
+                     "eye_color": "ice blue", "skin_tone": "very pale"},
     },
     "Illidan Stormrage": {
         "franchise": "World of Warcraft",
@@ -24204,7 +24364,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a featureless glossy black geometric mask of faceted angular planes with "
                 "no visible eyes",
         "physique": {"skin_tone": "light",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "near black", "hair_length": "very short",
+                     "eye_color": "dark brown"},
     },
     "Pink Guard": {
         "franchise": "Squid Game",
@@ -24851,7 +25013,8 @@ COSPLAYERS: dict[str, dict] = {
                 "the collar, with triangular glowing eye holes and a jagged grinning mouth "
                 "as the only face",
         "physique": {"skin_tone": "fair",
-                     "body_type": "slim", "height": "average height"},
+                     "body_type": "slim", "height": "average height",
+                     "hair_color": "white", "hair_length": "hip length"},
     },
     "Dizzy": {
         "franchise": "Guilty Gear",
@@ -27845,7 +28008,9 @@ COSPLAYERS: dict[str, dict] = {
                    "exhaust nozzles",
         "signature": {},
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall"},
+                     "body_type": "athletic", "height": "tall",
+                     "hair_color": "dark brown", "hair_length": "very short",
+                     "hair_style": "slicked back"},
     },
     "Robby the Robot": {
         "franchise": "Forbidden Planet",
@@ -29042,7 +29207,7 @@ COSPLAYERS: dict[str, dict] = {
              "mask": "a black ant-faced mask with mandible lines across the lower half and a "
                      "white square at the brow"},
         ],
-        "costume_names": ["Triangle mask", "Square mask"],
+        "costume_names": ["Triangle soldier", "Square manager"],
         "physique": {"body_type": "athletic", "height": "average height"},
     },
     "Jinu": {
@@ -29511,7 +29676,9 @@ COSPLAYERS: dict[str, dict] = {
         "costume_names": ["Hoodie over the suit"],
         "costume_weights": [2, 1],
         "physique": {"skin_tone": "brown",
-                     "body_type": "lean", "height": "average height"},
+                     "body_type": "lean", "height": "average height",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "dark brown", "hair_texture": "tightly curled"},
     },
     "Spider-Punk": {
         "covers_skin": True,
@@ -29528,7 +29695,9 @@ COSPLAYERS: dict[str, dict] = {
                    "wristbands, tattered tartan trousers hung with chains, and scuffed black "
                    "combat boots, with red webbed gloves",
         "physique": {"skin_tone": "dark brown",
-                     "body_type": "lean", "height": "tall"},
+                     "body_type": "lean", "height": "tall",
+                     "hair_color": "jet black", "hair_length": "jaw length",
+                     "eye_color": "dark brown", "hair_style": "locs"},
         "prop": "a battered electric guitar covered in stickers",
     },
     "Sylvie": {
@@ -30878,7 +31047,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a dull steel skull-shaped mask with a riveted jaw grille, brass fittings, "
                 "and two round brass-ringed lenses for eyes",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall", "age": "40"},
+                     "body_type": "athletic", "height": "tall", "age": "40",
+                     "hair_color": "dark brown", "hair_length": "jaw length",
+                     "eye_color": "dark brown", "facial_hair": "stubble"},
         "prop": "a short folding sword",
     },
     "Sam Fisher": {
@@ -30890,7 +31061,9 @@ COSPLAYERS: dict[str, dict] = {
         "mask": "a black balaclava hood with a tri-lens night-vision goggle unit glowing "
                 "green over the eyes",
         "physique": {"skin_tone": "fair",
-                     "body_type": "athletic", "height": "tall", "age": "50"},
+                     "body_type": "athletic", "height": "tall", "age": "50",
+                     "hair_color": "gray-streaked dark hair", "hair_length": "very short",
+                     "eye_color": "green", "facial_hair": "stubble"},
     },
     "Neytiri": {
         "franchise": "Avatar",
@@ -31327,7 +31500,9 @@ COSPLAYERS: dict[str, dict] = {
                         "light running down the spine and heavy magnetic boots",
         "mask": "a rounded bronze-brown metal helmet with three horizontal slits glowing "
                 "bright cyan",
-        "physique": {"body_type": "athletic", "height": "tall"},
+        "physique": {"body_type": "athletic", "height": "tall",
+                     "hair_color": "dark brown", "hair_length": "buzzed very short",
+                     "eye_color": "hazel", "facial_hair": "stubble", "skin_tone": "fair"},
         "prop": "a bulky industrial plasma cutter with three glowing blue sight beams",
     },
     "Amaterasu (Okami)": {

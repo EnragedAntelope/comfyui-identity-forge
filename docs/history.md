@@ -2400,3 +2400,37 @@ Random characters move because of the new `hair_style`, `outerwear`, and `locati
 
 Random characters (plain node) are unchanged; Cosplayer Random picks move due to the 15 new characters.
 
+## 2.19.0 - One mask toggle, canon faces, and queueing every look
+
+**Mask-only looks folded into the toggle.** Looks named for a mask were checked one by one.
+Same outfit with or without the mask, so the look is gone and the `mask` toggle does it:
+`Spider-Gwen` (`Masked`), `Gabimaru` (`Masked`), `Big Bertha` (`No mask`). Really different
+outfits, so renamed: `Medusa` `Masked metallic suit` to `Metallic violet suit`,
+`Pink Guard (Squid Game)` `Triangle mask` / `Square mask` to `Triangle soldier` /
+`Square manager` (the shapes are ranks: circle worker, triangle soldier, square manager). Old
+names still load, in saved workflows and API prompts (`_RENAMED_LOOKS`). **Changed on purpose:**
+`Spider-Gwen` and `Gabimaru` now wear the mask by default, because "Default" means mask on for
+every other character; pick *Unmasked (show face)* for the bare face. New key
+`unmasked_costume` covers a mask that lives in the costume text.
+
+**Clearer toggle wording.** The dropdown reads *Default (mask on, if any)* / *Unmasked (show
+face)*. Only the label changed (`getOptionLabel`); the stored values are the old ones.
+
+**The canon face under the mask.** *Full character* unmasked showed a random face on Batman or
+Boba Fett. Masked entries now carry the secret identity's hair, eyes and facial hair in
+`physique`, plus `unmasked_face` for scars and burns, and fitting ages for the sealed suits
+(Darth Vader, Iron Man, Isaac Clarke and others). Checked against the characters' wiki
+infoboxes; a few rest on general knowledge, and a trait no source gives is left random.
+Characters whose face is never shown (Judge Dredd, V, the Stormtrooper) stay random. Measured
+by comparing the prose of the whole roster before and after, masked and unmasked, in both look
+levels: only the intended entries moved.
+
+**Queue all looks.** A picker card with alternate looks has a button (and the L key) that queues
+one run per look, then restores the character and costume.
+
+**Catwoman.** The `Golden Age gown` look is replaced by the definitive `Golden Age` one: short-sleeved
+purple dress, open-faced purple cat-eared cap, high-collared green cape, green gloves and boots, wavy dark
+hair past the shoulders.
+
+Random characters (plain node) are unchanged. *Random look (by seed)* picks differently for
+`Spider-Gwen`, `Gabimaru` and `Big Bertha`, which have one look fewer.
