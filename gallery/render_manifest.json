@@ -2381,9 +2381,9 @@
         "rendered": "2026-12-23"
       },
       "Binary": {
-        "hash": "659220c3144c9e63",
-        "published": true,
-        "rendered": "2026-12-22"
+        "hash": "3c49aa80d1dc1892",
+        "published": false,
+        "rendered": "2026-12-28"
       },
       "Birdie the Early Bird": {
         "hash": "a458bd3d9f9cdd69",
@@ -4611,7 +4611,7 @@
       },
       "Gabimaru": {
         "hash": "3d01771439e581f3",
-        "published": false,
+        "published": true,
         "rendered": "2026-12-28",
         "seed": 729032683997165388
       },
@@ -8978,7 +8978,7 @@
       },
       "Pink Guard": {
         "hash": "8a45c5f1adebe767",
-        "published": false,
+        "published": true,
         "rendered": "2026-12-28"
       },
       "Pinocchio": {
@@ -10720,7 +10720,7 @@
       },
       "Spider-Gwen": {
         "hash": "381bd39d86fe324c",
-        "published": false,
+        "published": true,
         "rendered": "2026-12-28"
       },
       "Spider-Man": {
@@ -10738,9 +10738,9 @@
         "rendered": "pre-existing"
       },
       "Spider-Woman (Julia Carpenter)": {
-        "hash": "eb20826a4e6721f9",
-        "published": true,
-        "rendered": "2026-12-22"
+        "hash": "82858850c299e84f",
+        "published": false,
+        "rendered": "2026-12-28"
       },
       "Spike Spiegel": {
         "hash": "3165384e8dcc749c",
@@ -11497,7 +11497,7 @@
       },
       "Titania": {
         "hash": "744cadcf387c2bfe",
-        "published": false,
+        "published": true,
         "rendered": "2026-12-28"
       },
       "Toad": {
@@ -13982,7 +13982,7 @@
       }
     }
   },
-  "generated": "2026-12-28T20:31:24",
+  "generated": "2026-12-28T20:46:55",
   "render": {
     "cfg": 1,
     "enhancer_text_scale": 1.5,

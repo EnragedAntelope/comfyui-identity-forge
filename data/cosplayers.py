@@ -9178,8 +9178,9 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Female",
         # Carol Danvers' first cosmic form (Uncanny X-Men #164).
         "costume": "an opaque white full-length superhero bodysuit with a high collar, flaming "
-                   "red side panels and two red stars on the chest, red gloves and boots, hair "
-                   "transformed into flowing solar flames, and a radiant aura of cosmic fire, "
+                   "red side panels and two red stars on the chest, white gloves and thigh-high "
+                   "boots edged with flame, hair transformed into flowing solar flames, and a "
+                   "radiant aura of cosmic fire, "
                    "over smooth, flawless glowing red skin",
         "costumes": [
             {   # The separate being made from her power (Captain Marvel #34, 2021)
@@ -19264,7 +19265,7 @@ COSPLAYERS: dict[str, dict] = {
         "costume": "a glossy skin-tight black bodysuit with a large white spider "
                    "emblem spanning the chest and shoulders, white web-line "
                    "patterning down the arms and legs, and white gloves",
-        "signature": {"hair_color": "dark brown", "hair_length": "long",
+        "signature": {"hair_color": "copper", "hair_length": "long",
                       "hair_texture": "loosely wavy", "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
     },

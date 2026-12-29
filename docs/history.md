@@ -2456,9 +2456,11 @@ comic pages and game screenshots, not descriptions, and every look was test-rend
   `New 52` (human skin, from `physique`, which the green paint overrides elsewhere), `Queen Ivy` and
   `Road trip`. Left out as repeats of a shipped look: Post-Crisis (the Silver Age leaves again), The Long
   Halloween, Hush / Gotham City Sirens (`Classic leaf leotard`) and Rebirth (the main look).
-- `Binary`: the main look is Carol Danvers' form (Uncanny X-Men #164); the being made from her power
+- `Binary`: the main look is Carol Danvers' form (Uncanny X-Men #164), now with white flame-edged
+  gloves and boots; the being made from her power
   (Captain Marvel #34, 2021) is the look `Energy being`. Captain Marvel's own look of that name showed neither,
   so it is now `Cosmic power-up`; the old name still loads.
+- `Spider-Woman (Julia Carpenter)`: copper hair, not dark brown.
 - Removed as near-copies of the main look: `Living vines` (Poison Ivy), `Purple leotard` (Titania),
   `Classic suit` (Julia Carpenter). Titania's `Spiked wrestler` is replaced by the new main look. A
   workflow that saved one of these gets the main look and a log line.
