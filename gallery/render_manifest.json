@@ -4651,7 +4651,7 @@
       "Gamora": {
         "hash": "a9ffd524db35bc10",
         "published": true,
-        "rendered": "2026-12-27"
+        "rendered": "2026-12-29"
       },
       "Gandalf": {
         "hash": "8c705fe016600f04",
@@ -4798,7 +4798,7 @@
       "Giganta": {
         "hash": "8b4c6a75d50e6999",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-29"
       },
       "Gilgamesh": {
         "hash": "178b3da84fc7d3cb",
@@ -9468,6 +9468,11 @@
         "published": true,
         "rendered": "2026-12-23"
       },
+      "Red She-Hulk": {
+        "hash": "49f33e870ddb6d33",
+        "published": true,
+        "rendered": "2026-12-29"
+      },
       "Red Skull": {
         "hash": "d1aa8885bd483df6",
         "published": true,
@@ -10334,9 +10339,10 @@
         "rendered": "2026-12-23"
       },
       "She-Hulk": {
-        "hash": "ffd41b361b3ebc62",
+        "hash": "2d49c351fe0d60e4",
         "published": true,
-        "rendered": "2026-12-26"
+        "rendered": "2026-12-29",
+        "seed": 1101934573083664019
       },
       "She-Ra": {
         "hash": "6ad68b48cdd74d89",
@@ -12009,7 +12015,7 @@
       "Wednesday Addams": {
         "hash": "dbf73aae7e3c14e0",
         "published": true,
-        "rendered": "2026-12-23"
+        "rendered": "2026-12-29"
       },
       "Weeping Angel": {
         "hash": "a75a824f1418176d",
@@ -13983,7 +13989,7 @@
       }
     }
   },
-  "generated": "2026-12-29T08:18:55",
+  "generated": "2026-12-29T08:28:55",
   "render": {
     "cfg": 1,
     "enhancer_text_scale": 1.5,
