@@ -781,7 +781,8 @@ Conventions (keep the data coherent):
   `facial_hair` absent so a random beard can't sprout on a bare face. See `_CLEAN_SHAVEN_RE`.
   Since 2.14.0 `Full character` also locks a canon age (`_canon_age`, from
   `data/cosplay_ages.py`, on its own random stream) and voices no person field the entry does
-  not pin (`_NOT_CANON_SUPPRESS`).
+  not pin (`_NOT_CANON_SUPPRESS`). Since 2.20.0 it also states the ethnicity from
+  `data/cosplay_ethnicity.py` (see docs/cosplayer-notes.md -> "Ethnicity").
   Since 2.12.0 `Full character` applies the same lock to every man whose face shows, and adds no
   random tattoo, so **pin `facial_hair` in the `signature` when the character has a beard**. The
   lock covers only men with a visible face on purpose: a lock skips a draw, which moves every

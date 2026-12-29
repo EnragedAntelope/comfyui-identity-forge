@@ -1881,6 +1881,7 @@ const COSPLAYER_FRANCHISES = {
     "Quicksilver",
     "Rachel Summers",
     "Rage (Marvel)",
+    "Red She-Hulk",
     "Red Skull",
     "Rhino",
     "Rocket Raccoon",

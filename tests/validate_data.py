@@ -32,6 +32,7 @@ from data.constraints import CONSTRAINT_RULES, lock_clash
 from data.templates import ARCHETYPES, COSTUME_SLOTS
 from data.cosplayers import COSPLAYERS
 from data.cosplay_ages import AGE_GROUPS, AGE_RANGES
+from data.cosplay_ethnicity import ETHNICITY_GROUPS, FRANCHISE_GROUPS
 from data.creatures import CREATURES, CREATURE_CLASSES, CREATURE_SLOTS
 from data.user_options import USER_ADDED_FIELD_VALUES, USER_ADDED_OUTFIT_STYLES
 
@@ -63,7 +64,7 @@ def _options(field: str) -> set[str]:
 _LOOK_OVERRIDE_KEYS = frozenset({
     "costume", "signature", "mask", "anatomy_note", "covers_face", "covers_body",
     "covers_hair", "covers_skin", "prop", "prop_costume", "unmasked_costume",
-    "body_paint", "skin", "eyes",
+    "body_paint", "skin", "eyes", "physique", "subject",
 })
 
 
@@ -648,6 +649,27 @@ def validate() -> list[str]:
             elif any("age" in entry.get(s, {}) for s in ("signature", "physique")):
                 errors.append(f"AGE_GROUPS[{group}]: '{name}' already pins its own age")
 
+    # --- cosplayers: the canon ethnicity table -------------------------
+    for label, groups, known in (
+        ("ETHNICITY_GROUPS", ETHNICITY_GROUPS, set(COSPLAYERS)),
+        ("FRANCHISE_GROUPS", FRANCHISE_GROUPS, {e["franchise"] for e in COSPLAYERS.values()}),
+    ):
+        listed: set[str] = set()
+        for group, names in groups.items():
+            for name in names:
+                if name in listed:
+                    errors.append(f"{label}: '{name}' is listed twice")
+                listed.add(name)
+                if name not in known:
+                    errors.append(f"{label}[{group}]: '{name}' is not in the roster")
+    for group, names in ETHNICITY_GROUPS.items():
+        for name in names:
+            entry = COSPLAYERS.get(name, {})
+            if entry.get("body_plan") == "feral":
+                errors.append(f"ETHNICITY_GROUPS[{group}]: '{name}' is a beast")
+            if any("ethnicity" in entry.get(s, {}) for s in ("signature", "physique")):
+                errors.append(f"ETHNICITY_GROUPS[{group}]: '{name}' already pins its own")
+
     # --- cosplayers: costume/signature/physique validity -------------
     if len(COSPLAYERS) < 50:
         errors.append(f"COSPLAYERS has {len(COSPLAYERS)}; need >= 50")
@@ -980,12 +1002,13 @@ def validate() -> list[str]:
                                       f"keys {sorted(bad_keys)}")
                     if not (isinstance(alt.get("costume"), str) and alt.get("costume")):
                         errors.append(f"cosplayer '{name}': {where} needs a non-empty 'costume'")
-                    # Free-text string overrides must be non-empty strings if present.
+                    # Free-text overrides must be non-empty, except `prop`: "" means empty hands.
                     for key in ("mask", "anatomy_note", "prop", "unmasked_costume", "skin", "eyes"):
-                        if key in alt and not (isinstance(alt[key], str) and alt[key]):
+                        if key in alt and not (isinstance(alt[key], str) and (alt[key] or key == "prop")):
                             errors.append(f"cosplayer '{name}': {where}.{key} must be a non-empty string")
-                    if "signature" in alt:
-                        errors += _validate_field_map(name, f"{where}.signature", alt["signature"])
+                    for section in ("signature", "physique"):
+                        if section in alt:
+                            errors += _validate_field_map(name, f"{where}.{section}", alt[section])
                     # Mask coherence for the effective look: covering the face needs a
                     # mask string (from the overlay or falling back to the entry); a mask
                     # without a covered face is meaningless.

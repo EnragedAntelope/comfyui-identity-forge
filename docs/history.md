@@ -2471,3 +2471,47 @@ Random characters (plain node) are unchanged. *Random look (by seed)* picks diff
 `Spider-Gwen`, `Gabimaru`, `Big Bertha`, `Titania`, `Poison Ivy` and `Binary`, whose number of looks
 changed, and for Julia Carpenter, whose two looks swapped places. A Random Cosplayer pick shifts because the roster has one entry fewer, and under
 *People only* also because the mascots with a human version joined.
+
+## 2.20.0 - canon ethnicity, and looks that change the body
+
+### Why Wednesday came out East Asian
+
+`Full character` locked her pale skin and black hair and said nothing about ethnicity, so the model
+chose a face per seed. Five wordings over three seeds: "Caucasian" and "Spanish" both fixed the seed
+that failed, and "Spanish" is the canon reading through Gomez. The gap was roster-wide, so the fix is
+a table (`data/cosplay_ethnicity.py`), not one entry. A before/after diff of every character, look,
+level and mask state showed the ethnicity word as the only change, in `Full character` only.
+
+### Emma Frost's Diamond form and Gamora
+
+Emma was our wording. The crystal was the last clause of the garment list, so the head kept blonde
+hair and human skin in three of three seeds. It now uses the Colossus pattern: the head is a `mask` of cut
+diamond with the hair carved from it, plus a per-look `subject`. Gamora was green in nine of nine
+renders with the old and the new wording, so the misses there were the model. Her skin now leads the
+sentence in all three looks instead of sitting between the boots and the hair, which is the strongest
+place the text can give it.
+
+### Giganta
+
+Every look is a two-hundred-foot giantess: above the thirty-metre animated size and inside the
+"several hundred feet" the comics give her. Where the published art and a written description
+disagreed, the art won: the 2006 catsuit has long black sleeves and gold boots, and the
+1960s look is a blonde in a leopard one-piece.
+
+Costume text about her size was not enough: seated, crouching or leaning, she filled the frame and read
+as a large woman beside small houses. A pinned standing pose plus "a whole tiny town around the feet, its
+rooftops only reaching the ankles" showed the size in every seed tried. The pose sits in `physique`, so
+it applies to every look and only in `Full character`.
+
+### Looks
+
+Reference art decided each one. Red She-Hulk (Betty Ross) is her own entry because she is a different
+person. Her Fear Itself look follows the art (glowing runes and a runed greatsword); no published image
+shows a horned gold armor. Characters that gained their first alternate look roll it in workflows saved
+before 2.13.0, as before.
+
+An empty `prop` on a look means empty hands (Red Harpy has no use for the entry's sword).
+
+### Declined
+
+See `docs/suggested-additions.md` -> "Decided against".
