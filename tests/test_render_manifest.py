@@ -15,7 +15,6 @@ quietly breaking:
 """
 from __future__ import annotations
 
-import importlib
 import io
 import json
 import subprocess
@@ -24,6 +23,7 @@ import re
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -71,19 +71,19 @@ class CheckPassesTests(unittest.TestCase):
     def test_a_render_that_never_reached_gh_pages_fails_check(self) -> None:
         # 1.10.0: a tile rendered and recorded but never published used to pass
         # --check. A record without the key predates the flag.
-        manifest = render_gallery.load_manifest()
+        # One entry only: the whole roster is test_check_is_clean_on_the_committed_tree.
         kind = "cosplay"
-        name = next(iter(manifest["entries"][kind]))
-        self.assertNotIn(name, render_gallery.survey((kind,))[kind]["unpublished"])
-        manifest["entries"][kind][name]["published"] = False
-        original = render_gallery.load_manifest
-        render_gallery.load_manifest = lambda: manifest
-        try:
-            self.assertIn(name, render_gallery.survey((kind,))[kind]["unpublished"])
-            with redirect_stdout(io.StringIO()):
-                self.assertEqual(render_gallery.main(["--check", "--kind", kind]), 1)
-        finally:
-            render_gallery.load_manifest = original
+        name = "2B"
+        manifest = render_gallery.load_manifest()
+        record = {**manifest["entries"][kind][name], "published": True}
+        manifest["entries"][kind] = {name: record}
+        with mock.patch.object(render_gallery, "load_manifest", lambda: manifest), \
+             mock.patch.object(render_gallery, "entries_for", lambda _kind: [name]), \
+             redirect_stdout(io.StringIO()):
+            self.assertEqual(render_gallery.main(["--check", "--kind", kind]), 0)
+            record["published"] = False
+            self.assertEqual(render_gallery.survey((kind,))[kind]["unpublished"], [name])
+            self.assertEqual(render_gallery.main(["--check", "--kind", kind]), 1)
 
 
 class RehashTests(unittest.TestCase):
@@ -388,13 +388,6 @@ class ImportIsInertTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("ok", result.stdout)
-
-    def test_check_needs_no_comfyui(self) -> None:
-        # survey() reads the data layer only. If a node module ever creeps into
-        # that path, CI (which has no ComfyUI at all) is where it would surface.
-        importlib.reload(render_gallery)
-        results = render_gallery.survey()
-        self.assertEqual(set(results), set(render_gallery.KINDS))
 
     def test_the_manifest_file_is_valid_json_with_a_trailing_newline(self) -> None:
         raw = render_gallery.MANIFEST.read_text(encoding="utf-8")

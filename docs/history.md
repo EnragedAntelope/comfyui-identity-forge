@@ -2515,3 +2515,27 @@ An empty `prop` on a look means empty hands (Red Harpy has no use for the entry'
 ### Declined
 
 See `docs/suggested-additions.md` -> "Decided against".
+
+## 2.20.1 - faster characters, faster tests
+
+CI took 12 to 22 minutes per run, nearly all of it the unittest step (10 to 20 minutes on each leg).
+
+**Cause.** The suite is seed sweeps (about 145,000 generated characters), so its cost is the cost of
+`generate_character`. Profiling put about 90% of that in `_apply_constraints` and
+`_live_exclusions`, which walked all 4,347 constraint rules for every pass and every re-pick, though a
+character triggers a few dozen. The list had grown with the location rules (3,358 of them).
+
+**Fix.** `data/constraints.py` indexes the rules by trigger, field and target. Rules still fire in
+list order, including ones armed or disarmed by an earlier rule in the same pass, so no seed
+moves: 23,976 characters (plain, every wardrobe, 6,000 random lock sets, and every cosplayer,
+archetype and creature) gave identical prose, JSON and warnings before and after. The gallery hashes and
+marginals baseline did not change either. `tests/test_rule_index.py` compares the index with a plain scan.
+
+**Also.** `scripts/run_tests.py` runs the suite on every core. `render_gallery.py` builds each node's
+schema once instead of three times per roster entry. Of 1,137 tests, two went: one repeated the full
+gallery check another test makes, one was a copy of a vault test. No seed count was lowered.
+
+**Declined.** Running only the tests a diff touches: a value in `data/` can move any field of any
+character, so the diff cannot say which sweeps are safe to skip. Sharing generated characters between
+tests: over half the calls repeat, but several tests patch the data tables, and a stale shared result
+would hide a real failure.

@@ -2929,12 +2929,27 @@ def _absent(value):
     return not value or value in _ABSENT_EXACT or value.startswith("no ")
 
 
-_RULES_BY_TRIGGER: dict = {}
-for _r in CONSTRAINT_RULES:
-    # A presentation-gated rule depends on the wardrobe control at run time (a man in
-    # a Feminine wardrobe keeps the value), so it cannot rule a preset's pairing.
-    if not _r.get("presentation_gated"):
-        _RULES_BY_TRIGGER.setdefault((_r["field"], _r["value"]), []).append(_r)
+#: Rule indexes (2.20.1). The engine asks "which rules does this character fire?" dozens
+#: of times per character, and scanning all of CONSTRAINT_RULES each time was 90% of the
+#: cost of generating one. RULES_BY_TRIGGER holds list positions because rules fire in
+#: list order, and that order decides seeds.
+RULES_BY_TRIGGER: dict[tuple[str, str], list[int]] = {}
+RULES_BY_FIELD: dict[str, list[dict]] = {}
+RULES_BY_TARGET: dict[str, dict[tuple[str, str], list[dict]]] = {}
+for _i, _r in enumerate(CONSTRAINT_RULES):
+    _trigger = (_r["field"], _r["value"])
+    _target = _r.get("excludes_field") or _r["requires_field"]
+    RULES_BY_TRIGGER.setdefault(_trigger, []).append(_i)
+    RULES_BY_FIELD.setdefault(_r["field"], []).append(_r)
+    RULES_BY_TARGET.setdefault(_target, {}).setdefault(_trigger, []).append(_r)
+
+
+def _preset_rules(field, value):
+    """The rules ``field=value`` triggers that can rule on a preset's pairing. A
+    presentation-gated one depends on the wardrobe control at run time (a man in a
+    Feminine wardrobe keeps the value), so it cannot."""
+    rules = (CONSTRAINT_RULES[i] for i in RULES_BY_TRIGGER.get((field, value), ()))
+    return [r for r in rules if not r.get("presentation_gated")]
 
 
 def _violates(rule, target_value):
@@ -2947,12 +2962,12 @@ def _violates(rule, target_value):
 def lock_clash(field, value, context):
     """True when ``field=value`` breaks a rule against any value in ``context``
     (a {field: value} dict of other locks), in either direction."""
-    for rule in _RULES_BY_TRIGGER.get((field, value), ()):
+    for rule in _preset_rules(field, value):
         target = rule.get("excludes_field") or rule.get("requires_field")
         if target in context and _violates(rule, context[target]):
             return True
     for other, other_value in context.items():
-        for rule in _RULES_BY_TRIGGER.get((other, other_value), ()):
+        for rule in _preset_rules(other, other_value):
             if (rule.get("excludes_field") or rule.get("requires_field")) == field \
                     and _violates(rule, value):
                 return True

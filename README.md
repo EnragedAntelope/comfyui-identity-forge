@@ -309,7 +309,7 @@ The engine runs without ComfyUI:
 
 ```bash
 python tests/validate_data.py                 # data integrity
-python -m unittest discover -s tests -t . -v  # engine + integration tests
+python scripts/run_tests.py                   # engine + integration tests, on all cores
 ```
 
 `js/identity_forge.js` embeds data generated from `data/fields.py` by

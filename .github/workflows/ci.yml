@@ -12,6 +12,12 @@ on:
 permissions:
   contents: read
 
+# A new push to a PR cancels the run for the commit it replaces. Everything else (main,
+# and the call from publish_action.yml) gets a group of its own and always finishes.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Validate data, tests & generated docs
@@ -52,18 +58,11 @@ jobs:
         # nothing needs installing — the standard library is enough.
         run: python tests/validate_data.py
       - name: Run the test suite
-        # -t . makes `tests` a genuine subpackage of the repo root, which is
-        # what guarantees tests/__init__.py (the comfy_api stub registration)
-        # runs before any test_*.py file imports a node module. Without it,
-        # `discover` imports test files as bare top-level modules and the
-        # package __init__ never runs first.
-        #
-        # This stays THE command: it is what guarantees the pack is
-        # dependency-free, and CI installs nothing. `pytest` also works as of
-        # 1.2.0 (rootdir conftest.py + a ComfyExtension export on the stub) so a
-        # contributor who reaches for it does not get a silently different
-        # suite -- but it is a convenience, not the gate.
-        run: python -m unittest discover -s tests -t . -v
+        # Every test `python -m unittest discover -s tests -t .` finds, spread over
+        # the runner's cores (2.20.1); it fails if any of them did not run. Standard
+        # library only: CI installs nothing, which is what guarantees the pack is
+        # dependency-free. `pytest` also works, as a convenience, not the gate.
+        run: python scripts/run_tests.py --slowest 15
       - name: Check public docs carry no categorical leaks
         # Contributor-runnable, stdlib only. Flags Windows/home paths, RFC1918
         # addresses, KEY=value secrets and long base64/hex blobs in tracked

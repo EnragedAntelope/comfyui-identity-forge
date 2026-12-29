@@ -1086,8 +1086,18 @@ User additions are first-class (0.46.1):
   archetype value must be a real field option; mask rules; creature structure (allowed keys:
   `class`, `palette`, `palette_pool`, slots; non-empty strings, `palette_pool` a non-empty list
   of strings); studio-backdrop/skin-tone/ethnicity affinity maps.
-- `python -m unittest discover -s tests -t . -v` — engine + creature + vault (headless). The
-  `-t .` is load-bearing: see "Frontend smoke tests" below.
+- `python scripts/run_tests.py` — engine + creature + vault (headless), one process per core.
+  It runs exactly what `python -m unittest discover -s tests -t . -v` finds, and fails if a
+  discovered test did not run. That single-process form still works; its `-t .` is
+  load-bearing: see "Frontend smoke tests" below.
+- **Test cost:** nearly all of it is seed sweeps, so the cost of one `generate_character` call
+  is the cost of the suite. If the suite slows down, profile that call and read
+  `run_tests.py --slowest 20` before cutting seeds or tests. There is no "only the tests a diff
+  touches" mode on purpose: one value in `data/` can move any field of any character, so
+  a diff cannot tell which sweeps are safe to skip.
+- **Tests must not share state** through a file in the repo or a module global left changed:
+  each may run in any process, in any order. Put expensive shared setup in `setUpClass`, which
+  the runner keeps together.
 - `npm run test:frontend` — jsdom tests against the real, unmodified `js/*.js` files. See
   "Frontend smoke tests" below for what this layer is and its honest limits.
 - **Version:** bump `pyproject.toml` on every functional commit — **minor** for feature/content,
