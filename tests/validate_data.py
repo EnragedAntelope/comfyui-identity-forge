@@ -62,7 +62,8 @@ def _options(field: str) -> set[str]:
 #: test module intentionally has no import-time dependency on the node layer).
 _LOOK_OVERRIDE_KEYS = frozenset({
     "costume", "signature", "mask", "anatomy_note", "covers_face", "covers_body",
-    "covers_hair", "covers_skin", "prop", "prop_costume", "body_paint", "skin", "eyes",
+    "covers_hair", "covers_skin", "prop", "prop_costume", "unmasked_costume",
+    "body_paint", "skin", "eyes",
 })
 
 
@@ -813,8 +814,16 @@ def validate() -> list[str]:
         # ``mask`` is. It exists so a MASKLESS entry can state a limb count where
         # the render acts on it -- see ``_ANATOMY_NOTE_KEY`` in
         # nodes/identity_forge.py and architecture.md -> "Limb and part counts".
-        note = entry.get("anatomy_note")
-        if note is not None:
+        # ``unmasked_face`` (2.19.0) is voiced through the same sentence.
+        if entry.get("unmasked_face") is not None and not entry.get("covers_face"):
+            errors.append(f"cosplayer '{name}': 'unmasked_face' needs a 'covers_face' "
+                          f"mask to take off")
+        if entry.get("unmasked_costume") is not None and entry.get("prop_costume"):
+            errors.append(f"cosplayer '{name}': 'unmasked_costume' and 'prop_costume' "
+                          f"replace the same text; only one can be worn")
+        for note in (entry.get("anatomy_note"), entry.get("unmasked_face")):
+            if note is None:
+                continue
             if not isinstance(note, str) or not note.strip():
                 errors.append(f"cosplayer '{name}': 'anatomy_note' must be a "
                               f"non-empty string")
@@ -972,7 +981,7 @@ def validate() -> list[str]:
                     if not (isinstance(alt.get("costume"), str) and alt.get("costume")):
                         errors.append(f"cosplayer '{name}': {where} needs a non-empty 'costume'")
                     # Free-text string overrides must be non-empty strings if present.
-                    for key in ("mask", "anatomy_note", "prop", "skin", "eyes"):
+                    for key in ("mask", "anatomy_note", "prop", "unmasked_costume", "skin", "eyes"):
                         if key in alt and not (isinstance(alt[key], str) and alt[key]):
                             errors.append(f"cosplayer '{name}': {where}.{key} must be a non-empty string")
                     if "signature" in alt:

@@ -703,6 +703,16 @@ Conventions (keep the data coherent):
 - **Full masks/helmets:** `covers_face: True` **and** the head covering in a separate `mask`
   string (kept out of `costume`) so the *Unmask* toggle can drop it. IdentityForge then
   suppresses Face/Hair/Makeup (+ earrings/piercings). Omit both when the face shows.
+- **The face under the mask (2.19.0).** Put a masked character's canon hair, eyes and facial
+  hair in **`physique`**, not `signature`: `physique` applies in *Full character* only, and
+  while `covers_face` is on the engine drops preset locks on the Face and Hair groups, so the
+  masked text does not change and the face appears only for *Full character* unmasked. What no
+  field can say (scars, a burned face) goes in **`unmasked_face`**, a noun phrase voiced like
+  `anatomy_note`; it needs `covers_face`. Leave a face out when the source never shows one.
+- **`unmasked_costume` (2.19.0)** is the costume text with the mask off, swapped in by the
+  `mask` toggle: a domino or half mask worn in `costume`, or a hood that comes down with the
+  mask. It is in `_LOOK_OVERRIDE_KEYS` and drops with an alternate look like `prop_costume`;
+  the validator refuses both on one entry, since only one text can win.
 - **Bald / shaven-headed:** state it in `costume` (e.g. "…, and a clean-shaven bald head") — the
   builder auto-detects it and locks the scalp-hair (and, for "clean-shaven", facial-hair) fields
   absent (see the Bald / Clean-shaven notes below). Do **not** lock a `hair_length`/`hair_style`
@@ -2746,8 +2756,9 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
   **left unlocked** rather than guessed at — Yuzuriha ships with no `eye_color`, so it randomizes.
   Asserting a wrong colour is worse than randomizing one.
   *A half-mask is not `covers_face`.* Gabimaru's battle look pulls a turtleneck over the nose;
-  the eyes and brow still show, so it is a plain `costumes` alternate. `covers_face` is for a
-  fully enclosed head only — setting it here would have wrongly dropped the whole Face group.
+  the eyes and brow still show, so it stays in `costume`, with the bare face in
+  `unmasked_costume` (2.19.0). `covers_face` is for a fully enclosed head only - setting it
+  here would have wrongly dropped the whole Face group.
   *Sagiri wears her sword*, so she carries a `prop_costume` that empties the scabbard (the Zoro
   pattern) — prop off leaves "a katana in a black lacquered scabbard" at the hip, prop on swaps
   to "an empty black lacquered scabbard" and puts the drawn blade in her hands.
@@ -3811,8 +3822,20 @@ name from `costume_names` (one per `costumes` item). `_pick_look(entry, rng, loo
   characters and needs no generated block. `syncCostume` narrows the list and sets
   `widget.hidden`, which both renderers honour live. While hidden the widget rests on its
   default.
-- **`validate_inputs` accepts any name.** A look renamed or removed later falls back to the
-  main look with a log warning, like a retired archetype name.
+- **`validate_inputs` accepts any name.** A look removed later falls back to the main look
+  with a log warning, like a retired archetype name. A look **renamed** goes in
+  `_RENAMED_LOOKS` and its JS mirror `RENAMED_LOOKS` (2.19.0), so old workflows keep the outfit.
+- **A look is a different outfit.** With and without a mask is the `mask` toggle's job; a test
+  refuses a look name that says "mask", "masked" or "unmasked".
+- **A mascot's `Human version` (2.19.0)** is a dict alternate that sets `covers_face` and
+  `covers_body` to False on an entry that has both. `_is_human_look` recognises it by that, and
+  `_pick_look` then drops `physique`, `size_scale`, `scale_prose` and `subject`, which describe
+  the suit. Every seed roll skips it, or a workflow saved before 2.13.0 and the *Mascot suits
+  only* filter would hand back a person. It is worn when picked by name, and by a Random pick
+  under *People only* (`_human_look_name`), which would otherwise leave that character out.
+- **The mask dropdown shows labels, not its stored values (2.19.0):** `options.getOptionLabel`
+  on the widget, which both renderers read. Relabel a combo this way; renaming a stored value
+  breaks saved workflows and API prompts.
 - **The widget is moved under `character` in the array itself**, which 1.8.0's schema-order
   save made safe; the schema still appends it last.
 - validate_data.py requires the names (short, ASCII, unique) and rejects a look listed twice.

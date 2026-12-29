@@ -313,6 +313,17 @@
     opacity: 0.9;
 }
 
+.if-picker-queue-looks {
+    border: 1px solid currentColor;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.if-picker-queue-looks:hover {
+    background: rgba(128, 128, 128, 0.5);
+}
+
 .if-picker-empty {
     grid-column: 1 / -1;
     padding: 24px;

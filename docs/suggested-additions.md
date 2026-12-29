@@ -290,7 +290,7 @@ butterfly** (the `translucent` finish), **death's-head hawkmoth** (a marking on 
 |---|---|
 | "The Wolfman" | **The Wolf Man** (Universal Monsters) |
 | "Magic" (Limbo sorceress) | **Magik**, including the blue demon-form alternate |
-| "Catwoman 1940s" | **Catwoman**, which carries four alternate looks incl. the Golden-Age emerald gown |
+| "Catwoman 1940s" | **Catwoman**, which has alternate looks incl. the Golden Age purple dress and green cape |
 | Sue Storm | **Invisible Woman** |
 | Ghost-Spider | **Spider-Gwen** |
 | Kurisu (Steins;Gate) | **Makise Kurisu** |

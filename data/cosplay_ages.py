@@ -27,7 +27,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
     "MINOR": (
         "Shirahoshi",
         "Anya Forger", "Beatrice (Re:Zero)", "M3GAN", "Klee", "Remilia Scarlet",
-        "Flandre Scarlet", "Cirno",
+        "Flandre Scarlet", "Cirno", "Zero (Code Geass)",
         "Yuffie Kisaragi", "Yuna", "Rei Ayanami", "Sailor Moon", "Hinata Hyuga",
         "Sakura Haruno", "Mikasa Ackerman", "Ekko", "Zelda", "Azula", "Katara",
         "Toph Beifong", "Ty Lee", "Korra", "Ariel", "Belle", "Aurora", "Snow White",
@@ -157,6 +157,8 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
     # Middle-aged in the source.
     "MATURE": (
         "Silco", "Ambessa", "Tony Stark", "Doctor Strange", "Mace Windu",
+        # Sealed in: the age shows only once unmasked.
+        "Darth Vader", "Iron Man", "War Machine", "Isaac Clarke", "Jango Fett", "Reaper",
         "Captain Picard", "M. Bison", "Geralt of Rivia", "Kratos", "Gimli",
         "All Might", "Akuma", "Dhalsim", "Ursula", "Cruella de Vil",
         "Deathstroke", "Jiraiya", "Endeavor", "Captain Hook", "Jafar",

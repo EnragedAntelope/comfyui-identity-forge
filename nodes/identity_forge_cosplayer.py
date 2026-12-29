@@ -23,8 +23,10 @@ Two look levels:
 
 Full-mask characters (``covers_face``) carry their head covering in a separate
 ``mask`` field. The node's ``mask`` widget defaults to keeping it on (face/hair
-suppressed); ``"Unmask (show face)"`` drops it so the randomized head shows under
-the suit — a helmet-off look. It is a no-op for face-visible characters.
+suppressed); ``"Unmask (show face)"`` drops it so the head shows under the suit - a
+helmet-off look: randomized in Costume only, the canon face in Full character where
+the entry gives one. A domino or half mask written into the costume text comes off
+too when the entry has ``unmasked_costume``; other face-visible characters ignore it.
 
 Characters with a signature held prop (Thor's hammer, Captain America's shield)
 carry it in an optional ``prop`` field. The ``props`` widget is **off by default**
@@ -221,7 +223,7 @@ _SPECIAL_SCOPES: "dict[str, Any]" = {
 
 
 def _pool_is_people(entry: dict) -> bool:
-    return not (_scope_is_mascot(entry) or _scope_is_feral(entry))
+    return not _pool_is_mascot_or_beast(entry) or _human_look_name(entry) is not None
 
 
 def _pool_is_mascot_or_beast(entry: dict) -> bool:
@@ -234,8 +236,8 @@ def _pool_is_mascot_or_beast(entry: dict) -> bool:
 #: scope + pool together. Reuses `_scope_is_mascot`/`_scope_is_feral` rather than new
 #: detection logic, so it self-maintains as the roster grows exactly like those two
 #: random_scope entries do. "All characters" applies no filter and reproduces
-#: pre-1.1.0 picks seed-for-seed; the other two are exact complements of each other
-#: over any fixed scope. Mirrored verbatim by the Phase 4 picker modal (a later,
+#: pre-1.1.0 picks seed-for-seed; together the other two cover any fixed scope. They
+#: overlap only on mascots with a human look (2.19.0), which "People only" wears. Mirrored verbatim by the Phase 4 picker modal (a later,
 #: separate task) -- do not rename any of the three strings.
 _POOL_ALL = "All characters"
 _POOL_PEOPLE = "People only — no mascot suits or beasts"
@@ -533,8 +535,19 @@ def _covers_all_skin(entry: dict, costume: str, mask: str, full_shell: bool) -> 
 #: matter which costume is rolled -- the alternates vary only the *worn look*.
 _LOOK_OVERRIDE_KEYS = (
     "costume", "signature", "mask", "anatomy_note", "covers_face", "covers_body",
-    "covers_hair", "covers_skin", "prop", "prop_costume", "body_paint", "skin", "eyes",
+    "covers_hair", "covers_skin", "prop", "prop_costume", "unmasked_costume",
+    "body_paint", "skin", "eyes",
 )
+
+#: Look names changed in 2.19.0, so a saved workflow keeps its outfit. Mirrored by
+#: RENAMED_LOOKS in js/identity_forge_cosplayer.js.
+_RENAMED_LOOKS = {
+    "Masked metallic suit": "Metallic violet suit",
+    "Golden Age gown": "Golden Age",
+    "Binary": "Cosmic power-up",
+}
+#: Big Bertha's old alternate: the main look with the mask toggle off.
+_UNMASKED_LOOK = "No mask"
 
 
 def _look_names(entry: dict) -> list[str]:
@@ -553,6 +566,22 @@ def _looks_by_character() -> dict[str, list[str]]:
             if entry.get("costumes")}
 
 
+def _is_human_look(entry: dict, alternate: object) -> bool:
+    """Whether ``alternate`` shows a mascot-suit character as a person in its clothes."""
+    return (bool(entry.get("covers_face") and entry.get("covers_body"))
+            and isinstance(alternate, dict)
+            and not alternate.get("covers_face", True)
+            and not alternate.get("covers_body", True))
+
+
+def _human_look_name(entry: dict) -> "str | None":
+    """The name of a mascot's human look, or ``None`` for an entry without one."""
+    for name, alternate in zip(_look_names(entry), entry.get("costumes") or ()):
+        if _is_human_look(entry, alternate):
+            return name
+    return None
+
+
 def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dict:
     """Return ``entry`` with one costume from its ``costumes`` pool applied.
 
@@ -562,12 +591,23 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
     wear, or asks for an ``rng`` pick per seed (the default, and what every release
     before 2.13.0 always did); a name this entry lacks gives the main look. Shared
     keys (size_scale, physique, franchise, gender) are never per-look, so scale and
-    the person underneath are stable across costumes.
+    the person underneath are stable across costumes. The exception is a mascot's
+    human look (:func:`_is_human_look`): those keys describe the suit, so it drops them.
+    It is worn only when asked for by name (as the "People only" pool does): the roll
+    skips it, so workflows older than 2.13.0 and the Random scopes (Mascot, Tiny) keep the
+    suit they were promised.
 
     Returns ``entry`` unchanged (and consumes no RNG) when there are no alternates, so
     the 900+ single-costume entries reproduce their existing seeds exactly.
     """
     alternates = entry.get("costumes")
+    if look == _LOOK_RANDOM and any(_is_human_look(entry, alt) for alt in alternates or ()):
+        kept = [i for i, alt in enumerate(alternates) if not _is_human_look(entry, alt)]
+        weights = entry.get("costume_weights")
+        entry = {**entry, "costumes": [alternates[i] for i in kept]}
+        if weights:
+            entry["costume_weights"] = [weights[0], *(weights[i + 1] for i in kept)]
+        alternates = entry["costumes"]
     if not alternates:
         return entry
     pool: list[dict] = [{"costume": entry["costume"]}]
@@ -583,6 +623,9 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
         chosen = pool[1 + names.index(look)] if look in names else pool[0]
     merged = dict(entry)
     merged.pop("costumes", None)
+    if _is_human_look(entry, chosen):
+        for key in ("physique", "size_scale", "scale_prose", "subject"):
+            merged.pop(key, None)
     # Overlay only the keys the chosen look actually sets; absent keys fall back to the
     # entry-level value already in ``merged`` (a plain-string alternate sets only
     # ``costume``). A face-visible alternate of a masked character sets
@@ -591,12 +634,14 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
     for key in _LOOK_OVERRIDE_KEYS:
         if key in chosen:
             merged[key] = chosen[key]
-    # ``prop_costume`` is the same look as ``costume`` minus the worn prop, so it is
-    # only ever valid for the costume it ships with. An alternate that changes the
-    # costume without supplying its own drops it rather than pairing the base
-    # entry's prop-less look with a different alternate's costume.
-    if chosen is not pool[0] and "prop_costume" not in chosen:
-        merged.pop("prop_costume", None)
+    # ``prop_costume`` is the same look as ``costume`` minus the worn prop (and
+    # ``unmasked_costume`` minus the mask), so it is only ever valid for the costume it
+    # ships with. An alternate that changes the costume without supplying its own drops
+    # it rather than pairing the base entry's text with a different costume.
+    if chosen is not pool[0]:
+        for key in ("prop_costume", "unmasked_costume"):
+            if key not in chosen:
+                merged.pop(key, None)
     return merged
 
 
@@ -772,8 +817,10 @@ def build_cosplayer_json(
     and a ``mask`` clause). ``"Default"`` attaches the mask to the costume and
     keeps ``covers_face`` set so IdentityForge drops the randomized face/hair.
     ``"Unmask (show face)"`` omits the mask clause and clears ``covers_face`` so
-    the randomized head/hair shows (a "helmet-off" look). It is a no-op for
-    face-visible characters.
+    the head shows (a "helmet-off" look): randomized in Costume only, the canon face
+    in Full character where ``physique`` / ``unmasked_face`` give one. It also swaps
+    in ``unmasked_costume`` for a small mask written into the costume text, and is a
+    no-op for every other face-visible character.
 
     ``include_prop`` (default ``False``) adds the character's signature held prop
     (e.g. Thor's hammer) as the hidden ``held_item`` lock, voiced downstream as
@@ -788,9 +835,9 @@ def build_cosplayer_json(
 
     ``random_pool`` (default ``"All characters"``) is a positive attribute filter
     that composes with ``random_scope`` rather than replacing it -- "People only —
-    no mascot suits or beasts" and "Mascot suits and beasts only" are exact
-    complements of each other over any fixed scope. It is ignored when a specific
-    character is selected. "All characters" applies no filter and reproduces
+    no mascot suits or beasts" and "Mascot suits and beasts only" split any fixed
+    scope; a mascot with a human look is in both, and "People only" draws it as that
+    person. It is ignored when a specific character is selected. "All characters" applies no filter and reproduces
     pre-1.1.0 output seed-for-seed.
 
     ``look`` picks which costume a specific character wears: ``"Main look"``, an
@@ -805,8 +852,10 @@ def build_cosplayer_json(
     # Resolve the character, then pick one of its costumes (a no-op for the common
     # single-costume entry). Rebinding ``entry`` to the merged look means every read
     # below transparently sees the chosen costume and its per-look overrides.
-    entry = _pick_look(get_cosplayer(name), rng,
-                       _LOOK_RANDOM if character in _RANDOM_POOLS else look)
+    entry = get_cosplayer(name)
+    if character in _RANDOM_POOLS:
+        look = (random_pool == _POOL_PEOPLE and _human_look_name(entry)) or _LOOK_RANDOM
+    entry = _pick_look(entry, rng, look)
 
     covers = bool(entry.get("covers_face", False))
     # A full hard suit / armour / robot shell / exoskeleton hides the body's skin,
@@ -826,6 +875,8 @@ def build_cosplayer_json(
     # carry ``prop_costume``: the same look with the object removed, used only when
     # the prop is switched on, so the item moves from the belt to the hand instead of
     # appearing in both. Entries without one are unaffected (worn stays worn).
+    if mask_mode == _MASK_OFF and entry.get("unmasked_costume"):
+        costume = entry["unmasked_costume"]
     if include_prop and entry.get("prop") and entry.get("prop_costume"):
         costume = entry["prop_costume"]
     # The head travels in `_meta` rather than being glued onto the costume, so the
@@ -909,8 +960,12 @@ def build_cosplayer_json(
     # Feral entries are excluded at the data layer: they carry a per-slot ``anatomy``
     # dict instead, and voicing both would describe the body twice. Unmasking does
     # NOT clear it -- it is not part of the head.
-    if not feral and entry.get("anatomy_note"):
-        document["_meta"]["anatomy_note"] = entry["anatomy_note"]
+    notes = [] if feral else [entry.get("anatomy_note")]
+    # What the canon face shows that no field can say (Deadpool's scars, an eyepatch).
+    if unmask and look_level == _FULL:
+        notes.append(entry.get("unmasked_face"))
+    if any(notes):
+        document["_meta"]["anatomy_note"] = ", and ".join(filter(None, notes))
     # The lead noun for a non-human head ("pig-headed humanoid alien", "one-eyed
     # cyclops woman"), only while that head is shown - dropped when unmasking reveals
     # the person underneath. See ``_SUBJECT_NOUN_KEY`` in identity_forge.py.
@@ -1085,13 +1140,16 @@ if _COMFY_AVAILABLE:
                         "mask",
                         options=[_MASK_DEFAULT, _MASK_OFF],
                         default=_MASK_DEFAULT,
-                        tooltip="Only affects full-mask characters (Spider-Man, Iron "
-                                "Man, …). 'Default' keeps the mask on and hides the "
-                                "randomized face/hair. 'Unmask (show face)' drops the "
-                                "mask so the randomized head/hair shows under the suit "
-                                "(a helmet-off look). No effect on face-visible "
-                                "characters, or on beasts and non-humanoid droids "
-                                "(R2-D2, a Dalek), which have no person inside.",
+                        # The dropdown shows clearer labels (MASK_LABELS in
+                        # js/identity_forge_cosplayer.js); the stored values stay, so
+                        # saved workflows and API prompts keep working.
+                        tooltip="The default keeps the mask on if the character has "
+                                "one (Spider-Man, Iron Man, ...). Unmasked shows the "
+                                "face: a random one with 'Costume only', the "
+                                "character's own with 'Full character'. "
+                                "No effect on characters without a removable mask, or "
+                                "on beasts and non-humanoid droids (R2-D2, a Dalek), "
+                                "which have no person inside.",
                     ),
                     io.Combo.Input(
                         "props",
@@ -1136,7 +1194,9 @@ if _COMFY_AVAILABLE:
                         tooltip="Narrows the 'Random — …' picks to a positive "
                                 "attribute, composing with 'random_scope' above "
                                 "(e.g. a franchise scope + 'People only' keeps that "
-                                "franchise's mascots and beasts out of the roll). "
+                                "franchise's mascots and beasts out of the roll, "
+                                "except mascots with a 'Human version', which are "
+                                "drawn as that person). "
                                 "'All characters' applies no filter. No effect when "
                                 "a specific character is picked.",
                     ),
@@ -1177,6 +1237,11 @@ if _COMFY_AVAILABLE:
             character = kwargs.get("character", _NONE)
             look = kwargs.get("costume") or _LOOK_RANDOM
             looks = _looks_by_character().get(character, [])
+            mask_mode = kwargs.get("mask", _MASK_DEFAULT)
+            if look not in looks:
+                if look == _UNMASKED_LOOK:
+                    look, mask_mode = _LOOK_MAIN, _MASK_OFF
+                look = _RENAMED_LOOKS.get(look, look)
             if looks and look not in (_LOOK_MAIN, _LOOK_RANDOM, *looks):
                 _LOG.warning("%s has no costume named %r; using the main look.",
                              character, look)
@@ -1184,7 +1249,7 @@ if _COMFY_AVAILABLE:
                 character,
                 int(kwargs.get("seed", 0)),
                 kwargs.get("look_level", _COSTUME_ONLY),
-                kwargs.get("mask", _MASK_DEFAULT),
+                mask_mode,
                 kwargs.get("props", _PROP_OFF) == _PROP_ON,
                 kwargs.get("random_scope", _SCOPE_ANY),
                 kwargs.get("random_pool", _POOL_ALL),

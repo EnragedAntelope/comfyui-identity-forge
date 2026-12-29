@@ -28,10 +28,15 @@ JSON — so a random face never gets described fighting the mask. Leave both off
 whenever the face is visible (an open cowl, a domino mask, a body-painted but
 visible face like Hulk).
 
-The node's **`mask`** widget controls this per render: **Default** keeps the mask
-on, while **Unmask (show face)** drops the mask *and* clears `covers_face`,
-so the randomized head/hair shows under the suit — a helmet-off look (Tony Stark in
-the Iron Man armor). It is a no-op for face-visible characters, and for feral
+The node's **`mask`** widget controls this per render: **Default (mask on, if any)** keeps
+the mask on, while **Unmasked (show face)** drops the mask *and* clears `covers_face`, so
+the head and hair show under the suit - a helmet-off look (Tony Stark in the Iron Man
+armor). (An API prompt sends the stored values, `Default` and `Unmask (show face)`.) With
+*Full character* the face is the character's own where it is known (Bruce Wayne's black hair
+and blue eyes, Deadpool's scars); with *Costume only* it is a random cosplayer's, as ever.
+The same outfit with and without its mask is one look plus this toggle, never two looks;
+that includes a small mask worn in the costume text (Big Bertha's domino mask, Gabimaru's
+pulled-up collar), which `unmasked_costume` takes off. The toggle is a no-op for face-visible characters, and for feral
 entries (beasts and non-humanoid droids such as R2-D2): there is no person inside,
 and a human head on a droid body is the render the feral route exists to prevent. A
 humanoid robot on the suit route (C-3PO, Lumiere) does unmask, as a cosplayer with the
@@ -64,6 +69,14 @@ source shows, with no outfit or body-type restriction.
   completely bald head".
 
 Do not leave any of these at the end of `costume`: the model draws the clothes and an ordinary face.
+
+### A mascot's human version (2.19.0)
+
+A popular full-suit mascot may carry a look named `Human version`: the character's own clothes on
+an ordinary person. Set `"covers_face": False, "covers_body": False`, name the ears (headband, cap
+or raised hood) first, then the clothes, and put makeup in `signature` for a woman. Painted noses
+and whiskers go last in `costume`. No fur, tail-only or bare looks, no word "mascot", and only
+characters people recognise from the clothes alone: robots, armour and monsters do not qualify.
 
 ### An unusual body: `anatomy_note`
 
@@ -186,7 +199,10 @@ character picked by name ([usage.md](usage.md#choosing-a-costume)).
 with `random_scope` rather than replacing it — `random_scope` stays single-select, so
 "Franchise: Marvel" + "People only" stays reachable as scope + pool together. Three values:
 `All characters` (default, no filter), `People only — no mascot suits or beasts`, and
-`Mascot suits and beasts only` (the exact complement of "People only" over any fixed scope).
+`Mascot suits and beasts only` (everything else in the scope). A mascot with a
+[human version](#a-mascots-human-version-2190) is in both: "People only" draws it as that person,
+every other Random pick draws the suit (2.19.0). The picker's *People only* filter still hides these
+mascots, because their card starts on the suit.
 It reuses `_scope_is_mascot` / `_scope_is_feral` — the same predicates the "Mascot / full-suit"
 and "Beast / non-humanoid" scopes use — so it self-maintains as the roster grows and needs no
 new detection logic. Only the source gender is ever relaxed to fill an empty (gender, scope,

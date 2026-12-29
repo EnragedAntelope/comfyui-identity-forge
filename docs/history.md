@@ -2400,3 +2400,74 @@ Random characters move because of the new `hair_style`, `outerwear`, and `locati
 
 Random characters (plain node) are unchanged; Cosplayer Random picks move due to the 15 new characters.
 
+## 2.19.0 - One mask toggle, canon faces, and queueing every look
+
+**Mask-only looks folded into the toggle.** Looks named for a mask were checked one by one.
+Same outfit with or without the mask, so the look is gone and the `mask` toggle does it:
+`Spider-Gwen` (`Masked`), `Gabimaru` (`Masked`), `Big Bertha` (`No mask`). Really different
+outfits, so renamed: `Medusa` `Masked metallic suit` to `Metallic violet suit`, and the Pink
+Guard's `Triangle mask` / `Square mask` to `Triangle soldier` / `Square manager` (the shapes are
+ranks: circle worker, triangle soldier, square manager). `Medusa`'s old name still loads, in
+saved workflows and API prompts (`_RENAMED_LOOKS`). **Changed on purpose:**
+`Spider-Gwen` and `Gabimaru` now wear the mask by default, because "Default" means mask on for
+every other character; pick *Unmasked (show face)* for the bare face. New key
+`unmasked_costume` covers a mask that lives in the costume text.
+
+**Clearer toggle wording.** The dropdown reads *Default (mask on, if any)* / *Unmasked (show
+face)*. Only the label changed (`getOptionLabel`); the stored values are the old ones.
+
+**The canon face under the mask.** *Full character* unmasked showed a random face on Batman or
+Boba Fett. Masked entries now carry the secret identity's hair, eyes and facial hair in
+`physique`, plus `unmasked_face` for scars and burns, and fitting ages for the sealed suits
+(Darth Vader, Iron Man, Isaac Clarke and others). Checked against the characters' wiki
+infoboxes; a few rest on general knowledge, and a trait no source gives is left random.
+Characters whose face is never shown (Judge Dredd, V, the Stormtrooper) stay random. Measured
+by comparing the prose of the whole roster before and after, masked and unmasked, in both look
+levels: only the intended entries moved.
+
+**Queue all looks.** A picker card with alternate looks has a button (and the L key) that queues
+one run per look, then restores the character and costume.
+
+**Catwoman.** The `Golden Age gown` look is replaced by the definitive `Golden Age` one: short-sleeved
+purple dress, open-faced purple cat-eared cap, high-collared green cape, green gloves and boots, wavy dark
+hair past the shoulders.
+
+**One Pink Guard.** The roster had `Pink Guard` and `Pink Guard (Squid Game)`. The second one's
+text (closer to the show, with the rank looks) now ships as `Pink Guard`. The suffixed name is
+gone with no alias, by the maintainer's choice; a workflow that saved it must pick again.
+
+**Human versions of the mascots.** For a full mascot suit *Costume only* and *Full character*
+look nearly the same, because the suit hides the person. Well-known mascots people really dress
+up as (Minnie Mouse, Hello Kitty, Pikachu, Sonic and others) have a `Human version` look: an
+ordinary person in the character's clothes, with an ears headband or hat and makeup.
+*Costume only* was not redefined for them: it means "random person in the costume" everywhere
+else, and every saved mascot workflow would have changed. For the same reason a seed roll (*Random look
+(by seed)*, a Random character) never picks a human version; choose it by name or with *Queue all
+looks*. The exception is `random_pool` on *People only*: that filter now includes these mascots and
+draws the human version. See architecture.md -> "Choosing a look".
+
+**Looks redrawn from reference art.** `Titania`, `Poison Ivy` and `Binary` were checked against
+comic pages and game screenshots, not descriptions, and every look was test-rendered.
+- `Titania`: the main look was a purple-and-white suit found in none of the art. It is now the 1984 one (purple
+  mask, purple long-sleeved suit with spiked arms, jagged gold belt, purple boots), with blue eyes
+  and copper hair. Looks: `Wrestling leotard`, `Spiked armor` (Black Bolt #8), `Gamma Flight`,
+  `Street glam` (She-Hulk #1, 2022). The Gamma Flight uniform is black and green, not purple and gold.
+- `Poison Ivy`: `Arkham` was a leaf bodice; it is now the Arkham Asylum inmate shirt. New `Silver Age` and
+  `New 52` (human skin, from `physique`, which the green paint overrides elsewhere), `Queen Ivy` and
+  `Road trip`. Left out as repeats of a shipped look: Post-Crisis (the Silver Age leaves again), The Long
+  Halloween, Hush / Gotham City Sirens (`Classic leaf leotard`) and Rebirth (the main look).
+- `Binary`: the main look is Carol Danvers' form (Uncanny X-Men #164), now with white flame-edged
+  gloves and boots; the being made from her power
+  (Captain Marvel #34, 2021) is the look `Energy being`. Captain Marvel's own look of that name showed neither,
+  so it is now `Cosmic power-up`; the old name still loads.
+- `Spider-Woman (Julia Carpenter)`: the main look is the classic suit from the comics (white-lensed
+  half mask, spider emblem, long white gloves and thigh-high boots); the old main look is `Web-line suit`.
+  Copper hair and blue eyes, not brown and brown.
+- Removed as near-copies of the main look: `Living vines` (Poison Ivy) and `Purple leotard`
+  (Titania). Titania's `Spiked wrestler` is replaced by the new main look. A
+  workflow that saved one of these gets the main look and a log line.
+
+Random characters (plain node) are unchanged. *Random look (by seed)* picks differently for
+`Spider-Gwen`, `Gabimaru`, `Big Bertha`, `Titania`, `Poison Ivy` and `Binary`, whose number of looks
+changed, and for Julia Carpenter, whose two looks swapped places. A Random Cosplayer pick shifts because the roster has one entry fewer, and under
+*People only* also because the mascots with a human version joined.

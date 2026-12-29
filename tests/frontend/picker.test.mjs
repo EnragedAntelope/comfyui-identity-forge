@@ -452,6 +452,46 @@ test("Queue each queues one run per matching entry, then restores the pick", asy
   }
 });
 
+test("Queue all looks queues every look of one character, then restores both widgets (2.19.0)", async () => {
+  resetDom();
+  __testing.__resetForTests();
+  const stub = installFetchStub(rosterOkHandler);
+  const originalConfirm = globalThis.confirm;
+  const asked = [];
+  const seen = [];
+  try {
+    const picker = await openPicker();
+    const { node } = picker.config;
+    const character = node.widgets.find((w) => w.name === "character");
+    const costume = node.widgets.find((w) => w.name === "costume");
+    character.value = "Batman";
+    costume.value = "Classic blue and grey";
+    app.queuePrompt = async () => { seen.push([character.value, costume.value]); return true; };
+    const entry = REAL_ROSTER.find((e) => e.kind === "cosplayer" && e.looks?.length > 1);
+    const plain = REAL_ROSTER.find((e) => e.kind === "cosplayer" && !e.looks);
+    assert.equal(picker.buildTile(plain, 0).querySelector(".if-picker-queue-looks"), null);
+    const button = picker.buildTile(entry, 0).querySelector(".if-picker-queue-looks");
+
+    globalThis.confirm = (text) => { asked.push(text); return false; };
+    button.click();
+    await flush();
+    assert.deepEqual(seen, [], "declining queues nothing");
+    assert.match(asked[0], new RegExp("Queue " + (entry.looks.length + 1) + " runs"));
+
+    globalThis.confirm = () => true;
+    button.click();
+    for (let i = 0; i <= entry.looks.length + 1; i++) await flush();
+    assert.deepEqual(seen, ["Main look", ...entry.looks].map((look) => [entry.name, look]));
+    assert.equal(character.value, "Batman");
+    assert.equal(costume.value, "Classic blue and grey", "the look is put back too");
+    picker.close();
+  } finally {
+    globalThis.confirm = originalConfirm;
+    delete app.queuePrompt;
+    stub.restore();
+  }
+});
+
 test("Queue random queues one matching entry without asking, then restores the pick (2.8.0)", async () => {
   resetDom();
   __testing.__resetForTests();

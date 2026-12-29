@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2366 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2365 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
 ## Anime & Manga (469)
 
@@ -331,7 +331,7 @@
 ### Hell's Paradise
 
 - **Akaginu** (F)
-- **Gabimaru** (M, looks: Masked)
+- **Gabimaru** (M)
 - **Yamada Asaemon Sagiri** (F, prop)
 - **Yuzuriha** (F, looks: Black kunoichi garb / Green cheongsam)
 
@@ -623,7 +623,7 @@
 - **Nemona** (F)
 - **Nurse Joy** (F)
 - **Officer Jenny** (F)
-- **Pikachu** (M, tiny, masked)
+- **Pikachu** (M, tiny, masked, looks: Human version)
 - **Psyduck** (M, masked)
 - **Red (Pokemon)** (M)
 - **Serena** (F)
@@ -984,7 +984,7 @@
 ### Despicable Me
 
 - **Gru** (M)
-- **Minion** (M, tiny, masked)
+- **Minion** (M, tiny, masked, looks: Human version)
 
 ### Dexter's Laboratory
 
@@ -1144,11 +1144,11 @@
 
 ### Looney Tunes
 
-- **Bugs Bunny** (M, masked, prop)
+- **Bugs Bunny** (M, masked, looks: Human version, prop)
 - **Daffy Duck** (M, masked)
 - **Elmer Fudd** (M, prop)
 - **Foghorn Leghorn** (M, masked)
-- **Lola Bunny** (F, masked)
+- **Lola Bunny** (F, masked, looks: Human version)
 - **Marvin the Martian** (M, tiny, masked, prop)
 - **Porky Pig** (M, masked)
 - **Road Runner** (M, masked)
@@ -1210,7 +1210,7 @@
 - **Patrick Star** (M, masked)
 - **Plankton** (M, tiny, masked)
 - **Sandy Cheeks** (F, masked)
-- **SpongeBob SquarePants** (M, masked)
+- **SpongeBob SquarePants** (M, masked, looks: Human version)
 - **Squidward** (M, masked)
 
 ### Peanuts
@@ -1260,8 +1260,8 @@
 
 ### Sanrio
 
-- **Hello Kitty** (F, masked)
-- **Kuromi** (F, masked)
+- **Hello Kitty** (F, masked, looks: Human version)
+- **Kuromi** (F, masked, looks: Human version)
 
 ### Savage Dragon
 
@@ -1522,7 +1522,7 @@
 - **Captain Boomerang** (M, prop)
 - **Captain Cold** (M, prop)
 - **Cassandra Cain** (F, masked)
-- **Catwoman** (F, looks: Purple catsuit / Batman Returns / Golden Age gown, prop)
+- **Catwoman** (F, looks: Purple catsuit / Batman Returns / Golden Age, prop)
 - **Ch'p** (M, masked)
 - **Cheetah** (F, masked)
 - **Chemo** (M, giant, masked)
@@ -1603,7 +1603,7 @@
 - **Peacemaker** (M, prop)
 - **Phantom Lady (Dee Tyler)** (F)
 - **Plastic Man** (M)
-- **Poison Ivy** (F, looks: Classic leaf leotard / Living vines / Arkham)
+- **Poison Ivy** (F, looks: Classic leaf leotard / Arkham / Silver Age / New 52 / Queen Ivy / Road trip)
 - **Polka-Dot Man** (M)
 - **Power Girl** (F)
 - **Punchline** (F)
@@ -1707,11 +1707,11 @@
 ### Alice in Wonderland
 
 - **Alice** (F)
-- **Cheshire Cat** (M, masked)
+- **Cheshire Cat** (M, masked, looks: Human version)
 - **Mad Hatter (Alice in Wonderland)** (M, prop)
 - **Queen of Hearts** (F, prop)
 - **White Queen (Alice in Wonderland)** (F)
-- **White Rabbit** (M, masked, prop)
+- **White Rabbit** (M, masked, looks: Human version, prop)
 
 ### Atlantis: The Lost Empire
 
@@ -1803,7 +1803,7 @@
 
 - **Lilo** (F)
 - **Nani Pelekai** (F, looks: Job-hunting outfit / Finale outfit)
-- **Stitch** (M, masked)
+- **Stitch** (M, masked, looks: Human version)
 
 ### Mary Poppins
 
@@ -1811,11 +1811,11 @@
 
 ### Mickey Mouse & Friends
 
-- **Daisy Duck** (F, masked)
-- **Donald Duck** (M, masked)
-- **Goofy** (M, masked)
-- **Mickey Mouse** (M, masked)
-- **Minnie Mouse** (F, masked)
+- **Daisy Duck** (F, masked, looks: Human version)
+- **Donald Duck** (M, masked, looks: Human version)
+- **Goofy** (M, masked, looks: Human version)
+- **Mickey Mouse** (M, masked, looks: Human version)
+- **Minnie Mouse** (F, masked, looks: Human version)
 
 ### Moana
 
@@ -1944,8 +1944,8 @@
 
 ### Zootopia
 
-- **Judy Hopps** (F, masked)
-- **Nick Wilde** (M, masked)
+- **Judy Hopps** (F, masked, looks: Human version)
+- **Nick Wilde** (M, masked, looks: Human version)
 
 ## Fantasy & Literature (97)
 
@@ -1974,7 +1974,7 @@
 ### Dr. Seuss
 
 - **Horton** (M, masked)
-- **The Cat in the Hat** (M, masked, prop)
+- **The Cat in the Hat** (M, masked, looks: Human version, prop)
 - **The Grinch** (M, masked)
 - **The Lorax** (M, masked)
 
@@ -2120,8 +2120,8 @@
 - **Christopher Robin** (M)
 - **Eeyore** (M, masked)
 - **Piglet** (M, tiny, masked)
-- **Tigger** (M, masked)
-- **Winnie the Pooh** (M, masked, prop)
+- **Tigger** (M, masked, looks: Human version)
+- **Winnie the Pooh** (M, masked, looks: Human version, prop)
 
 ### Zorro
 
@@ -2144,8 +2144,8 @@
 - **Banshee** (M)
 - **Baron Zemo** (M, masked)
 - **Beast (X-Men)** (M, masked)
-- **Big Bertha** (F, looks: No mask)
-- **Binary** (F)
+- **Big Bertha** (F)
+- **Binary** (F, looks: Energy being)
 - **Bishop** (M, prop)
 - **Black Bolt** (M)
 - **Black Cat** (F, looks: Heist evening gown / Tactical stealth, prop)
@@ -2159,7 +2159,7 @@
 - **Cable** (M, prop)
 - **Captain America** (M, prop)
 - **Captain Carter** (F, prop)
-- **Captain Marvel** (F, looks: Classic black leotard / 1977 Ms. Marvel / Binary)
+- **Captain Marvel** (F, looks: Classic black leotard / 1977 Ms. Marvel / Cosmic power-up)
 - **Carnage** (M, masked)
 - **Colossus** (M, masked)
 - **Crystal** (F)
@@ -2228,7 +2228,7 @@
 - **Mantis** (F)
 - **Mary Jane Watson** (F, looks: Jackpot / Spinneret)
 - **Maximus** (M, looks: Crowned)
-- **Medusa** (F, looks: Masked metallic suit)
+- **Medusa** (F, looks: Metallic violet suit)
 - **Miles Morales** (M, masked, looks: Hoodie over the suit)
 - **Mister Fantastic** (M)
 - **Mister Sinister** (M)
@@ -2290,11 +2290,11 @@
 - **Songbird** (F)
 - **Spectrum** (F)
 - **Speedball** (M)
-- **Spider-Gwen** (F, looks: Masked)
+- **Spider-Gwen** (F, masked)
 - **Spider-Man** (M, masked, looks: Black suit)
 - **Spider-Punk** (M, masked, prop)
 - **Spider-Woman** (F)
-- **Spider-Woman (Julia Carpenter)** (F, looks: Classic suit)
+- **Spider-Woman (Julia Carpenter)** (F, looks: Web-line suit)
 - **Spiral** (F, prop)
 - **Sprite** (M, looks: Eternals (2021))
 - **Squirrel Girl** (F)
@@ -2310,7 +2310,7 @@
 - **Thena** (F, prop)
 - **Thor** (M, looks: Classic comics, prop)
 - **Tigra** (F)
-- **Titania** (F, large, looks: Spiked wrestler / Purple leotard)
+- **Titania** (F, large, looks: Wrestling leotard / Spiked armor / Gamma Flight / Street glam)
 - **Tony Stark** (M)
 - **Triton** (M)
 - **Typhoid Mary** (F)
@@ -2331,7 +2331,7 @@
 - **Yondu** (M, prop)
 - **Zuras** (M)
 
-## Movies & TV (280)
+## Movies & TV (279)
 
 ### A Clockwork Orange
 
@@ -2820,8 +2820,7 @@
 ### Squid Game
 
 - **Front Man** (M, masked)
-- **Pink Guard** (M, masked)
-- **Pink Guard (Squid Game)** (M, masked, looks: Triangle mask / Square mask)
+- **Pink Guard** (M, masked, looks: Triangle soldier / Square manager)
 - **Seong Gi-hun** (M)
 
 ### Star Trek
@@ -3196,7 +3195,7 @@
 
 ### Animal Crossing
 
-- **Isabelle** (F, masked, prop)
+- **Isabelle** (F, masked, looks: Human version, prop)
 
 ### Arcane
 
@@ -3897,10 +3896,10 @@
 
 ### Sonic the Hedgehog
 
-- **Amy Rose** (F, masked, prop)
+- **Amy Rose** (F, masked, looks: Human version, prop)
 - **Dr. Eggman** (M)
-- **Rouge the Bat** (F, masked)
-- **Sonic the Hedgehog** (M, masked)
+- **Rouge the Bat** (F, masked, looks: Human version)
+- **Sonic the Hedgehog** (M, masked, looks: Human version)
 
 ### Soul Calibur
 
@@ -4011,7 +4010,7 @@
 - **Pauline** (F)
 - **Princess Peach** (F, looks: Mario Kart biker suit)
 - **Rosalina** (F, prop)
-- **Toad** (M, masked)
+- **Toad** (M, masked, looks: Human version)
 - **Waluigi** (M)
 - **Wario** (M)
 - **Yoshi** (M, masked)

@@ -2694,7 +2694,6 @@ const COSPLAYER_FRANCHISES = {
   "Squid Game": [
     "Front Man",
     "Pink Guard",
-    "Pink Guard (Squid Game)",
     "Seong Gi-hun"
   ],
   "Star Fox": [
@@ -3617,6 +3616,23 @@ const COSTUME_WIDGET = "costume";
 const MAIN_LOOK = "Main look";
 const RANDOM_LOOK = "Random look (by seed)";
 
+const MASK_WIDGET = "mask";
+const MASK_OFF = "Unmask (show face)";
+/** Shown in the dropdown; the stored value stays the Python one, so old saves still load. */
+const MASK_LABELS = {
+  "Default": "Default (mask on, if any)",
+  [MASK_OFF]: "Unmasked (show face)",
+};
+
+/** 2.19.0 look names, old to new. Mirrors _RENAMED_LOOKS in the Python node. */
+const RENAMED_LOOKS = {
+  "Masked metallic suit": "Metallic violet suit",
+  "Golden Age gown": "Golden Age",
+  "Binary": "Cosmic power-up",
+};
+/** Big Bertha's old alternate: now the main look with the mask toggle off. */
+const UNMASKED_LOOK = "No mask";
+
 /** Every built-in character name that has a franchise, for sentinel detection. */
 const KNOWN_NAMES = new Set(Object.values(COSPLAYER_FRANCHISES).flat());
 
@@ -3711,6 +3727,11 @@ function syncCostume(node) {
   const names = !wired && Object.hasOwn(looks, character.value) ? looks[character.value] : [];
   const values = [MAIN_LOOK, RANDOM_LOOK, ...names];
   setComboValues(costume, values);
+  if (!values.includes(costume.value)) {
+    const mask = node.widgets.find((w) => w.name === MASK_WIDGET);
+    if (costume.value === UNMASKED_LOOK && mask) mask.value = MASK_OFF;
+    costume.value = RENAMED_LOOKS[costume.value] ?? costume.value;
+  }
   const hidden = !names.length && !wired;
   if (hidden || !values.includes(costume.value)) costume.value = MAIN_LOOK;
 
@@ -3732,6 +3753,9 @@ function setupCosplayer(node) {
   // Before the filter is added: the schema widgets, which is what a stock node saves.
   // `franchise_filter` is then never saved, matching its own tooltip.
   node.__ifSchemaWidgets = widgets.slice();
+
+  const mask = widgets.find((w) => w.name === MASK_WIDGET);
+  if (mask) (mask.options ??= {}).getOptionLabel = (value) => MASK_LABELS[value] ?? value;
 
   // Snapshot the pristine list once; every filter is derived from this, never
   // from the currently-filtered list (which would narrow irreversibly).
