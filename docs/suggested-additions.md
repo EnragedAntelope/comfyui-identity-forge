@@ -87,6 +87,12 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 
 | Candidate | Why |
 |---|---|
+| She-Hulk in the S.H.I.E.L.D. catsuit, Future Foundation suit, A-Force kit, all-purple swimsuit, black-and-gold containment suit | **Declined at 2.20.0 (looks).** Generic team uniforms or a recolour of the shipped leotard / Fantastic Four look. No published art of the containment suit could be found; reopen with a source image. |
+| Giganta as frail Doris Zuel in a lab coat, the 1944 college blouse and skirt, prison jumpsuit | **Declined at 2.20.0 (looks).** Ordinary clothes on an ordinary-sized woman; every Giganta look is a giantess. |
+| Red She-Hulk in horned gold-and-crimson armor, the rockabilly and tactical game outfits | **Declined at 2.20.0 (looks).** No published art of the armor; the game outfits are ordinary clothes or a recolour of the main suit. |
+| Absolute Joker, Black Canary, Penguin, Lois Lane, John Stewart, Hal Jordan, Two-Face | **Declined at 2.20.0 (looks).** Plain clothes, or the same split suit Two-Face already wears. |
+| Absolute Green Arrow | **Declined as a look at 2.20.0.** He is a different person; a new entry would need its own case. |
+| Superman (Kingdom Come), Batman (Flashpoint), Captain America (Nomad) | **Declined at 2.20.0 (looks).** The first two repeat the main look with another emblem or a longer coat; no clear reference was found for the third. |
 | Druuna, Princess Teegra (Fire and Ice) | **Declined at 2.18.0.** Defined by nudity / tattered scraps or a minimal fur string-bikini with no stable SFW worn look; same bar as Naga the Serpent, Cutie Honey and Record of Ragnarok. |
 | Kate (Inner Workings), Zhalia Moon (Huntik: Secrets & Seekers), Alex Wilder, Gertrude Yorkes, Molly Hayes, Chase Stein (Marvel Runaways) | **Declined at 2.18.0.** Ordinary modern streetwear / casual teen dress once the name is gone (the Jessica Jones bar). `Nico Minoru` and `Karolina Dean` carry the Runaways. |
 | Masane Amaha (Witchblade) | **Declined at 2.18.0.** Bio-mechanical Witchblade armor spiraling from a right-arm gauntlet with a red eye gem duplicates the shipped `Sara Pezzini` silhouette in different colours. |

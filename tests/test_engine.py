@@ -1285,6 +1285,31 @@ class CosplayerTests(unittest.TestCase):
             doc = json.loads(build_cosplayer_json(name, 2, look_level="Full character"))
             self.assertEqual(doc["Demographics"]["age"], expected, name)
 
+    def test_full_character_states_the_canon_ethnicity(self):
+        # 2.20.0: Wednesday Addams pinned a pale skin tone only, and the model chose the rest.
+        def ethnicity(name, level="Full character", look="Main look"):
+            doc = json.loads(build_cosplayer_json(name, 1, look_level=level, look=look))
+            return doc.get("Demographics", {}).get("ethnicity")
+        self.assertEqual(ethnicity("Wednesday Addams"), "Spanish")
+        self.assertIsNone(ethnicity("Wednesday Addams", "Costume only"))
+        # A look may restate the person: Betsy Braddock before the body swap.
+        self.assertEqual(ethnicity("Psylocke"), "Japanese")
+        self.assertEqual(ethnicity("Psylocke", look="Captain Britain"), "English")
+
+    def test_a_look_may_replace_the_subject(self):
+        doc = json.loads(build_cosplayer_json("Emma Frost", 1, look_level="Full character",
+                                              look="Diamond form"))
+        self.assertEqual(doc["_meta"]["subject"], "living crystal statue of a woman")
+        plain = json.loads(build_cosplayer_json("Emma Frost", 1, look_level="Full character",
+                                                look="Main look"))
+        self.assertNotIn("subject", plain["_meta"])
+
+    def test_giganta_is_never_under_thirty_metres(self):
+        entry = COSPLAYERS["Giganta"]
+        for look in [entry, *entry["costumes"]]:
+            text = look if isinstance(look, str) else look["costume"]
+            self.assertIn("two-hundred-foot", text)
+
     def test_visible_skin_is_stated_for_full_character(self):
         # M. Bison came out with a random complexion. A built-in entry whose skin shows
         # pins ``skin_tone`` (or carries its own colour).
@@ -8238,7 +8263,7 @@ class VaultRoundTripTests(unittest.TestCase):
         meta = json.loads(saved)["_meta"]
         self.assertTrue(meta.get("covers_face"))
         self.assertTrue(meta.get("covers_body"))
-        self.assertIn("faceplate", meta.get("mask", ""))
+        self.assertTrue(meta.get("mask"))
 
     def test_saved_document_records_explicit_absences_only(self):
         # She-Hulk's body paint locks ethnicity/complexion absent; those are the

@@ -56,6 +56,31 @@ from `data/cosplay_ages.py` (18 for an entry in `MINOR`), and `Costume only` lea
 18+ pool. A character under 18 in the source therefore keeps the canon outfit and build the
 source shows, with no outfit or body-type restriction.
 
+### Ethnicity
+
+`Full character` states an ethnicity from `data/cosplay_ethnicity.py`. A pale skin tone alone is
+not enough: with no word for it, the model picks a face per seed (Wednesday Addams came out East
+Asian). Three ways to set it, strongest first:
+
+1. `ethnicity` in the entry's `physique`, or in one look's `physique` when a look is a different
+   body (Psylocke is Japanese, her Captain Britain look is English).
+2. The character's name in `ETHNICITY_GROUPS`. The `""` group means "say nothing on purpose".
+3. The franchise in `FRANCHISE_GROUPS`, used only for an entry with a fair skin tone, so a
+   darker-skinned member of the cast is never mislabelled.
+
+Never put it in `signature` or the costume text: `Costume only` is anyone wearing the outfit. The
+validator rejects a name listed twice or one that also pins the field.
+
+### A look that changes the body
+
+A look's overlay may carry `physique` and `subject` (2.20.0). Both replace the entry's value, as
+`signature` does, so repeat what still applies. Use them only when the look really is another
+body: the heavy-hitter She-Hulk, or Emma Frost's Diamond form. A different person under the same
+kind of name (Red She-Hulk is Betty Ross) is a separate entry, not a look.
+
+A body made of a material needs its head described as a `mask` (Colossus, the Diamond form). Named
+only as a skin finish, the hair stays blonde and the face stays human.
+
 ### Non-human heads and painted faces
 
 - **The head is not human** (a cartoon animal, a skull, a puppet): `covers_face: True` plus a

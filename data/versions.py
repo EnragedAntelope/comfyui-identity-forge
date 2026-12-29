@@ -158,6 +158,7 @@ RELEASES: tuple[str, ...] = (
     "2.15.0",
     "2.17.0",
     "2.18.0",
+    "2.20.0",
 )
 
 #: Entry name -> the release it first shipped in.
@@ -1883,6 +1884,7 @@ ADDED_IN: dict[str, dict[str, str]] = {
         'Red Claw': "0.18.0",
         'Red Hood': "0.76.0",
         'Red Hot Riding Hood': "2.15.0",
+        'Red She-Hulk': "2.20.0",
         'Red Skull': "0.16.0",
         'Red Sonja': "0.69.0",
         'Rei Ayanami': "0.6.0",

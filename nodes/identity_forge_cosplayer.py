@@ -17,8 +17,8 @@ Two look levels:
   (hair, eyes) are sent, so body, face, and demographics stay free to randomize.
   This is the "a random person cosplaying X" mode.
 * **Full character** — also locks the character's physique (body type, height,
-  skin tone, ...) and an age that fits them (``data/cosplay_ages.py``), and says
-  nothing about the person the entry does not state; the mouth, expression, pose
+  skin tone, ...), a fitting age (``data/cosplay_ages.py``) and the canon ethnicity
+  (``data/cosplay_ethnicity.py``), and says nothing else the entry does not state; the mouth, expression, pose
   and scene still randomize.
 
 Full-mask characters (``covers_face``) carry their head covering in a separate
@@ -71,6 +71,7 @@ try:
         get_cosplayer_categories,
     )
     from ..data.cosplay_ages import COSPLAY_AGES, DEFAULT_RANGE
+    from ..data.cosplay_ethnicity import canon_ethnicity
     from ..data.fields import FERAL_POSES, FIELD_DEFINITIONS
     from .identity_forge import (
         group_fields, merge_preset_documents, _FULL_COVER_RE, _SPECIES_GROUP, _FORM_FERAL,
@@ -82,6 +83,7 @@ except ImportError:  # pragma: no cover — standalone/test context
         get_cosplayer_categories,
     )
     from data.cosplay_ages import COSPLAY_AGES, DEFAULT_RANGE
+    from data.cosplay_ethnicity import canon_ethnicity
     from data.fields import FERAL_POSES, FIELD_DEFINITIONS
     from nodes.identity_forge import (
         group_fields, merge_preset_documents, _FULL_COVER_RE, _SPECIES_GROUP, _FORM_FERAL,
@@ -530,13 +532,14 @@ def _covers_all_skin(entry: dict, costume: str, mask: str, full_shell: bool) -> 
 
 
 #: Per-look keys an alternate costume may override (everything else stays shared at
-#: entry level). Deliberately excludes ``size_scale``/``scale_prose``/``physique``/
-#: ``franchise``/``gender`` so a giant stays giant (and the same person-underneath) no
-#: matter which costume is rolled -- the alternates vary only the *worn look*.
+#: entry level). Deliberately excludes ``size_scale``/``scale_prose``/``franchise``/
+#: ``gender`` so a giant stays giant no matter which costume is rolled. ``physique``
+#: (2.20.0) is for a version of the character with another body (Absolute Batman);
+#: like ``signature`` it replaces the entry's map, it does not merge with it.
 _LOOK_OVERRIDE_KEYS = (
     "costume", "signature", "mask", "anatomy_note", "covers_face", "covers_body",
     "covers_hair", "covers_skin", "prop", "prop_costume", "unmasked_costume",
-    "body_paint", "skin", "eyes",
+    "body_paint", "skin", "eyes", "physique", "subject",
 )
 
 #: Look names changed in 2.19.0, so a saved workflow keeps its outfit. Mirrored by
@@ -590,8 +593,8 @@ def _pick_look(entry: dict, rng: random.Random, look: str = _LOOK_RANDOM) -> dic
     the canonical ``costume`` followed by those alternates. ``look`` names the one to
     wear, or asks for an ``rng`` pick per seed (the default, and what every release
     before 2.13.0 always did); a name this entry lacks gives the main look. Shared
-    keys (size_scale, physique, franchise, gender) are never per-look, so scale and
-    the person underneath are stable across costumes. The exception is a mascot's
+    keys (size_scale, franchise, gender) are never per-look, so scale is stable across
+    costumes. The exception is a mascot's
     human look (:func:`_is_human_look`): those keys describe the suit, so it drops them.
     It is worn only when asked for by name (as the "People only" pool does): the roll
     skips it, so workflows older than 2.13.0 and the Random scopes (Mascot, Tiny) keep the
@@ -925,6 +928,9 @@ def build_cosplayer_json(
     hides_skin = covers and not unmask and _covers_all_skin(entry, costume, head_text or "", encased)
     if look_level == _FULL and not feral and not encased:
         fields.setdefault("age", _canon_age(name, seed))
+        ethnicity = canon_ethnicity(name, entry.get("franchise", ""), fields.get("skin_tone"))
+        if ethnicity:
+            fields.setdefault("ethnicity", ethnicity)
     # Drop human skin_tone/ethnicity on fully covered masked looks (body paint runs
     # below and re-plants its exotic colour anchor; Unmask keeps the canon tone).
     if hides_skin:
