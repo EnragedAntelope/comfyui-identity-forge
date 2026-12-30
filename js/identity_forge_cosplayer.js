@@ -321,7 +321,8 @@ const COSPLAYER_FRANCHISES = {
     "Rayne"
   ],
   "Bloodborne": [
-    "Lady Maria"
+    "Lady Maria",
+    "Plain Doll"
   ],
   "Bloodshot": [
     "Bloodshot"
@@ -680,7 +681,8 @@ const COSPLAYER_FRANCHISES = {
     "Starfire"
   ],
   "Dandadan": [
-    "Momo Ayase"
+    "Momo Ayase",
+    "Okarun"
   ],
   "Danganronpa": [
     "Celestia Ludenberg",
@@ -791,11 +793,13 @@ const COSPLAYER_FRANCHISES = {
     "Akaza",
     "Daki",
     "Giyu Tomioka",
+    "Gyomei Himejima",
     "Inosuke Hashibira",
     "Kyojuro Rengoku",
     "Mitsuri Kanroji",
     "Muzan Kibutsuji",
     "Nezuko Kamado",
+    "Obanai Iguro",
     "Shinobu Kocho",
     "Tanjiro Kamado",
     "Tengen Uzui",
@@ -1316,6 +1320,7 @@ const COSPLAYER_FRANCHISES = {
     "Aragog",
     "Bellatrix Lestrange",
     "Buckbeak",
+    "Dolores Umbridge",
     "Draco Malfoy",
     "Fawkes",
     "Fleur Delacour",
@@ -2472,6 +2477,7 @@ const COSPLAYER_FRANCHISES = {
     "Chris Redfield",
     "Claire Redfield",
     "Jill Valentine",
+    "Karl Heisenberg",
     "Lady Dimitrescu",
     "Leon S. Kennedy",
     "Nemesis"
@@ -3056,6 +3062,9 @@ const COSPLAYER_FRANCHISES = {
     "Captain Haddock",
     "Tintin"
   ],
+  "The Amazing Digital Circus": [
+    "Pomni"
+  ],
   "The Apothecary Diaries": [
     "Maomao"
   ],
@@ -3219,6 +3228,7 @@ const COSPLAYER_FRANCHISES = {
     "Sauron",
     "Shelob",
     "Tauriel",
+    "Thranduil",
     "Witch-King of Angmar"
   ],
   "The Magic School Bus": [
@@ -3565,6 +3575,7 @@ const COSPLAYER_FRANCHISES = {
     "Jinhsi"
   ],
   "Xena: Warrior Princess": [
+    "Gabrielle",
     "Xena"
   ],
   "Xenoblade Chronicles": [

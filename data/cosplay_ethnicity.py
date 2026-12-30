@@ -115,6 +115,7 @@ ETHNICITY_GROUPS: dict[str, tuple[str, ...]] = {
         "Dark Magician", "Fate Testarossa", "Inuyasha", "Sesshomaru",
         "Buzz Lightyear", "Raven", "Judge Dredd", "The Night King", "Zero Suit Samus",
         "Samus Aran (Power Suit)", "Vanellope von Schweetz", "Isuzu Sento",
+        "Plain Doll",
     ),
     # Fair-skinned defaults do not reach these: a tanned or olive skin, or a franchise
     # whose cast is mixed.

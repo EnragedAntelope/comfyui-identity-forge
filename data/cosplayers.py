@@ -2376,6 +2376,16 @@ COSPLAYERS: dict[str, dict] = {
         "prop": "the chakram, a round flat steel throwing disc edged with a blade "
                 "and etched in gold",
     },
+    "Gabrielle": {
+        "franchise": "Xena: Warrior Princess",
+        "gender": "Female",
+        "costume": "a cropped laced green halter top baring the midriff, a short brown "
+                   "leather skirt, wide brown leather armbands, and tall brown laced boots",
+        "signature": {"hair_color": "strawberry blonde", "hair_length": "long",
+                      "hair_style": "worn down", "eye_color": "green"},
+        "physique": {"body_type": "athletic", "height": "short", "skin_tone": "fair"},
+        "prop": "a long plain wooden fighting staff",
+    },
     "Yennefer of Vengerberg": {
         "franchise": "The Witcher",
         "gender": "Female",
@@ -19606,6 +19616,18 @@ COSPLAYERS: dict[str, dict] = {
                      "skin_tone": "very pale"},
         "prop": "the Rakuyo, a paired trick sword and parrying blade",
     },
+    "Plain Doll": {
+        "franchise": "Bloodborne",
+        "gender": "Female",
+        "aliases": ["The Doll"],
+        "costume": "a dark brown cloth bonnet trimmed with fabric flowers, a long dark "
+                   "brown dress edged with lace, an embroidered shoulder cloak with a long"
+                   " tasseled fringe, a pale lace cravat, and dark laced boots",
+        "anatomy_note": "smooth porcelain doll skin with visible ball joints at every "
+                        "finger and wrist",
+        "signature": {"hair_color": "platinum blonde", "hair_length": "long"},
+        "physique": {"body_type": "slender", "height": "very tall", "skin_tone": "porcelain"},
+    },
     "Lady Shiva": {
         "franchise": "DC",
         "gender": "Female",
@@ -20107,6 +20129,21 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "tall",
                      "skin_tone": "fair"},
     },
+    "Karl Heisenberg": {
+        "franchise": "Resident Evil",
+        "gender": "Male",
+        "costume": "a long weathered olive-brown trench coat hanging open over a rumpled "
+                   "pale shirt, a cluster of dog tags and pendants on chains around the "
+                   "neck, a battered wide-brimmed hat, small round black-lensed glasses, "
+                   "leather gloves, dark trousers, and heavy boots",
+        "anatomy_note": "old pale scars across the face",
+        "signature": {"hair_color": "salt and pepper", "hair_length": "shoulder length",
+                      "hair_texture": "wavy", "hair_style": "worn down",
+                      "facial_hair": "short beard"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a massive sledgehammer with a head welded together from scrap metal, "
+                "gears and pipes",
+    },
     "Chris Redfield": {
         "franchise": "Resident Evil",
         "gender": "Male",
@@ -20258,6 +20295,17 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_style": "sleek bun", "eye_color": "dark brown"},
         "physique": {"body_type": "slender", "height": "tall", "skin_tone": "fair"},
         "prop": "a slender wooden wand",
+    },
+    "Dolores Umbridge": {
+        "franchise": "Harry Potter",
+        "gender": "Female",
+        "costume": "a prim bubblegum-pink fuzzy wool jacket and matching knee-length skirt"
+                   " over a pale pink blouse, a small oval cat brooch on the lapel, a pink"
+                   " bow in the hair, pink stockings, and pink low-heeled shoes",
+        "signature": {"hair_color": "light chestnut", "hair_length": "ear length",
+                      "hair_texture": "tightly curled"},
+        "physique": {"body_type": "plump", "height": "short", "skin_tone": "fair"},
+        "prop": "a short dark wooden wand",
     },
     "Sirius Black": {
         "franchise": "Harry Potter",
@@ -28284,6 +28332,30 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_style": "blunt bangs", "eye_color": "dark brown"},
         "physique": {"body_type": "slender", "height": "short", "skin_tone": "light medium"},
     },
+    "Okarun": {
+        "franchise": "Dandadan",
+        "gender": "Male",
+        "aliases": ["Ken Takakura"],
+        "costume": "a dark mask over the mouth and jaw, shaped like a wide grin crowded "
+                   "with long teeth, round glasses, a black high-collared gakuran school "
+                   "jacket, matching black trousers, and sneakers",
+        "anatomy_note": "a few red streaks running through wild white hair",
+        "costumes": [
+            {
+                "costume": "large round glasses, a black high-collared gakuran school "
+                           "jacket buttoned to the neck, matching black trousers, and "
+                           "white sneakers",
+                "anatomy_note": "a neat fringe falling over the forehead",
+                "signature": {"hair_color": "near black", "hair_length": "very short",
+                              "facial_hair": "clean shaven"},
+            },
+        ],
+        "costume_names": ["School uniform"],
+        "costume_weights": [2, 1],
+        "signature": {"hair_color": "white", "hair_length": "slightly past shoulders",
+                      "hair_style": "windswept", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "short", "skin_tone": "light"},
+    },
     # --- 1.0.0 roster pass: comics ------------------------------------
     "Dejah Thoris": {
         "franchise": "Barsoom",
@@ -28518,6 +28590,18 @@ COSPLAYERS: dict[str, dict] = {
                       "eye_color": "green"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
         "prop": "a pair of elven daggers sheathed at the belt",
+    },
+    "Thranduil": {
+        "franchise": "The Lord of the Rings",
+        "gender": "Male",
+        "costume": "a tall crown of bare branches entwined with red autumn leaves, a "
+                   "floor-length shimmering silver-grey robe with a high collar, a long "
+                   "trailing cloak, silver rings, and pointed elf ears",
+        "signature": {"hair_color": "platinum blonde", "hair_length": "very long",
+                      "hair_texture": "pin straight", "hair_style": "worn down",
+                      "facial_hair": "clean shaven", "eye_color": "ice blue"},
+        "physique": {"body_type": "lean", "height": "very tall", "skin_tone": "pale"},
+        "prop": "a long slender curved elven sword",
     },
     "River Tam": {
         "franchise": "Firefly",
@@ -28769,6 +28853,19 @@ COSPLAYERS: dict[str, dict] = {
         "eyes": "molten gold",
         "physique": {"body_type": "voluptuous", "height": "tall", "skin_tone": "fair"},
         "prop": "a gnarled wooden staff carved with an owl face at the tip",
+    },
+    "Pomni": {
+        "franchise": "The Amazing Digital Circus",
+        "gender": "Female",
+        "costume": "a jester costume split down the middle into red and blue halves with "
+                   "short puffed sleeves, puffed shorts and yellow pom-pom buttons, one "
+                   "red glove and one blue glove, mismatched red and blue boots, a "
+                   "two-pointed red-and-blue jester hat tipped with yellow bells, and "
+                   "smooth, flawless chalk-white skin with a round red blush spot on each "
+                   "cheek",
+        "eyes": "huge red-and-blue pinwheel-patterned",
+        "signature": {"hair_color": "dark brown", "hair_length": "chin length bob"},
+        "physique": {"body_type": "petite and slim", "height": "petite"},
     },
     "Fionna": {
         "franchise": "Adventure Time",
@@ -31952,6 +32049,36 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair", "age": "25"},
         "prop": "two huge cleaver-like nichirin blades joined by a chain",
     },
+    "Obanai Iguro": {
+        "franchise": "Demon Slayer",
+        "gender": "Male",
+        "costume": "a mask of white bandages wrapped over the mouth and jaw, a "
+                   "black-and-white vertically striped haori over a dark Demon Slayer "
+                   "uniform with a white belt, and a slim white snake draped around the "
+                   "neck and shoulders",
+        "eyes": "one turquoise eye and one yellow eye",
+        "signature": {"hair_color": "jet black", "hair_length": "jaw length",
+                      "hair_texture": "sleek straight", "hair_style": "worn down",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "short", "skin_tone": "pale"},
+        "prop": "a katana with a wavy, serpent-shaped blade",
+    },
+    "Gyomei Himejima": {
+        "franchise": "Demon Slayer",
+        "gender": "Male",
+        "costume": "an olive-green haori over a dark Demon Slayer uniform with a white "
+                   "belt, a long string of large red prayer beads around the neck and "
+                   "wound over both hands, white leg wraps, and sandals",
+        "eyes": "clouded blank white",
+        "anatomy_note": "a long horizontal scar across the forehead",
+        "size_scale": "large",
+        "scale_prose": "powerfully built and over seven feet tall",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
+                     "age": "28"},
+        "prop": "a large spiked iron ball joined by a long chain to a short-handled axe",
+    },
     "Ulquiorra Cifer": {
         "franchise": "Bleach",
         "gender": "Male",
@@ -34040,6 +34167,7 @@ _CATEGORY_FRANCHISES: dict[str, tuple[str, ...]] = {
         "Space Ghost", "Lucky Luke", "Tex Avery Cartoons",  # 2.15.0
         "Freakazoid!", "Harvey Birdman, Attorney at Law",  # 2.17.0
         "The Secret Saturdays", "Extreme Dinosaurs", "Empowered",  # 2.18.0
+        "The Amazing Digital Circus",  # 2.21.0
     ),
 }
 _FRANCHISE_CATEGORY: dict[str, str] = {

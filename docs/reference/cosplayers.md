@@ -3,9 +3,9 @@
 
 # Cosplayer reference
 
-**2366 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2375 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
-## Anime & Manga (469)
+## Anime & Manga (472)
 
 ### Akame ga Kill
 
@@ -118,6 +118,7 @@
 ### Dandadan
 
 - **Momo Ayase** (F)
+- **Okarun** (M, looks: School uniform)
 
 ### Danganronpa
 
@@ -165,11 +166,13 @@
 - **Akaza** (M)
 - **Daki** (F)
 - **Giyu Tomioka** (M)
+- **Gyomei Himejima** (M, large, prop)
 - **Inosuke Hashibira** (M, masked)
 - **Kyojuro Rengoku** (M, prop)
 - **Mitsuri Kanroji** (F, prop)
 - **Muzan Kibutsuji** (M)
 - **Nezuko Kamado** (F)
+- **Obanai Iguro** (M, prop)
 - **Shinobu Kocho** (F)
 - **Tanjiro Kamado** (M, prop)
 - **Tengen Uzui** (M, prop)
@@ -854,7 +857,7 @@
 - **Seto Kaiba** (M)
 - **Yami Yugi** (M)
 
-## Comics & Cartoons (309)
+## Comics & Cartoons (310)
 
 ### Adventure Time
 
@@ -1339,6 +1342,10 @@
 
 - **Captain Haddock** (M)
 - **Tintin** (M)
+
+### The Amazing Digital Circus
+
+- **Pomni** (F)
 
 ### The Flintstones
 
@@ -1947,7 +1954,7 @@
 - **Judy Hopps** (F, masked, looks: Human version)
 - **Nick Wilde** (M, masked, looks: Human version)
 
-## Fantasy & Literature (97)
+## Fantasy & Literature (99)
 
 ### Anne of Green Gables
 
@@ -2026,6 +2033,7 @@
 - **Aragog** (M, giant, beast)
 - **Bellatrix Lestrange** (F)
 - **Buckbeak** (M, beast)
+- **Dolores Umbridge** (F, prop)
 - **Draco Malfoy** (M, looks: Black suit)
 - **Fawkes** (M, beast)
 - **Fleur Delacour** (F)
@@ -2096,6 +2104,7 @@
 - **Sauron** (M, large, masked)
 - **Shelob** (F, giant, beast)
 - **Tauriel** (F, prop)
+- **Thranduil** (M, prop)
 - **Witch-King of Angmar** (M, masked, prop)
 
 ### The Wizard of Oz
@@ -2332,7 +2341,7 @@
 - **Yondu** (M, prop)
 - **Zuras** (M)
 
-## Movies & TV (279)
+## Movies & TV (280)
 
 ### A Clockwork Orange
 
@@ -3055,6 +3064,7 @@
 
 ### Xena: Warrior Princess
 
+- **Gabrielle** (F, prop)
 - **Xena** (F, prop)
 
 ## Star Wars (117)
@@ -3179,7 +3189,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (597)
+## Video Games (599)
 
 ### A Certain Scientific Railgun
 
@@ -3250,6 +3260,7 @@
 ### Bloodborne
 
 - **Lady Maria** (F, prop)
+- **Plain Doll** (F)
 
 ### Bloodstained
 
@@ -3865,6 +3876,7 @@
 - **Chris Redfield** (M)
 - **Claire Redfield** (F)
 - **Jill Valentine** (F, looks: S.T.A.R.S. uniform)
+- **Karl Heisenberg** (M, prop)
 - **Lady Dimitrescu** (F)
 - **Leon S. Kennedy** (M, looks: R.P.D. uniform)
 - **Nemesis** (M, large, masked)

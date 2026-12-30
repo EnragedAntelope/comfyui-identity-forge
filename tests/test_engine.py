@@ -6633,24 +6633,24 @@ class RandomPoolTests(unittest.TestCase):
         # at 1.1.0 (Task 5 roster pass, 1977 -> 1994 cosplayers) and again at
         # 1.2.0 (1994 -> 1999), again at 1.3.0 (1999 -> 2023) and again at
         # 1.4.0 (2023 -> 2052), at 1.5.0 (2052 -> 2057) and at 1.5.1 (2057 -> 2073) and at 1.8.0 (new
-        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0, at 2.15.0 and at 2.17.0 to
+        # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0, at 2.15.0, at 2.17.0 and at 2.21.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Pain (Nagato)',
-            (_RANDOM_ANY, 1): 'Drew Saturday',
+            (_RANDOM_ANY, 0): 'Ozymandias',
+            (_RANDOM_ANY, 1): 'Dream of the Endless',
             (_RANDOM_ANY, 2): 'Blackheart',
-            (_RANDOM_ANY, 3): 'Jinx (League of Legends)',
-            (_RANDOM_ANY, 4): 'Jigsaw',
-            (_RANDOM_FEMALE, 0): 'Orion',
-            (_RANDOM_FEMALE, 1): 'Elora',
+            (_RANDOM_ANY, 3): 'Jin Sakai',
+            (_RANDOM_ANY, 4): 'Jessie (Toy Story)',
+            (_RANDOM_FEMALE, 0): 'Origami Tobiichi',
+            (_RANDOM_FEMALE, 1): 'Ellie Williams',
             (_RANDOM_FEMALE, 2): 'Black Mamba',
-            (_RANDOM_FEMALE, 3): 'Kei (Dirty Pair)',
-            (_RANDOM_FEMALE, 4): 'Kate Takenomiya',
-            (_RANDOM_MALE, 0): 'Papyrus',
+            (_RANDOM_FEMALE, 3): 'Katniss Everdeen',
+            (_RANDOM_FEMALE, 4): 'Katara',
+            (_RANDOM_MALE, 0): 'Pain (Nagato)',
             (_RANDOM_MALE, 1): 'Donald Duck',
             (_RANDOM_MALE, 2): 'Bloodsport',
-            (_RANDOM_MALE, 3): 'Illidan Stormrage',
-            (_RANDOM_MALE, 4): 'Ice King',
+            (_RANDOM_MALE, 3): 'Ikaris',
+            (_RANDOM_MALE, 4): 'IG-88',
         }
         for (character, seed), name in expected.items():
             doc = json.loads(build_cosplayer_json(character, seed))
