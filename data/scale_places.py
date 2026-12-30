@@ -86,7 +86,7 @@ SCALE_PLACES: dict[str, dict] = {
         "miniature": _under("stone bench", "cafe table"), "town": "old stone town"},
     "vineyard": {
         "words": r"vineyard",
-        "tiny": _on("wooden table", "wine glass", "wine bottle"),
+        "tiny": _on("wooden table", "glass of lemonade", "bowl of fruit"),
         "miniature": _under("wooden bench", "picnic table"), "town": "country town"},
     # --- indoors ---
     "studio": {
@@ -110,7 +110,7 @@ SCALE_PLACES: dict[str, dict] = {
     "bar": {
         "words": r"pub\b|bar\b|gastropub|cocktail|nightclub|speakeasy|tavern|saloon|brewery"
                  r"|karaoke|winery",
-        "tiny": _on("bar top", "wine glass", "beer mug", "cocktail glass"),
+        "tiny": _on("bar top", "glass of lemonade", "salt shaker", "coffee mug"),
         "miniature": _under("bar stool", "cafe table", "wooden chair"), **_ROOM},
     "diner": {
         "words": r"diner\b|greasy spoon|taqueria|food court|cafeteria|barbecue joint",
@@ -167,7 +167,7 @@ SCALE_PLACES: dict[str, dict] = {
         "miniature": _under("theater seat", "folding chair"), **_ROOM},
     "casino": {
         "words": r"casino|poker|card table",
-        "tiny": _on("green felt card table", "stack of poker chips", "cocktail glass"),
+        "tiny": _on("green felt card table", "stack of poker chips", "glass of lemonade"),
         "miniature": _under("bar stool", "wooden chair"), **_ROOM},
     "billiards": {
         "words": r"billiard|pool hall|snooker",
@@ -187,11 +187,11 @@ SCALE_PLACES: dict[str, dict] = {
         "miniature": _under("metal stool", "office chair"), **_ROOM},
     "medical": {
         "words": r"hospital|clinic|doctor|dentist|emergency room|pharmacy",
-        "tiny": _on("counter", "pill bottle", "bottle of cough syrup"),
+        "tiny": _on("counter", "coffee mug", "desk lamp"),
         "miniature": _under("metal stool", "folding chair"), **_ROOM},
     "palace": {
         "words": r"palace(?! garden| courtyard)|throne|great hall|ballroom|opera",
-        "tiny": _on("polished wooden table", "wine glass", "brass candlestick"),
+        "tiny": _on("polished wooden table", "teacup", "brass candlestick"),
         "miniature": _under("wooden chair", "armchair"), **_ROOM},
     "church": {
         "words": r"cathedral|chapel|church\b",
@@ -300,7 +300,7 @@ SCALE_PLACES: dict[str, dict] = {
         "miniature": _under("wooden bench", "cafe table"), "town": "seaside town"},
     "poolside": {
         "words": r"poolside|cabana",
-        "tiny": _on("poolside table", "cocktail glass", "bottle of sunscreen", "glass of lemonade"),
+        "tiny": _on("poolside table", "bottle of sunscreen", "glass of lemonade"),
         "miniature": _under("beach chair")},
     "beach": {
         "words": r"beach|tide|sea(?:side|front)?\b|shore|ocean|island",

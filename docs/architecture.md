@@ -2479,7 +2479,7 @@ README gets a short "Using with Stylebook" section mirroring Stylebook's own, an
     the thing. A subject whose body is not human is "a real, living <subject>", without "grown man" or "adult
     proportions".
   - **Each thing names its surface, and the person stands on it too**: "camera resting on the bar top ...
-    standing on the bar top ... with a huge blurred ordinary wine glass resting on the bar top behind". The
+    standing on the bar top ... with a huge blurred ordinary coffee mug resting on the bar top behind". The
     first version put everything on the ground, so a teacup sat on a living-room floor. Naming the surface twice
     also stops the thing from floating.
   - **A giant gets a whole native town, not a few buildings.** "A tiny lighthouse and tiny cottages" and "a

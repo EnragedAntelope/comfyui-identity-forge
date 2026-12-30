@@ -4664,6 +4664,21 @@ class PerformablePoseTests(unittest.TestCase):
         self.assertFalse(HAND_OCCUPIED_POSES & set(got))
         self.assertTrue(got)
 
+    def test_two_handed_prop_drops_one_handed_poses(self):
+        # 2.21.0: the text need not count the hands. A rocket launcher drew "making a finger heart".
+        def poses(prop):
+            return _performable_poses(self._pool(), {
+                "hair_length": "long", "outfit_description": "a wool overcoat",
+                "held_item": prop}, False, False, False)
+        for prop in ("a pair of silver pistols", "a large blue-and-gold rocket launcher",
+                     "a drawn recurve bow, an arrow nocked", "twin katanas",
+                     "a black assault rifle", "a heavy two-handed greatsword"):
+            self.assertNotIn("making a finger heart", poses(prop), prop)
+        for prop in ("a slim silver katana", "a compact black submachine gun",
+                     "a pair of elven daggers sheathed at the belt",
+                     "a short steel spearhead blade with two uneven prongs"):
+            self.assertIn("making a finger heart", poses(prop), prop)
+
     def test_absent_held_item_changes_nothing(self):
         # `held_item` is optional and preset-only; an absent value must not narrow.
         base = {"hair_length": "long", "outfit_description": "a wool overcoat"}
@@ -6050,6 +6065,15 @@ class ValidatorGuardTests(unittest.TestCase):
         ):
             self.assertEqual(
                 _duplicate_literal_keys(ROOT / filename, dict_name), [], filename)
+
+    def test_drink_guard_catches_items_but_not_colours_or_rooms(self):
+        from tests.validate_data import _DRINK_RE
+        for bad in ("a golden goblet of red wine", "a beer mug", "a tumbler of scotch",
+                    "a cocktail shaker in hand", "one red pill", "a small sake gourd"):
+            self.assertRegex(bad, _DRINK_RE)
+        for ok in ("burgundy wine", "cocktail semi-formal", "a leather tote in cognac",
+                   "champagne shimmer", "rooftop cocktail bar", "a pillbox hat"):
+            self.assertNotRegex(ok, _DRINK_RE)
 
     def test_tobacco_guard_catches_smoking_items_but_not_garment_cuts(self):
         from tests.validate_data import _SMOKING_RE

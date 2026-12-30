@@ -145,6 +145,9 @@ is described richly, like a costume (shape, colours, materials, markings), and l
 most characters have no signature prop and because held objects can stress hand
 rendering in some text-to-image models.
 
+**Never a drink, a smoke or a drug**, however iconic (maintainer's standing rule): Integra has no cigar
+and The Dude holds a bowling ball. `tests/validate_data.py` rejects the words.
+
 ### Named beasts (`body_plan`)
 
 Some characters are not a person in a costume and cannot be: a bantha is a quadruped,

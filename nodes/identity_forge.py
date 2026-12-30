@@ -1781,6 +1781,13 @@ _HAND_POWER_RE = re.compile(
 _BOTH_HANDS_PROP_RE = re.compile(
     r"\b(?:in each hand|in either hand|in the other(?: hand)?|in both hands|"
     r"with both hands|in two hands)\b", re.IGNORECASE)
+#: 2.21.0: the same for a prop whose text does not count the hands: a pair of pistols, a
+#: rifle, a drawn bow. A rocket launcher drew "making a finger heart".
+_TWO_HANDED_PROP_RE = re.compile(
+    r"^(?!.*\b(?:sheathed|scabbard|holstered|slung|compact|in one hand|left hand)\b)"
+    r"(?:(?:twin|two) |.*\b(?:pair of|(?:sub)?machine gun|minigun|flamethrower|chainsaw|"
+    r"rifle|carbine|shotgun|musket|launcher|cannon|boltgun|bowcaster|greatsword|guitar|"
+    r"war hammer|two-handed|crossbow|longbow|bow)\b)", re.IGNORECASE)
 
 
 def _performable_poses(
@@ -1853,7 +1860,7 @@ def _performable_poses(
             or _HAND_PROP_RE.search(outfit) or _HAND_POWER_RE.search(outfit)):
         excluded |= HAND_OCCUPIED_POSES
     # 2.4.0: a prop in each hand leaves none free ("adjusting one cuff" drew a third hand).
-    if held and _BOTH_HANDS_PROP_RE.search(held):
+    if held and (_BOTH_HANDS_PROP_RE.search(held) or _TWO_HANDED_PROP_RE.search(held)):
         excluded |= ONE_HAND_POSES
     # 1.5.0 round 4: "adjusting one cuff" in a poncho, "touching the collar" in a harness
     # top. Only once a garment exists (inside the fill loop it does not yet).

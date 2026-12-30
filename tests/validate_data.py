@@ -30,6 +30,7 @@ from data.fields import (
     LIGHT_LAYER_RE, WARM_ONLY_GARMENT_RE, BARE_TOP_RE,
 )
 from data.constraints import CONSTRAINT_RULES, lock_clash
+from data.scale_places import SCALE_PLACES
 from data.templates import ARCHETYPES, COSTUME_SLOTS
 from data.cosplayers import COSPLAYERS
 from data.cosplay_ages import AGE_GROUPS, AGE_RANGES
@@ -1086,15 +1087,16 @@ def validate() -> list[str]:
         if band not in SKIN_TONE_BANDS:
             errors.append(f"ETHNICITY_REGION['{ethnicity}']: unknown band {band!r}")
 
-    # --- no tobacco or drugs anywhere in the prose (maintainer's standing rule) ---
+    # --- no tobacco, alcohol or drugs anywhere in the prose (maintainer's standing rule) ---
     for where, data in (("COSPLAYERS", COSPLAYERS), ("ARCHETYPES", ARCHETYPES),
                         ("CREATURES", CREATURES), ("COSTUME_SLOTS", COSTUME_SLOTS),
                         ("OUTFIT_DESCRIPTIONS", OUTFIT_DESCRIPTIONS),
-                        ("FIELD_DEFINITIONS", FIELD_DEFINITIONS)):
+                        ("FIELD_DEFINITIONS", FIELD_DEFINITIONS),
+                        ("SCALE_PLACES", SCALE_PLACES)):
         for path, text in _strings(data, where):
-            hit = _SMOKING_RE.search(text)
+            hit = _SMOKING_RE.search(text) or _DRINK_RE.search(text)
             if hit:
-                errors.append(f"{path}: names {hit.group(0)!r} - no tobacco or drug items")
+                errors.append(f"{path}: names {hit.group(0)!r} - no tobacco, alcohol or drug items")
 
     # --- 2.10.0: roster names are plain ASCII. ComfyUI's dropdown search matches
     # characters literally, so "Dia" never found an accented key by typing.
@@ -1113,6 +1115,16 @@ _SMOKING_RE = re.compile(
     r"\b(?:cigars?|cigarillos?|cheroots?|cigarettes?(?! (?:trousers|pants|jeans|skirts?))|"
     r"tobacco|vapes?|vaping|hookahs?|bongs?|marijuana|cannabis|opium|narcotics?|"
     r"(?:corncob|calabash|briar|clay|tobacco|smoking) pipes?)\b", re.IGNORECASE)
+
+
+#: Drinks and pills as OBJECTS (2.21.0). Colours ("cognac", "burgundy wine"), "cocktail
+#: dress" and the bar and lounge locations are not items and stay legal.
+_DRINK_RE = re.compile(
+    r"\b(?:beers?|whisk(?:e)?ys?|scotch|bourbon|rum|vodka|tequila|sake|martinis?|liquors?|"
+    r"liqueurs?|brandy|absinthe|mead|grog|tankards?|hip flasks?|cocktail (?:glass|shaker)(?:es|s)?|"
+    r"cocktail over ice|(?:glass|bottle|goblet|cup|jug) of (?:\w+ )?(?:wine|champagne|ale)|"
+    r"red wine|(?:wine|champagne) (?:glass|bottle|flute|goblet)(?:es|s)?|"
+    r"pills?|syringes?|lit \w* ?lighter)\b", re.IGNORECASE)
 
 
 def _strings(value, path: str):
