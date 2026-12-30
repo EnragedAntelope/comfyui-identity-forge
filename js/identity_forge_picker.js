@@ -13,13 +13,13 @@ import { api } from "../../scripts/api.js";
  * this pack ships text-first cards, with images an explicit opt-in.
  *
  * Data comes from js/identity_forge_roster.json (scripts/generate_js_data.py),
- * a flat array of ~2481 entries tagged by `kind`. It is fetched lazily as
+ * a flat array of ~3000 entries tagged by `kind`. It is fetched lazily as
  * `.json`, never imported as `.js` -- ComfyUI globs **\/*.js under a pack's web
  * directory and imports every hit at app start, so a ~1MB module here would be
  * a startup tax on every user regardless of whether they use this pack's
  * character-name nodes at all.
  *
- * Search: case-insensitive substring over the precomputed `haystack`, with
+ * Search: case-insensitive, over each entry's own fields plus its `haystack`, with
  * every whitespace-split query token required (AND, order-independent) --
  * the one deliberate improvement over stylebook's single-substring match.
  * The tab and the query compose: a query is filtered *within* the active tab,
@@ -55,6 +55,10 @@ import { api } from "../../scripts/api.js";
 // --- roster data (lazy .json fetch) -----------------------------------------
 
 const ROSTER_FILE = "identity_forge_roster.json";
+//: 2.21.0: {character: [main look's text, each alternate's text...]}, same order as
+//: the entry's `looks`. Its own file, so only opening a looks view pays for it.
+const LOOKS_FILE = "identity_forge_looks.json";
+const MAIN_LOOK = "Main look"; // the costume widget's first option, verbatim
 
 function assetURL(relative) {
   try {
@@ -108,13 +112,35 @@ function loadRoster() {
   return rosterPromise;
 }
 
+let looksPromise = null;
+
+/** What every look wears, fetched once; a failed fetch gives {} and is retried next time. */
+function loadLooks() {
+  if (!looksPromise) {
+    looksPromise = fetch(assetURL("./" + LOOKS_FILE))
+      .then((response) => {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .catch((error) => {
+        console.warn("[IdentityForgePicker] could not load the looks text", error);
+        looksPromise = null;
+        return {};
+      });
+  }
+  return looksPromise;
+}
+
 // --- kinds -------------------------------------------------------------------
 
 const KIND_LABEL = { cosplayer: "Cosplayers", archetype: "Archetypes", creature: "Creatures" };
 //: Gallery folder names differ from the roster's `kind` strings (the cosplay
 //: gallery folder is "cosplay", not "cosplayer") -- see gallery/cosplay/publish.py's
 //: GALLERY_KIND / REL_DIR.
-const KIND_GALLERY_FOLDER = { cosplayer: "cosplay", archetype: "archetypes", creature: "creatures" };
+//: "look" is no roster kind: it is the gallery of alternate looks (2.21.0).
+const KIND_GALLERY_FOLDER = {
+  cosplayer: "cosplay", archetype: "archetypes", creature: "creatures", look: "looks",
+};
 const TAB_ALL = "__all__";
 const TABS = [TAB_ALL, "cosplayer", "archetype", "creature"];
 
@@ -171,10 +197,15 @@ function fold(text) {
 
 const foldedEntries = new WeakMap(); // entry -> { name, haystack }, folded once
 
+/** Everything a search reads: the fields the entry already carries, then its `haystack`. */
+function searchText(entry) {
+  return [entry.name, entry.franchise, entry.category, entry.gender, entry.haystack].filter(Boolean).join(" ");
+}
+
 function foldedEntry(entry) {
   let f = foldedEntries.get(entry);
   if (!f) {
-    f = { name: fold(entry.name), haystack: fold(entry.haystack) };
+    f = { name: fold(entry.name), haystack: fold(searchText(entry)) };
     foldedEntries.set(entry, f);
   }
   return f;
@@ -344,6 +375,10 @@ function galleryCacheURL(kind) {
   return api.apiURL("/identity_forge/gallery/" + KIND_GALLERY_FOLDER[kind] + "/");
 }
 
+function galleryImageURL(kind, relative) {
+  return galleryCacheURL(kind) + relative.split("/").map(encodeURIComponent).join("/");
+}
+
 function formatMegabytes(bytes) {
   return (bytes / (1024 * 1024)).toFixed(1) + " MB";
 }
@@ -505,14 +540,53 @@ class IdentityForgePicker {
     this.overlay = null;
     this.previousFocus = null;
     this.imageObserver = null;
+    this.looksEntry = null; // the character whose looks view covers the grid
+    this._place = null; // where the grid was scrolled to, see placeNow()
+  }
+
+  /** The node's own pick -- also while queueEach() is putting other names in the widget. */
+  currentPick() {
+    if (this._queueing) return this._queueing.pick;
+    return findWidget(this.config.node, this.config.targetWidgetName)?.value;
+  }
+
+  /**
+   * Where the grid is scrolled to: the first card showing and how far it sits from the
+   * grid's top edge. A card rather than a pixel count, so it survives a resized window
+   * (other column count) and a list that lost an entry above it.
+   */
+  placeNow() {
+    const grid = this.grid;
+    if (!grid || !this.visible.length) return null;
+    const top = grid.getBoundingClientRect().top;
+    let first = 0;
+    if (grid.scrollTop > 0) {
+      while (first < this.visible.length - 1
+        && grid.children[first].getBoundingClientRect().bottom <= top) first += 1;
+    }
+    const focused = this.visible[this.focusIndex];
+    return {
+      pick: this.currentPick(),
+      key: starKey(this.visible[first]),
+      offset: grid.children[first].getBoundingClientRect().top - top,
+      scrollTop: grid.scrollTop,
+      focused: focused ? starKey(focused) : null,
+    };
+  }
+
+  goTo(place) {
+    const grid = this.grid;
+    const tile = grid.children[this.visible.findIndex((e) => starKey(e) === place.key)];
+    if (!tile) grid.scrollTop = place.scrollTop;
+    else grid.scrollTop += tile.getBoundingClientRect().top - grid.getBoundingClientRect().top - place.offset;
   }
 
   open() {
     if (this.overlay) return;
     this.previousFocus = document.activeElement;
-    // 2.5.0: reopen on the node's current pick, so a long filtered list keeps
-    // its place between picks instead of jumping back to the top.
-    this._revealCurrent = true;
+    // 2.5.0: reopen on the node's current pick. 2.21.0: but where the picker was left,
+    // when that pick has not changed since (see close()).
+    this._opening = true;
     try {
       this.build();
       document.body.appendChild(this.overlay);
@@ -540,6 +614,7 @@ class IdentityForgePicker {
       this.renderGrid();
       return;
     }
+    this.renderTabs();
     this.showPlaceholder("Loading roster…");
     const opened = this.overlay;
     loadRoster().then(
@@ -579,6 +654,11 @@ class IdentityForgePicker {
   }
 
   close() {
+    // A looks view stored the grid's place when it opened over it.
+    if (!this.looksEntry) this._place = this.placeNow() || this._place;
+    else if (this._place) this._place.pick = this.currentPick();
+    this.looksEntry = null;
+    this.looksPanel = null;
     if (this.imageObserver) {
       this.imageObserver.disconnect();
       this.imageObserver = null;
@@ -702,7 +782,10 @@ class IdentityForgePicker {
     previewCheckbox.addEventListener("change", () => {
       this.showPreviews = previewCheckbox.checked;
       savePreviewPref(this.showPreviews);
-      this.renderGrid();
+      const entry = this.looksEntry;
+      this.renderGrid(entry ? this._place : this.placeNow()); // closes a looks view
+      if (entry) this.showLooks(entry);
+      previewCheckbox.focus();
     });
     previewLabel.append(previewCheckbox, document.createTextNode(" Show preview images"));
     this.previewCheckbox = previewCheckbox;
@@ -821,7 +904,8 @@ class IdentityForgePicker {
       "Searches roster entries (cosplayers, archetypes, creatures) — not the randomizable "
       + "field pools on the main node. Words match from their start; \"quote a phrase\"; "
       + "a few words also find synonyms (pants finds trousers). "
-      + "Arrow keys move, Enter selects, Escape closes.";
+      + "Arrow keys move, Enter selects, S stars, Escape closes."
+      + (kind === "cosplayer" ? " V shows every look of a character, L queues them all." : "");
 
     dialog.append(header, notice, links, tabs, grid, footer);
     overlay.appendChild(dialog);
@@ -833,15 +917,13 @@ class IdentityForgePicker {
     overlay.addEventListener("keydown", (event) => this.onKeyDown(event), true);
 
     this.overlay = overlay;
-    this.renderTabs();
-    this.renderGrid();
   }
 
   focusableElements() {
     if (!this.overlay) return [];
     return Array.from(
       this.overlay.querySelectorAll('input, select, a[href], button, [tabindex]:not([tabindex="-1"])'),
-    ).filter((el) => !el.disabled);
+    ).filter((el) => !el.disabled && el.tabIndex >= 0 && !el.closest(".if-picker-hidden"));
   }
 
   onKeyDown(event) {
@@ -858,7 +940,8 @@ class IdentityForgePicker {
       // setupPickerButton/updateButtonPosition. This still stands on its own
       // merits for the dialog's normal, non-ghost operation.)
       event.stopImmediatePropagation();
-      this.close();
+      if (this.looksEntry) this.closeLooks();
+      else this.close();
       return;
     }
 
@@ -878,6 +961,8 @@ class IdentityForgePicker {
       }
       return;
     }
+
+    if (this.looksEntry) return; // its buttons and the header keep their own keys
 
     // 2.13.0: a header control keeps its own keys. Enter on a focused tab or button used
     // to pick the highlighted character instead, and arrows in a list moved the grid.
@@ -906,7 +991,7 @@ class IdentityForgePicker {
         event.preventDefault();
         event.stopPropagation();
         toggleStar(entry);
-        this.renderGrid();
+        this.renderGrid(this.placeNow());
       }
       return;
     } else if ((event.key === "l" || event.key === "L") && !/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) {
@@ -914,7 +999,15 @@ class IdentityForgePicker {
       if (entry && this.looksWidget(entry)) {
         event.preventDefault();
         event.stopPropagation();
-        this.queueLooks(entry);
+        this.queueLooks(entry, this.grid.children[this.focusIndex]?.querySelector(".if-picker-queue-looks"));
+      }
+      return;
+    } else if ((event.key === "v" || event.key === "V") && !/^(INPUT|SELECT|TEXTAREA)$/.test(event.target.tagName)) {
+      const entry = this.visible[this.focusIndex];
+      if (entry?.looks?.length) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.showLooks(entry);
       }
       return;
     } else if (event.key === "Enter") {
@@ -942,11 +1035,12 @@ class IdentityForgePicker {
     return Math.max(1, Math.floor(width / 210));
   }
 
+  /** Outline the focused card. `block` scrolls it into view; null leaves the grid where it is. */
   highlight(block = "nearest") {
     if (!this.grid) return;
     const next = this.visible.length ? this.grid.children[this.focusIndex] || null : null;
     if (this._focused === next) {
-      if (next && next.scrollIntoView) next.scrollIntoView({ block });
+      if (block && next && next.scrollIntoView) next.scrollIntoView({ block });
       return;
     }
     if (this._focused) {
@@ -957,7 +1051,7 @@ class IdentityForgePicker {
     if (next) {
       next.classList.add("focused");
       next.setAttribute("aria-selected", "true");
-      if (next.scrollIntoView) next.scrollIntoView({ block });
+      if (block && next.scrollIntoView) next.scrollIntoView({ block });
     }
   }
 
@@ -1061,19 +1155,19 @@ class IdentityForgePicker {
   }
 
   /** Queue the main look and every alternate of one character (2.19.0). */
-  queueLooks(entry) {
-    const looks = ["Main look", ...entry.looks];
+  queueLooks(entry, button) {
+    const looks = [MAIN_LOOK, ...entry.looks];
     if (!confirm("Queue " + looks.length + " runs, one for each look of " + entry.name + "?")) return;
-    return this.queueEach(looks.map(() => entry), false, looks);
+    return this.queueEach(looks.map(() => entry), false, looks, button);
   }
 
   /**
    * Queue one run per matching entry, then restore the node's own pick.
    * Each app.queuePrompt() call snapshots the graph, so setting the widget and
    * awaiting the call in turn gives one job per character. `looks`, when given, is
-   * the costume each run wears.
+   * the costume each run wears. Progress shows on `button`.
    */
-  async queueEach(entries = this.queueableEntries(), ask = true, looks = null) {
+  async queueEach(entries = this.queueableEntries(), ask = true, looks = null, button = this.queueAllButton) {
     const node = this.config.node;
     const widget = findWidget(node, this.config.targetWidgetName);
     const costume = looks && findWidget(node, "costume");
@@ -1084,10 +1178,14 @@ class IdentityForgePicker {
     }
     const noun = entries.length === 1 ? "run" : "runs";
     if (ask && !confirm("Queue " + entries.length + " " + noun + ", one for each matching entry?")) return;
-    this._queueing = true;
     const original = widget.value;
     const originalLook = costume?.value;
-    const button = this.queueAllButton;
+    this._queueing = { pick: original };
+    if (button) {
+      button.dataset.label = button.dataset.label || button.textContent;
+      // Keep the button's width, so the count cannot re-wrap its row and move the grid.
+      button.style.minWidth = button.offsetWidth + "px";
+    }
     let queued = 0;
     try {
       for (const entry of entries) {
@@ -1098,7 +1196,7 @@ class IdentityForgePicker {
         // queue the wrong character.
         if ((await app.queuePrompt(0, 1)) === false) break;
         queued += 1;
-        if (button && button.isConnected) button.textContent = "Queued " + queued + " / " + entries.length;
+        if (button) button.textContent = "Queued " + queued + " / " + entries.length;
       }
     } catch (error) {
       console.error("[IdentityForgePicker] queueing failed", error);
@@ -1107,7 +1205,9 @@ class IdentityForgePicker {
       if (costume) costume.value = originalLook;
       this.resyncFranchiseFilter();
       if (typeof node.setDirtyCanvas === "function") node.setDirtyCanvas(true, true);
-      this._queueing = false;
+      this._queueing = null;
+      if (button === this.queueAllButton) delete button?.dataset.label; // updateQueueButton() labels it
+      else if (button) setTimeout(() => { button.textContent = button.dataset.label; }, 1500);
       if (queued < entries.length) {
         alert("Queued " + queued + " of " + entries.length + " runs; the rest were not queued.");
       }
@@ -1117,7 +1217,12 @@ class IdentityForgePicker {
 
   updateQueueButton() {
     const button = this.queueAllButton;
-    if (!button || this._queueing) return;
+    if (!button) return;
+    if (this._queueing) {
+      if (!button.textContent) button.style.display = "none"; // reopened while queueing
+      return;
+    }
+    button.style.minWidth = "";
     const n = this.isFiltering() ? this.queueableEntries().length : 0;
     button.style.display = n ? "" : "none";
     button.textContent = "Queue each (" + n + ")";
@@ -1155,9 +1260,11 @@ class IdentityForgePicker {
       || this.gender !== GENDER_ANY || Boolean(String(this.franchise).trim()) || this.starredOnly;
   }
 
-  renderGrid() {
+  /** Rebuild the cards. `place` (see placeNow) keeps the scroll position; without it, the top. */
+  renderGrid(place = null) {
     if (!this.grid) return;
     if (!roster) return; // ensureData() is showing the placeholder
+    if (this.looksEntry) this.closeLooks(false); // a changed search or filter shows its results
     this.fillFranchiseOptions();
     this.grid.replaceChildren();
     this._focused = null;
@@ -1176,16 +1283,25 @@ class IdentityForgePicker {
     }
     this.updateQueueButton();
 
-    const current = findWidget(this.config.node, this.config.targetWidgetName)?.value;
+    const current = this.currentPick();
     let reveal = false;
-    // Only once the dialog is on the page: build() renders before it is attached.
-    if (this._revealCurrent && this.overlay && this.overlay.isConnected) {
-      this._revealCurrent = false;
-      const index = this.visible.findIndex((e) => e.kind === this.config.kind && e.name === current);
-      if (index > -1) {
-        this.focusIndex = index;
-        reveal = true;
+    if (this._opening) {
+      this._opening = false;
+      if (this._place && this._place.pick === current) {
+        place = this._place;
+      } else {
+        const index = this.visible.findIndex((e) => e.kind === this.config.kind && e.name === current);
+        if (index > -1) {
+          this.focusIndex = index;
+          reveal = true;
+        }
       }
+    }
+    if (place) {
+      const find = (key) => this.visible.findIndex((e) => starKey(e) === key);
+      const index = find(place.focused);
+      // Gone from the list (just unstarred): the card that took its place.
+      this.focusIndex = index > -1 ? index : Math.max(0, Math.min(this.focusIndex, this.visible.length - 1));
     }
 
     if (!this.visible.length) {
@@ -1254,7 +1370,8 @@ class IdentityForgePicker {
       fragment.appendChild(tile);
     });
     this.grid.appendChild(fragment);
-    this.highlight(reveal ? "center" : "nearest");
+    this.highlight(place ? null : reveal ? "center" : "nearest");
+    if (place) this.goTo(place);
 
     if (this.showPreviews) {
       // One manifest fetch per kind actually shown, not per card.
@@ -1277,10 +1394,7 @@ class IdentityForgePicker {
       if (!relative || el.querySelector("img")) continue;
       const img = document.createElement("img");
       img.alt = "";
-      img.setAttribute(
-        "data-src",
-        galleryCacheURL(kind) + relative.split("/").map(encodeURIComponent).join("/"),
-      );
+      img.setAttribute("data-src", galleryImageURL(kind, relative));
       img.loading = "lazy";
       el.replaceChildren(img);
       if (this.imageObserver) this.imageObserver.observe(img);
@@ -1327,23 +1441,30 @@ class IdentityForgePicker {
       chips.appendChild(span);
     }
     if (entry.looks?.length) {
-      const span = document.createElement("span");
-      span.className = "if-picker-chip";
-      span.textContent = "+" + entry.looks.length + (entry.looks.length === 1 ? " look" : " looks");
-      span.title = "Also: " + entry.looks.join(", ") + ". Pick the character, then choose under costume.";
-      chips.appendChild(span);
+      const seeLooks = document.createElement("button");
+      seeLooks.type = "button";
+      seeLooks.tabIndex = -1; // keyboard users press V on the focused card instead
+      seeLooks.className = "if-picker-chip if-picker-chip-btn if-picker-see-looks";
+      seeLooks.textContent = "See " + (entry.looks.length + 1) + " looks";
+      seeLooks.title = MAIN_LOOK + ", " + entry.looks.join(", ") + " (or press V).";
+      seeLooks.addEventListener("click", (event) => {
+        event.stopPropagation(); // looking is not picking
+        this.focusIndex = index;
+        this.showLooks(entry);
+      });
+      chips.appendChild(seeLooks);
     }
     if (this.looksWidget(entry)) {
       const queueLooks = document.createElement("button");
       queueLooks.type = "button";
       queueLooks.tabIndex = -1; // keyboard users press L on the focused card instead
-      queueLooks.className = "if-picker-chip if-picker-queue-looks";
+      queueLooks.className = "if-picker-chip if-picker-chip-btn if-picker-queue-looks";
       queueLooks.textContent = "Queue all looks";
       queueLooks.title = "Queue one run for each look of " + entry.name +
         ", the main one included (or press L), then put your current pick back.";
       queueLooks.addEventListener("click", (event) => {
         event.stopPropagation(); // queueing is not picking
-        this.queueLooks(entry);
+        this.queueLooks(entry, queueLooks);
       });
       chips.appendChild(queueLooks);
     }
@@ -1362,7 +1483,7 @@ class IdentityForgePicker {
     star.addEventListener("click", (event) => {
       event.stopPropagation(); // starring is not picking
       paintStar(toggleStar(entry));
-      if (this.starredOnly) this.renderGrid();
+      if (this.starredOnly) this.renderGrid(this.placeNow());
     });
 
     tile.append(art, star, name, sub, chips);
@@ -1373,21 +1494,133 @@ class IdentityForgePicker {
     }
 
     tile.addEventListener("click", () => this.select(entry));
-    tile.addEventListener("mouseenter", () => {
+    tile.addEventListener("mouseenter", (event) => {
+      // Cards sliding under a still pointer (keyboard scrolling) are not a hover.
+      const at = event.screenX + "," + event.screenY;
+      if (at === this._pointerAt) return;
+      this._pointerAt = at;
       this.focusIndex = index;
-      this.highlight();
+      this.highlight(null); // a hover never scrolls: it moved the grid under the pointer
     });
     return tile;
   }
 
-  select(entry) {
+  /**
+   * One character's looks side by side, in place of the grid (2.21.0): what each wears,
+   * its gallery picture when previews are on and one exists, and a button to wear or
+   * queue just that look. Back (or Escape) returns to the same spot in the grid.
+   */
+  showLooks(entry) {
+    this._place = this.placeNow();
+    this.looksEntry = entry;
+    const costume = this.looksWidget(entry); // null when this node cannot wear it
+    const names = [MAIN_LOOK, ...entry.looks];
+    const button = (text, className, onClick) => {
+      const el = document.createElement("button");
+      el.type = "button";
+      el.className = "if-picker-btn" + (className ? " " + className : "");
+      el.textContent = text;
+      el.addEventListener("click", () => onClick(el));
+      return el;
+    };
+
+    const panel = document.createElement("div");
+    panel.className = "if-picker-looks";
+    panel.setAttribute("role", "region");
+    panel.setAttribute("aria-label", "Looks of " + entry.name);
+
+    const bar = document.createElement("div");
+    bar.className = "if-picker-looks-bar";
+    const back = button("Back to results", "if-picker-looks-back", () => this.closeLooks());
+    const title = document.createElement("strong");
+    title.textContent = entry.name;
+    const count = document.createElement("span");
+    count.className = "if-picker-count";
+    count.textContent = names.length + " looks";
+    bar.append(back, title, count);
+    if (costume) bar.append(button("Queue all looks", "", (el) => this.queueLooks(entry, el)));
+
+    const list = document.createElement("div");
+    list.className = "if-picker-looks-list";
+    const cards = names.map((look) => {
+      const card = document.createElement("div");
+      card.className = "if-picker-look";
+      if (costume && this.currentPick() === entry.name && costume.value === look) card.classList.add("current");
+      const name = document.createElement("div");
+      name.className = "if-picker-look-name";
+      name.textContent = look;
+      const text = document.createElement("div");
+      text.className = "if-picker-look-text";
+      card.append(name);
+      if (costume) {
+        const actions = document.createElement("div");
+        actions.className = "if-picker-look-actions";
+        actions.append(
+          button("Use this look", "", () => this.select(entry, look)),
+          button("Queue this look", "", (el) => this.queueEach([entry], false, [look], el)),
+        );
+        card.append(actions);
+      }
+      card.append(text);
+      list.append(card);
+      return card;
+    });
+
+    panel.append(bar, list);
+    this.looksPanel = panel;
+    this.grid.classList.add("if-picker-hidden");
+    this.grid.after(panel);
+    back.focus();
+
+    const shown = () => this.looksPanel === panel;
+    loadLooks().then((texts) => {
+      if (!shown()) return;
+      const own = texts[entry.name] || [];
+      cards.forEach((card, i) => {
+        card.querySelector(".if-picker-look-text").textContent = own[i] || "";
+      });
+    });
+    if (!this.showPreviews) return;
+    const arts = cards.map((card) => {
+      const art = document.createElement("div");
+      art.className = "if-picker-look-art";
+      art.textContent = "No picture yet";
+      card.prepend(art);
+      return art;
+    });
+    const paint = (i, kind, relative) => {
+      if (!relative) return;
+      const img = document.createElement("img");
+      img.alt = entry.name + ", " + names[i];
+      img.src = galleryImageURL(kind, relative);
+      arts[i].replaceChildren(img);
+    };
+    loadManifest("cosplayer").then((map) => shown() && paint(0, "cosplayer", map.get(entry.name)));
+    loadManifest("look").then((map) => {
+      if (!shown()) return;
+      entry.looks.forEach((look, i) => paint(i + 1, "look", map.get(entry.name + " - " + look)));
+    });
+  }
+
+  /** Back to the grid, where it was. `restore` false: a rebuild of the grid follows. */
+  closeLooks(restore = true) {
+    this.looksPanel?.remove();
+    this.looksPanel = null;
+    this.looksEntry = null;
+    this.grid.classList.remove("if-picker-hidden");
+    if (!restore) return;
+    if (this._place) this.goTo(this._place);
+    this.grid.focus();
+  }
+
+  select(entry, look = lookNamedBy(this.query, entry)) {
     if (entry.kind !== this.config.kind) return; // not valid for this node's combo
+    this.focusIndex = Math.max(0, this.visible.indexOf(entry)); // where a reopened picker starts
     try {
       const node = this.config.node;
       const widget = findWidget(node, this.config.targetWidgetName);
       setWidgetValue(node, widget, entry.name);
       // 2.13.0: found by one outfit's name ("hoth snowsuit"), so wear that one.
-      const look = lookNamedBy(this.query, entry);
       if (look) setWidgetValue(node, findWidget(node, "costume"), look);
       // Respect franchise_filter: a pick made outside the active filter must
       // stay reachable afterward (filteredOptions' "current selection is
@@ -1634,6 +1867,7 @@ export const __testing = {
   IdentityForgePicker,
   tokenize,
   matchesQuery,
+  searchText,
   lookNamedBy,
   FACET_PREDICATES,
   FACETS,
@@ -1644,11 +1878,13 @@ export const __testing = {
   setWidgetValue,
   galleryFolderURL,
   ROSTER_FILE,
+  LOOKS_FILE,
   updateButtonPosition,
   TRIGGER_BUTTON_SIZE,
   __resetForTests() {
     roster = null;
     rosterPromise = null;
+    looksPromise = null;
     manifestFetches.clear();
     starred = null;
   },

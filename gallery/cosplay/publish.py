@@ -5,11 +5,9 @@
     python gallery/cosplay/publish.py --source <dir> --dry-run    # report, change nothing
 
 =============================================================================
- THIS FILE IS ONE OF FOUR NEAR-IDENTICAL COPIES
- gallery/cosplay/publish.py - gallery/archetypes/publish.py -
- gallery/creatures/publish.py - gallery/people/publish.py
+ THIS FILE IS ONE OF SEVERAL NEAR-IDENTICAL COPIES, one per gallery folder.
  They differ ONLY in the GALLERY CONFIG block below. Fix a bug here and apply
- it to the other three (see gallery/README.md).
+ it to the others (see gallery/README.md).
 =============================================================================
 
 THE SAFETY MODEL, which is the whole point of this script:
@@ -45,7 +43,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-# === GALLERY CONFIG - the only part that differs between the four copies ====
+# === GALLERY CONFIG - the only part that differs between the copies ====
 GALLERY_KIND = "cosplay"
 GALLERY_TITLE = "cosplay character"
 PAGE_FILES = ["index.html", "Krea2_IdentityForge_CharacterCycle.json"]

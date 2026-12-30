@@ -32,7 +32,7 @@ from typing import Callable
 
 GALLERY_ROOT = "https://enragedantelope.github.io/comfyui-identity-forge/gallery/"
 #: Gallery folders on gh-pages (js KIND_GALLERY_FOLDER's values).
-KINDS: "frozenset[str]" = frozenset({"cosplay", "archetypes", "creatures"})
+KINDS: "frozenset[str]" = frozenset({"cosplay", "archetypes", "creatures", "looks"})
 
 #: GitHub Pages serves both with ``max-age=600``; an image is re-checked weekly.
 MANIFEST_MAX_AGE = 600

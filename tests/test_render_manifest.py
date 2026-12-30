@@ -48,7 +48,7 @@ class CheckPassesTests(unittest.TestCase):
     def test_the_manifest_covers_every_kind(self) -> None:
         manifest = render_gallery.load_manifest()
         self.assertEqual(manifest["schema_version"], render_gallery.MANIFEST_VERSION)
-        for kind in render_gallery.KINDS:
+        for kind in set(render_gallery.KINDS) - render_gallery.OPTIONAL_KINDS:
             self.assertTrue(
                 manifest["entries"].get(kind),
                 f"the manifest has no entries recorded for {kind}",
@@ -194,6 +194,41 @@ class EntryHashTests(unittest.TestCase):
         card = render_gallery.people_card(name)
         self.assertEqual(card["prompt"], prose)
         self.assertIn(f"seed {sample['seed']}", card["settings"])
+
+    def test_a_look_renders_its_characters_sample_in_that_outfit(self) -> None:
+        # 2.21.0: same person, framing and pins as the cosplay picture; only the look differs.
+        name = "Batman - Zur-En-Arrh"
+        self.assertEqual(render_gallery.entry_seed("looks", name),
+                         render_gallery.entry_seed("cosplay", "Batman"))
+        card = render_gallery.look_card(name)
+        self.assertEqual((card["character"], card["look"]), ("Batman", "Zur-En-Arrh"))
+        prose = render_gallery.resolve_prose("looks", name)
+        self.assertIn("a bright red bodysuit", card["outfit"])
+        self.assertIn("a bright red bodysuit", prose)
+        self.assertNotIn("a bright red bodysuit", render_gallery.resolve_prose("cosplay", "Batman"))
+
+    def test_an_unrendered_look_is_reported_but_never_fails_or_joins_a_plain_run(self) -> None:
+        import argparse
+
+        manifest = render_gallery.load_manifest()
+        name = "Batman - Zur-En-Arrh"
+        manifest["entries"]["looks"] = {}
+        args = argparse.Namespace(entry=[], missing=True, stale=False, kind="all")
+        with mock.patch.object(render_gallery, "load_manifest", lambda: manifest):
+            buffer = io.StringIO()
+            with redirect_stdout(buffer):
+                self.assertFalse(render_gallery._report(render_gallery.survey(("looks",))))
+            self.assertIn("missing", buffer.getvalue())
+            self.assertEqual(render_gallery._targets(args, ("looks",)), [])
+            args.kind = "looks"
+            self.assertIn(("looks", name), render_gallery._targets(args, ("looks",)))
+            args.entry = ["Batman"]
+            self.assertEqual({n.split(" - ")[0] for _, n in render_gallery._targets(args, ("looks",))},
+                             {"Batman"})
+            # Once rendered, a changed text is stale like any other entry's.
+            manifest["entries"]["looks"][name] = {"hash": "old", "rendered": "2026-01-01"}
+            with redirect_stdout(io.StringIO()):
+                self.assertTrue(render_gallery._report(render_gallery.survey(("looks",))))
 
     def test_seed_is_deterministic_and_matches_the_recorded_formula(self) -> None:
         import hashlib

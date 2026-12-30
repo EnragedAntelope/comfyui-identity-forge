@@ -1,7 +1,8 @@
 """Render, record and publish the gallery images for roster entries.
 
-The galleries show one image per cosplayer, archetype and creature, plus a set
-of fixed-seed people from the plain Identity Forge node (``PEOPLE``).
+The galleries show one image per cosplayer, archetype and creature, a set of
+fixed-seed people from the plain Identity Forge node (``PEOPLE``), and the
+cosplayers' alternate looks (optional, see ``OPTIONAL_KINDS``).
 Keeping thousands of those honest by hand is not possible, so the build is
 content-addressed: every image records a hash of the prose that produced it,
 and an entry whose prose has changed (its own text, or an engine change) is
@@ -11,6 +12,8 @@ reported stale until it is re-rendered.
     python scripts/render_gallery.py --missing          # render what is absent
     python scripts/render_gallery.py --kind cosplay --entry "Jack Skellington" --publish
     python scripts/render_gallery.py --entry "Hisoka Morow" --dry-run   # read the prose
+    python scripts/render_gallery.py --kind looks --entry "Batman" --publish   # all his looks
+    python scripts/render_gallery.py --kind looks --missing --publish   # every look
 
 ``--check`` is the gate. It needs no GPU, no ComfyUI and no network: it compares
 ``gallery/render_manifest.json`` against the data layer and fails when they have
@@ -79,7 +82,11 @@ SEED_FORMULA = "int(sha256(name)[:15], 16)"
 #: workflow uses, so originals land beside their hand-run renders.
 ORIGINALS_PREFIX = "identityforge"
 
-KINDS = ("cosplay", "archetypes", "creatures", "people")
+KINDS = ("cosplay", "archetypes", "creatures", "people", "looks")
+#: 2.21.0: a look without an image is reported but is no failure, and a plain
+#: ``--missing`` leaves it alone: whoever renders them picks which are worth it. One
+#: that has been rendered is held to its text like any other entry.
+OPTIONAL_KINDS = frozenset({"looks"})
 
 #: The people gallery (2.7.0): the plain Identity Forge node, no preset node, every
 #: widget at its schema default except the gender. Seeds were scouted so the set
@@ -393,7 +400,19 @@ def entries_for(kind: str) -> dict[str, dict]:
         return CREATURES
     if kind == "people":
         return PEOPLE
+    if kind == "looks":
+        return look_entries()
     raise RenderError(f"Unknown kind: {kind!r}")
+
+
+@functools.cache
+def look_entries() -> dict[str, dict[str, str]]:
+    """``{"Character - Look": {"character": ..., "look": ...}}`` for every alternate look."""
+    from data.cosplayers import COSPLAYERS
+
+    return {f"{name} - {look}": {"character": name, "look": look}
+            for name, entry in COSPLAYERS.items()
+            for look in entry.get("costume_names") or ()}
 
 
 def entry_hash(kind: str, name: str, reroll: int = 0) -> str:
@@ -436,10 +455,13 @@ def entry_seed(kind: str, name: str, reroll: int = 0) -> int:
     reroll is recorded in the manifest as an explicit ``seed``, because a tile
     nobody can reproduce is worse than a tile nobody likes.
 
-    A people sample's seed is its own fixed one, shown on its card.
+    A people sample's seed is its own fixed one, shown on its card. A look has its
+    character's seed, so the two pictures differ by the outfit.
     """
     if kind == "people":
         return PEOPLE[name]["seed"] + reroll
+    if kind == "looks":
+        return entry_seed("cosplay", look_entries()[name]["character"], reroll)
     return int(hashlib.sha256(name.encode("utf-8")).hexdigest()[:15], 16) + reroll
 
 
@@ -610,10 +632,15 @@ def resolve_prose(kind: str, name: str, reroll: int = 0) -> str:
                         if hasattr(spec, "default")}
         forge_kwargs.update(seed=seed, archetype_json="", **widgets)
         return _forged_prose(IdentityForge, forge_kwargs, kind, name)
+    widgets = COSPLAYER_WIDGETS
+    if kind == "looks":  # its character's sample in another outfit, same gallery pins
+        widgets = {**COSPLAYER_WIDGETS, "costume": look_entries()[name]["look"]}
+        kind, name = "cosplay", look_entries()[name]["character"]
     if kind == "cosplay":
+        # The dropdown lists every look of the roster only in the frontend.
         _check_options(IdentityForgeCosplayer, COSPLAYER_WIDGETS)
         preset = IdentityForgeCosplayer.execute(
-            character=name, seed=seed, upstream="", **COSPLAYER_WIDGETS
+            character=name, seed=seed, upstream="", **widgets
         )
     elif kind == "archetypes":
         _check_options(IdentityForgeArchetype, ARCHETYPE_WIDGETS)
@@ -660,6 +687,21 @@ def people_card(name: str) -> dict[str, Any]:
     pins = ", ".join(f"{key} {value}" for key, value in PEOPLE[name]["widgets"].items())
     return {"seed": seed, "settings": f"seed {seed}, {pins}",
             "prompt": resolve_prose("people", name, reroll)}
+
+
+def look_card(name: str) -> dict[str, Any]:
+    """An alternate look's card: whose it is, which one, and what it wears.
+
+    Read by ``gallery/looks/build_manifest.py``.
+    """
+    from data.cosplayers import COSPLAYERS
+    from generate_js_data import looks_text
+
+    entry = look_entries()[name]
+    data = COSPLAYERS[entry["character"]]
+    texts = looks_text({entry["character"]: data})[entry["character"]]
+    return {**entry, "gender": data.get("gender", "unknown"), "group": data.get("franchise", ""),
+            "outfit": texts[1 + data["costume_names"].index(entry["look"])]}
 
 
 def positive_prompt(prose: str, settings: dict[str, Any]) -> str:
@@ -856,7 +898,7 @@ def preflight(client: ComfyClient, settings: dict[str, Any]) -> bool:
 def _load_normalize_name():
     """Reuse the gallery's own filename normalizer rather than re-implementing it.
 
-    The three ``build_manifest.py`` copies are byte-identical outside their
+    The ``build_manifest.py`` copies are byte-identical outside their
     config block, so one of them is the definition. Matching it is what makes
     ``publish.py`` able to pair the file with its entry.
     """
@@ -970,7 +1012,7 @@ def _report(results: dict[str, dict[str, list[str]]], limit: int = 15) -> bool:
               f"unpublished {counts['unpublished']}, orphan {counts['orphan']}")
         for label in ("missing", "stale", "unpublished", "orphan"):
             names = buckets[label]
-            if names:
+            if names and not (label == "missing" and kind in OPTIONAL_KINDS):
                 dirty = True
             for name in names[:limit]:
                 print(f"    {label}: {name}")
@@ -984,6 +1026,12 @@ def _targets(args: argparse.Namespace, kinds: tuple[str, ...]) -> list[tuple[str
     chosen: list[tuple[str, str]] = []
     if args.entry:
         for wanted in args.entry:
+            # `--kind looks --entry "Batman"`: every look of that character.
+            looks = [name for name, entry in look_entries().items()
+                     if kinds == ("looks",) and entry["character"] == wanted]
+            if looks:
+                chosen.extend(("looks", name) for name in looks)
+                continue
             hits = [(kind, wanted) for kind in kinds if wanted in entries_for(kind)]
             if not hits:
                 raise RenderError(
@@ -1002,7 +1050,7 @@ def _targets(args: argparse.Namespace, kinds: tuple[str, ...]) -> list[tuple[str
     want_missing = args.missing or not args.stale
     want_stale = args.stale or not args.missing
     for kind in kinds:
-        if want_missing:
+        if want_missing and not (kind in OPTIONAL_KINDS and args.kind == "all"):
             chosen.extend((kind, name) for name in results[kind]["missing"])
         if want_stale:
             chosen.extend((kind, name) for name in results[kind]["stale"])
@@ -1069,6 +1117,7 @@ def main(argv: list[str] | None = None) -> int:
                     (f'--kind {kind} --entry "{name}"'
                      for kind in kinds
                      for bucket in ("missing", "stale")
+                     if not (bucket == "missing" and kind in OPTIONAL_KINDS)
                      for name in results[kind][bucket][:1]),
                     "--missing",
                 )
@@ -1128,6 +1177,8 @@ def main(argv: list[str] | None = None) -> int:
             today = _datetime.date.today().isoformat()
             added = 0
             for kind in kinds:
+                if kind in OPTIONAL_KINDS:  # no look had an image before this gate
+                    continue
                 recorded = manifest["entries"].setdefault(kind, {})
                 for name in entries_for(kind):
                     if name not in recorded:

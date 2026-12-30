@@ -604,3 +604,64 @@ a:hover { color: var(--accent-hover); }
   text-transform: uppercase;
   pointer-events: none;
 }
+
+/* --- Alternate looks (2.21.0) --- */
+.looks-badge {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+}
+
+.card-outfit {
+  padding: 0 0.6rem 0.6rem;
+  color: var(--text-primary);
+  font-size: 0.75rem;
+}
+
+.look-strip {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 90vw;
+  margin-top: 0.5rem;
+  overflow-x: auto;
+}
+
+.look-strip:empty { display: none; }
+
+.look-thumb {
+  flex: 0 0 auto;
+  width: 92px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+
+.look-thumb img {
+  display: block;
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* Room for the strip under the picture. */
+.lightbox-content:has(.look-strip:not(:empty)) > img { max-height: 64vh; }
+
+.look-thumb.is-active { border-color: var(--accent); }
+.look-thumb:disabled { opacity: 0.6; cursor: default; }
+.look-thumb:focus-visible { outline: 2px solid var(--accent); }
+
+/* A look without a picture is still worth reading. */
+.gallery-card.missing:has(.card-outfit) { opacity: 1; }
+.gallery-card.missing:has(.card-outfit) .card-image-wrapper { aspect-ratio: 4 / 1; }

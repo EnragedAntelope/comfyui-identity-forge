@@ -8,8 +8,8 @@ REM
 REM  Entries you do NOT supply an image for are left completely alone.
 REM  Nothing is ever deleted by this script.
 REM
-REM  ONE OF FOUR NEAR-IDENTICAL COPIES (cosplay / archetypes / creatures / people).
-REM  Fix a bug here and apply it to the other three - see gallery\README.md.
+REM  ONE OF SEVERAL NEAR-IDENTICAL COPIES, one per gallery folder.
+REM  Fix a bug here and apply it to the others - see gallery\README.md.
 REM ==========================================================================
 setlocal
 set "GALLERY=archetypes"

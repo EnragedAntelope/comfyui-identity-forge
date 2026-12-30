@@ -48,6 +48,7 @@ from nodes.identity_forge import (  # noqa: E402
 _JS_PATH = ROOT / "js" / "identity_forge.js"
 _COSPLAYER_JS_PATH = ROOT / "js" / "identity_forge_cosplayer.js"
 _ROSTER_JSON_PATH = ROOT / "js" / "identity_forge_roster.json"
+_LOOKS_JSON_PATH = ROOT / "js" / "identity_forge_looks.json"
 _START = "// >>> GENERATED DATA"
 _END = "// <<< GENERATED DATA <<<"
 _HEADER = (
@@ -268,7 +269,9 @@ def _cosplayer_roster_entry(
     franchise = entry.get("franchise", "")
     gender = entry.get("gender", "")
     category = franchise_categories.get(franchise, default_category)
-    haystack_parts = [name, franchise, category, gender, entry.get("costume", "")]
+    # The picker searches the entry's own fields too (searchText() in the picker's JS),
+    # so the haystack repeats none of them.
+    haystack_parts = [entry.get("costume", "")]
     mask = entry.get("mask")
     if mask:
         haystack_parts.append(mask)
@@ -326,7 +329,7 @@ def _archetype_roster_entry(name: str, template: dict) -> dict:
     entry = {
         "kind": "archetype",
         "name": name,
-        "haystack": " ".join([name, *values]).lower(),
+        "haystack": " ".join(values).lower(),
     }
     gender = template.get("gender")
     if gender:
@@ -336,7 +339,7 @@ def _archetype_roster_entry(name: str, template: dict) -> dict:
 
 def _creature_roster_entry(name: str, entry: dict, slots: tuple[str, ...]) -> dict:
     creature_class = entry.get("class", "")
-    haystack_parts = [name, creature_class]
+    haystack_parts = []
     for slot in slots:
         text = entry.get(slot)
         if text:
@@ -375,6 +378,35 @@ def render_roster_json() -> str:
     """The full ``js/identity_forge_roster.json`` contents (compact — this is a
     fetched bulk data file, not hand-read source)."""
     return json.dumps(_roster_entries(), ensure_ascii=False, sort_keys=True)
+
+
+def _look_text(look: dict) -> str:
+    """What one look wears: the costume, then the mask when it covers the face."""
+    parts = [look["costume"]]
+    if look.get("covers_face") and look.get("mask"):
+        parts.append(look["mask"])
+    return "; ".join(parts)
+
+
+def looks_text(cosplayers: dict) -> dict[str, list[str]]:
+    """``{character: [main look, *alternates]}`` for every entry with alternates.
+
+    Restates ``_pick_look`` (nodes/identity_forge_cosplayer.py), which cannot be
+    imported here; tests/test_js_sync.py proves the two agree.
+    """
+    out = {}
+    for name, entry in cosplayers.items():
+        if entry.get("costumes"):
+            overlays = [alt if isinstance(alt, dict) else {"costume": alt}
+                        for alt in entry["costumes"]]
+            out[name] = [_look_text({**entry, **overlay}) for overlay in ({}, *overlays)]
+    return out
+
+
+def render_looks_json() -> str:
+    """The full ``js/identity_forge_looks.json`` contents, read by the picker's looks view."""
+    cosplayers = _module_literal(ROOT / "data" / "cosplayers.py", "COSPLAYERS")
+    return json.dumps(looks_text(cosplayers), ensure_ascii=False, sort_keys=True)
 
 
 def _splice(source: str, block: str) -> str:
@@ -417,26 +449,23 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(f"{rel} already up to date")
 
-    # js/identity_forge_roster.json is a standalone generated file (not a marker
-    # region spliced into hand-written JS), so it is compared/written directly.
-    roster_json = render_roster_json()
-    roster_rel = _ROSTER_JSON_PATH.relative_to(ROOT)
-    existing_roster = (
-        _ROSTER_JSON_PATH.read_text(encoding="utf-8") if _ROSTER_JSON_PATH.is_file() else None
-    )
-    if args.check:
-        if existing_roster != roster_json:
-            print(f"{roster_rel} is STALE relative to data/cosplayers.py, "
-                  f"data/templates.py and data/creatures.py.")
+    # The two .json files are standalone generated files (not a marker region spliced
+    # into hand-written JS), so they are compared/written directly.
+    for path, text in (
+        (_ROSTER_JSON_PATH, render_roster_json()),
+        (_LOOKS_JSON_PATH, render_looks_json()),
+    ):
+        rel = path.relative_to(ROOT)
+        existing = path.read_text(encoding="utf-8") if path.is_file() else None
+        if existing == text:
+            print(f"{rel} generated data is up to date.")
+        elif args.check:
+            print(f"{rel} is STALE relative to the data modules.")
             print("Regenerate with: python scripts/generate_js_data.py")
             stale = True
         else:
-            print(f"{roster_rel} generated data is up to date.")
-    elif existing_roster != roster_json:
-        _ROSTER_JSON_PATH.write_text(roster_json, encoding="utf-8")
-        print(f"wrote {roster_rel}")
-    else:
-        print(f"{roster_rel} already up to date")
+            path.write_text(text, encoding="utf-8")
+            print(f"wrote {rel}")
 
     return 1 if stale else 0
 

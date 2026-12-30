@@ -94,6 +94,71 @@
     }
   }
 
+  // ── Alternate looks (2.21.0) ───────────────────────────
+  /* The cosplay page shows each character's main look and the looks page the others.
+     Either one reads the other's manifest, so a character's looks can be compared in
+     the lightbox on both. No sibling manifest (not published yet, offline): no strip. */
+  const looks = new Map(); // character -> [{ label, image, outfit }], the main look first
+
+  function characterOf(entry) {
+    return entry.character || entry.name;
+  }
+
+  async function loadLooks(own) {
+    const page = (window.location.pathname.match(/\/(cosplay|looks)\/(index\.html)?$/) || [])[1];
+    if (!page) return;
+    const sibling = page === 'looks' ? '../cosplay/' : '../looks/';
+    try {
+      const resp = await fetch(sibling + 'manifest.json');
+      if (!resp.ok) return;
+      const other = (await resp.json()).entries || [];
+      const entries = (await own).entries || [];
+      const add = (list, base) => list.forEach((e) => {
+        const look = { label: e.look || 'Main look', image: e.has_image ? base + e.image : '', outfit: e.outfit || '' };
+        if (e.look) looks.get(e.character)?.push(look);
+        else looks.set(e.name, [look]);
+      });
+      const [mains, others] = page === 'looks' ? [[other, sibling], [entries, '']] : [[entries, ''], [other, sibling]];
+      add(...mains);
+      add(...others);
+      looks.forEach((list, name) => { if (list.length < 2) looks.delete(name); });
+    } catch (err) {
+      console.warn('No alternate looks to show:', err);
+    }
+  }
+
+  /* The strip under the lightbox picture. Built here, not in the pages: only two of
+     the galleries have looks. */
+  const strip = document.createElement('div');
+  strip.className = 'look-strip';
+  lightboxName.after(strip);
+
+  function renderLookStrip(entry) {
+    const character = characterOf(entry);
+    const list = looks.get(character) || [];
+    strip.replaceChildren(...list.map((look) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'look-thumb';
+      btn.title = look.outfit;
+      btn.disabled = !look.image;
+      if (look.image) {
+        const img = document.createElement('img');
+        img.src = look.image;
+        img.alt = '';
+        btn.append(img);
+      }
+      btn.append(look.image ? look.label : look.label + ' (no image yet)');
+      btn.classList.toggle('is-active', look.label === (entry.look || 'Main look'));
+      btn.addEventListener('click', () => {
+        lightboxImg.src = look.image;
+        lightboxImg.alt = lightboxName.textContent = character + ' - ' + look.label;
+        strip.querySelectorAll('.look-thumb').forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+      return btn;
+    }));
+  }
+
   // ── Render ─────────────────────────────────────────────
   function render() {
     // Clear grid
@@ -176,6 +241,14 @@
       card.appendChild(tag);
     }
 
+    const count = entry.look ? 0 : (looks.get(entry.name) || []).length;
+    if (count) {
+      const tag = document.createElement('span');
+      tag.className = 'looks-badge';
+      tag.textContent = count + ' looks';
+      wrapper.appendChild(tag);
+    }
+
     const nameEl = document.createElement('div');
     nameEl.className = 'card-name';
     nameEl.textContent = entry.name;
@@ -184,6 +257,12 @@
     card.appendChild(wrapper);
     card.appendChild(nameEl);
     if (entry.prompt) card.appendChild(createPromptBlock(entry));
+    if (entry.outfit) {
+      const outfit = document.createElement('p');
+      outfit.className = 'card-outfit';
+      outfit.textContent = entry.outfit;
+      card.appendChild(outfit);
+    }
 
     // Click handler
     if (entry.has_image) {
@@ -290,8 +369,9 @@
     if (state.onlyMissing) list = list.filter((e) => !e.has_image);
     if (state.onlyNew) list = list.filter(isNew);
     if (state.searchTerm) {
-      list = list.filter((e) => (e.name + ' ' + (e.prompt || '')).toLowerCase()
-        .includes(state.searchTerm));
+      list = list.filter((e) => [e.name, e.group, e.prompt, e.outfit,
+        ...(looks.get(e.name) || []).map((look) => look.label)]
+        .filter(Boolean).join(' ').toLowerCase().includes(state.searchTerm));
     }
 
     // The manifest is already name-sorted, so A-Z needs no work; sorting a copy
@@ -373,13 +453,13 @@
   }
 
   function closeLightbox() {
+    const name = state.filtered[state.lightboxIndex]?.name;
     lightbox.classList.add('hidden');
     document.body.style.overflow = '';
     state.lightboxIndex = -1;
     window.removeEventListener('keydown', handleLightboxKey);
 
     // Refocus the card that was open
-    const name = lightboxName.textContent;
     const cards = grid.querySelectorAll('.gallery-card');
     cards.forEach((card) => {
       if (card.querySelector('.card-name')?.textContent === name) {
@@ -395,6 +475,7 @@
     lightboxImg.src = entry.image;
     lightboxImg.alt = entry.name;
     lightboxName.textContent = entry.name;
+    renderLookStrip(entry);
 
     // Update nav button states
     lightboxPrev.disabled = state.lightboxIndex <= 0;
@@ -498,7 +579,8 @@
   // ── Init ───────────────────────────────────────────────
   async function init() {
     try {
-      const manifest = await loadManifest();
+      const own = loadManifest();
+      const [manifest] = await Promise.all([own, loadLooks(own)]);
       loadingEl.classList.add('hidden');
 
       // Update stats

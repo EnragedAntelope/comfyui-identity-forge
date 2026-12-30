@@ -242,6 +242,30 @@ class RosterJsonSizeTests(unittest.TestCase):
         )
 
 
+class LooksJsonMatchesTheNode(unittest.TestCase):
+    """The picker's looks view shows ``js/identity_forge_looks.json``; the node wears
+    what ``_pick_look`` returns. Written separately, pinned here for every look."""
+
+    def test_every_look_shows_what_the_node_wears(self):
+        import random
+        from nodes.identity_forge_cosplayer import _pick_look
+        from scripts.generate_js_data import _module_literal
+        cosplayers = _module_literal(ROOT / "data" / "cosplayers.py", "COSPLAYERS")
+        looks = json.loads(
+            (ROOT / "js" / "identity_forge_looks.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(looks), {n for n, e in cosplayers.items() if e.get("costumes")})
+        for name, texts in looks.items():
+            entry = cosplayers[name]
+            names = ["Main look", *entry["costume_names"]]
+            self.assertEqual(len(texts), len(names), name)
+            for look, text in zip(names, texts):
+                worn = _pick_look(entry, random.Random(0), look)
+                expected = worn["costume"]
+                if worn.get("covers_face") and worn.get("mask"):
+                    expected += "; " + worn["mask"]
+                self.assertEqual(text, expected, f"{name}: {look}")
+
+
 class SpeciesSlotListsInSync(unittest.TestCase):
     """The species slot tuple is maintained by hand in three places (0.97.0).
 

@@ -3,11 +3,9 @@
     python gallery/people/build_manifest.py --images <dir>
 
 =============================================================================
- THIS FILE IS ONE OF FOUR NEAR-IDENTICAL COPIES
- gallery/cosplay/build_manifest.py - gallery/archetypes/build_manifest.py -
- gallery/creatures/build_manifest.py - gallery/people/build_manifest.py
+ THIS FILE IS ONE OF SEVERAL NEAR-IDENTICAL COPIES, one per gallery folder.
  They differ ONLY in the GALLERY CONFIG block below. Fix a bug here and apply
- it to the other three (see gallery/README.md).
+ it to the others (see gallery/README.md).
 =============================================================================
 
 ``publish.py`` calls this against the images that are actually on ``gh-pages``,
@@ -28,7 +26,7 @@ from pathlib import Path
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, REPO_ROOT)
 
-# === GALLERY CONFIG - the only part that differs between the four copies ====
+# === GALLERY CONFIG - the only part that differs between the copies ====
 GALLERY_KIND = "people"
 #: A sample is a seed, not a roster entry, so ``data/versions.py`` has no stamps
 #: for it and the page hides its sort controls.

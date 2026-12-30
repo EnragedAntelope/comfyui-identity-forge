@@ -37,7 +37,7 @@ except ImportError:
     PILImage = None
 
 GALLERY_ROOT = ROOT / "gallery"
-KINDS = ("cosplay", "archetypes", "creatures", "people")
+KINDS = ("cosplay", "archetypes", "creatures", "people", "looks")
 #: The galleries built from a roster. The people gallery is fixed seeds: no release
 #: stamps and no downloadable cycle workflow (its cards carry the seed and prompt).
 ROSTER_KINDS = KINDS[:3]
@@ -110,9 +110,9 @@ class CopiesStayInSyncTests(unittest.TestCase):
                 self.assertEqual(
                     base, other,
                     f"gallery/{kind}/{script} has drifted from "
-                    f"gallery/cosplay/{script}. The three copies must differ ONLY "
+                    f"gallery/cosplay/{script}. The copies must differ ONLY "
                     f"in their docstring and GALLERY CONFIG block — port the change "
-                    f"to all three (see gallery/README.md).")
+                    f"to all of them (see gallery/README.md).")
 
     def test_every_gallery_ships_the_full_script_set(self):
         for kind in KINDS:

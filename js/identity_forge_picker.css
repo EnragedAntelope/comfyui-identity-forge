@@ -313,15 +313,92 @@
     opacity: 0.9;
 }
 
-.if-picker-queue-looks {
+.if-picker-chip-btn {
     border: 1px solid currentColor;
     color: inherit;
     font-family: inherit;
     cursor: pointer;
 }
 
-.if-picker-queue-looks:hover {
+.if-picker-chip-btn:hover {
     background: rgba(128, 128, 128, 0.5);
+}
+
+.if-picker-hidden {
+    display: none;
+}
+
+/* 2.21.0: one character's looks, shown in place of the grid. */
+.if-picker-looks {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0 16px 12px;
+}
+
+.if-picker-looks-bar {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 0;
+    background: var(--comfy-menu-bg, #202020);
+}
+
+.if-picker-looks-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.if-picker-look {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--border-color, #4a4a4a);
+    border-radius: 8px;
+    background: var(--comfy-input-bg, #131313);
+}
+
+.if-picker-look.current {
+    border-color: var(--if-picker-accent, #5c9eff);
+    box-shadow: inset 0 0 0 1px var(--if-picker-accent, #5c9eff);
+}
+
+.if-picker-look-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 260px;
+    border-radius: 6px;
+    background: rgba(128, 128, 128, 0.15);
+    overflow: hidden;
+    font-size: 12px;
+}
+
+/* Whole picture, not a crop: the outfit is what is being compared. */
+.if-picker-look-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.if-picker-look-name {
+    font-weight: 600;
+}
+
+.if-picker-look-text {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.if-picker-look-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
 }
 
 .if-picker-empty {

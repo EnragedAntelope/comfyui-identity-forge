@@ -426,6 +426,181 @@ test("reopening lands on the node's current pick, marked, instead of the top of 
   }
 });
 
+// jsdom has no layout, so give the grid a simple one: one card per row, 100px each.
+function fakeLayout(picker) {
+  const { grid } = picker;
+  const rect = (top) => ({ top, bottom: top + 100 });
+  grid.getBoundingClientRect = () => rect(50);
+  const scrolls = [];
+  for (const [i, tile] of [...grid.children].entries()) {
+    tile.getBoundingClientRect = () => rect(50 + i * 100 - grid.scrollTop);
+    tile.scrollIntoView = () => scrolls.push(i);
+  }
+  return scrolls;
+}
+
+test("hovering a card outlines it and never scrolls the grid (2.21.0)", async () => {
+  resetDom();
+  __testing.__resetForTests();
+  const stub = installFetchStub(rosterOkHandler);
+  try {
+    const picker = await openPicker();
+    const scrolls = fakeLayout(picker);
+    const hover = (i, y) => picker.grid.children[i].dispatchEvent(
+      new window.MouseEvent("mouseenter", { screenX: 5, screenY: y }));
+    hover(7, 10);
+    assert.equal(picker.focusIndex, 7);
+    assert.ok(picker.grid.children[7].classList.contains("focused"));
+    hover(8, 10); // same pointer position: the card moved, not the mouse
+    assert.equal(picker.focusIndex, 7);
+    assert.deepEqual(scrolls, []);
+    picker.grid.focus();
+    picker.grid.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
+    assert.deepEqual(scrolls, [8], "the keyboard still scrolls to the card it moves to");
+    picker.close();
+  } finally {
+    stub.restore();
+  }
+});
+
+test("the picker reopens where it was left, also during a queue, until the pick changes (2.21.0)", async () => {
+  resetDom();
+  __testing.__resetForTests();
+  const stub = installFetchStub(rosterOkHandler);
+  const layoutOnRender = (picker) => {
+    // The rebuilt tiles need the layout before renderGrid() measures them.
+    const build = picker.buildTile.bind(picker);
+    picker.buildTile = (entry, i) => {
+      const tile = build(entry, i);
+      tile.getBoundingClientRect = () => ({ top: i * 100 - picker.grid.scrollTop, bottom: (i + 1) * 100 - picker.grid.scrollTop });
+      return tile;
+    };
+  };
+  try {
+    const picker = await openPicker();
+    layoutOnRender(picker);
+    const widget = picker.config.node.widgets.find((w) => w.name === "character");
+    widget.value = "None";
+    picker.renderGrid();
+    picker.grid.scrollTop = 3030;
+    picker.close();
+    picker.open();
+    await flush();
+    assert.equal(picker.grid.scrollTop, 3030, "no pick, so nothing but the place to go back to");
+
+    let release;
+    app.queuePrompt = () => new Promise((resolve) => { release = resolve; });
+    const run = picker.queueEach([picker.visible[2]], false);
+    assert.equal(widget.value, picker.visible[2].name);
+    picker.close();
+    picker.open();
+    await flush();
+    assert.equal(picker.grid.scrollTop, 3030, "the queue's stand-in name is not the pick");
+    release(true);
+    await run;
+
+    picker.starredOnly = false;
+    picker.grid.dispatchEvent(new window.KeyboardEvent("keydown", { key: "s", bubbles: true }));
+    assert.equal(picker.grid.scrollTop, 3030, "starring keeps the place");
+
+    picker.close();
+    widget.value = picker.visible[5].name; // picked in the dropdown instead
+    picker.open();
+    await flush();
+    assert.equal(picker.visible[picker.focusIndex].name, widget.value);
+    assert.equal(picker.grid.scrollTop, 0, "a new pick is revealed instead");
+    picker.close();
+  } finally {
+    delete app.queuePrompt;
+    stub.restore();
+  }
+});
+
+test("the looks view shows, wears and queues each look, and goes back to the grid (2.21.0)", async () => {
+  resetDom();
+  __testing.__resetForTests();
+  const LOOKS = JSON.parse(readFileSync(
+    fileURLToPath(new URL("../../js/identity_forge_looks.json", import.meta.url)), "utf-8"));
+  const entry = REAL_ROSTER.find((e) => e.name === "Batman");
+  const stub = installFetchStub((url) => {
+    if (url.endsWith(__testing.LOOKS_FILE)) return { ok: true, json: async () => LOOKS };
+    if (url.includes("/gallery/looks/")) {
+      const image = "images/sub dir/x.webp";
+      return { ok: true, json: async () => ({ entries: [{ name: "Batman - " + entry.looks[1], has_image: true, image }] }) };
+    }
+    return rosterOkHandler(url);
+  });
+  const seen = [];
+  try {
+    const picker = await openPicker();
+    const { widgets } = picker.config.node;
+    const character = widgets.find((w) => w.name === "character");
+    const costume = widgets.find((w) => w.name === "costume");
+    character.value = "None";
+    picker.showPreviews = true;
+    picker.query = "batman";
+    picker.renderGrid();
+    const see = () => picker.grid.querySelector('[data-if-name="Batman"] .if-picker-see-looks').click();
+    see();
+    for (let i = 0; i < 4; i++) await flush();
+    assert.ok(picker.grid.classList.contains("if-picker-hidden"));
+    assert.equal(character.value, "None", "looking is not picking");
+    const cards = [...picker.looksPanel.querySelectorAll(".if-picker-look")];
+    assert.deepEqual(cards.map((c) => c.querySelector(".if-picker-look-name").textContent), ["Main look", ...entry.looks]);
+    assert.deepEqual(cards.map((c) => c.querySelector(".if-picker-look-text").textContent), LOOKS.Batman);
+    assert.match(cards[2].querySelector("img").src, /gallery\/looks\/images\/sub%20dir\/x\.webp$/);
+    assert.equal(cards[1].querySelector("img"), null);
+
+    const [, queue] = cards[2].querySelectorAll("button");
+    app.queuePrompt = async () => { seen.push([character.value, costume.value]); return true; };
+    queue.click();
+    await flush();
+    assert.deepEqual(seen, [["Batman", entry.looks[1]]]);
+    assert.equal(character.value, "None");
+
+    const escape = () => document.activeElement.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    escape();
+    assert.ok(picker.overlay, "Escape leaves the looks view, not the picker");
+    assert.equal(picker.looksPanel, null);
+    assert.ok(!picker.grid.classList.contains("if-picker-hidden"));
+
+    see();
+    picker.query = "robin";
+    picker.renderGrid();
+    assert.equal(picker.looksPanel, null, "a new search shows its results");
+    picker.query = "batman";
+    picker.renderGrid();
+    picker.focusIndex = picker.visible.indexOf(entry);
+    picker.grid.focus();
+    picker.grid.dispatchEvent(new window.KeyboardEvent("keydown", { key: "v", bubbles: true }));
+    picker.looksPanel.querySelectorAll(".if-picker-look")[2].querySelector("button").click();
+    assert.equal(picker.overlay, null);
+    assert.deepEqual([character.value, costume.value], ["Batman", entry.looks[1]]);
+  } finally {
+    delete app.queuePrompt;
+    stub.restore();
+  }
+});
+
+test("another node's picker shows a character's looks without buttons to wear them (2.21.0)", async () => {
+  resetDom();
+  __testing.__resetForTests();
+  const stub = installFetchStub(rosterOkHandler);
+  try {
+    const picker = new __testing.IdentityForgePicker({
+      title: "t", kind: "creature", targetWidgetName: "creature", node: { widgets: [{ name: "creature", value: "None" }] },
+    });
+    picker.open();
+    await flush();
+    picker.showLooks(REAL_ROSTER.find((e) => e.name === "Batman"));
+    assert.ok(picker.looksPanel.querySelectorAll(".if-picker-look").length > 1);
+    assert.equal(picker.looksPanel.querySelectorAll(".if-picker-look button").length, 0);
+    picker.close();
+  } finally {
+    stub.restore();
+  }
+});
+
 test("Queue each queues one run per matching entry, then restores the pick", async () => {
   resetDom();
   __testing.__resetForTests();
@@ -1104,7 +1279,8 @@ test("a card names its alternate looks, and the facet and search find them (2.13
     picker.renderGrid();
     assert.ok(picker.visible.some((e) => e.name === "Joker"), "look names are searchable");
     const card = picker.grid.querySelector('[data-if-name="Joker"]');
-    const chip = [...card.querySelectorAll(".if-picker-chip")].find((c) => /looks?$/.test(c.textContent));
+    const chip = card.querySelector(".if-picker-see-looks");
+    assert.match(chip.textContent, /^See \d+ looks$/);
     assert.match(chip.title, /Red Hood/);
     picker.close();
   } finally {
