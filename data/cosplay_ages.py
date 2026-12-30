@@ -120,6 +120,9 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Ash Crimson", "Kuzco",
         "Karolina Dean", "Ishtar",
         "Okarun",
+        "Yuta Okkotsu", "Toge Inumaki", "Kasumi Miwa", "Hotaru Futaba", "Talim",
+        "Amy Sorel", "Natsu", "Batman Beyond", "Damian Wayne", "Red Robin", "Spoiler",
+        "Superboy", "Carrie Kelley", "Peni Parker", "Ironheart",
     ),
     # 18 to about 21 in the source.
     "YOUNG": (
@@ -155,6 +158,10 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Shermie", "B. Jenet",
         "Yuki Mori",
         "Gabrielle", "Obanai Iguro", "Melinoe",
+        "Aoi Todo", "Mahito", "Hajime Kashimo", "Carl Johnson", "Yuri Sakazaki", "Rock Howard",
+        "Isla", "Shun'ei", "Viola", "Hilde", "Luke", "Jamie", "Yun", "Decapre", "Falke",
+        "Jacqui Briggs", "Sui-Feng", "Angel Devil", "Kate Bishop", "Cloak", "Dagger",
+        "Wiccan",
     ),
     # Middle-aged in the source.
     "MATURE": (
@@ -200,6 +207,11 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Harvey Birdman",
         "Dexter's Mom", "Maddie Fenton",
         "Karl Heisenberg", "Dolores Umbridge",
+        "Trevor Philips", "Heidern", "Azwel", "Zasalamel", "Rolento", "Shinnok", "Fujin",
+        "Mayuri Kurotsuchi", "The Batman Who Laughs", "Black Mask", "Professor Pyg",
+        "Steel", "General Zod", "Jonah Hex", "Phantom Stranger", "Mister Mxyzptlk",
+        "Solomon Grundy", "Hobgoblin", "Shocker", "Prowler", "Mephisto", "Red Guardian",
+        "Omega Red", "Heimdall", "Cal Hampton",
     ),
     # Old in the source.
     "ELDER": (
@@ -216,6 +228,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Uncle Sam",
         "Leroy Smith",
         "Charlotte Linlin",
+        "Madame Web", "Odin",
     ),
 }
 

@@ -2595,3 +2595,19 @@ alternate look. Eleven's season 3 clothes are plaid shirts and plain tees, so th
 
 Nothing was added to the archetypes or creatures: the candidates all fell under an existing
 "Decided against" bar.
+
+### The second batch: 141 characters, and 37 looks for characters already here
+
+Asked for by the maintainer, by name for Grand Theft Auto, Jujutsu Kaisen, the fighting games, the Absolute
+DC cast and Kingdom Come. Every costume was written from pictures on the character wikis, not from a summary.
+
+- **Grand Theft Auto is a new franchise.** Its cast wears everyday clothes, which the roster's usual bar
+  (Jessica Jones) turns away; the maintainer asked for them. Jason, Lucia, Mandy and Cal come from
+  the published trailers and character art, so their looks may change when the game ships.
+- **Two declines were reversed.** Rain wears his purple-and-gold hooded court dress, not the 1990s recoloured
+  ninja. Superman's Kingdom Come look carries his age and grey hair since a look may set its own
+  `physique` (2.20.0), which is what made it a repeat of the main look before.
+- **`Cassandra Cain` / Absolute, `Scorpion` / Mortal Kombat 1 and `Suguru Geto` / Student years** each
+  replace `subject` or `physique`. Without that the unmasked look still said "faceless", kept the hidden hair of
+  the masked one, or stayed 33 years old at school.
+- **Uraume (Jujutsu Kaisen) was left out**: their gender is not stated in canon and an entry needs one.

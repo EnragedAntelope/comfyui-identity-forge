@@ -458,9 +458,16 @@ COSPLAYERS: dict[str, dict] = {
             {"costume": "a fitted sleeveless navy blue bodysuit with gold side trim, a "
                         "cropped blue vest embroidered in gold, white trainers, and wide "
                         "spiked bracelets"},
+            {
+                "costume": "a white short-sleeved qipao top with blue collar and gold trim "
+                           "over tight bright blue leggings, a large gold sash tied at the "
+                           "back, gold bangles, and black slippers",
+                "signature": {"hair_color": "dark brown", "hair_length": "shoulder length",
+                              "hair_style": "space buns", "eye_color": "medium brown"},
+            },
         ],
-        "costume_names": ["Alpha bodysuit"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Alpha bodysuit", "Street Fighter 6"],
+        "costume_weights": [2, 1, 1],
         "signature": {"hair_color": "dark brown", "hair_length": "shoulder length",
                       "hair_style": "space buns", "eye_color": "medium brown"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "light medium"},
@@ -538,6 +545,17 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "navy blue", "hair_length": "waist length",
                       "hair_style": "braided ponytail", "eye_color": "ice blue"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a yellow cropped tank top, green camouflage trousers with a wide "
+                           "pouch belt and knee pads, black elbow guards, black gloves, and "
+                           "dark green combat boots",
+                "signature": {"hair_color": "navy blue", "hair_length": "waist length",
+                              "hair_style": "high ponytail", "eye_color": "ice blue"},
+            },
+        ],
+        "costume_names": ["KOF XV"],
+        "costume_weights": [2, 1],
     },
     "Athena Asamiya": {
         "franchise": "The King of Fighters",
@@ -547,6 +565,19 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "purple", "hair_length": "very long",
                       "hair_style": "worn down", "eye_color": "dark brown"},
         "physique": {"body_type": "slender", "height": "average height", "skin_tone": "light"},
+        "costumes": [
+            {
+                "costume": "a sleeveless crimson Chinese tunic with golden trim and a "
+                           "scalloped split hem over white shorts, puffed white detached "
+                           "sleeves with crimson cuffs, a golden headband with a star, and "
+                           "cuffed crimson boots",
+                "signature": {"hair_color": "purple", "hair_length": "shoulder length",
+                              "hair_texture": "pin straight", "hair_style": "blunt bangs",
+                              "eye_color": "dark brown"},
+            },
+        ],
+        "costume_names": ["KOF XV"],
+        "costume_weights": [2, 1],
     },
     "K'": {
         "franchise": "The King of Fighters",
@@ -570,6 +601,17 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_style": "worn down", "eye_color": "bright blue",
                       "facial_hair": "clean shaven"},
         "physique": {"body_type": "athletic", "fitness_level": "muscular", "height": "tall", "skin_tone": "light"},
+        "costumes": [
+            {
+                "costume": "a brown leather bomber jacket with a thick white shearling collar "
+                           "over a dark shirt, blue jeans, and dark blue fingerless gloves",
+                "signature": {"hair_color": "golden blonde", "hair_length": "shoulder length",
+                              "hair_style": "worn down", "eye_color": "bright blue",
+                              "facial_hair": "clean shaven"},
+            },
+        ],
+        "costume_names": ["City of the Wolves"],
+        "costume_weights": [2, 1],
     },
     "Kitana": {
         "franchise": "Mortal Kombat",
@@ -581,6 +623,22 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "light medium"},
         "prop": "a pair of bladed steel war fans, fanned open to bare their razor "
                 "edges, one in each hand",
+        "costumes": [
+            {
+                "costume": "a cropped blue armored top with silver trim and a bare midriff, "
+                           "long blue-and-silver bracers, tight dark blue leggings with "
+                           "silver knee guards, a blue hip sash with a long front panel, and "
+                           "a blue cloth mask over the nose and mouth",
+                "unmasked_costume": "a cropped blue armored top with silver trim and a bare "
+                                    "midriff, long blue-and-silver bracers, tight dark blue "
+                                    "leggings with silver knee guards, and a blue hip sash "
+                                    "with a long front panel",
+                "signature": {"hair_color": "jet black", "hair_length": "lower back",
+                              "hair_style": "half up half down", "eye_color": "medium brown"},
+            },
+        ],
+        "costume_names": ["Mortal Kombat 1"],
+        "costume_weights": [2, 1],
     },
     "Skarlet": {
         "franchise": "Mortal Kombat",
@@ -1544,9 +1602,17 @@ COSPLAYERS: dict[str, dict] = {
                 "prop": "an enormous broad-bladed sword as long as a person, resting over one "
                         "shoulder, with a glowing red lasso coiled at the hip",
             },
+            {
+                "costume": "a strapless red bustier topped with a golden eagle breastplate, a "
+                           "wide white-and-gold belt, a dark blue skirt panel covered in "
+                           "white stars hanging at the front, silver forearm bracers, a "
+                           "golden tiara with a red star, and tall red boots with white trim",
+                "prop": "",
+            },
         ],
-        "costume_names": ["Golden Eagle armor", "Rebirth battle skirt", "Absolute"],
-        "costume_weights": [2, 1, 1, 1],
+        "costume_names": ["Golden Eagle armor", "Rebirth battle skirt", "Absolute",
+                          "Kingdom Come"],
+        "costume_weights": [2, 1, 1, 1, 1],
         "costume_back": "a red bustier, blue star-spangled briefs, red mid-calf boots, golden forearm bracers, and a golden tiara",
         "signature": {"hair_color": "raven black", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "bright blue"},
@@ -1876,9 +1942,23 @@ COSPLAYERS: dict[str, dict] = {
                            "utility belt with a pouch, yellow gloves, and yellow lace-up "
                            "combat boots",
             },
+            {
+                "costume": "a long brown trench coat with the sleeves pushed up, a blue "
+                           "neckerchief, a black armored bodysuit with a yellow belt, "
+                           "blue-and-black striped forearm wraps, and a yellow thigh strap of "
+                           "pouches",
+                "covers_face": True,
+                "mask": "a plain black full-head cowl with short pointed bat ears and narrow "
+                        "white eyes",
+                "physique": {"body_type": "athletic", "height": "average height",
+                             "skin_tone": "dark brown", "hair_color": "jet black",
+                             "hair_length": "ear length", "hair_texture": "coily",
+                             "eye_color": "dark brown"},
+                "prop": "a massive heavy shotgun",
+            },
         ],
-        "costume_names": ["Batgirl of Burnside"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Batgirl of Burnside", "Absolute"],
+        "costume_weights": [2, 1, 1],
     },
     "Starfire": {
         "franchise": "DC (Teen Titans)",
@@ -1903,6 +1983,15 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "deep purple", "hair_length": "chin length bob",
                       "hair_style": "blunt bangs"},
         "physique": {"body_type": "slender", "height": "short", "skin_tone": "very pale"},
+        "costumes": [
+            {
+                "costume": "a white hooded cloak fastened with red gems over a white "
+                           "long-sleeved leotard, a belt of golden-ringed red gems, and white "
+                           "ankle boots",
+            },
+        ],
+        "costume_names": ["White cloak"],
+        "costume_weights": [2, 1],
     },
 
     # --- Marvel -----------------------------------------------------------
@@ -2768,6 +2857,15 @@ COSPLAYERS: dict[str, dict] = {
         "size_scale": "tiny",
         "scale_prose": "so tiny that everyday things are giant",
         "physique": {"body_type": "slim", "height": "short", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a red tunic dress with sharp flared shoulders and a black collar, "
+                           "a yellow belt, black tights, red gloves, a pointed black-and-red "
+                           "cap, red boots, and small translucent pink insect wings",
+            },
+        ],
+        "costume_names": ["1960s"],
+        "costume_weights": [2, 1],
     },
     "Elektra": {
         "franchise": "Marvel",
@@ -3143,6 +3241,23 @@ COSPLAYERS: dict[str, dict] = {
                       "eye_color": "green", "makeup_style": "gothic dark makeup"},
         "physique": {"body_type": "lean", "height": "average height",
                      "skin_tone": "porcelain", "age": "20"},
+        "costumes": [
+            {
+                "costume": "a skintight yellow bodysuit with dark blue shoulders, sides and "
+                           "gloves, a belt with a round red X buckle, dark blue boots, a "
+                           "yellow-and-blue mask with two tall pointed fins, and two long "
+                           "metal claws extending from each fist",
+                "unmasked_costume": "a skintight yellow bodysuit with dark blue shoulders, "
+                                    "sides and gloves, a belt with a round red X buckle, dark "
+                                    "blue boots, and two long metal claws extending from each "
+                                    "fist",
+                "signature": {"hair_color": "jet black", "hair_length": "long",
+                              "hair_texture": "sleek straight", "hair_style": "worn down",
+                              "eye_color": "green"},
+            },
+        ],
+        "costume_names": ["Wolverine"],
+        "costume_weights": [2, 1],
     },
     "Emma Frost": {
         "franchise": "Marvel",
@@ -3236,6 +3351,16 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "jet black", "hair_length": "ear length",
                       "hair_style": "worn down", "eye_color": "ice blue"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "very pale"},
+        "costumes": [
+            {
+                "costume": "a white high-necked bodysuit with teal straps and a round teal "
+                           "belt buckle, black sleeves and gloves, black leggings, and brown "
+                           "leather thigh holsters",
+                "prop": "a pair of silver pistols",
+            },
+        ],
+        "costume_names": ["X-Force"],
+        "costume_weights": [2, 1],
     },
     "Dazzler": {
         "franchise": "Marvel",
@@ -3246,6 +3371,16 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_texture": "wavy", "eye_color": "bright blue"},
         "physique": {"body_type": "slender", "height": "average height", "skin_tone": "fair"},
         "prop": "a chrome handheld microphone",
+        "costumes": [
+            {
+                "costume": "a skintight blue bodysuit with a bright yellow starburst across "
+                           "the chest and matching blue gloves and boots, a yellow belt, and "
+                           "a red headband tied at the side",
+                "prop": "",
+            },
+        ],
+        "costume_names": ["X-Men uniform"],
+        "costume_weights": [2, 1],
     },
     "Polaris": {
         "franchise": "Marvel",
@@ -3256,6 +3391,15 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "emerald green", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "green"},
         "physique": {"body_type": "slender", "height": "average height", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a cropped green jacket with flared sleeves and orange-lined "
+                           "shoulders over a black high-necked crop top, a green wrap skirt "
+                           "slit at the side, black tights, and green shoes",
+            },
+        ],
+        "costume_names": ["Green jacket"],
+        "costume_weights": [2, 1],
     },
     "Big Barda": {
         "franchise": "DC",
@@ -3568,6 +3712,15 @@ COSPLAYERS: dict[str, dict] = {
                       "facial_hair": "stubble", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
         "prop": "a pair of retro chrome-and-orange element blasters, one in each hand",
+        "costumes": [
+            {
+                "costume": "a white-and-dark-blue spacesuit with a bold white chest bar, "
+                           "yellow gauntlets, a yellow belt and tall boots, and a dark blue "
+                           "helmet with a yellow sunburst crest above an open face",
+            },
+        ],
+        "costume_names": ["Classic"],
+        "costume_weights": [2, 1],
     },
     "Loki": {
         "franchise": "Marvel",
@@ -3635,6 +3788,23 @@ COSPLAYERS: dict[str, dict] = {
                      "hair_color": "auburn", "hair_length": "very short",
                      "eye_color": "bright blue"},
         "prop": "a red billy club with a short cable paid out from its handle",
+        "costumes": [
+            {
+                "costume": "a skintight yellow bodysuit under a sleeveless black tunic with a "
+                           "red DD monogram on the chest, a red belt, red gloves, and red "
+                           "boots",
+                "mask": "a yellow cowl with two short horns and blank red eyes, the jaw bare",
+            },
+            {
+                "costume": "a black armored bodysuit with a dark red DD monogram on the "
+                           "chest, a wide black belt, black strapped gauntlets, and heavy "
+                           "black boots",
+                "mask": "a black armored cowl with two short horns and glowing red eyes, the "
+                        "jaw bare",
+            },
+        ],
+        "costume_names": ["Yellow", "Shadowland"],
+        "costume_weights": [2, 1, 1],
     },
     "Punisher": {
         "franchise": "Marvel",
@@ -3778,9 +3948,21 @@ COSPLAYERS: dict[str, dict] = {
                 "signature": {"hair_color": "electric blue", "hair_length": "very short"},
                 "eyes": "glowing white",
             },
+            {
+                "costume": "a skintight blue bodysuit with a huge red diamond emblem across "
+                           "the chest holding a single slanted red slash on black, a plain "
+                           "oval silver buckle on a wide black belt, blue tights, and a long "
+                           "red cape",
+                "signature": {"hair_color": "gray-streaked dark hair",
+                              "hair_length": "very short", "hair_style": "slicked back",
+                              "eye_color": "bright blue"},
+                "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                             "fitness_level": "muscular", "age": "55"},
+            },
         ],
-        "costume_names": ["Black suit", "Absolute", "Red Son", "Electric Blue"],
-        "costume_weights": [2, 1, 1, 1, 1],
+        "costume_names": ["Black suit", "Absolute", "Red Son", "Electric Blue",
+                          "Kingdom Come"],
+        "costume_weights": [2, 1, 1, 1, 1, 1],
         "costume_back": "a skintight blue bodysuit under a long red cape that falls down the back, red briefs, red boots, and a golden belt",
         "signature": {"hair_color": "jet black", "hair_length": "very short",
                       "eye_color": "bright blue"},
@@ -3825,9 +4007,21 @@ COSPLAYERS: dict[str, dict] = {
                 "mask": "a purple cowl with pointed bat ears",
                 "prop": "a scuffed wooden baseball bat",
             },
+            {
+                "costume": "a heavy steel-grey armored exosuit with a smooth rounded "
+                           "breastplate and layered shoulder plates, a massive silver "
+                           "mechanical belt with a round power unit, and a dark heavy cape",
+                "mask": "a black armored cowl with very tall straight pointed ears and narrow "
+                        "white eyes, the jaw bare",
+                "physique": {"body_type": "athletic", "height": "very tall",
+                             "skin_tone": "fair", "hair_color": "white",
+                             "hair_length": "very short", "eye_color": "bright blue",
+                             "age": "60"},
+            },
         ],
-        "costume_names": ["Classic blue and grey", "Absolute", "Gotham by Gaslight", "Zur-En-Arrh"],
-        "costume_weights": [2, 1, 1, 1, 1],
+        "costume_names": ["Classic blue and grey", "Absolute", "Gotham by Gaslight",
+                          "Zur-En-Arrh", "Kingdom Come"],
+        "costume_weights": [2, 1, 1, 1, 1, 1],
         "costume_back": "a long scalloped black cape draped down the back over a dark grey armored bodysuit, a yellow utility belt, and black gauntlets with fin blades",
         "mask": "a black cowl with pointed bat ears",
         "physique": {"body_type": "athletic", "height": "tall",
@@ -3858,6 +4052,18 @@ COSPLAYERS: dict[str, dict] = {
                      "body_type": "lean", "height": "average height",
                      "hair_color": "golden blonde", "hair_length": "very short",
                      "eye_color": "bright blue"},
+        "costumes": [
+            {
+                "costume": "a seamless blood-red bodysuit blurring into streaks of red light "
+                           "at the edges, with white lightning crackling over the arms and "
+                           "legs",
+                "covers_skin": True,
+                "mask": "a featureless face lost in deep red shadow under a dark steel helmet "
+                        "with golden wings at the temples",
+            },
+        ],
+        "costume_names": ["Kingdom Come"],
+        "costume_weights": [2, 1],
     },
     "Green Lantern": {
         "franchise": "DC",
@@ -3936,6 +4142,19 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "dark brown", "hair_length": "very short",
                       "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a full suit of glossy emerald-green plate armor with tall pointed "
+                           "shoulder guards, a round green lantern set in the breastplate, "
+                           "heavy armored gauntlets and boots, and a translucent green cape",
+                "signature": {"hair_color": "white", "hair_length": "buzzed very short",
+                              "eye_color": "bright blue"},
+                "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                             "age": "65"},
+            },
+        ],
+        "costume_names": ["Kingdom Come"],
+        "costume_weights": [2, 1],
     },
     "Aquaman": {
         "franchise": "DC",
@@ -3970,6 +4189,16 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
         "prop": "a drawn recurve bow of green-and-black composite limbs, an arrow "
                 "nocked",
+        "costumes": [
+            {
+                "costume": "a green tunic laced at the front over lighter green sleeves, "
+                           "green tights, a pointed green cap with a red feather, a green "
+                           "domino mask, dark green gloves, cuffed green boots, and a brown "
+                           "quiver strap",
+            },
+        ],
+        "costume_names": ["Classic"],
+        "costume_weights": [2, 1],
     },
     "Cyborg": {
         "franchise": "DC",
@@ -4597,6 +4826,18 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "bright red", "hair_length": "ear length",
                       "hair_style": "top knot"},
         "physique": {"body_type": "athletic", "fitness_level": "muscular", "height": "tall", "skin_tone": "tan"},
+        "costumes": [
+            {
+                "costume": "a dark ragged karate gi under a thick shaggy grey fur mantle "
+                           "across the shoulders, a heavy rope belt, large prayer beads, and "
+                           "fur wraps at the shins, barefoot",
+                "signature": {"hair_color": "white", "hair_length": "shoulder length",
+                              "hair_style": "natural and unstyled",
+                              "facial_hair": "full beard"},
+            },
+        ],
+        "costume_names": ["Street Fighter 6"],
+        "costume_weights": [2, 1],
     },
     "M. Bison": {
         "franchise": "Street Fighter",
@@ -4611,6 +4852,18 @@ COSPLAYERS: dict[str, dict] = {
                         "cap",
         "physique": {"skin_tone": "fair",
                      "body_type": "athletic", "height": "tall"},
+        "costumes": [
+            {
+                "costume": "a tattered charcoal hooded cloak over a bare muscular chest, dark "
+                           "red military breeches, a wide belt with a metal buckle, "
+                           "mismatched dark armored gauntlets, green-grey knee guards, and "
+                           "heavy strapped boots",
+                "signature": {"eye_color": "steel blue", "hair_color": "white blonde",
+                              "hair_length": "shoulder length", "facial_hair": "full beard"},
+            },
+        ],
+        "costume_names": ["Street Fighter 6"],
+        "costume_weights": [2, 1],
     },
     "Guile": {
         "franchise": "Street Fighter",
@@ -4620,6 +4873,16 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "golden blonde", "hair_length": "very short",
                       "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "fitness_level": "muscular", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a khaki short-sleeved officer's shirt with shoulder straps and a "
+                           "black shoulder holster, black trousers, a black belt, mirrored "
+                           "aviator sunglasses, black polished shoes, and a tall blonde "
+                           "flat-top",
+            },
+        ],
+        "costume_names": ["Air Force officer"],
+        "costume_weights": [2, 1],
     },
     "Blanka": {
         "franchise": "Street Fighter",
@@ -4669,6 +4932,28 @@ COSPLAYERS: dict[str, dict] = {
                      "hair_color": "jet black", "hair_length": "long",
                      "eye_color": "dark brown", "hair_style": "top knot",
                      "facial_hair": "short beard"},
+        "costumes": [
+            {
+                "costume": "a sleeveless yellow quilted vest with long pointed panels at the "
+                           "waist, a wide belt wrapped in red cord, loose dark grey trousers, "
+                           "black forearm guards, and a sculpted golden metal mask covering "
+                           "the nose, mouth and jaw",
+                "unmasked_costume": "a sleeveless yellow quilted vest with long pointed "
+                                    "panels at the waist, a wide belt wrapped in red cord, "
+                                    "loose dark grey trousers, and black forearm guards",
+                "covers_face": False,
+                "covers_skin": False,
+                "anatomy_note": "dark tattoos on the upper arm",
+                "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light",
+                             "hair_color": "jet black", "hair_length": "very short",
+                             "hair_style": "slicked back", "eye_color": "dark brown"},
+                "signature": {"hair_color": "jet black", "hair_length": "very short",
+                              "hair_style": "slicked back"},
+                "prop": "a kunai spear trailing a length of chain",
+            },
+        ],
+        "costume_names": ["Mortal Kombat 1"],
+        "costume_weights": [2, 1],
     },
     "Sub-Zero": {
         "franchise": "Mortal Kombat",
@@ -4682,6 +4967,21 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "jet black", "hair_length": "very short",
                       "eye_color": "ice blue"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a sleeveless blue leather tunic with pointed shoulders and a "
+                           "split pointed skirt over layered black trousers, a wide black "
+                           "belt, black forearm guards, tall dark boots, and a dark steel "
+                           "mask covering the nose, mouth and jaw, with frost curling from "
+                           "one hand",
+                "unmasked_costume": "a sleeveless blue leather tunic with pointed shoulders "
+                                    "and a split pointed skirt over layered black trousers, a "
+                                    "wide black belt, black forearm guards, and tall dark "
+                                    "boots, with frost curling from one hand",
+            },
+        ],
+        "costume_names": ["Mortal Kombat 1"],
+        "costume_weights": [2, 1],
     },
     "Raiden": {
         "franchise": "Mortal Kombat",
@@ -4691,6 +4991,19 @@ COSPLAYERS: dict[str, dict] = {
                    "lightning crackling across the body",
         "signature": {"hair_color": "white", "hair_length": "long"},
         "physique": {"body_type": "lean", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a pale grey quilted short-sleeved jacket with cord fasteners, a "
+                           "wide blue waist sash, blue cloth forearm wraps, dark blue "
+                           "trousers, and a wide black conical hat, with blue lightning "
+                           "crackling around the fists",
+                "signature": {"hair_color": "jet black", "hair_length": "very short",
+                              "eye_color": "dark brown", "facial_hair": "clean shaven"},
+                "eyes": "faintly glowing pale blue",
+            },
+        ],
+        "costume_names": ["Mortal Kombat 1"],
+        "costume_weights": [2, 1],
     },
     "Liu Kang": {
         "franchise": "Mortal Kombat",
@@ -4700,6 +5013,21 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "jet black", "hair_length": "very short",
                       "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a sleeveless pale grey tunic with red lapels and golden "
+                           "stitching, a wide red-and-gold belt, dark trousers with "
+                           "red-and-gold trim, wrapped forearms, a red headband, and tall "
+                           "wrapped boots, with a flame burning between the hands",
+                "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                              "hair_style": "top knot"},
+                "eyes": "glowing white-gold",
+                "physique": {"body_type": "athletic", "height": "average height",
+                             "skin_tone": "fair"},
+            },
+        ],
+        "costume_names": ["Fire God"],
+        "costume_weights": [2, 1],
     },
     "Kung Lao": {
         "franchise": "Mortal Kombat",
@@ -6503,8 +6831,17 @@ COSPLAYERS: dict[str, dict] = {
                         "patterns and gold trim",
              "signature": {"hair_color": "near black", "hair_length": "very short"},
              "eyes": "glowing yellow"},
+            {
+                "costume": "an open black leather jacket with white flame lines on the "
+                           "shoulders and a red lining over a low-cut grey shirt, red studded "
+                           "fingerless gloves, black trousers with thigh straps, and heavy "
+                           "black boots",
+                "signature": {"hair_color": "near black", "hair_length": "very short",
+                              "hair_style": "tall spikes", "eye_color": "dark brown",
+                              "facial_hair": "clean shaven"},
+            },
         ],
-        "costume_names": ["Devil Jin"],
+        "costume_names": ["Devil Jin", "Tekken 8"],
         "signature": {"hair_color": "near black", "hair_length": "very short",
                       "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light"},
@@ -7396,6 +7733,17 @@ COSPLAYERS: dict[str, dict] = {
                      "body_type": "very slim", "height": "tall",
                      "hair_color": "medium brown", "hair_length": "ear length",
                      "eye_color": "hazel"},
+        "costumes": [
+            {
+                "costume": "a worn brown suit jacket over a pale pink shirt and a red "
+                           "necktie, and matching dark brown trousers",
+                "mask": "a grey-brown stitched cloth mask over the whole head, with large "
+                        "round button eyes and a wide sewn-on skeletal grin, under a brown "
+                        "fedora",
+            },
+        ],
+        "costume_names": ["Absolute"],
+        "costume_weights": [2, 1],
     },
     "Mr. Freeze": {
         "franchise": "DC",
@@ -8325,6 +8673,16 @@ COSPLAYERS: dict[str, dict] = {
                    "eyes",
         "signature": {"hair_color": "dark brown", "hair_length": "very short"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a black long-sleeved bodysuit with a bright yellow chest panel, a "
+                           "yellow belt with a round red-and-black X buckle, yellow gloves, "
+                           "cuffed yellow boots, and a gold visor with a glowing ruby-quartz "
+                           "lens across the eyes",
+            },
+        ],
+        "costume_names": ["Original X-Men"],
+        "costume_weights": [2, 1],
     },
     "Iceman": {
         "bald": True,
@@ -8415,6 +8773,18 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "dark brown", "hair_length": "long",
                       "hair_texture": "wavy", "eye_color": "dark brown"},
         "physique": {"body_type": "slim", "height": "average height", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a black-and-blue long-sleeved bodysuit with a wide yellow center "
+                           "panel and flared yellow shoulders, yellow gloves, a yellow belt "
+                           "with a round red X buckle, and a frayed rose-pink scarf",
+                "signature": {"hair_color": "dark brown", "hair_length": "mid back",
+                              "hair_texture": "wavy", "hair_style": "high ponytail",
+                              "eye_color": "dark brown"},
+            },
+        ],
+        "costume_names": ["Training uniform"],
+        "costume_weights": [2, 1],
     },
     "Cable": {
         "franchise": "Marvel",
@@ -8692,6 +9062,30 @@ COSPLAYERS: dict[str, dict] = {
                      "hair_color": "warm brown", "hair_length": "very short",
                      "eye_color": "bright blue"},
         "prop": "a heavy spiked mace",
+        "costumes": [
+            {
+                "costume": "a broad Egyptian pectoral necklace shaped like a jeweled "
+                           "blue-and-red falcon with spread wings over a bare feathered "
+                           "chest, a pleated white kilt, and huge brown feathered wings "
+                           "spread behind the shoulders",
+                "covers_body": True,
+                "subject": "hawk-headed man",
+                "mask": "a real hawk's head covered in golden-brown feathers, with a hooked "
+                        "beak and fierce golden eyes",
+                "prop": "",
+            },
+            {
+                "costume": "a dark blue-grey long coat with a high collar and a round red "
+                           "hawk emblem on the chest, a brown leather harness strap and wide "
+                           "brown belt, blue gloves, dark trousers, and huge golden metal "
+                           "wings spread behind the shoulders",
+                "mask": "a golden beaked helmet with swept-back wing crests, covering the "
+                        "head down to the nose",
+                "prop": "a huge golden mace on a long handle",
+            },
+        ],
+        "costume_names": ["Kingdom Come", "Absolute"],
+        "costume_weights": [2, 1, 1],
     },
     "The Atom": {
         "franchise": "DC",
@@ -8871,6 +9265,19 @@ COSPLAYERS: dict[str, dict] = {
                       "eye_color": "blue-gray"},
         "physique": {"body_type": "average", "height": "average height", "skin_tone": "fair"},
         "prop": "a bulky white cold gun",
+        "costumes": [
+            {
+                "costume": "a blue tactical jacket with a white fur collar and buttoned chest "
+                           "pockets, blue camouflage trousers with black knee pads, pale blue "
+                           "gloves, a black belt, and a narrow black visor glowing cyan "
+                           "across the eyes",
+                "signature": {"hair_color": "dark brown", "hair_length": "very short",
+                              "hair_style": "slicked back", "facial_hair": "mustache"},
+                "anatomy_note": "a white streak running through the front of the hair",
+            },
+        ],
+        "costume_names": ["Absolute"],
+        "costume_weights": [2, 1],
     },
     "Black Manta": {
         "franchise": "DC",
@@ -20454,6 +20861,19 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "tall",
                      "skin_tone": "light"},
         "prop": "a long-handled naginata",
+        "costumes": [
+            {
+                "costume": "a fitted black sleeveless high-necked top and dark trousers with "
+                           "a sword belt, and thin round glasses",
+                "anatomy_note": "mottled burn scars covering one side of the face, the neck "
+                                "and both arms",
+                "signature": {"hair_color": "emerald green", "hair_length": "very short",
+                              "hair_style": "natural and unstyled", "eye_color": "green"},
+                "prop": "a katana drawn from a black scabbard",
+            },
+        ],
+        "costume_names": ["After Shibuya"],
+        "costume_weights": [2, 1],
     },
     "Yae Miko": {
         "franchise": "Genshin Impact",
@@ -21486,6 +21906,19 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "lean", "height": "average height",
                      "hair_color": "jet black", "hair_length": "ear length",
                      "eye_color": "dark brown"},
+        "costumes": [
+            {
+                "subject": "young woman",
+                "costume": "a deep blue hooded cloak split into long curling ribbons over a "
+                           "fitted dark blue-black bodysuit, white hand wraps, and dark boots",
+                "covers_face": False,
+                "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                              "hair_style": "natural and unstyled", "eye_color": "dark brown"},
+                "prop": "a long wooden bo staff",
+            },
+        ],
+        "costume_names": ["Absolute"],
+        "costume_weights": [2, 1],
     },
     "Red Hood": {
         "covers_skin": True,
@@ -33995,6 +34428,1994 @@ COSPLAYERS: dict[str, dict] = {
                       "hair_texture": "wavy", "eye_color": "bright blue"},
         "physique": {"body_type": "curvy", "height": "average height", "skin_tone": "fair"},
     },
+    "Suguru Geto": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a dark indigo Buddhist monk's robe with wide sleeves over pleated dark "
+                   "trousers gathered at the shins, a broad apron panel of dark green squares "
+                   "framed in gold hung across the front from a gold strap over one shoulder, "
+                   "large round black ear studs, white split-toe socks, and red-strapped "
+                   "sandals",
+        "signature": {"hair_color": "jet black", "hair_length": "mid back",
+                      "hair_texture": "pin straight", "hair_style": "half-up bun",
+                      "facial_hair": "clean shaven"},
+        "eyes": "narrow dark purple",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a dark navy high-collared jujutsu school jacket with one gold "
+                           "swirl button at the collar, baggy matching trousers, large round "
+                           "black ear studs, and black shoes",
+                "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                             "age": "18"},
+                "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                              "hair_texture": "pin straight", "hair_style": "top knot",
+                              "facial_hair": "clean shaven"},
+            },
+            {
+                "costume": "a dark indigo Buddhist monk's robe with wide sleeves over pleated "
+                           "dark trousers gathered at the shins, a broad apron panel of dark "
+                           "green squares framed in gold hung across the front from a gold "
+                           "strap over one shoulder, large round black ear studs, white "
+                           "split-toe socks, and red-strapped sandals",
+                "anatomy_note": "a line of heavy stitches running straight across the whole "
+                                "forehead",
+            },
+        ],
+        "costume_names": ["Student years", "Kenjaku"],
+        "costume_weights": [2, 1, 1],
+    },
+    "Toji Fushiguro": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a skintight black short-sleeved shirt, baggy pale grey training trousers "
+                   "tied at the waist with a dark navy sash and gathered at the ankles, and "
+                   "black cloth slip-on shoes",
+        "anatomy_note": "a short scar cutting down through the right corner of the mouth",
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_texture": "pin straight", "hair_style": "natural and unstyled",
+                      "eye_color": "green", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "fitness_level": "muscular"},
+    },
+    "Mahito": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a loose black patchwork poncho top with the left sleeve split into three "
+                   "open bands, slim black trousers, and pale grey buckled boots",
+        "anatomy_note": "a patchwork body: long lines of stitches crossing the face, neck and "
+                        "both arms as if sewn together from pieces",
+        "eyes": "mismatched, one dark blue and one grey",
+        "signature": {"hair_color": "silver", "hair_length": "mid back",
+                      "hair_texture": "pin straight", "hair_style": "low pigtails",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "very pale"},
+    },
+    "Choso": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a dark purple wrap vest with a tall folded collar and a wide cloth belt "
+                   "over a loose white robe with broad sleeves, loose white trousers gathered "
+                   "at the ankles, and heavy brown lace-up boots",
+        "anatomy_note": "a thick black band painted straight across the bridge of the nose, "
+                        "and spiky hair bound into two upright bunches on top of the head",
+        "signature": {"hair_color": "dark brown", "hair_length": "ear length",
+                      "hair_texture": "thick and voluminous", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "very pale"},
+    },
+    "Yuta Okkotsu": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a white high-collared jujutsu jacket closing on the diagonal with small "
+                   "gold buttons, the sleeves pushed up to the elbows, slim black trousers, "
+                   "and white sneakers",
+        "anatomy_note": "faint dark circles under tired eyes",
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_style": "natural and unstyled", "eye_color": "deep blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "tall", "skin_tone": "fair"},
+        "prop": "a katana in a black scabbard",
+    },
+    "Toge Inumaki": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a dark navy jujutsu uniform jacket with a tall zipped collar standing up "
+                   "over the mouth and chin, baggy matching trousers cropped at the shins, "
+                   "and white ankle boots",
+        "signature": {"hair_color": "platinum blonde", "hair_length": "very short",
+                      "hair_texture": "pin straight", "hair_style": "natural and unstyled",
+                      "eye_color": "violet-gray", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "average height", "skin_tone": "light"},
+    },
+    "Jogo": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a yellow-green poncho blotched with large black spots and collared in "
+                   "thick white fur, baggy black trousers gathered below the knee, and "
+                   "pointed brown boots, over smooth, flawless pale blue-grey skin",
+        "covers_face": True,
+        "body_paint": True,
+        "skin": "pale blue-grey",
+        "subject": "volcano-headed curse",
+        "mask": "a bald volcano-shaped head, pale grey at the jaw and dark brown at the peak, "
+                "with a smoking crater on top, one huge round eye in the middle of the face, "
+                "wooden corks plugged into the ears, and black teeth",
+        "physique": {"body_type": "slim", "height": "short"},
+    },
+    "Mei Mei": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Female",
+        "costume": "a dark navy high-necked dress with puffed shoulders and tight long "
+                   "sleeves, its skirt gathered into cuffs below the knee, and heeled brown "
+                   "leather boots",
+        "anatomy_note": "a long thick braid hanging straight down over one side of the face, "
+                        "hiding one eye",
+        "signature": {"hair_color": "silver", "hair_length": "mid back",
+                      "hair_texture": "pin straight", "hair_style": "loose braids"},
+        "physique": {"body_type": "slender", "height": "tall", "skin_tone": "fair"},
+        "prop": "a huge double-bladed battle axe on a long shaft",
+    },
+    "Kasumi Miwa": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Female",
+        "costume": "a fitted dark navy suit jacket and matching slim trousers over a white "
+                   "shirt and a black necktie, and brown loafers",
+        "signature": {"hair_color": "electric blue", "hair_length": "mid back",
+                      "hair_texture": "pin straight", "hair_style": "blunt bangs",
+                      "eye_color": "deep blue"},
+        "physique": {"body_type": "slender", "height": "average height", "skin_tone": "fair"},
+        "prop": "a katana with a dark red wrapped hilt",
+    },
+    "Aoi Todo": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a tight purple short-sleeved shirt with a broad white cloth wound around "
+                   "the waist, baggy black trousers gathered at the calves, and black cloth "
+                   "slip-on shoes",
+        "anatomy_note": "a long jagged scar running down the left side of the face",
+        "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                      "hair_style": "top knot", "eye_color": "nearly black",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "tan",
+                     "fitness_level": "muscular"},
+    },
+    "Hajime Kashimo": {
+        "franchise": "Jujutsu Kaisen",
+        "gender": "Male",
+        "costume": "a loose white high-necked tunic with full elbow-length sleeves, matching "
+                   "white trousers gathered at the knee, white bandages wrapped around the "
+                   "forearms and shins, and pale grey ankle boots",
+        "anatomy_note": "wild tufted hair with two small upright horn-like buns, and thin "
+                        "zigzag marks below each eye",
+        "signature": {"hair_color": "mint green", "hair_length": "jaw length",
+                      "hair_texture": "thick and voluminous", "eye_color": "bright green",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "prop": "a long red staff capped with gold at both ends",
+    },
+    "Jason Duval": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "an open dark blue short-sleeved shirt over a white tank top, khaki cargo "
+                   "trousers with a brown belt, and a silver wristwatch",
+        "anatomy_note": "a tattoo of a skull under a parachute on the left shoulder and a "
+                        "floral tattoo covering the right forearm",
+        "signature": {"hair_color": "dark brown", "hair_length": "buzzed very short",
+                      "facial_hair": "stubble"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "age": "33", "eye_color": "blue-gray", "fitness_level": "muscular"},
+        "costumes": [
+            {
+                "costume": "a tan leather jacket with a brown collar worn open over a black "
+                           "tank top, and blue jeans",
+            },
+            {
+                "costume": "a black short-sleeved button-up shirt printed all over with tan "
+                           "palm leaves, open at the neck, a steel wristwatch, and dark jeans",
+            },
+        ],
+        "costume_names": ["Leather jacket", "Palm-print shirt"],
+        "costume_weights": [2, 1, 1],
+    },
+    "Lucia Caminos": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Female",
+        "costume": "a dark grey fitted tank top, high-cut denim shorts with a black belt, a "
+                   "thin gold necklace with a small pendant, and gold hoop earrings",
+        "signature": {"hair_color": "dark brown", "hair_length": "mid back",
+                      "hair_texture": "wavy", "hair_style": "high ponytail",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "tan",
+                     "age": "28"},
+        "costumes": [
+            {
+                "costume": "a black leather biker jacket with silver zips over a white "
+                           "cropped tank top, high-waisted black jeans, a thin gold necklace "
+                           "with a small pendant, and gold hoop earrings",
+            },
+            {
+                "costume": "a plain orange short-sleeved prison top with matching orange "
+                           "trousers",
+                "signature": {"hair_color": "dark brown", "hair_length": "mid back",
+                              "hair_texture": "wavy", "hair_style": "low ponytail",
+                              "eye_color": "dark brown"},
+            },
+            {
+                "costume": "a tailored dark red blazer over a deep-necked silk shirt printed "
+                           "with gold chains on black and white, slim black trousers, and "
+                           "black heels",
+                "signature": {"hair_color": "honey blonde", "hair_length": "mid back",
+                              "hair_style": "dutch braids", "eye_color": "dark brown"},
+            },
+        ],
+        "costume_names": ["Biker jacket", "Prison uniform", "Red blazer"],
+        "costume_weights": [2, 1, 1, 1],
+    },
+    "Mandy (GTA VI)": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Female",
+        "costume": "a snug white cropped tank top with a black-edged low neckline, cuffed "
+                   "high-waisted denim shorts, a layered thin gold necklace, gold bangles, "
+                   "and white slide sandals",
+        "signature": {"hair_color": "dirty blonde", "hair_length": "slightly past shoulders",
+                      "hair_texture": "beachy waves", "hair_style": "worn down"},
+        "physique": {"body_type": "curvy", "height": "average height",
+                     "skin_tone": "light medium"},
+    },
+    "Cal Hampton": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "a green tropical shirt printed with pink flowers and palm fronds worn "
+                   "open over a white tank top, a yellow bucket hat, dark aviator sunglasses, "
+                   "a thin chain with a small pendant, khaki shorts, and worn sneakers",
+        "signature": {"hair_color": "dark brown", "hair_length": "ear length",
+                      "hair_texture": "wavy", "hair_style": "natural and unstyled",
+                      "facial_hair": "mustache"},
+        "physique": {"body_type": "plump", "height": "average height", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a black shirt printed with red and yellow hibiscus flowers worn "
+                           "open over a white tank top, a pale yellow trucker cap turned "
+                           "backwards, amber-tinted aviator glasses, a black cord necklace, "
+                           "khaki shorts, and worn sneakers",
+            },
+        ],
+        "costume_names": ["Backwards cap"],
+        "costume_weights": [2, 1],
+    },
+    "Tommy Vercetti": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "an open-necked teal Hawaiian shirt printed with darker palm leaves, faded "
+                   "blue jeans, a gold wristwatch, a short string of shells at the neck, and "
+                   "white sneakers",
+        "signature": {"hair_color": "dark brown", "hair_length": "very short",
+                      "hair_style": "slicked back", "eye_color": "medium brown",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light medium"},
+    },
+    "Carl Johnson": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "a white ribbed tank top, loose blue jeans with a brown belt, a silver "
+                   "chain necklace, and black-and-white sneakers",
+        "aliases": ["CJ"],
+        "signature": {"hair_color": "jet black", "hair_length": "buzzed very short",
+                      "eye_color": "dark brown", "facial_hair": "stubble"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "brown"},
+        "costumes": [
+            {
+                "costume": "a grey short-sleeved work shirt buttoned to the collar over a "
+                           "white undershirt, loose dark blue jeans, and tan work boots",
+            },
+        ],
+        "costume_names": ["Grey work shirt"],
+        "costume_weights": [2, 1],
+    },
+    "Trevor Philips": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "a stained off-white V-neck T-shirt, faded blue jeans worn low with a "
+                   "brown belt, and scuffed brown work boots",
+        "anatomy_note": "a deeply receding hairline, and a dashed line with the words CUT "
+                        "HERE tattooed across the throat",
+        "signature": {"hair_color": "dark brown", "hair_length": "very short",
+                      "hair_style": "comb over", "eye_color": "light brown",
+                      "facial_hair": "stubble"},
+        "physique": {"body_type": "average", "height": "tall", "skin_tone": "fair"},
+    },
+    "Blue Mary": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a cropped dark green leather jacket with a cream shearling collar over a "
+                   "white zip-neck crop top, faded blue jeans with a red leather belt and hip "
+                   "pouch, black fingerless gloves, and tall brown cowboy boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "chin length bob",
+                      "hair_texture": "pin straight", "eye_color": "bright blue"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+    },
+    "Yuri Sakazaki": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a sleeveless white karate gi jacket over a blue sports top with a brown "
+                   "belt, purple leggings, a red headband, yellow-and-black open-fingered "
+                   "gloves, and red high-top sneakers",
+        "signature": {"hair_color": "dark brown", "hair_length": "waist length",
+                      "hair_style": "braided ponytail", "eye_color": "medium brown"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+    },
+    "Andy Bogard": {
+        "franchise": "The King of Fighters",
+        "gender": "Male",
+        "costume": "a sleeveless white tunic with black trim, a black waistband under a loose "
+                   "white cloth, black ninja trousers marked with grey and red flames, red "
+                   "forearm guards, and black split-toe boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "mid back",
+                      "hair_texture": "pin straight", "hair_style": "worn down",
+                      "eye_color": "bright blue", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+    },
+    "Rock Howard": {
+        "franchise": "The King of Fighters",
+        "gender": "Male",
+        "costume": "a cropped red-and-black leather jacket with a black collar over a fitted "
+                   "black shirt, black leather trousers, black fingerless gloves, and black "
+                   "boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                      "hair_style": "side-swept bangs", "facial_hair": "clean shaven"},
+        "eyes": "deep crimson",
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+    },
+    "Billy Kane": {
+        "franchise": "The King of Fighters",
+        "gender": "Male",
+        "costume": "a blue denim jacket with the sleeves rolled up, black trousers, brown "
+                   "leather gloves, red-tinted glasses, a red-and-white striped bandana "
+                   "tucked at the hip, and knee-high red-and-white striped lace-up boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "very short",
+                      "hair_style": "tousled bedhead", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "prop": "a long red three-section fighting staff",
+    },
+    "Hotaru Futaba": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a high-collared blue Chinese tunic with gold trim and corded gold "
+                   "fasteners, puffed white short sleeves, full white trousers gathered into "
+                   "frilled cuffs at the ankles, large red hair bows, and black slippers",
+        "signature": {"hair_color": "navy blue", "hair_length": "waist length",
+                      "hair_texture": "pin straight", "hair_style": "low pigtails",
+                      "eye_color": "bright blue"},
+        "physique": {"body_type": "slender", "height": "short", "skin_tone": "fair"},
+    },
+    "Vanessa": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a sleeveless white shirt knotted above the bare midriff, a loosened red "
+                   "necktie, purple-and-white pinstriped flared trousers with black "
+                   "suspenders hanging at the hips, short black gloves, and tan platform "
+                   "sandals",
+        "signature": {"hair_color": "bright red", "hair_length": "jaw length",
+                      "hair_style": "worn down"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+    },
+    "Whip": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a belted olive-brown military tunic with a stand collar and brass-buckled "
+                   "belt, matching jodhpurs, brown leather gloves, a gold armband, and tall "
+                   "dark brown riding boots",
+        "signature": {"hair_color": "medium brown", "hair_length": "chin length bob",
+                      "hair_texture": "pin straight", "eye_color": "medium brown"},
+        "physique": {"body_type": "slender", "height": "average height", "skin_tone": "fair"},
+        "prop": "a long blue whip",
+    },
+    "Mature": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a fitted pale grey waistcoat over a black blouse with long lace-cuffed "
+                   "sleeves, a floor-length black skirt slit open at the front to the hip, "
+                   "black gloves, and black lace-up ankle boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "jaw length",
+                      "hair_style": "top knot"},
+        "physique": {"body_type": "slender", "height": "tall", "skin_tone": "fair"},
+    },
+    "Isla": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "an oversized yellow hooded parka with orange trim worn open over a white "
+                   "cropped top and black shorts, a black-and-yellow respirator mask hanging "
+                   "at the neck, a paint-spattered black cap, one purple and one teal sock, "
+                   "and black-and-red sneakers",
+        "signature": {"hair_color": "teal", "hair_length": "long",
+                      "hair_style": "low ponytail"},
+        "physique": {"body_type": "slim", "height": "average height", "skin_tone": "tan"},
+    },
+    "Shun'ei": {
+        "franchise": "The King of Fighters",
+        "gender": "Male",
+        "costume": "a dark navy jacket draped over the shoulders like a cape with a yellow "
+                   "armband, a white short-sleeved shirt with a purple necktie, a red belt, "
+                   "black trousers cuffed at the shins, red forearm wraps, black fingerless "
+                   "gloves, red headphones, and white high-top boots",
+        "signature": {"hair_color": "teal", "hair_length": "ear length",
+                      "hair_style": "side-swept bangs", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "light"},
+    },
+    "Heidern": {
+        "franchise": "The King of Fighters",
+        "gender": "Male",
+        "costume": "a dark blue military combat uniform with padded purple shoulders, olive "
+                   "shoulder straps, a wide yellow belt hung with pouches, yellow thigh "
+                   "straps, one black glove and one red glove, a blue beret with a gold "
+                   "badge, a black eyepatch over the right eye, and black combat boots",
+        "signature": {"hair_color": "dark brown", "hair_length": "very short",
+                      "eye_color": "blue-gray", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
+                     "fitness_level": "muscular"},
+    },
+    "Luong": {
+        "franchise": "The King of Fighters",
+        "gender": "Female",
+        "costume": "a sleeveless cream-and-gold brocade silk tunic with purple cord fasteners "
+                   "and high side slits, over brown sheer tights, a lotus flower hair "
+                   "ornament, pale fingerless gloves, and open-toed wrapped sandals",
+        "signature": {"hair_color": "deep purple", "hair_length": "waist length",
+                      "hair_style": "high ponytail"},
+        "physique": {"body_type": "slender", "height": "tall", "skin_tone": "light medium"},
+    },
+    "Talim": {
+        "franchise": "Soul Calibur",
+        "gender": "Female",
+        "costume": "a cropped white short-sleeved top with green and red trim, matching white "
+                   "shorts bound with a long trailing red sash, a soft white cap banded in "
+                   "green and red, a wooden bead necklace, gold bangles, and striped socks "
+                   "under strapped sandals",
+        "signature": {"hair_color": "jet black", "hair_length": "lower back",
+                      "hair_texture": "pin straight", "hair_style": "low pigtails",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "petite and slim", "height": "short", "skin_tone": "tan"},
+        "prop": "a pair of curved elbow blades with wrapped grips",
+    },
+    "Raphael Sorel": {
+        "franchise": "Soul Calibur",
+        "gender": "Male",
+        "costume": "a dark indigo nobleman's jacket with black lapels, gold trim and red "
+                   "slashed panels, a short crimson cape, a long red waist sash, tight black "
+                   "breeches, black gloves, and tall armored leather boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                      "hair_style": "slicked back", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a slender silver rapier",
+    },
+    "Amy Sorel": {
+        "franchise": "Soul Calibur",
+        "gender": "Female",
+        "costume": "a black-and-crimson gothic lolita dress with a laced bodice, a short "
+                   "crimson shoulder cape and tiers of black ruffles, a black lace bonnet, "
+                   "dark sheer tights, long black gloves, and pink buckled platform shoes",
+        "signature": {"hair_color": "bright red", "hair_length": "shoulder length",
+                      "hair_style": "curled pigtails", "eye_color": "green"},
+        "physique": {"body_type": "petite and slim", "height": "short",
+                     "skin_tone": "porcelain"},
+        "prop": "a slender rapier with a rose-shaped guard",
+    },
+    "Hilde": {
+        "franchise": "Soul Calibur",
+        "gender": "Female",
+        "costume": "ornate golden plate armor with a white fur collar over a black tunic and "
+                   "a short pleated black skirt, a gold tiara, dark gloves, armored "
+                   "thigh-high boots, and a long tattered pale grey cape",
+        "aliases": ["Hildegard von Krone"],
+        "signature": {"hair_color": "bright red", "hair_length": "chin length bob",
+                      "eye_color": "medium brown"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a long lance bearing a dark blue banner",
+    },
+    "Zasalamel": {
+        "franchise": "Soul Calibur",
+        "gender": "Male",
+        "costume": "a white hooded robe with wide pointed shoulders and gold trim worn open "
+                   "over a bare chest, layered strips of brown and gold cloth hanging from "
+                   "the waist, dark arm wraps, pale trousers, and bronze-plated boots",
+        "covers_hair": True,
+        "eyes": "mismatched, one bright gold and one dark",
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "dark brown"},
+        "prop": "a huge silver scythe with a dark blue shaft",
+    },
+    "Viola": {
+        "franchise": "Soul Calibur",
+        "gender": "Female",
+        "costume": "a dark purple gothic dress with a laced corset bodice and a short skirt "
+                   "of lavender ruffles, a hooded aubergine cape lined in crimson, long dark "
+                   "gloves with silver claw rings on the fingers, black lace stockings, and "
+                   "black lace-up boots set with pink roses",
+        "signature": {"hair_color": "white", "hair_length": "shoulder length",
+                      "hair_texture": "tightly curled", "hair_style": "worn down"},
+        "eyes": "deep red",
+        "physique": {"body_type": "slender", "height": "average height",
+                     "skin_tone": "very pale"},
+        "prop": "a floating crystal orb swirling with violet light",
+    },
+    "Natsu": {
+        "franchise": "Soul Calibur",
+        "gender": "Female",
+        "costume": "a glossy scarlet long-sleeved ninja bodysuit cut like shorts at the "
+                   "thigh, dark plate armor strapped to the shoulders, forearms and hips with "
+                   "red lacing, a pink feathered hair clip, a red ribbon tied around the "
+                   "right thigh, and armored scarlet boots",
+        "signature": {"hair_color": "honey blonde", "hair_length": "shoulder length",
+                      "hair_style": "high ponytail", "eye_color": "amber"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "prop": "a pair of short swords with pink wrapped grips",
+    },
+    "Azwel": {
+        "franchise": "Soul Calibur",
+        "gender": "Male",
+        "costume": "an ornate dark blue priestly robe with a broad gold collar, wide winged "
+                   "sleeves edged in gold, long hanging gold-trimmed panels at the front, a "
+                   "jeweled belt, and dark blue boots",
+        "anatomy_note": "violet scar-like markings meeting at the center of the forehead",
+        "signature": {"hair_color": "purple", "hair_length": "shoulder length",
+                      "hair_style": "slicked back", "facial_hair": "goatee"},
+        "physique": {"body_type": "average", "height": "tall", "skin_tone": "very pale"},
+    },
+    "Balrog": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a torn blue sleeveless boxing top with white trim, blue boxing shorts "
+                   "with a wide white waistband, bright red boxing gloves, red wrist tape, "
+                   "and black boxing boots",
+        "signature": {"hair_color": "jet black", "hair_length": "buzzed very short",
+                      "eye_color": "dark brown", "facial_hair": "stubble"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "dark brown",
+                     "fitness_level": "muscular"},
+    },
+    "Dudley": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a white dress shirt with a frilled front, a green waistcoat, a green "
+                   "satin cummerbund and matching green tailored trousers, a green bow tie, "
+                   "blue boxing gloves, and polished black shoes",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "hair_style": "slicked back", "facial_hair": "mustache"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "dark brown",
+                     "eye_color": "steel blue"},
+        "prop": "a single red rose held between the gloves",
+    },
+    "Guy": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a sleeveless bright orange ninja gi with a black belt over a white "
+                   "T-shirt, loose orange trousers bound at the shins with green wraps, "
+                   "yellow forearm guards, and white high-top sneakers",
+        "signature": {"hair_color": "dark brown", "hair_length": "ear length",
+                      "hair_style": "low ponytail", "eye_color": "dark brown",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light medium"},
+    },
+    "Alex": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a sleeveless black jacket with a huge shaggy cream fleece collar over a "
+                   "bare chest, a knotted red bandana across the brow, red-and-black "
+                   "fingerless gloves, dark jeans, and heavy brown boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "shoulder length",
+                      "hair_style": "natural and unstyled", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
+                     "fitness_level": "muscular"},
+    },
+    "Luke": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a sleeveless royal blue training jacket worn unzipped over a bare chest, "
+                   "silver dog tags, black-and-yellow open-fingered fighting gloves with "
+                   "white wrist tape, and loose black trousers with blue piping, barefoot",
+        "signature": {"hair_color": "dark blonde", "hair_length": "very short",
+                      "hair_style": "quiff", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "fitness_level": "muscular"},
+    },
+    "Jamie": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a cropped golden-yellow long-sleeved kung fu jacket with white cuffs open "
+                   "over the bare midriff, baggy yellow patterned silk trousers, a red "
+                   "braided cord belt with long tassels, a drinking gourd at the hip, and "
+                   "black sneakers",
+        "signature": {"hair_color": "jet black", "hair_length": "waist length",
+                      "hair_style": "braided ponytail", "eye_color": "medium brown",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "average height",
+                     "skin_tone": "light medium"},
+    },
+    "Kolin": {
+        "franchise": "Street Fighter",
+        "gender": "Female",
+        "costume": "a fitted dark navy double-breasted coat with a black fur collar and white "
+                   "braided cuffs, a colorful round crest on the shoulder, a tall black fur "
+                   "hat pinned with a silver four-pointed star, black gloves, dark stockings, "
+                   "and knee-high black boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "waist length",
+                      "hair_texture": "wavy", "hair_style": "worn down",
+                      "eye_color": "bright blue"},
+        "physique": {"body_type": "curvy", "height": "average height", "skin_tone": "fair"},
+    },
+    "Falke": {
+        "franchise": "Street Fighter",
+        "gender": "Female",
+        "costume": "a dark navy military coat with an upturned collar, bare shoulder cutouts "
+                   "and gold piping, matching navy trousers with gold knee trim, a pointed "
+                   "navy garrison cap, a red waist sash, and black heeled boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "jaw length",
+                      "hair_texture": "pin straight", "hair_style": "side-swept bangs"},
+        "anatomy_note": "turquoise lipstick and matching turquoise eyeshadow",
+        "eyes": "bright turquoise",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a long slender black staff",
+    },
+    "Decapre": {
+        "franchise": "Street Fighter",
+        "gender": "Female",
+        "costume": "a sleeveless steel-blue bodysuit with an open black harness over the "
+                   "shoulders, heavy red armored gauntlets, a blue-grey metal half mask with "
+                   "glowing magenta lenses covering the eyes and brow, and tall black boots",
+        "unmasked_costume": "a sleeveless steel-blue bodysuit with an open black harness over "
+                            "the shoulders, heavy red armored gauntlets, and tall black boots",
+        "signature": {"hair_color": "platinum blonde", "hair_length": "waist length",
+                      "hair_style": "braided pigtails"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "prop": "a glowing magenta energy blade projected from the right gauntlet",
+    },
+    "Rolento": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a sleeveless yellow military uniform with puffed trousers, a brown "
+                   "leather chest harness carrying two green grenades, a red neckerchief, a "
+                   "red beret, dark green gloves, and tall black boots",
+        "anatomy_note": "a scar running from the forehead across the bridge of the nose into "
+                        "the left cheek",
+        "eyes": "blank white",
+        "signature": {"hair_color": "medium brown", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a long green metal staff",
+    },
+    "Charlie Nash": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "an unbuttoned orange flak vest over a bare chest, green cargo trousers "
+                   "with a tan belt, a wristwatch, and dark green combat boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                      "hair_style": "pompadour", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "fitness_level": "muscular"},
+        "costumes": [
+            {
+                "costume": "a sleeveless dark purple jacket with a thick yellow collar and "
+                           "yellow-flapped pockets worn open, one long dark green sleeve and "
+                           "glove covering the right arm, a green belt, brown trousers, and "
+                           "dark green boots",
+                "anatomy_note": "a patchwork of stitched scars and one grey-green patch of "
+                                "skin set with a gem on the forehead",
+                "signature": {"hair_color": "platinum blonde", "hair_length": "ear length",
+                              "hair_style": "slicked back", "eye_color": "bright blue",
+                              "facial_hair": "clean shaven"},
+            },
+        ],
+        "costume_names": ["Street Fighter V"],
+        "costume_weights": [2, 1],
+    },
+    "Yun": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a sleeveless white Chinese tunic with blue cord fasteners and yellow "
+                   "trim, baggy black trousers, long yellow fingerless forearm gloves, a blue "
+                   "baseball cap with a yellow visor, and black-and-yellow sneakers",
+        "signature": {"hair_color": "dark brown", "hair_length": "mid back",
+                      "hair_style": "rope braid", "eye_color": "medium brown",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "lean", "height": "average height",
+                     "skin_tone": "light medium"},
+    },
+    "T. Hawk": {
+        "franchise": "Street Fighter",
+        "gender": "Male",
+        "costume": "a torn sleeveless blue denim vest worn open over a bare chest, matching "
+                   "ripped blue jeans, a wide leather belt with a huge silver buckle, iron "
+                   "forearm bracers, a blue-and-white patterned headband set with two "
+                   "feathers, and brown moccasin boots",
+        "anatomy_note": "white paint striped across both cheeks",
+        "size_scale": "large",
+        "scale_prose": "immensely tall and broad, over seven feet in height",
+        "signature": {"hair_color": "dark brown", "hair_length": "shoulder length",
+                      "hair_texture": "pin straight", "hair_style": "worn down",
+                      "eye_color": "medium brown", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "stocky", "height": "very tall", "skin_tone": "bronze"},
+    },
+    "Lucia Morgan": {
+        "franchise": "Street Fighter",
+        "gender": "Female",
+        "costume": "a cropped bright blue police jacket with the sleeves pushed up over a "
+                   "low-cut grey-blue shirt, dark blue denim shorts with a black duty belt, a "
+                   "dark blue police cap with sunglasses resting on it, blue elbow pads, "
+                   "fingerless gloves, black thigh-high socks, and black boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "jaw length",
+                      "hair_style": "worn down", "eye_color": "bright blue"},
+        "physique": {"body_type": "toned", "height": "tall", "skin_tone": "fair"},
+    },
+    "Li Mei": {
+        "franchise": "Mortal Kombat",
+        "gender": "Female",
+        "costume": "a sleeveless grey-violet leather vest with long hanging panels over a "
+                   "purple tunic, a wide studded silver belt, dark red trousers gathered at "
+                   "the knee, dark red forearm wraps, a black leather choker, and tall black "
+                   "buckled boots",
+        "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                      "hair_style": "top knot", "eye_color": "dark brown"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "light"},
+    },
+    "Fujin": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a sleeveless dark blue tunic under ornate golden scrollwork shoulder "
+                   "plates, a wide engraved golden belt, engraved golden bracers, loose teal "
+                   "trousers, and dark boots",
+        "anatomy_note": "white swirling tattoos on both upper arms",
+        "eyes": "glowing white",
+        "signature": {"hair_color": "silver", "hair_length": "mid back",
+                      "hair_style": "low ponytail", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light medium"},
+        "prop": "a large ornate crossbow",
+    },
+    "Geras": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a single ornate golden shoulder guard on the left arm, a wide engraved "
+                   "golden belt, a long grey-and-gold striped sash hanging down the front "
+                   "with red tassels, loose red trousers, pale cloth forearm wraps, and dark "
+                   "boots",
+        "anatomy_note": "a bald head, a bare muscular chest with a glowing golden crest set "
+                        "into it, and fine glowing seams running across the skin",
+        "bald": True,
+        "eyes": "glowing white",
+        "signature": {"facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "brown",
+                     "fitness_level": "muscular"},
+    },
+    "Shinnok": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a tall crimson ridged headdress with two curved horns and gold trim, a "
+                   "black-and-gold sleeveless vest with spiked golden shoulder guards, a "
+                   "green jeweled amulet at the waist, coiled golden bracers, and a long "
+                   "crimson-and-gold paneled robe skirt, over smooth, flawless chalk-white "
+                   "skin",
+        "anatomy_note": "a gaunt sharp-boned face with black markings around the eyes",
+        "covers_hair": True,
+        "body_paint": True,
+        "skin": "chalk-white",
+        "physique": {"body_type": "lean", "height": "tall"},
+    },
+    "Rain": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a sleeveless purple-and-gold tunic with a teal sash across the chest, a "
+                   "grey braided waist sash with a gold fringe, dark purple trousers, "
+                   "engraved silver bracers, dark boots, and a long purple cape trimmed in "
+                   "gold beading",
+        "covers_face": True,
+        "mask": "a purple hood embroidered with golden scrollwork and a purple cloth mask "
+                "over the nose and mouth",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "brown",
+                     "hair_color": "jet black", "hair_length": "shoulder length",
+                     "eye_color": "dark brown"},
+        "prop": "a tall golden staff topped with a floating orb of water",
+    },
+    "Khameleon": {
+        "franchise": "Mortal Kombat",
+        "gender": "Female",
+        "costume": "a sleeveless silver-grey zip-front bodysuit with a plunging quilted "
+                   "bodice and dark side panels, buckled bands on the upper arms, long "
+                   "matching wrapped bracers, a black leather choker, a grey headband with a "
+                   "silver emblem, a grey segmented metal mask over the nose and mouth, "
+                   "silver knee guards, and tall matching heeled boots",
+        "unmasked_costume": "a sleeveless silver-grey zip-front bodysuit with a plunging "
+                            "quilted bodice and dark side panels, buckled bands on the upper "
+                            "arms, long matching wrapped bracers, a black leather choker, a "
+                            "grey headband with a silver emblem, silver knee guards, and tall "
+                            "matching heeled boots",
+        "signature": {"hair_color": "silver", "hair_length": "chin length bob",
+                      "hair_texture": "pin straight", "hair_style": "blunt bangs"},
+        "eyes": "pale milky white",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "very pale"},
+    },
+    "Sareena": {
+        "franchise": "Mortal Kombat",
+        "gender": "Female",
+        "costume": "a black leather high-necked harness top bound with crossed crimson cloth "
+                   "straps through steel rings, curved horned shoulder guards, long black "
+                   "leather gloves, a crimson waist wrap, and black leather trousers",
+        "anatomy_note": "a deep red scar crossing one eye, and red tribal markings on the "
+                        "arms and stomach",
+        "eyes": "clouded white",
+        "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                      "hair_texture": "pin straight", "hair_style": "worn down"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "very pale"},
+    },
+    "Jacqui Briggs": {
+        "franchise": "Mortal Kombat",
+        "gender": "Female",
+        "costume": "a sleeveless white armored combat vest with green trim and a high green "
+                   "collar, heavy dark green mechanical gauntlets glowing with blue energy, a "
+                   "utility belt, and dark military trousers with knee pads",
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_style": "two-strand twists", "eye_color": "dark brown"},
+        "physique": {"body_type": "athletic", "height": "average height",
+                     "skin_tone": "dark brown"},
+    },
+    "Kurtis Stryker": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a bright blue police T-shirt with padded grey shoulders, a black shoulder "
+                   "harness, a dark grey cap turned backwards, black fingerless gloves, a "
+                   "chunky wristwatch, a black duty belt, and dark police trousers",
+        "signature": {"hair_color": "dark brown", "hair_length": "ear length",
+                      "eye_color": "dark brown", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light"},
+        "prop": "a black police sidearm",
+    },
+    "Reiko": {
+        "franchise": "Mortal Kombat",
+        "gender": "Male",
+        "costume": "a dark leather chest harness with spiked crimson shoulder armor, spiked "
+                   "forearm straps, a wide crimson waist sash with an ornate silver buckle "
+                   "and a long crimson front panel, loose black trousers with metal thigh "
+                   "plates, and tall armored boots",
+        "anatomy_note": "jagged black war paint running down over both eyes, and shaved sides "
+                        "below a tied-back topknot",
+        "eyes": "pale icy blue",
+        "signature": {"hair_color": "jet black", "hair_style": "top knot",
+                      "facial_hair": "stubble"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light medium",
+                     "fitness_level": "muscular"},
+    },
+    "Eliza": {
+        "franchise": "Tekken",
+        "gender": "Female",
+        "costume": "a sleeveless crimson double-breasted waistcoat with black buttons, a "
+                   "short ruffled black feathered skirt, long black gloves, a black cross "
+                   "choker, dark blue-black thigh-high stockings, and blue heels wound with "
+                   "thorns",
+        "anatomy_note": "two large curved crimson horns rising from the sides of the head",
+        "eyes": "glowing red",
+        "signature": {"hair_color": "jet black", "hair_length": "waist length",
+                      "hair_texture": "pin straight", "hair_style": "blunt bangs"},
+        "physique": {"body_type": "slender", "height": "average height",
+                     "skin_tone": "porcelain"},
+    },
+    "Claudio Serafino": {
+        "franchise": "Tekken",
+        "gender": "Male",
+        "costume": "a white-and-gold jacket with a high collar and long trailing gold-tipped "
+                   "straps over a dark red waistcoat and a navy cravat, a gold chain across "
+                   "the chest, one white glove, black buckled straps around the right "
+                   "forearm, white trousers, and white-and-brown shoes",
+        "signature": {"hair_color": "navy blue", "hair_length": "ear length",
+                      "hair_style": "slicked back", "eye_color": "pale blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+    },
+    "Raven (Tekken)": {
+        "franchise": "Tekken",
+        "gender": "Male",
+        "costume": "segmented dark blue ninja body armor with gold edging over the bare "
+                   "muscular arms, blue-and-gold armored gauntlets, baggy black trousers with "
+                   "armored knee guards, and dark blue armored boots",
+        "anatomy_note": "a large X-shaped scar crossing between the eyes",
+        "signature": {"hair_color": "platinum blonde", "hair_length": "buzzed very short",
+                      "hair_style": "crew cut", "eye_color": "medium brown",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "dark brown",
+                     "fitness_level": "muscular"},
+        "prop": "a straight-bladed ninja sword",
+    },
+    "Sergei Dragunov": {
+        "franchise": "Tekken",
+        "gender": "Male",
+        "costume": "a brown belted military tunic with chest pockets and winged silver collar "
+                   "badges over a white shirt and dark red tie, matching brown jodhpurs, "
+                   "black leather gloves, and tall black boots",
+        "anatomy_note": "a thin scar beside the mouth and another by the eye",
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_style": "slicked back", "eye_color": "pale blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "very pale"},
+        "costumes": [
+            {
+                "costume": "a long grey leather greatcoat with a wide grey shearling collar "
+                           "and lining over a dark buttoned shirt, black trousers with a "
+                           "heavy belt, and black lace-up boots",
+            },
+        ],
+        "costume_names": ["Tekken 8"],
+        "costume_weights": [2, 1],
+    },
+    "Kisuke Urahara": {
+        "franchise": "Bleach",
+        "gender": "Male",
+        "costume": "a dark grey-black haori with a row of white diamonds along the hem over a "
+                   "dark green jacket and matching cropped trousers, a white bucket hat with "
+                   "dark green stripes pulled low over the eyes, and wooden sandals",
+        "signature": {"hair_color": "ash blonde", "hair_length": "ear length",
+                      "hair_style": "natural and unstyled", "eye_color": "gray",
+                      "facial_hair": "stubble"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "fair"},
+        "prop": "a dark wooden walking cane",
+    },
+    "Mayuri Kurotsuchi": {
+        "franchise": "Bleach",
+        "gender": "Male",
+        "costume": "a white captain's haori with black markings along the hem over black "
+                   "robes and pleated black trousers, a large purple scarf wound around the "
+                   "neck, a blue waist sash, and straw sandals",
+        "covers_face": True,
+        "mask": "a stark white painted face with a solid black band across the eyes and "
+                "cheeks, round golden eyes, a wide fixed grin of bared teeth, golden cones "
+                "over both ears, and a domed golden headdress with a black central stripe",
+        "physique": {"body_type": "slim", "height": "tall", "skin_tone": "pale"},
+    },
+    "Sui-Feng": {
+        "franchise": "Bleach",
+        "gender": "Female",
+        "costume": "a white sleeveless captain's haori with an orange lining over a "
+                   "sleeveless black shinobi uniform, a bright yellow waist sash, loose "
+                   "pleated black trousers, long black fingerless arm bands, and white socks "
+                   "in straw sandals",
+        "aliases": ["Soi Fon"],
+        "anatomy_note": "two long thin braids wrapped in white cloth hanging down the back, "
+                        "each ending in a large golden ring",
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_texture": "pin straight", "hair_style": "blunt bangs",
+                      "eye_color": "gray"},
+        "physique": {"body_type": "petite and slim", "height": "short", "skin_tone": "fair"},
+    },
+    "Gin Ichimaru": {
+        "franchise": "Bleach",
+        "gender": "Male",
+        "costume": "a white long-sleeved captain's haori with black diamond shapes along the "
+                   "hem over black robes, pleated black trousers, a white waist sash, and "
+                   "straw sandals",
+        "anatomy_note": "eyes narrowed to closed slits above a wide thin mocking smile",
+        "signature": {"hair_color": "silver", "hair_length": "ear length",
+                      "hair_texture": "pin straight", "hair_style": "side-swept bangs",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "tall", "skin_tone": "pale"},
+        "prop": "a short sword with a pale blue wrapped hilt",
+    },
+    "Angel Devil": {
+        "franchise": "Chainsaw Man",
+        "gender": "Male",
+        "costume": "a black suit jacket and matching trousers over a white shirt and a thin "
+                   "black necktie, a brown belt, teal canvas sneakers, and large white "
+                   "feathered wings spread from the back",
+        "costume_back": "large white feathered wings spreading from the shoulder blades over "
+                        "a black suit jacket, matching black trousers, and teal canvas "
+                        "sneakers",
+        "anatomy_note": "a thin glowing golden halo floating above the head",
+        "signature": {"hair_color": "copper", "hair_length": "shoulder length",
+                      "hair_texture": "slightly wavy", "hair_style": "worn down",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slender", "height": "short", "skin_tone": "fair"},
+    },
+    "Batman Beyond": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a seamless skintight black bodysuit with a huge angular red bat emblem "
+                   "spread across the chest and shoulders, a slim silver belt with a round "
+                   "red buckle, and thin red glider wings folded under the arms",
+        "aliases": ["Terry McGinnis"],
+        "covers_face": True,
+        "covers_skin": True,
+        "subject": "masked vigilante",
+        "mask": "a sleek black full-head cowl with two tall pointed bat ears, narrow white "
+                "triangular eyes, and a black jaw",
+        "costume_back": "a seamless skintight black bodysuit with thin red glider wings "
+                        "folded under the arms, and a slim silver belt",
+        "mask_back": "a sleek black cowl covering the whole back of the head, with two tall "
+                     "pointed bat ears",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "bright blue"},
+    },
+    "The Batman Who Laughs": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a long ragged black leather coat crossed with buckled straps over a black "
+                   "buckled bodysuit, clawed iron gauntlets, trailing rusted chains, and "
+                   "heavy black boots",
+        "covers_face": True,
+        "mask": "a rusted iron visor crowned with tall jagged spikes that covers the eyes "
+                "completely, above a bone-white face with a huge ragged black-lipped grin of "
+                "bared teeth",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "porcelain"},
+    },
+    "Damian Wayne": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a red armored tunic with a round yellow R emblem on the chest, a black "
+                   "hooded cape with a bright yellow lining, green sleeves and trousers, a "
+                   "green domino mask, blue studded gauntlets, and tall dark blue lace-up "
+                   "boots",
+        "unmasked_costume": "a red armored tunic with a round yellow R emblem on the chest, a "
+                            "black hooded cape with a bright yellow lining, green sleeves and "
+                            "trousers, blue studded gauntlets, and tall dark blue lace-up "
+                            "boots",
+        "costume_back": "a black hooded cape falling down the back over green trousers and "
+                        "tall dark blue lace-up boots",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "hair_style": "tall spikes", "eye_color": "green",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "short", "skin_tone": "light medium"},
+        "prop": "a katana",
+    },
+    "Red Robin": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a red armored tunic with crossed black-and-gold bandoliers and a round "
+                   "golden bird emblem, a black utility belt, black tights, black gauntlets, "
+                   "black boots, and a long black scalloped cape",
+        "aliases": ["Tim Drake"],
+        "covers_face": True,
+        "mask": "a smooth black cowl covering the head down to the nose, with narrow white "
+                "eyes and the jaw bare",
+        "costume_back": "a long black scalloped cape covering the back, over black tights and "
+                        "black boots",
+        "mask_back": "a smooth black cowl covering the whole back of the head",
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "bright blue"},
+        "prop": "a long black bo staff",
+    },
+    "Spoiler": {
+        "franchise": "DC",
+        "gender": "Female",
+        "costume": "a black bodysuit with bright purple side panels and a black bat emblem "
+                   "across the chest, a purple hood and long purple cape, a black mask over "
+                   "the nose and mouth, long purple gauntlets, and a purple belt with large "
+                   "pouches",
+        "aliases": ["Stephanie Brown"],
+        "unmasked_costume": "a black bodysuit with bright purple side panels and a black bat "
+                            "emblem across the chest, a purple hood and long purple cape, "
+                            "long purple gauntlets, and a purple belt with large pouches",
+        "costume_back": "a purple hood and a long purple cape covering the back over a black "
+                        "bodysuit",
+        "signature": {"hair_color": "golden blonde", "hair_length": "mid back",
+                      "hair_texture": "loosely wavy", "hair_style": "worn down",
+                      "eye_color": "bright blue"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "prop": "a long metal bo staff",
+    },
+    "Azrael": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a crimson-and-black armored bodysuit, a golden plate shoulder guard, "
+                   "bulky golden gauntlets with long blades wreathed in flame, a golden belt, "
+                   "red armored boots, and a long ragged crimson cape",
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a deep crimson hood over a crimson mask with narrow white eyes",
+        "costume_back": "a long ragged crimson cape covering the back, bulky golden "
+                        "gauntlets, and red armored boots",
+        "mask_back": "a deep crimson hood",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "golden blonde", "hair_length": "ear length",
+                     "eye_color": "bright blue", "facial_hair": "clean shaven"},
+    },
+    "Hush": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a long grey-brown trench coat with the collar turned up and the belt "
+                   "tied, a dark shirt, dark trousers, dark red leather gloves, and black "
+                   "boots",
+        "covers_face": True,
+        "mask": "a head wrapped completely in white surgical bandages, with only the eyes and "
+                "mouth showing",
+        "mask_back": "a head wrapped completely in white surgical bandages",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "bright red", "hair_length": "very short",
+                     "eye_color": "bright blue"},
+        "prop": "a pair of steel pistols",
+    },
+    "Black Mask": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a black pinstriped double-breasted suit over a white shirt and a dark "
+                   "necktie, and white leather gloves",
+        "covers_face": True,
+        "mask": "a bald jet-black skull for a head, with sunken red-rimmed eyes and a lipless "
+                "grin of bared yellowed teeth",
+        "mask_back": "a smooth bald jet-black head",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a steel pistol",
+    },
+    "Professor Pyg": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a white shirt with the sleeves rolled up and a black bow tie, a long "
+                   "black butcher's apron, black rubber gloves, dark trousers, and black "
+                   "shoes",
+        "covers_face": True,
+        "mask": "a rubbery pink pig mask covering the whole head, with floppy ears, a "
+                "wrinkled snout and small eye holes",
+        "physique": {"body_type": "plump", "height": "average height", "skin_tone": "fair"},
+    },
+    "Steel": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a full suit of polished silver plate armor with a raised S shield on the "
+                   "chest, silver gauntlets and boots, and a long flowing red cape",
+        "covers_face": True,
+        "covers_body": True,
+        "mask": "a polished silver helmet shaped like a stern human face",
+        "costume_back": "a long flowing red cape over a full suit of polished silver plate "
+                        "armor",
+        "mask_back": "a smooth polished silver helmet",
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "dark brown",
+                     "hair_color": "jet black", "hair_length": "buzzed very short"},
+        "prop": "a huge steel sledgehammer",
+    },
+    "Superboy": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a tight black T-shirt with a large red S shield on the chest, dark blue "
+                   "jeans, a black belt with a silver buckle, and black boots",
+        "aliases": ["Kon-El", "Conner Kent"],
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "hair_style": "textured crop", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+    },
+    "General Zod": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a steel-grey Kryptonian military uniform with a high collar and a black "
+                   "panel down the chest and sides, a grey belt with an oval crest, black "
+                   "gloves, and black boots",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "hair_style": "slicked back", "eye_color": "dark brown",
+                      "facial_hair": "van dyke"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a glossy black tunic with a deep open neckline and billowing "
+                           "sleeves, matching black trousers, and black boots",
+            },
+        ],
+        "costume_names": ["Superman II"],
+        "costume_weights": [2, 1],
+    },
+    "Doomsday": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a torn dark green containment suit bound with broken steel cables and "
+                   "hoops, over smooth, flawless ash-grey skin split by jagged white bone "
+                   "spurs at the shoulders, elbows, knees and knuckles",
+        "covers_face": True,
+        "covers_body": True,
+        "subject": "monstrous alien",
+        "size_scale": "large",
+        "scale_prose": "enormously tall and massive",
+        "mask": "an ash-grey monstrous head with bony ridges along the brow and jaw, burning "
+                "red eyes, bared jagged teeth, and long white hair",
+        "physique": {"body_type": "stocky", "height": "very tall"},
+    },
+    "Metallo": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a gleaming skeletal silver robot body of exposed pistons, ribs and "
+                   "cables, with a glowing green kryptonite crystal set in an open cavity in "
+                   "the chest",
+        "covers_face": True,
+        "covers_body": True,
+        "subject": "humanoid robot",
+        "mask": "a gleaming silver metal skull with glowing green eyes and bared metal teeth",
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "Mister Miracle": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a red bodysuit with yellow sleeves and a yellow collar piece, green "
+                   "gloves, green trunks, green boots, a white segmented belt, matching white "
+                   "cuffs, and a long green cape",
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a red full-head cowl with a yellow face panel and dark eye openings",
+        "costume_back": "a long green cape covering the back, red leggings, and green boots",
+        "mask_back": "a smooth red cowl covering the whole back of the head",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "jet black", "hair_length": "very short",
+                     "eye_color": "bright blue"},
+    },
+    "Mister Terrific": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a sleeveless white bodysuit with black shoulder and side panels and red "
+                   "piping, a black jacket with the red words FAIR PLAY down each sleeve worn "
+                   "open, black fingerless gloves, white boots, and a glossy black T-shaped "
+                   "mask across the brow and down the nose",
+        "signature": {"hair_color": "jet black", "hair_length": "buzzed very short",
+                      "hair_style": "fade", "eye_color": "dark brown",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "dark brown"},
+        "prop": "several small silver metal spheres hovering around the hands",
+    },
+    "Metamorpho": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "black trunks with a wide pale blue belt, over a bare body divided into "
+                   "four colors: a red right arm and side of the chest, a purple left arm and "
+                   "side of the chest, a brown rocky right leg, and a glassy pale blue left "
+                   "leg",
+        "anatomy_note": "a bald chalk-white head with heavy black brows and sunken eyes",
+        "bald": True,
+        "body_paint": True,
+        "skin": "four-colored",
+        "signature": {"facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "fitness_level": "muscular"},
+    },
+    "Deadman": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a skintight red bodysuit with a large white letter D on the front, a huge "
+                   "pointed red collar lined in black, red gloves, and red boots, over smooth, flawless "
+                   "bone-white skin",
+        "body_paint": True,
+        "skin": "bone-white",
+        "anatomy_note": "a bald skull-like head with hollow eye sockets and gaunt cheeks",
+        "bald": True,
+        "eyes": "blank white",
+        "signature": {"facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "Phantom Stranger": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a dark blue suit over a white turtleneck, a wide-brimmed dark blue "
+                   "fedora, a long dark blue cloak clasped with a gold chain, a round gold "
+                   "medallion, white gloves, and black shoes",
+        "anatomy_note": "a band of deep shadow covering the upper face",
+        "costume_back": "a long dark blue cloak falling to the ankles and a wide-brimmed dark "
+                        "blue fedora",
+        "eyes": "blank white",
+        "signature": {"hair_color": "white", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+    },
+    "Jonah Hex": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a weathered grey double-breasted cavalry jacket, a battered brown "
+                   "wide-brimmed hat, a red neckerchief, a low-slung brown gun belt with two "
+                   "holsters, worn grey trousers, and scuffed brown boots with spurs",
+        "anatomy_note": "a badly burned right side of the face, with a bulging lidless eye "
+                        "and a strip of scarred flesh stretched across the corner of the "
+                        "mouth",
+        "signature": {"hair_color": "medium brown", "hair_length": "shoulder length",
+                      "hair_style": "worn down", "eye_color": "pale blue",
+                      "facial_hair": "stubble"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "light medium"},
+        "prop": "a pair of long-barreled revolvers",
+    },
+    "Captain Atom": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a seamless liquid-silver metal skin covering the whole body, a red "
+                   "starburst emblem on the chest, and red metallic gloves and boots",
+        "body_paint": True,
+        "skin": "shining silver",
+        "eyes": "glowing orange",
+        "signature": {"hair_color": "silver", "hair_length": "very short",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "Ocean Master": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a purple scale-patterned top with a white manta ray emblem on the chest, "
+                   "crimson tights, a white belt with a round buckle, golden finned cuffs, "
+                   "crimson boots, and a long crimson cape with a high collar",
+        "covers_face": True,
+        "mask": "a golden helmet with tall curved fins like sea spines, shading the eyes and "
+                "covering all but the mouth",
+        "costume_back": "a long crimson cape with a high collar covering the back, and "
+                        "crimson boots",
+        "mask_back": "a golden helmet with tall curved fins",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "jet black", "hair_length": "very short"},
+        "prop": "a golden trident",
+    },
+    "Magog": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "battered golden plate armor over a red tunic crossed with brown leather "
+                   "straps, one arm encased in golden metal, a wide belt with pouches, red "
+                   "leggings, and tall strapped boots",
+        "anatomy_note": "two heavy golden ram horns curling back from the temples, and a scar "
+                        "across the right eye",
+        "signature": {"hair_color": "golden blonde", "hair_length": "shoulder length",
+                      "hair_style": "slicked back", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
+                     "fitness_level": "muscular"},
+        "prop": "a tall golden energy staff",
+    },
+    "Talon": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "black leather assassin's armor with gold piping, a cross-chest bandolier "
+                   "of throwing knives, sheathed swords crossed on the back, black gauntlets, "
+                   "and black armored boots",
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a black hood over a black owl mask with round glowing goggle lenses ringed "
+                "in gold and a small curved golden beak",
+        "mask_back": "a black leather hood",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "very pale"},
+        "prop": "a pair of curved daggers",
+    },
+    "Phantasm": {
+        "franchise": "DC",
+        "gender": "Female",
+        "costume": "a tattered dark grey hooded cloak over a dark grey bodysuit, and a heavy "
+                   "gauntlet on the right hand fitted with a curved scythe blade",
+        "aliases": ["Andrea Beaumont"],
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a dark grey hood over a pale grey skull-shaped mask with narrow white eyes "
+                "and slits for a mouth",
+        "mask_back": "a tattered dark grey hood",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "auburn", "hair_length": "shoulder length",
+                     "eye_color": "bright blue"},
+    },
+    "Red Tornado": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a metallic red bodysuit with crossed yellow stripes and a round yellow T "
+                   "emblem on the chest, a yellow belt, and a long blue cape with a tall "
+                   "pointed collar",
+        "covers_face": True,
+        "covers_body": True,
+        "subject": "humanoid android",
+        "mask": "a smooth crimson metal android head with a yellow arrow stripe down the "
+                "forehead and glowing eyes",
+        "costume_back": "a long blue cape with a tall pointed collar covering the back",
+        "mask_back": "a smooth crimson metal head",
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "The Question": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a long brown trench coat over a matching brown suit, a pale blue shirt, a "
+                   "yellow necktie, a brown fedora, brown gloves, and brown shoes",
+        "aliases": ["Vic Sage"],
+        "covers_face": True,
+        "mask": "a completely blank smooth skin-colored mask with no eyes, nose or mouth",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "auburn", "hair_length": "very short"},
+    },
+    "Solomon Grundy": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a ragged torn black suit jacket and shredded trousers held by a rope "
+                   "belt, over smooth, flawless corpse-grey skin on a hulking body",
+        "anatomy_note": "a heavy-browed corpse-grey face with sunken eyes",
+        "size_scale": "large",
+        "scale_prose": "enormously tall and hulking",
+        "body_paint": True,
+        "skin": "corpse-grey",
+        "signature": {"hair_color": "white", "hair_length": "jaw length",
+                      "hair_style": "natural and unstyled", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "stocky", "height": "very tall"},
+    },
+    "Jo Mullein": {
+        "franchise": "DC",
+        "gender": "Female",
+        "costume": "a fitted black-and-green bodysuit with a round white Green Lantern emblem "
+                   "on the chest, white gloves, a wide white belt with a round buckle, a "
+                   "glowing green power ring, and a translucent green mask rising into "
+                   "pointed fins",
+        "aliases": ["Green Lantern (Jo Mullein)"],
+        "unmasked_costume": "a fitted black-and-green bodysuit with a round white Green "
+                            "Lantern emblem on the chest, white gloves, a wide white belt "
+                            "with a round buckle, and a glowing green power ring",
+        "signature": {"hair_color": "jet black", "hair_length": "very short",
+                      "hair_texture": "coily", "hair_style": "faux hawk",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "dark brown"},
+        "costumes": [
+            {
+                "costume": "an open black jacket over a cropped white T-shirt with a glowing "
+                           "green circle emblem on the chest, ripped blue jeans, a glowing "
+                           "green power ring, and white sneakers",
+                "signature": {"hair_color": "jet black", "hair_length": "mid back",
+                              "hair_style": "box braids", "eye_color": "dark brown"},
+            },
+        ],
+        "costume_names": ["Absolute"],
+        "costume_weights": [2, 1],
+    },
+    "Mister Mxyzptlk": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a bright orange belted tunic with a round green badge, matching orange "
+                   "tights, a tiny purple bowler hat, a purple collar and shoulders, purple "
+                   "gloves, and pointed purple boots",
+        "anatomy_note": "a big bald dome of a head with wild tufts of white hair sticking out "
+                        "at both sides",
+        "subject": "mischievous imp",
+        "size_scale": "tiny",
+        "scale_prose": "barely three feet tall",
+        "physique": {"body_type": "petite and slim", "height": "very petite",
+                     "skin_tone": "fair"},
+    },
+    "Animal Man": {
+        "franchise": "DC",
+        "gender": "Male",
+        "costume": "a skintight orange bodysuit with a large blue letter A emblem across the "
+                   "chest, an open dark blue leather jacket, blue gloves, blue boots, and "
+                   "orange-tinted goggles",
+        "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                      "hair_style": "textured crop", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+    },
+    "Carrie Kelley": {
+        "franchise": "DC",
+        "gender": "Female",
+        "costume": "a red sleeveless tunic with a small round R emblem and yellow lacing over "
+                   "green short sleeves, a green belt, green gloves, a long bright yellow "
+                   "cape, pointed green pixie boots, and round green-tinted glasses",
+        "costume_back": "a long bright yellow cape covering the back and pointed green pixie "
+                        "boots",
+        "signature": {"hair_color": "copper", "hair_length": "very short",
+                      "hair_style": "natural and unstyled", "eye_color": "green"},
+        "physique": {"body_type": "slim", "height": "short", "skin_tone": "fair"},
+    },
+    "Spider-Man 2099": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a skintight dark blue bodysuit with a jagged red skull-shaped spider "
+                   "emblem covering the chest, and red blades rising from the forearms",
+        "aliases": ["Miguel O'Hara"],
+        "covers_face": True,
+        "covers_skin": True,
+        "subject": "faceless masked vigilante",
+        "mask": "a dark blue full-head mask with large sharp red markings around the eyes "
+                "sweeping down to the jaw",
+        "costume_back": "a skintight dark blue bodysuit with a short ragged silver web cape "
+                        "between the shoulders, and red blades rising from the forearms",
+        "mask_back": "a plain dark blue mask covering the whole back of the head and neck",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "light medium",
+                     "hair_color": "medium brown", "hair_length": "very short",
+                     "facial_hair": "clean shaven"},
+    },
+    "Spider-Man Noir": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a long black double-breasted trench coat with the collar turned up over a "
+                   "black turtleneck and a buttoned vest, a wide belt, black leather gloves, "
+                   "dark trousers, and tall lace-up boots",
+        "covers_face": True,
+        "covers_skin": True,
+        "subject": "faceless masked detective",
+        "mask": "a black knit full-head mask with large round white goggle lenses, under a "
+                "black fedora",
+        "mask_back": "a black knit mask covering the back of the head, under a black fedora",
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "dark brown", "hair_length": "very short"},
+        "prop": "a heavy black revolver",
+    },
+    "Scarlet Spider": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a skintight plain red bodysuit under a torn sleeveless blue hooded "
+                   "sweatshirt with a large black spider emblem on the front, chunky silver "
+                   "web-shooters on both wrists, and a belt of silver pouches",
+        "aliases": ["Ben Reilly"],
+        "covers_face": True,
+        "covers_skin": True,
+        "subject": "faceless masked vigilante",
+        "mask": "a plain red full-head mask with large white teardrop eye lenses",
+        "mask_back": "a plain red mask covering the whole back of the head and neck",
+        "physique": {"body_type": "lean", "height": "average height", "skin_tone": "fair",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "medium brown"},
+    },
+    "Peni Parker": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a dark navy dotted sweater vest with crossed pink and teal piping over a "
+                   "white collared shirt, a pleated navy plaid skirt, dark knee-high socks "
+                   "with pink stripes, and pink sneakers",
+        "signature": {"hair_color": "jet black", "hair_length": "chin length bob",
+                      "hair_texture": "pin straight", "hair_style": "blunt bangs",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "petite and slim", "height": "short", "skin_tone": "fair"},
+    },
+    "Spider-Ham": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a skintight red and blue spider bodysuit with black webbing lines across "
+                   "the red and a small black spider emblem on the chest, red gloves, and red "
+                   "boots",
+        "aliases": ["Peter Porker"],
+        "covers_face": True,
+        "covers_body": True,
+        "subject": "cartoon pig superhero",
+        "mask": "a round cartoon pig's head sealed in a red spider mask with black webbing "
+                "lines, two pointed pig ears, a big round red snout, and large white eye "
+                "lenses",
+        "physique": {"body_type": "stocky", "height": "very petite"},
+    },
+    "Madame Web": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a floor-length long-sleeved crimson dress with a high neck and thin white "
+                   "web lines running across it, and a black blindfold visor covering both "
+                   "eyes",
+        "signature": {"hair_color": "white", "hair_length": "shoulder length",
+                      "hair_style": "worn down"},
+        "physique": {"body_type": "slender", "height": "average height",
+                     "skin_tone": "very pale"},
+    },
+    "Knull": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "glossy black living armor streaked with bright red, a white spiral dragon "
+                   "emblem across the chest, huge jagged bone-white shoulder plates, and "
+                   "clawed gauntlets",
+        "anatomy_note": "a gaunt chalk-white face with sharp fangs and black-ringed eyes",
+        "eyes": "glowing red",
+        "body_paint": True,
+        "skin": "chalk-white",
+        "signature": {"hair_color": "white", "hair_length": "waist length",
+                      "hair_style": "windswept", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall"},
+        "prop": "a jagged black longsword",
+    },
+    "Hobgoblin": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a bright orange tunic with a wide brown belt over a dark blue "
+                   "scale-patterned bodysuit, a long ragged orange hooded cape, a brown "
+                   "leather satchel across the chest, orange gloves, and orange boots",
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a yellow-green goblin mask with pointed ears, glowing red eyes and a wide "
+                "jagged grin, under an orange hood",
+        "costume_back": "a long ragged orange hooded cape covering the back, and orange boots",
+        "mask_back": "a raised ragged orange hood",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a grinning pumpkin bomb",
+    },
+    "Scorpion (Marvel)": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a full-body suit of segmented green armor plates with black joints and "
+                   "green clawed gauntlets, and a long jointed mechanical tail curling up "
+                   "behind with a sharp stinger at the tip",
+        "aliases": ["Mac Gargan"],
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a segmented green full-head mask with narrow glowing eyes and the mouth bare",
+        "costume_back": "a full-body suit of segmented green armor plates with a long jointed "
+                        "mechanical tail growing from the base of the spine and curling up to "
+                        "a sharp stinger",
+        "mask_back": "a segmented green mask covering the whole back of the head",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "dark brown", "hair_length": "buzzed very short"},
+    },
+    "Shocker": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a thick quilted mustard-yellow bodysuit with maroon vest panels and "
+                   "maroon leg guards, a white segmented belt, and heavy golden vibrating "
+                   "gauntlets",
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a quilted mustard-yellow full-head mask with a maroon panel over the face "
+                "and narrow white eyes",
+        "mask_back": "a quilted mustard-yellow mask covering the back of the head",
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair",
+                     "hair_color": "medium brown", "hair_length": "very short"},
+    },
+    "The Lizard": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a torn white lab coat hanging open over a bare scaled chest and ragged "
+                   "purple trousers, all over an even hide of bright green reptile scales, "
+                   "with clawed hands and feet and a long thick green tail",
+        "covers_face": True,
+        "covers_body": True,
+        "subject": "humanoid lizard",
+        "size_scale": "large",
+        "scale_prose": "hulking and nearly seven feet tall",
+        "mask": "a scaly green lizard's head with a long snout full of sharp teeth and small "
+                "red slitted eyes",
+        "physique": {"body_type": "athletic", "height": "very tall"},
+    },
+    "Prowler": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a dark green and black armored bodysuit with purple shoulder and thigh "
+                   "panels, a long purple cape, and huge purple mechanical claw gauntlets",
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a sharp-edged purple full-head mask with glowing slitted eyes under a purple "
+                "hood",
+        "costume_back": "a long purple cape covering the back over a dark green and black "
+                        "armored bodysuit, and huge purple claw gauntlets",
+        "mask_back": "a raised purple hood",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "dark brown",
+                     "hair_color": "jet black", "hair_length": "buzzed very short"},
+    },
+    "Mephisto": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a skintight crimson bodysuit, a crimson waist sash, and a long flowing "
+                   "crimson cloak with a huge flared pointed collar, over smooth, flawless "
+                   "bright red skin",
+        "anatomy_note": "a sharp-featured devil's face with pointed ears, arched brows and long fangs",
+        "body_paint": True,
+        "skin": "bright red",
+        "eyes": "glowing yellow",
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_style": "slicked back"},
+        "physique": {"body_type": "athletic", "height": "very tall"},
+    },
+    "Dormammu": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a dark red and black segmented armored bodysuit with broad ridged "
+                   "shoulders and a wide belt, wreathed in fire at the hands and shoulders",
+        "covers_face": True,
+        "covers_body": True,
+        "subject": "flaming demon lord",
+        "mask": "a dark cracked head completely engulfed in roaring orange flames, with two "
+                "burning slits for eyes",
+        "physique": {"body_type": "athletic", "height": "very tall"},
+    },
+    "Clea": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a dark purple high-necked leotard with web-like lines, violet "
+                   "web-patterned tights, long dark purple gloves, a dark hip sash, and a "
+                   "flowing dark violet cape",
+        "signature": {"hair_color": "silver", "hair_length": "jaw length",
+                      "hair_texture": "loosely wavy", "hair_style": "worn down",
+                      "eye_color": "pale blue"},
+        "physique": {"body_type": "hourglass", "height": "tall", "skin_tone": "fair"},
+    },
+    "Elsa Bloodstone": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a skintight orange long-sleeved bodysuit, a long worn grey-brown coat "
+                   "slipping off the shoulders, two wide grey utility belts with pouches and "
+                   "a thigh holster, orange gloves, and black thigh-high boots, with a "
+                   "glowing red gem on a choker",
+        "signature": {"hair_color": "copper", "hair_length": "slightly past shoulders",
+                      "hair_texture": "wavy", "hair_style": "windswept", "eye_color": "green"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "prop": "a sawn-off double-barreled shotgun",
+    },
+    "Morbius": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a dark blue-black skintight bodysuit split open to the waist under a tall "
+                   "pointed red collar, with ragged red wings of cloth under the arms, a red "
+                   "belt, and dark boots, over smooth, flawless chalk-white skin",
+        "anatomy_note": "a gaunt vampire's face with a flat pushed-in nose, long fangs and "
+                        "pointed ears",
+        "body_paint": True,
+        "skin": "chalk-white",
+        "eyes": "glowing red",
+        "signature": {"hair_color": "jet black", "hair_length": "shoulder length",
+                      "hair_style": "windswept", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "U.S. Agent": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a black armored bodysuit with a white star on the chest above "
+                   "red-and-white horizontal stripes, red gloves, red boots, and a wide belt",
+        "covers_face": True,
+        "mask": "a black cowl covering the head down to the nose, with the jaw bare",
+        "mask_back": "a plain black cowl covering the back of the head",
+        "aliases": ["John Walker"],
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue", "facial_hair": "clean shaven"},
+        "prop": "a round metal shield ringed in red, white and black",
+    },
+    "Red Guardian": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a red-and-black bodysuit with a large white star on the chest, a white "
+                   "belt with a star buckle, red gloves, and tall silver armored boots",
+        "covers_face": True,
+        "mask": "a dark red cowl with a white star on the forehead, covering the head down to "
+                "the nose",
+        "mask_back": "a plain dark red cowl covering the back of the head",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "medium brown", "hair_length": "very short",
+                     "eye_color": "bright blue"},
+        "prop": "a round red shield with a white star in the middle",
+    },
+    "Sentry": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a skintight golden-yellow bodysuit, a long dark blue cape, dark blue "
+                   "gloves and boots, and a dark blue belt with an S-shaped buckle",
+        "costume_back": "a long dark blue cape covering the back over a golden-yellow "
+                        "bodysuit, and dark blue boots",
+        "signature": {"hair_color": "golden blonde", "hair_length": "shoulder length",
+                      "hair_style": "worn down", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+    },
+    "Adam Warlock": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a skintight dark red and black bodysuit with a golden lightning-shaped "
+                   "emblem on the chest, golden cuffs, and a long red cape with a high "
+                   "collar, over smooth, flawless golden skin",
+        "body_paint": True,
+        "skin": "golden",
+        "eyes": "blank white",
+        "signature": {"hair_color": "golden blonde", "hair_length": "very short",
+                      "hair_style": "slicked back", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall"},
+        "prop": "a tall wooden staff",
+    },
+    "Beta Ray Bill": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a dark blue armored tunic with four round silver discs, a wide golden "
+                   "belt, dark blue trousers, golden gauntlets, tall golden boots, and a long "
+                   "red cape, over smooth, flawless orange skin",
+        "covers_face": True,
+        "subject": "alien warrior",
+        "size_scale": "large",
+        "scale_prose": "powerfully built and nearly seven feet tall",
+        "mask": "a hairless orange alien head shaped like a horse's skull with bared square "
+                "teeth, under a silver winged helmet",
+        "costume_back": "a long red cape covering the back, golden gauntlets, and tall golden "
+                        "boots",
+        "mask_back": "a silver winged helmet",
+        "physique": {"body_type": "athletic", "height": "very tall"},
+        "prop": "a huge golden war hammer on a wooden handle",
+    },
+    "Kate Bishop": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a sleeveless purple tactical top with a quiver strap across the chest, "
+                   "dark purple leggings with a thigh pouch, black armguards and fingerless "
+                   "gloves, purple sunglasses pushed up on the forehead, and purple lace-up "
+                   "boots",
+        "signature": {"hair_color": "jet black", "hair_length": "mid back",
+                      "hair_style": "braided ponytail", "eye_color": "bright blue"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "prop": "a purple recurve bow with an arrow drawn",
+    },
+    "Cloak": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a vast hooded midnight-black cloak lined in blue that falls to the floor "
+                   "and billows open onto swirling empty darkness, fastened at the neck with "
+                   "a large oval clasp",
+        "aliases": ["Tyrone Johnson"],
+        "covers_hair": True,
+        "signature": {"facial_hair": "clean shaven"},
+        "physique": {"body_type": "slender", "height": "very tall", "skin_tone": "dark brown",
+                     "eye_color": "dark brown"},
+    },
+    "Dagger": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a skintight white catsuit with a dagger-shaped cutout down the front, a "
+                   "high open collar, and white gloves, and white boots",
+        "aliases": ["Tandy Bowen"],
+        "anatomy_note": "a white crescent-shaped mark curving around the right eye",
+        "signature": {"hair_color": "platinum blonde", "hair_length": "mid back",
+                      "hair_style": "high ponytail", "eye_color": "bright blue"},
+        "physique": {"body_type": "slender", "height": "average height", "skin_tone": "fair"},
+        "prop": "glowing daggers of white light",
+    },
+    "Havok": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a seamless skintight black bodysuit with white concentric circles "
+                   "spreading across the chest, and a black headpiece framing the face with "
+                   "two short prongs at the brow",
+        "signature": {"hair_color": "golden blonde", "hair_length": "very short",
+                      "hair_style": "textured crop", "eye_color": "medium brown",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a black bodysuit with bold yellow chevron panels down the front "
+                           "under an open yellow jacket, black gloves, and yellow boots",
+            },
+        ],
+        "costume_names": ["Yellow jacket"],
+        "costume_weights": [2, 1],
+    },
+    "Madelyne Pryor": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a black strapless bustier with gold trim, a long black skirt slit high on "
+                   "both sides under a pointed gold belt, long black gloves, black thigh-high "
+                   "boots, spiked gold shoulder pieces, a tall pointed gold crown, and a long "
+                   "tattered crimson cape",
+        "aliases": ["Goblin Queen"],
+        "signature": {"hair_color": "deep red", "hair_length": "waist length",
+                      "hair_texture": "wavy", "hair_style": "worn down", "eye_color": "green"},
+        "physique": {"body_type": "hourglass", "height": "tall", "skin_tone": "fair"},
+    },
+    "Lady Deathstrike": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a sleeveless black-and-yellow leather vest open at the neck, orange "
+                   "wrappings around the forearms, an orange belt, and black leather trousers",
+        "anatomy_note": "fingers that end in long curved metal claws, five on each hand",
+        "signature": {"hair_color": "jet black", "hair_length": "chin length bob",
+                      "hair_texture": "pin straight", "hair_style": "side-swept bangs",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "light"},
+        "costumes": [
+            {
+                "costume": "a tan sleeveless tunic over a red leotard, billowing white "
+                           "sleeves, a red patterned headband tied at the back, and tan "
+                           "wrapped leggings and boots",
+                "signature": {"hair_color": "jet black", "hair_length": "mid back",
+                              "hair_texture": "pin straight", "hair_style": "worn down",
+                              "eye_color": "dark brown"},
+            },
+        ],
+        "costume_names": ["Classic"],
+        "costume_weights": [2, 1],
+    },
+    "Omega Red": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "crimson-and-white segmented armor with heavy black shoulder straps, a "
+                   "wide pouched harness, and long coiling segmented metal tentacles hanging "
+                   "from both wrists, over smooth, flawless bone-white skin",
+        "anatomy_note": "black markings around the eyes and a small omega sign on the forehead",
+        "body_paint": True,
+        "skin": "bone-white",
+        "eyes": "glowing red",
+        "signature": {"hair_color": "golden blonde", "hair_length": "mid back",
+                      "hair_style": "high ponytail", "facial_hair": "clean shaven"},
+        "physique": {"body_type": "athletic", "height": "very tall",
+                     "fitness_level": "muscular"},
+    },
+    "Lady Deadpool": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a skintight red and black tactical bodysuit, a belt with a round buckle "
+                   "and tan pouches, tan thigh straps, black gloves, and two katanas crossed "
+                   "on the back",
+        "aliases": ["Wanda Wilson"],
+        "covers_face": True,
+        "covers_skin": True,
+        "mask": "a red full-head mask with large black eye patches and white eyes, with a "
+                "long golden blonde ponytail pulled through the crown",
+        "costume_back": "a skintight red and black tactical bodysuit with two katanas "
+                        "sheathed crosswise on the back, and a belt of tan pouches",
+        "mask_back": "a red full-head mask with a long golden blonde ponytail pulled through "
+                     "the crown",
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair",
+                     "hair_color": "golden blonde", "hair_length": "mid back"},
+    },
+    "Cosmic Ghost Rider": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a black armored space suit with tall silver-and-orange spikes across the "
+                   "shoulders, glowing white bands at the wrists, a round belt buckle, heavy "
+                   "black boots, and long red-hot chains wrapped around the body",
+        "covers_face": True,
+        "covers_body": True,
+        "subject": "flaming skeleton rider",
+        "mask": "a bare grinning skull burning with orange fire inside a clear glass dome "
+                "helmet",
+        "physique": {"body_type": "athletic", "height": "tall"},
+    },
+    "Ironheart": {
+        "franchise": "Marvel",
+        "gender": "Female",
+        "costume": "a sleek suit of magenta-red and black powered armor with thin gold trim, "
+                   "a glowing heart-shaped reactor in the chest, and glowing blue palms",
+        "aliases": ["Riri Williams"],
+        "covers_face": True,
+        "covers_body": True,
+        "mask": "a magenta-red helmet with a golden faceplate and glowing narrow eyes",
+        "mask_back": "a smooth magenta-red helmet",
+        "physique": {"body_type": "slender", "height": "average height",
+                     "skin_tone": "dark brown", "hair_color": "jet black",
+                     "hair_length": "shoulder length", "hair_texture": "coily",
+                     "eye_color": "dark brown"},
+    },
+    "Crossbones": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a black sleeveless tactical vest with two huge crossed white bones "
+                   "painted across the chest, a black pouch belt, black cargo trousers, black "
+                   "fingerless gloves, and combat boots",
+        "covers_face": True,
+        "mask": "a black hood-like mask painted with a white skull over the face",
+        "mask_back": "a plain black mask covering the back of the head",
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
+                     "hair_color": "jet black", "hair_length": "very short"},
+        "prop": "a black assault rifle",
+    },
+    "Heimdall": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "ornate golden plate armor with broad curved shoulder guards, a tall "
+                   "golden helmet with two wide sweeping horns, a dark red cloth skirt, "
+                   "golden gauntlets, and a long red cape",
+        "covers_hair": True,
+        "eyes": "glowing amber",
+        "signature": {"facial_hair": "short beard"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "dark brown"},
+        "prop": "a huge golden greatsword held point down",
+    },
+    "Odin": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "ornate golden plate armor with a broad belt, a thick fur mantle, a long "
+                   "red cape, golden gauntlets, a tall golden helmet with two huge curling "
+                   "horns, and a golden eyepatch over the right eye",
+        "signature": {"hair_color": "white", "hair_length": "shoulder length",
+                      "hair_style": "worn down", "eye_color": "bright blue",
+                      "facial_hair": "full beard"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair"},
+        "prop": "a long golden spear",
+    },
+    "Wiccan": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a dark blue bodysuit scattered with tiny glowing stars, a ragged red "
+                   "hooded cape, a silver headband, silver bracers, and dark boots",
+        "aliases": ["Billy Kaplan"],
+        "signature": {"hair_color": "jet black", "hair_length": "ear length",
+                      "hair_style": "natural and unstyled", "eye_color": "bright blue",
+                      "facial_hair": "clean shaven"},
+        "physique": {"body_type": "slim", "height": "average height", "skin_tone": "fair"},
+    },
+    "Captain Britain": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "costume": "a red, white and blue bodysuit with a red chest and red upper arms, white "
+                   "shoulders and white tights, white gauntlets, and tall blue boots with "
+                   "white flared cuffs",
+        "aliases": ["Brian Braddock"],
+        "covers_face": True,
+        "mask": "a red cowl marked with thin white and blue lines like the Union Jack, "
+                "covering the head down to the nose",
+        "mask_back": "a red cowl covering the back of the head",
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
+                     "hair_color": "golden blonde", "hair_length": "very short",
+                     "eye_color": "bright blue", "facial_hair": "clean shaven"},
+    },
 }
 
 
@@ -34114,6 +36535,7 @@ _CATEGORY_FRANCHISES: dict[str, tuple[str, ...]] = {
         "Beyond Good & Evil", "Sekiro: Shadows Die Twice", "Disco Elysium",
         "Streets of Rage",  # 2.15.0
         "P.N.03",  # 2.18.0
+        "Grand Theft Auto",  # 2.21.0
     ),
     "Fantasy & Literature": (
         "The Lord of the Rings", "Harry Potter", "Game of Thrones", "The Hunger Games",

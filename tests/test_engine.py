@@ -1251,12 +1251,14 @@ class CosplayerTests(unittest.TestCase):
     def test_full_character_invents_nothing_about_the_person(self):
         # 2.14.0: whatever the entry does not state about the person goes unsaid, the
         # entry's own pins win, and Costume only keeps randomizing the wearer.
-        full = json.loads(build_cosplayer_json("M. Bison", 0, look_level="Full character"))
+        full = json.loads(build_cosplayer_json("M. Bison", 0, look_level="Full character",
+                                               look="Main look"))
         self.assertEqual(full["Demographics"]["ethnicity"], "None")
         self.assertEqual(full["Makeup"]["makeup_style"], "None")
         self.assertEqual(full["Hair"]["hair_color"],
                          COSPLAYERS["M. Bison"]["signature"]["hair_color"])
-        worn = json.loads(build_cosplayer_json("M. Bison", 0, look_level="Costume only"))
+        worn = json.loads(build_cosplayer_json("M. Bison", 0, look_level="Costume only",
+                                               look="Main look"))
         self.assertNotIn("ethnicity", worn.get("Demographics", {}))
         self.assertNotIn("age", worn.get("Demographics", {}))
 
@@ -6636,21 +6638,21 @@ class RandomPoolTests(unittest.TestCase):
         # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0, at 2.15.0, at 2.17.0 and at 2.21.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Other Mother',
-            (_RANDOM_ANY, 1): 'Dream of the Endless',
-            (_RANDOM_ANY, 2): 'Blackheart',
-            (_RANDOM_ANY, 3): 'Jin Sakai',
-            (_RANDOM_ANY, 4): 'Jessie (Toy Story)',
-            (_RANDOM_FEMALE, 0): 'Orchid',
-            (_RANDOM_FEMALE, 1): 'Ellie Williams',
-            (_RANDOM_FEMALE, 2): 'Black Mamba',
-            (_RANDOM_FEMALE, 3): 'Katniss Everdeen',
-            (_RANDOM_FEMALE, 4): 'Katara',
-            (_RANDOM_MALE, 0): 'Pain (Nagato)',
-            (_RANDOM_MALE, 1): 'Donald Duck',
-            (_RANDOM_MALE, 2): 'Bloodsport',
-            (_RANDOM_MALE, 3): 'Ikaris',
-            (_RANDOM_MALE, 4): 'IG-88',
+            (_RANDOM_ANY, 0): 'Nanoha Takamachi',
+            (_RANDOM_ANY, 1): 'Dolores Umbridge',
+            (_RANDOM_ANY, 2): 'Black Adam',
+            (_RANDOM_ANY, 3): 'Jack Box',
+            (_RANDOM_ANY, 4): 'Issei Hyoudou',
+            (_RANDOM_FEMALE, 0): 'Nia Honjo',
+            (_RANDOM_FEMALE, 1): 'Elizabeth (BioShock)',
+            (_RANDOM_FEMALE, 2): 'Black Cat',
+            (_RANDOM_FEMALE, 3): 'Kallen Stadtfeld',
+            (_RANDOM_FEMALE, 4): 'Kaguya Yamai',
+            (_RANDOM_MALE, 0): 'Mr. Hyde',
+            (_RANDOM_MALE, 1): 'Denji',
+            (_RANDOM_MALE, 2): 'Bishop',
+            (_RANDOM_MALE, 3): 'Harvey Birdman',
+            (_RANDOM_MALE, 4): 'Hannibal Lecter',
         }
         for (character, seed), name in expected.items():
             doc = json.loads(build_cosplayer_json(character, seed))

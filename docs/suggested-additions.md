@@ -95,7 +95,10 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Red She-Hulk in horned gold-and-crimson armor, the rockabilly and tactical game outfits | **Declined at 2.20.0 (looks).** No published art of the armor; the game outfits are ordinary clothes or a recolour of the main suit. |
 | Absolute Joker, Black Canary, Penguin, Lois Lane, John Stewart, Hal Jordan, Two-Face | **Declined at 2.20.0 (looks).** Plain clothes, or the same split suit Two-Face already wears. |
 | Absolute Green Arrow | **Declined as a look at 2.20.0.** He is a different person; a new entry would need its own case. |
-| Superman (Kingdom Come), Batman (Flashpoint), Captain America (Nomad) | **Declined at 2.20.0 (looks).** The first two repeat the main look with another emblem or a longer coat; no clear reference was found for the third. |
+| Batman (Flashpoint), Captain America (Nomad) | **Declined at 2.20.0 (looks).** The first repeats the main look with a longer coat; no clear reference was found for the second. (Superman's Kingdom Come look, declined here too, shipped at 2.21.0 with his older face.) |
+| Absolute Cheetah, Brainiac, Mr. Freeze, Alan Scott, Guy Gardner, Jessica Cruz, Ra's al Ghul, Firefly | **Declined at 2.21.0.** Plain clothes, a monster with nothing worn, or no full picture found. |
+| Kingdom Come Shazam, Power Girl, Aquaman, Spectre | **Declined at 2.21.0 (looks).** Too close to the main look, or no clear full-body picture. |
+| Mr. Knight, Elektra as Daredevil, Malice, Robbie Reyes, Ryu and Ken in Street Fighter 6, Nina and Kazuya in Tekken 8 | **Parked at 2.21.0 (looks).** Good candidates, but no full-body picture could be checked. Reopen with one. |
 | Druuna, Princess Teegra (Fire and Ice) | **Declined at 2.18.0.** Defined by nudity / tattered scraps or a minimal fur string-bikini with no stable SFW worn look; same bar as Naga the Serpent, Cutie Honey and Record of Ragnarok. |
 | Kate (Inner Workings), Zhalia Moon (Huntik: Secrets & Seekers), Alex Wilder, Gertrude Yorkes, Molly Hayes, Chase Stein (Marvel Runaways) | **Declined at 2.18.0.** Ordinary modern streetwear / casual teen dress once the name is gone (the Jessica Jones bar). `Nico Minoru` and `Karolina Dean` carry the Runaways. |
 | Masane Amaha (Witchblade) | **Declined at 2.18.0.** Bio-mechanical Witchblade armor spiraling from a right-arm gauntlet with a red eye gem duplicates the shipped `Sara Pezzini` silhouette in different colours. |
@@ -184,7 +187,15 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Seth, Dee Jay, Necro, Hakan (Street Fighter) | Bare-chested fighters whose remaining garment is trousers; the body alone does not separate them from shipped fighters. |
 | Reina (Tekken) | **Declined at 2.9.0.** Her outfit is a hooded zip-up sports jacket: ordinary modern dress, the Jessica Jones bar. The purple-tipped black bob does not carry her without the name. |
 | Armor King (Tekken) | **Declined at 2.9.0.** The shipped `King` jaguar-mask wrestler in darker colours: same silhouette plus one accessory. |
-| Sektor, Rain (Mortal Kombat) | **Declined at 2.9.0.** Recolours of the shipped `Cyrax` and the hooded-ninja shape `Scorpion`, `Sub-Zero`, `Smoke` and `Noob Saibot` already carry: the Power Rangers case. |
+| Sektor (Mortal Kombat) | **Declined at 2.9.0.** A recolour of the shipped `Cyrax`: the Power Rangers case. (Rain, declined with him, shipped at 2.21.0 in his purple-and-gold court dress.) |
+| Havik, Kollector, Kronika, Motaro, Onaga, Kintaro, Erron Black (Mortal Kombat) | **Declined at 2.21.0.** Bodies rather than outfits, or a shape the roster has (a cowboy, a four-armed brute). |
+| Ed, Gen, Makoto, Gouken, Necalli, Zeku, Birdie, Urien (Street Fighter) | **Declined at 2.21.0.** A plain gi, bare skin, or a repeat of a shipped shape. |
+| Krohnen, Yashiro, Goenitz, Robert, Angel, Vice, Preecha, Ralf, Clark, Kim, Orochi (King of Fighters) | **Declined at 2.21.0.** Ordinary or repeated dress next to the thirteen that shipped. |
+| Pyrrha, Hwang, Z.W.E.I., Algol (Soul Calibur) | **Declined at 2.21.0.** Pyrrha repeats Sophitia; the rest are deep cuts. |
+| Panda, Yuki, Hakari, Utahime, Hanami, Mai, Uraume (Jujutsu Kaisen); Kobeni, Asa, Yoshida, Kishibe (Chainsaw Man) | **Declined at 2.21.0.** Panda is the Creature node's; the others wear a plain uniform or suit, and Uraume's gender is not stated in canon. |
+| Niko Bellic, Michael, Franklin, Raul, Brian, Boobie Ike, Dre'Quan, Real Dimez (Grand Theft Auto) | **Declined at 2.21.0.** Everyday clothes that say nothing without the name. The eight that shipped are the ones with a look people copy, or were asked for. |
+| Man-Bat, Parasite, Bleez, Ragman, Elongated Man, Trigon, Steppenwolf, Faora, Mirror Master, Inque, Vigilante, Gentleman Ghost, Blue Devil, Mongul (DC) | **Declined at 2.21.0.** Creature bodies, deep cuts, or a repeat of a shipped shape. |
+| Longshot, Echo, Hulkling, Mordo, Brother Voodoo, Shalla-Bal, Batroc, Malekith, Surtur, Toad, Lilandra, Collector, Grandmaster, Ghost, Hope Summers, Warpath, Cassandra Nova, Hercules, Wonder Man (Marvel) | **Declined at 2.21.0.** Deep cuts or a repeat of a shipped shape next to the 37 that shipped. |
 | Erron Black (Mortal Kombat) | **Declined at 2.9.0.** A duster, wide-brimmed hat and bandana: a generic gunslinger that needs the name to read. |
 | Eddy Gordo, Fei Long, Joe Higashi, Ryo Sakazaki, Akira Yuki | **Declined at 2.9.0.** Bare-chested or plain-gi fighters, the same bar as the Street Fighter rows above. |
 | Kage-Maru (Virtua Fighter) | **Declined at 2.10.0.** A masked ninja in a dark gi: the hooded-ninja shape the Sektor/Rain row already closes. |
