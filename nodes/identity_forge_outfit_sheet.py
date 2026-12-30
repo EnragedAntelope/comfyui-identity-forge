@@ -130,6 +130,11 @@ def resolve_outfit_sheet(
     if backdrop:
         released |= _SCENE
         base["location"] = backdrop
+    elif base.get("pose") == pose_name and lock_clash(
+            "location", document_fields(document).get("location", ""), {"pose": pose_name}):
+        # The kept place refuses the pinned stance (nobody stands in the back seat of a
+        # taxi), so the character keeps their own pose there (2.21.0).
+        base["pose"] = document_fields(document).get("pose") or "Random"
     release_fields(document, released)
     base["archetype_json"] = json.dumps(document)
     # What the outfit must agree with: everything the replay keeps, plus the pins.

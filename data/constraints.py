@@ -426,7 +426,8 @@ _NATURAL_MAKEUP = [
     "classic no-makeup makeup", "fresh-faced dewy look",
 ]
 _HEAVY_EYESHADOW = ["smoky black", "smoky gray", "deep navy",
-                    "colorful bold eyeshadow", "glittery", "cut crease"]
+                    "colorful bold eyeshadow", "glittery", "cut crease",
+                    "burgundy wine", "sunset orange and gold", "olive green"]
 _HEAVY_EYELINER = ["bold cat eye", "dramatic winged", "smudged kohl",
                    "graphic editorial liner"]
 _HEAVY_LASHES = ["bold thick mascara", "wispy false lashes",
@@ -1041,6 +1042,7 @@ _MULTICOLOUR_PATTERNS: list[str] = [
     # the classic argyle lattice is three colours plus a contrasting overstitch, so an
     # "all black" palette leaves it nothing to be.
     'argyle',
+    'color block', 'tropical print',  # 2.21.0
 ]
 for _colour in ('all black', 'all white', 'black monochrome', 'white and cream'):
     CONSTRAINT_RULES.append({
@@ -1654,28 +1656,31 @@ _PLAIN = frozenset(["solid", "subtle texture"])
 PATTERN_BY_STYLE: "OrderedDict[str, frozenset[str]]" = OrderedDict([
     ("casual", _PLAIN | {"stripes", "plaid", "floral", "geometric", "denim", "polka dot",
                          "gingham", "paisley", "tie-dye", "camouflage", "animal print",
-                         "abstract", "argyle", "houndstooth"}),
+                         "abstract", "argyle", "houndstooth", "color block",
+                         "tropical print"}),
     ("smart casual", _PLAIN | {"stripes", "plaid", "floral", "geometric", "houndstooth",
-                               "pinstripe", "gingham", "polka dot", "paisley", "argyle"}),
+                               "pinstripe", "gingham", "polka dot", "paisley", "argyle",
+                               "herringbone"}),
     ("business casual", _PLAIN | {"stripes", "plaid", "pinstripe", "houndstooth",
-                                  "gingham", "geometric", "polka dot", "floral"}),
-    ("business formal", _PLAIN | {"pinstripe", "houndstooth", "plaid", "stripes"}),
+                                  "gingham", "geometric", "polka dot", "floral", "herringbone"}),
+    ("business formal", _PLAIN | {"pinstripe", "houndstooth", "plaid", "stripes", "herringbone"}),
     ("evening formal", _PLAIN | {"floral"}),
     ("cocktail semi-formal", _PLAIN | {"floral", "geometric", "polka dot", "abstract",
                                        "animal print", "stripes"}),
     ("streetwear", _PLAIN | {"stripes", "plaid", "camouflage", "tie-dye", "geometric",
-                             "abstract", "denim", "animal print"}),
+                             "abstract", "denim", "animal print", "color block"}),
     ("bohemian", _PLAIN | {"floral", "paisley", "tie-dye", "geometric", "abstract",
                            "stripes", "plaid"}),
-    ("athletic", _PLAIN | {"stripes", "camouflage", "geometric"}),
+    ("athletic", _PLAIN | {"stripes", "camouflage", "geometric", "color block"}),
     ("resort vacation", _PLAIN | {"floral", "stripes", "gingham", "geometric",
-                                  "polka dot", "paisley", "abstract"}),
+                                  "polka dot", "paisley", "abstract", "tropical print"}),
     ("edgy alternative", _PLAIN | {"plaid", "animal print", "camouflage", "stripes",
                                    "abstract", "geometric", "denim"}),
     ("preppy", _PLAIN | {"stripes", "plaid", "gingham", "argyle", "houndstooth",
-                         "pinstripe", "polka dot", "floral"}),
+                         "pinstripe", "polka dot", "floral", "herringbone"}),
     ("vintage retro", _PLAIN | {"polka dot", "gingham", "houndstooth", "plaid", "paisley",
-                                "floral", "stripes", "argyle", "geometric", "denim"}),
+                                "floral", "stripes", "argyle", "geometric", "denim",
+                                "herringbone", "color block"}),
     ("loungewear", _PLAIN | {"stripes", "plaid", "gingham", "polka dot", "floral"}),
     ("utility workwear", _PLAIN | {"plaid", "denim", "camouflage", "stripes"}),
 ])
@@ -2558,25 +2563,29 @@ for _fit, _target, _values in (("sedentary", "bust", ["muscular"]),
 _MAKEUP_DETAIL: dict[str, dict[str, list[str]]] = {
     "vintage 1950s pin-up makeup": {
         "eye_makeup": ["colorful bold eyeshadow", "glittery", "smoky black", "smoky gray",
-                       "deep navy", "floating liner look"],
+                       "deep navy", "floating liner look", "olive green", "burgundy wine",
+                       "sunset orange and gold"],
         "eyeliner": ["graphic editorial liner", "smudged kohl", "tight-lined waterline",
                      "barely there", "thin subtle liner"],
         "lips_makeup": ["tinted lip balm", "nude lipstick", "glossy clear", "brown nude",
-                        "dark brown", "MLBB lipstick", "ombre lip", "high shine gloss"],
+                        "dark brown", "MLBB lipstick", "ombre lip", "high shine gloss",
+                        "wine", "black"],
         "highlight": ["glitter highlight", "strobing"],
     },
     "mod 1960s eye makeup": {
         "eyeliner": ["smudged kohl", "barely there", "thin subtle liner", "tight-lined waterline"],
-        "lips_makeup": ["deep red", "plum", "dark brown", "berry"],
-        "eye_makeup": ["smoky black", "glittery"],
+        "lips_makeup": ["deep red", "plum", "dark brown", "berry", "wine", "brick red", "black"],
+        "eye_makeup": ["smoky black", "glittery", "olive green", "burgundy wine",
+                       "sunset orange and gold"],
     },
     "gothic dark makeup": {
         "lips_makeup": ["coral", "pink", "glossy clear", "tinted lip balm", "nude lipstick",
-                        "MLBB lipstick"],
+                        "MLBB lipstick", "hot pink", "brick red"],
         "blush": ["coral blush", "peach blush", "soft pink blush", "rosy blush",
                   "bronzed sun-kissed", "warm terra cotta"],
         "eye_makeup": ["rosy mauve", "warm earth tones", "copper and bronze", "warm bronze",
-                       "colorful bold eyeshadow"],
+                       "colorful bold eyeshadow", "champagne shimmer", "soft lilac",
+                       "olive green", "sunset orange and gold"],
         "skin_finish": ["sun-kissed glow"],
     },
 }
@@ -2584,7 +2593,8 @@ for _look in ("soft everyday glam", "soft glam"):
     _MAKEUP_DETAIL[_look] = {
         "eyeliner": ["graphic editorial liner", "dramatic winged", "smudged kohl"],
         "eye_makeup": ["colorful bold eyeshadow", "smoky black", "smoky gray",
-                       "floating liner look"],
+                       "floating liner look", "sunset orange and gold"],
+        "lips_makeup": ["black"],
         # (lash extensions stay: an everyday look, and banning them left a LOCKED
         # lash-extension face with no legal makeup style under workwear.)
         "lashes": ["dramatic falsies"],
@@ -2597,9 +2607,13 @@ for _look in _NATURAL_MAKEUP:
         "contour": ["heavy", "medium"],
         "highlight": ["glitter highlight", "strobing"],
         "blush": ["heavy editorial blush", "monochromatic blush and eyeshadow"],
-        "lips_makeup": ["deep red", "plum", "dark brown", "ombre lip"],
+        "lips_makeup": ["deep red", "plum", "dark brown", "ombre lip", "brick red", "hot pink",
+                        "wine", "black"],
         "eyebrow_makeup": ["bold sculpted"],
     }
+# Black lipstick belongs to the gothic, editorial and club looks only (2.21.0).
+for _look in ("full glam", "bold glam", "heavy glam"):
+    _MAKEUP_DETAIL[_look] = {"lips_makeup": ["black"]}
 for _look, _by_field in _MAKEUP_DETAIL.items():
     for _field, _values in _by_field.items():
         CONSTRAINT_RULES.append({
@@ -2777,7 +2791,7 @@ _AGE_RULES: list[tuple[int, int, str, list[str]]] = [
     # Pigtails and space buns read as a child's style from 45 ("braided pigtails" at 60).
     (45, 999, "hair_style", list(FIELD_FAMILIES["hair_style"]["pigtails"]["variants"])
      + list(FIELD_FAMILIES["hair_style"]["knots"]["variants"])),
-    (55, 999, "eye_makeup", ["glittery", "colorful bold eyeshadow"]),
+    (55, 999, "eye_makeup", ["glittery", "colorful bold eyeshadow", "sunset orange and gold"]),
     (55, 999, "highlight", ["glitter highlight"]),
 ]
 for _lo, _hi, _field, _values in _AGE_RULES:

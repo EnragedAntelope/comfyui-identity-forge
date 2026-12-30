@@ -61,7 +61,7 @@ COSTUME_SLOTS: dict[str, list[str]] = {
     "chino_cut": ["slim", "straight-leg", "pleated", "relaxed", "tapered"],
     "skirt_length": ["knee-length", "midi", "mini"],
     "tee_fit": ["fitted", "loose", "boxy", "longline"],
-    "work_canvas": ["canvas", "duck-canvas", "waxed-canvas", "corduroy", "twill"],
+    "work_canvas": ["canvas", "duck-canvas", "waxed-canvas", "twill"],
     # 2.21.0: more cuts and cloths a render can actually show (a weave name nobody can
     # see, such as worsted against twill suiting, is not worth a slot).
     "jean_cut": ["straight-leg", "bootcut", "tapered", "relaxed", "slim"],
@@ -69,7 +69,7 @@ COSTUME_SLOTS: dict[str, list[str]] = {
     "gown_cloth": ["velvet", "satin", "crepe", "silk"],
     "blouse_cloth": ["silk", "satin", "crepe", "poplin"],
     "pyjama_cloth": ["satin", "cotton", "brushed-cotton", "linen-blend"],
-    "tee_neck": ["crewneck", "V-neck", "scoop-neck", "boatneck"],
+    "tee_neck": ["crew-neck", "V-neck", "scoop-neck", "boatneck"],
 }
 
 #: Slots that state a garment's length; the engine drops their words from the prose

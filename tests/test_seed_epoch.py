@@ -5,6 +5,7 @@ Measured numbers for every item are in docs/history.md -> "2.0.0".
 from __future__ import annotations
 
 import json
+import re
 import unittest
 
 from data.constraints import _LOCATION_FAMILY, _STUDIO_LIT_INTERIORS
@@ -237,6 +238,18 @@ class GarmentSlotTests(unittest.TestCase):
             base.pop("outfit_description", None)
             moved.pop("outfit_description", None)
             self.assertEqual(base, moved, seed)
+
+    def test_a_print_never_lands_on_leather_or_corduroy(self):
+        # "a heather-grey plaid leather biker jacket" (2.21.0)
+        for seed in range(400):
+            for style in ("edgy alternative", "bohemian", "vintage retro"):
+                clothing = json.loads(generate_character(
+                    seed, "Female", {"outfit_style": style})[1])["Clothing"]
+                lead = re.split(r" (?:over|with|under) ", clothing["outfit_description"])[0]
+                if re.search(r"\b(?:leather|suede|vinyl|corduroy)\b", lead):
+                    self.assertNotRegex(
+                        lead, r"(?:plaid|striped|print|gingham|argyle|houndstooth|polka-dot|"
+                              r"paisley|herringbone|color-block)\b", (seed, style))
 
     def test_a_leg_cropping_shot_drops_the_skirt_length_from_the_prose(self):
         from data.templates import COSTUME_SLOTS

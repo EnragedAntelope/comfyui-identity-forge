@@ -315,8 +315,11 @@ FIELD_DEFINITIONS: OrderedDict[str, dict] = OrderedDict([
     }),
     ("eye_makeup", {
         "group": 'Makeup',
-        "female_options": ['no eyeshadow', 'neutral matte', 'warm earth tones', 'cool browns and taupes', 'rosy mauve', 'copper and bronze', 'warm bronze', 'smoky gray', 'smoky black', 'deep navy', 'colorful bold eyeshadow', 'glittery', 'cut crease', 'floating liner look'],
-        "male_options": ['no eyeshadow', 'neutral matte', 'warm earth tones', 'cool browns and taupes', 'rosy mauve', 'copper and bronze', 'warm bronze', 'smoky gray', 'smoky black', 'deep navy', 'colorful bold eyeshadow', 'glittery', 'cut crease', 'floating liner look'],
+        "female_options": ['no eyeshadow', 'neutral matte', 'warm earth tones', 'cool browns and taupes', 'rosy mauve', 'copper and bronze', 'warm bronze', 'smoky gray', 'smoky black', 'deep navy', 'colorful bold eyeshadow', 'glittery', 'cut crease', 'floating liner look', 'champagne shimmer', 'soft lilac', 'olive green', 'burgundy wine', 'sunset orange and gold'],
+        "male_options": ['no eyeshadow', 'neutral matte', 'warm earth tones', 'cool browns and taupes', 'rosy mauve', 'copper and bronze', 'warm bronze', 'smoky gray', 'smoky black', 'deep navy', 'colorful bold eyeshadow', 'glittery', 'cut crease', 'floating liner look', 'champagne shimmer', 'soft lilac', 'olive green', 'burgundy wine', 'sunset orange and gold'],
+        # 2.21.0: an accent, not an everyday shade.
+        "weights": {"soft lilac": 0.4, "olive green": 0.6, "burgundy wine": 0.6,
+                    "sunset orange and gold": 0.6},
         "optional": False
     }),
     ("eyeliner", {
@@ -354,8 +357,9 @@ FIELD_DEFINITIONS: OrderedDict[str, dict] = OrderedDict([
     }),
     ("lips_makeup", {
         "group": 'Makeup',
-        "female_options": ['bare natural lips', 'tinted lip balm', 'nude lipstick', 'MLBB lipstick', 'coral', 'pink', 'classic red', 'deep red', 'berry', 'plum', 'mauve', 'brown nude', 'dark brown', 'glossy clear', 'high shine gloss', 'ombre lip'],
-        "male_options": ['bare natural lips', 'tinted lip balm', 'nude lipstick', 'MLBB lipstick', 'coral', 'pink', 'classic red', 'deep red', 'berry', 'plum', 'mauve', 'brown nude', 'dark brown', 'glossy clear', 'high shine gloss', 'ombre lip'],
+        "female_options": ['bare natural lips', 'tinted lip balm', 'nude lipstick', 'MLBB lipstick', 'coral', 'pink', 'classic red', 'deep red', 'berry', 'plum', 'mauve', 'brown nude', 'dark brown', 'glossy clear', 'high shine gloss', 'ombre lip', 'brick red', 'hot pink', 'wine', 'black'],
+        "male_options": ['bare natural lips', 'tinted lip balm', 'nude lipstick', 'MLBB lipstick', 'coral', 'pink', 'classic red', 'deep red', 'berry', 'plum', 'mauve', 'brown nude', 'dark brown', 'glossy clear', 'high shine gloss', 'ombre lip', 'brick red', 'hot pink', 'wine', 'black'],
+        "weights": {"hot pink": 0.6, "black": 0.5},  # 2.21.0
         "optional": False
     }),
     ("skin_finish", {
@@ -558,8 +562,8 @@ FIELD_DEFINITIONS: OrderedDict[str, dict] = OrderedDict([
     }),
     ("clothing_color", {
         "group": 'Clothing',
-        "female_options": ['neutral tones', 'black monochrome', 'white and cream', 'earth tones', 'pastels', 'bold primary colors', 'jewel tones', 'gradient ombre', 'all black', 'all white', 'mixed prints', 'navy and white', 'blue and white', 'olive and khaki', 'burgundy and grey', 'camel and cream', 'grey tones'],
-        "male_options": ['neutral tones', 'black monochrome', 'white and cream', 'earth tones', 'pastels', 'bold primary colors', 'jewel tones', 'gradient ombre', 'all black', 'all white', 'mixed prints', 'navy and white', 'blue and white', 'olive and khaki', 'burgundy and grey', 'camel and cream', 'grey tones'],
+        "female_options": ['neutral tones', 'black monochrome', 'white and cream', 'earth tones', 'pastels', 'bold primary colors', 'jewel tones', 'gradient ombre', 'all black', 'all white', 'mixed prints', 'navy and white', 'blue and white', 'olive and khaki', 'burgundy and grey', 'camel and cream', 'grey tones', 'forest green and cream', 'chocolate and light blue', 'rust and navy', 'plum and grey'],
+        "male_options": ['neutral tones', 'black monochrome', 'white and cream', 'earth tones', 'pastels', 'bold primary colors', 'jewel tones', 'gradient ombre', 'all black', 'all white', 'mixed prints', 'navy and white', 'blue and white', 'olive and khaki', 'burgundy and grey', 'camel and cream', 'grey tones', 'forest green and cream', 'chocolate and light blue', 'rust and navy', 'plum and grey'],
         # 1.5.0: black and white each had TWO values ("black monochrome" + "all black",
         # "white and cream" + "all white"), so 36% of generated outfits were black or
         # white. Each pair now shares one value's weight, the two non-everyday
@@ -567,7 +571,10 @@ FIELD_DEFINITIONS: OrderedDict[str, dict] = OrderedDict([
         # 1.5.0 round 4: the four all-light / all-dark palettes 0.5 -> 0.3 (head-to-toe
         # black or white read as a uniform in QA renders).
         "weights": {'black monochrome': 0.3, 'all black': 0.3, 'white and cream': 0.2,
-                    'all white': 0.15, 'gradient ombre': 0.5, 'mixed prints': 0.5},
+                    'all white': 0.15, 'gradient ombre': 0.5, 'mixed prints': 0.5,
+                    # 2.21.0: more pairs, without crowding out the everyday palettes.
+                    'forest green and cream': 0.4, 'chocolate and light blue': 0.4,
+                    'rust and navy': 0.4, 'plum and grey': 0.4},
         # 1.5.0 round 3: the loud palettes read as costume on a masculine everyday look.
         "masculine_weights": {"pastels": 0.5, "bold primary colors": 0.6,
                               "gradient ombre": 0.2, "mixed prints": 0.2,
@@ -577,8 +584,8 @@ FIELD_DEFINITIONS: OrderedDict[str, dict] = OrderedDict([
     }),
     ("clothing_pattern", {
         "group": 'Clothing',
-        "female_options": ['solid', 'subtle texture', 'stripes', 'plaid', 'floral', 'animal print', 'geometric', 'abstract', 'camouflage', 'denim', 'polka dot', 'houndstooth', 'paisley', 'pinstripe', 'gingham', 'tie-dye', 'argyle'],
-        "male_options": ['solid', 'subtle texture', 'stripes', 'plaid', 'floral', 'animal print', 'geometric', 'abstract', 'camouflage', 'denim', 'polka dot', 'houndstooth', 'paisley', 'pinstripe', 'gingham', 'tie-dye', 'argyle'],
+        "female_options": ['solid', 'subtle texture', 'stripes', 'plaid', 'floral', 'animal print', 'geometric', 'abstract', 'camouflage', 'denim', 'polka dot', 'houndstooth', 'paisley', 'pinstripe', 'gingham', 'tie-dye', 'argyle', 'herringbone', 'color block', 'tropical print'],
+        "male_options": ['solid', 'subtle texture', 'stripes', 'plaid', 'floral', 'animal print', 'geometric', 'abstract', 'camouflage', 'denim', 'polka dot', 'houndstooth', 'paisley', 'pinstripe', 'gingham', 'tie-dye', 'argyle', 'herringbone', 'color block', 'tropical print'],
         # 0.90.0 grew this 10 -> 16. A bare append would have dropped the PLAIN
         # concept ('solid' + 'subtle texture') from 2/10 = 20% of characters to
         # 2/16 = 12.5%, quietly dressing everyone in busier clothes. These weights
@@ -602,7 +609,9 @@ FIELD_DEFINITIONS: OrderedDict[str, dict] = OrderedDict([
                     "denim": 1, "floral": 1, "gingham": 0.5, "geometric": 0.5,
                     "pinstripe": 0.4, "houndstooth": 0.4, "polka dot": 0.4,
                     "abstract": 0.3, "paisley": 0.3, "argyle": 0.3,
-                    "animal print": 0.3, "camouflage": 0.3, "tie-dye": 0.25},
+                    "animal print": 0.3, "camouflage": 0.3, "tie-dye": 0.25,
+                    # 2.21.0
+                    "herringbone": 0.4, "color block": 0.3, "tropical print": 0.3},
         # 1.5.0 round 3: a floral knit or a paisley shirt read as costume on an everyday
         # man in QA renders. Rare for a masculine presentation, never removed.
         "masculine_weights": {"floral": 0.2, "paisley": 0.1, "polka dot": 0.1,
@@ -1627,6 +1636,11 @@ PALETTE_HUES: dict[str, list[str]] = {
     'blue and white': ['light blue', 'white'],
     'olive and khaki': ['olive', 'khaki'],
     'burgundy and grey': ['burgundy', 'heather-grey'],
+    # 2.21.0
+    'forest green and cream': ['forest-green', 'cream'],
+    'chocolate and light blue': ['chocolate-brown', 'light blue'],
+    'rust and navy': ['rust', 'navy'],
+    'plum and grey': ['plum', 'heather-grey'],
     'camel and cream': ['camel', 'cream'],
     # 1.5.0 round 4: "a white-and-cream linen sport coat" rendered a two-colour block.
     'white and cream': ['white', 'cream', 'ivory'],
@@ -1662,6 +1676,10 @@ PALETTE_ADJECTIVES: dict[str, str] = {
     'blue and white': 'blue-and-white',
     'olive and khaki': 'olive-and-khaki',
     'burgundy and grey': 'burgundy-and-grey',
+    'forest green and cream': 'forest-green-and-cream',
+    'chocolate and light blue': 'chocolate-and-light-blue',
+    'rust and navy': 'rust-and-navy',
+    'plum and grey': 'plum-and-grey',
     'camel and cream': 'camel-and-cream',
     'grey tones': 'grey-toned',
 }
@@ -1688,6 +1706,7 @@ PATTERN_ADJECTIVES: dict[str, str] = {
     'camouflage': 'camo-print', 'denim': 'denim', 'polka dot': 'polka-dot',
     'houndstooth': 'houndstooth', 'paisley': 'paisley', 'pinstripe': 'pinstriped',
     'gingham': 'gingham', 'tie-dye': 'psychedelic spiral-dyed', 'argyle': 'argyle',
+    'herringbone': 'herringbone', 'color block': 'color-block', 'tropical print': 'tropical-print',
 }
 
 PATTERN_TAILS: dict[str, str] = {
@@ -1713,6 +1732,10 @@ PATTERN_TAILS: dict[str, str] = {
     # 0.97.0. Named in the menswear pool comment below as a staple, and distinct from
     # plaid/houndstooth/gingham: a diamond lattice with an overlaid diagonal stripe.
     'argyle': ' in argyle',
+    # 2.21.0
+    'herringbone': ' in herringbone',
+    'color block': ' in color-block panels',
+    'tropical print': ' in a tropical print',
 }
 
 #: Outfit descriptions keyed by outfit_style, split into gendered buckets.
@@ -1745,6 +1768,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'off-shoulder ribbed Bardot top with high-waisted jeans',  # 1.6.0
             'square-neck ruffled blouse with a denim {skirt_length} skirt',  # 1.6.0
             'boned corset top with {jean_cut} jeans',  # 1.6.0
+            'barrel-leg jeans with a fitted jersey tee',
         ],
         'male': [
             'brushed flannel shirt with {jean_cut} jeans',
@@ -1774,6 +1798,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             '{work_canvas} chore jacket over a tee with {jean_cut} jeans',
             'sweatshirt with drawstring cotton shorts',
             'linen popover with rolled sleeves and loose trousers',
+            'denim shirt tucked into straight-leg jeans',
         ],
     },
     'smart casual': {
@@ -1792,6 +1817,11 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'knit polo with a satin midi skirt',  # 1.5.0
             'puff-sleeve {blouse_cloth} blouse with a pleated midi skirt',  # 1.6.0
             'bow-neck chiffon blouse with tailored trousers',  # 1.6.0
+            'satin slip skirt with an oversized knit sweater',
+            'belted trench dress in cotton gabardine',
+            'rib-knit top with a matching knit midi skirt',
+            'corduroy suit over a fine-knit roll-neck',
+            'leather bomber over a knitted polo with pleated trousers',
         ],
         'male': [
             'unstructured cotton blazer over a merino polo with slim trousers',
@@ -1909,6 +1939,8 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'long-sleeved sequined gown with a plunging back',  # 1.5.0 round 2
             'puff-sleeve taffeta gown with a square neckline',  # 1.6.0
             'ruffled tiered tulle gown with an off-shoulder neckline',  # 1.6.0
+            'cape-sleeve crepe gown with a fitted waist',
+            'column gown under a cropped satin bolero',
         ],
         'male': [
             'high-shine satin-lapel dinner suit with a bow tie',  # 1.5.0 round 5: moved from unisex -- a tie put women in menswear
@@ -1950,6 +1982,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'sharply cut jumpsuit in fluid crepe',  # moved from unisex (1.5.0): men drew it
             'cowl-neck satin slip dress',  # 1.6.0
             'puff-sleeve {gown_cloth} mini dress with a square neckline',  # 1.6.0
+            'linen suit with an open-collar shirt',
         ],
         'male': [
             'tailored suit over a fine-knit shirt open at the collar',
@@ -2001,6 +2034,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'hooded flannel overshirt with baggy carpenter jeans',
             'boxy denim jacket over a hoodie with wide cargo trousers',  # 1.5.0
             'oversized long-sleeve tee with parachute cargo pants',  # 1.5.0
+            'track jacket over a plain tee with pleated wide-leg trousers',
         ],
         'unisex': [
             'oversized sweatshirt with nylon track pants',
@@ -2103,6 +2137,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'silk-blend camisole with flowing palazzo trousers',
             'front-knot linen top with a flowing midi skirt',  # 1.5.0
             'ankle-length tiered maxi sundress with a lace-up back',  # 1.5.0 round 2
+            'open-knit camp-collar shirt with pleated shorts',
         ],
         'male': [
             'tropical camp-collar shirt with relaxed trousers',
@@ -2147,6 +2182,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             # 2.2.0 punk/pinup wildcard review; no pattern words, the pattern field owns those
             'safety-pinned mini skirt with a cropped band tee',
             'faux-fur jacket over a black tank with a vinyl mini skirt',
+            'lace-up corset over a loose white shirt with leather trousers',
         ],
         'male': [
             'distressed denim jacket with studded patches over a band tee with slim cargo trousers',
@@ -2222,6 +2258,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'sleeveless mod shift dress with a high round neckline',  # 1.5.0
             'puff-sleeve smocked mini sundress',  # 1.5.0 round 2
             'knotted short-sleeve blouse with high-waisted sailor shorts',  # 2.2.0
+            'high-waisted palazzo trousers with a halter blouse',
         ],
         'male': [
             'rolled-cuff jeans with a jersey tee and a leather jacket',
@@ -2883,6 +2920,11 @@ COLOUR_WORD_RE = re.compile(
     r"midnight|wine|oxblood|cognac|slate|taupe)\b",
     re.IGNORECASE,
 )
+#: Hides and corduroy take no print: "a plaid leather biker jacket", "a polka-dot corduroy
+#: pinafore" (2.21.0). Read on the lead garment only: leather trousers under a striped
+#: sweater are fine.
+PRINTLESS_LEAD_RE = re.compile(r"\b(?:leather|suede|vinyl|corduroy)\b", re.IGNORECASE)
+
 #: Pattern / fabric-pattern words that mean the garment phrase already states its own.
 PATTERN_WORD_RE = re.compile(
     r"\b(?:striped?|stripes|pinstripe[ds]?|plaid|tartan|check(?:ed|s)?|houndstooth|"
@@ -2891,7 +2933,7 @@ PATTERN_WORD_RE = re.compile(
     r"patterned|printed|sequined|sequin|"
     # 1.5.1: fabrics that ARE a pattern -- a "geometric-print flannel overshirt" rendered
     # pixel camo over plaid (#00598); seersucker is a stripe, gingham a check.
-    r"flannel|seersucker|gingham)\b",
+    r"flannel|seersucker|gingham|colou?r-block|tropical)\b",
     re.IGNORECASE,
 )
 #: Season fit of a generated garment phrase (1.5.0). Read ONLY for the engine's own

@@ -71,7 +71,8 @@ class SceneSheetTests(unittest.TestCase):
         for document in self.characters:
             outfit = document_fields(parse_document(document))["outfit_description"]
             prompts, _, views = _run(document, clothes=scene._KEEP_OUTFIT)
-            if views and views[0][0] is not None:
+            # The one fallback view (every place refused) keeps the character's own scene.
+            if views and views[0][0] not in (None, "Random"):
                 self._assert_coherent(views)
                 self.assertEqual({f["outfit_description"] for _, f in views}, {outfit})
             skipped += len(scene._SHEETS["Everyday (6)"]) - len(prompts)

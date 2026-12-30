@@ -25,7 +25,8 @@ from data.fields import (
     PALETTE_ADJECTIVES, PATTERN_TAILS, PATTERN_ADJECTIVES, WORN_ITEM_RES, SHOE_RE,
     LEADING_ARTICLE_RE,
     ETHNICITY_REGION, STUDIO_BACKDROPS,
-    COLOUR_WORD_RE, PATTERN_WORD_RE, FABRIC_WORD_RE, LAYER_WORD_RE, OUTER_LAYER_RE,
+    COLOUR_WORD_RE, PATTERN_WORD_RE, PRINTLESS_LEAD_RE, FABRIC_WORD_RE, LAYER_WORD_RE,
+    OUTER_LAYER_RE,
     LIGHT_LAYER_RE, WARM_ONLY_GARMENT_RE, BARE_TOP_RE,
 )
 from data.constraints import CONSTRAINT_RULES, lock_clash
@@ -337,7 +338,7 @@ def validate() -> list[str]:
     # garment guard must answer the same for each value, so the slot draw cannot flip a
     # guard. COLD_ONLY_GARMENT_RE is exempt: the season gate filters values by it.
     _uniform = (FABRIC_WORD_RE, LAYER_WORD_RE, OUTER_LAYER_RE, LIGHT_LAYER_RE,
-                WARM_ONLY_GARMENT_RE, BARE_TOP_RE)
+                WARM_ONLY_GARMENT_RE, BARE_TOP_RE, PRINTLESS_LEAD_RE)
     corpus_slots: set[str] = set()
     for style, buckets in OUTFIT_DESCRIPTIONS.items():
         if style in USER_ADDED_OUTFIT_STYLES:

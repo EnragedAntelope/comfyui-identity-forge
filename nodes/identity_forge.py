@@ -50,7 +50,7 @@ try:
         WARM_ONLY_GARMENT_RE, BARE_TOP_RE, LAYER_WORD_RE, COLD_ONLY_GARMENT_RE,
         OUTER_LAYER_RE, LIGHT_LAYER_RE, MASCULINE_FAMILY_WEIGHTS, PALETTE_HUES,
         PALETTE_HUES_MASCULINE,
-        FABRIC_WORD_RE, PATTERN_ADJECTIVES,
+        FABRIC_WORD_RE, PATTERN_ADJECTIVES, PRINTLESS_LEAD_RE,
     )
     from ..data.constraints import (
         CONSTRAINT_RULES, RULES_BY_FIELD, RULES_BY_TARGET, RULES_BY_TRIGGER,
@@ -77,7 +77,7 @@ except ImportError:  # pragma: no cover — standalone/test context
         WARM_ONLY_GARMENT_RE, BARE_TOP_RE, LAYER_WORD_RE, COLD_ONLY_GARMENT_RE,
         OUTER_LAYER_RE, LIGHT_LAYER_RE, MASCULINE_FAMILY_WEIGHTS, PALETTE_HUES,
         PALETTE_HUES_MASCULINE,
-        FABRIC_WORD_RE, PATTERN_ADJECTIVES,
+        FABRIC_WORD_RE, PATTERN_ADJECTIVES, PRINTLESS_LEAD_RE,
     )
     from data.constraints import (
         CONSTRAINT_RULES, RULES_BY_FIELD, RULES_BY_TARGET, RULES_BY_TRIGGER,
@@ -3178,13 +3178,15 @@ _MENSWEAR_SHOES: frozenset[str] = frozenset(
 #: emerald shirt with stone trousers"). A matched suit or set keeps its own bottoms.
 _TONAL_PALETTES: frozenset[str] = frozenset([
     "neutral tones", "earth tones", "grey tones", "navy and white", "blue and white",
-    "olive and khaki", "burgundy and grey", "camel and cream", "white and cream"])
+    "olive and khaki", "burgundy and grey", "camel and cream", "white and cream",
+    "forest green and cream", "chocolate and light blue", "rust and navy", "plum and grey"])
 #: The two-colour palettes ARE their pair, so the second colour is simply the other one.
 #: The multi-hue tonal palettes must also contrast in LIGHTNESS -- "an oatmeal crewneck
 #: over a taupe shirt with beige corduroys" was as flat as one colour.
 _PAIR_PALETTES: frozenset[str] = frozenset([
     "navy and white", "blue and white", "olive and khaki", "burgundy and grey",
-    "camel and cream", "white and cream"])
+    "camel and cream", "white and cream",
+    "forest green and cream", "chocolate and light blue", "rust and navy", "plum and grey"])
 _LIGHT_HUES: frozenset[str] = frozenset([
     "white", "crisp white", "cream", "ivory", "beige", "oatmeal", "stone-grey", "light blue",
     "powder-blue", "mint", "pale sage", "blush-pink", "lavender", "butter-yellow", "khaki",
@@ -3307,10 +3309,12 @@ def _compose_outfit_clause(
 
     # --- palette ------------------------------------------------------------------
     # 1.5.0 round 5: "a mixed-print waffle-knit thermal" / an ombre knit read as the
-    # "weird sweater" of round 2 -- a knit lead takes no multi-colour palette.
+    # "weird sweater" of round 2 -- a knit lead takes no multi-colour palette, and since
+    # 2.21.0 neither does leather or corduroy.
     colour = _wanted("clothing_color", bool(COLOUR_WORD_RE.search(phrase)) or (
         resolved.get("clothing_color") in ("mixed prints", "gradient ombre")
-        and bool(_KNIT_LEAD_RE.search(_LEAD_SPLIT_RE.split(garment, 1)[0]))))
+        and bool(_KNIT_LEAD_RE.search(_LEAD_SPLIT_RE.split(garment, 1)[0])
+                 or PRINTLESS_LEAD_RE.search(_LEAD_SPLIT_RE.split(garment, 1)[0]))))
     colour_word = ""
     if colour:
         hues = ((PALETTE_HUES_MASCULINE.get(colour) if presentation == "Masculine" else None)
@@ -3340,6 +3344,7 @@ def _compose_outfit_clause(
     pattern = _wanted("clothing_pattern", bool(PATTERN_WORD_RE.search(phrase))
                       or bool(_PLAIN_GARMENT_RE.search(phrase))
                       or bool(_SET_LEAD_RE.search(lead))
+                      or bool(PRINTLESS_LEAD_RE.search(lead))
                       or (bool(_KNIT_LEAD_RE.search(lead))
                           and resolved.get("clothing_pattern") not in _KNIT_PATTERNS) or (
         resolved.get("clothing_pattern") == "denim"

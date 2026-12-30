@@ -15,7 +15,8 @@ import unittest
 from data.constraints import lock_clash
 from data.fields import FIELD_DEFINITIONS
 from nodes.identity_forge import (
-    IdentityForge, _FEET_OUT_OF_FRAME_SHOTS, _FOOTWEAR_CLAUSES, _OBJECT_TOKEN_CLAUSES, _is_absent,
+    IdentityForge, _FEET_OUT_OF_FRAME_SHOTS, _LEGS_OUT_OF_FRAME_SHOTS, _FOOTWEAR_CLAUSES,
+    _OBJECT_TOKEN_CLAUSES, _is_absent,
 )
 from nodes.identity_forge_cosplayer import IdentityForgeCosplayer
 from nodes.identity_forge_turnaround import (
@@ -212,6 +213,9 @@ class TurnaroundStabilityTests(unittest.TestCase):
                 if fields.get("shot_type", "").split(",")[0] in _FEET_OUT_OF_FRAME_SHOTS:
                     clause = _FOOTWEAR_CLAUSES.get(shoes, f"in {shoes}")
                     rebuilt = rebuilt.replace(f", {clause}", "", 1)
+                # 2.21.0: a shot that crops the legs drops the legwear the same way.
+                if fields.get("shot_type", "").split(",")[0] in _LEGS_OUT_OF_FRAME_SHOTS:
+                    rebuilt = rebuilt.replace(f", with {fields.get('legwear')}", "", 1)
                 self.assertEqual(rebuilt, original, f"{steer} seed {seed}")
 
     def test_the_documents_gender_survives_into_every_view(self):

@@ -2602,6 +2602,18 @@ Nothing was added to the archetypes or creatures: the candidates all fell under 
 satin gown", "... velvet gown"). Measured over 5,000 seeds: 4,507 characters are identical, 489 change only
 the cut or cloth, 4 change something that follows from it (a pose or a tattoo placement).
 
+### New makeup, colour pairs and patterns, and prints kept off leather
+
+Four colour pairs, three patterns, five eyeshadows, four lip colours and fourteen garments joined the main node,
+weighted so the everyday values stay the common ones (each new colour pair about 3%, black lipstick 0.4% of
+women). Black lipstick is left to the gothic, editorial and club looks. **Every seed from before this release
+draws a different random character**, and most gallery images of archetypes, creatures and people no longer
+match their text.
+
+Found on the way: a print landed on leather, suede, vinyl or corduroy in 63 of 5,000 characters ("a plaid
+leather biker jacket"); `PRINTLESS_LEAD_RE` stops it. The Outfit Sheet stood a character up in the back seat of a
+taxi; where a kept place refuses the pinned pose they now keep their own.
+
 ### The second batch: 141 characters, and 37 looks for characters already here
 
 Asked for by the maintainer, by name for Grand Theft Auto, Jujutsu Kaisen, the fighting games, the Absolute
