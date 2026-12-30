@@ -33,8 +33,8 @@ The gaze field and the noun-expression article both shipped in 2.0.0; the two it
 The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
-**Parked at 2.21.0, waiting for reference images:** Melinoe (Hades II), Nico Robin after the timeskip and
-Eleven's season 3 outfit. Each is distinct, but the details could not be confirmed.
+**Settled at 2.21.0 from reference images:** Melinoe (Hades II) and Nico Robin after the timeskip shipped.
+Eleven's season 3 look is declined: plaid shirts and plain tees, ordinary modern dress.
 
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,

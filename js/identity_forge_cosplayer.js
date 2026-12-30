@@ -1302,6 +1302,7 @@ const COSPLAYER_FRANCHISES = {
   ],
   "Hades": [
     "Megaera",
+    "Melinoe",
     "Zagreus"
   ],
   "Half-Life": [

@@ -6636,12 +6636,12 @@ class RandomPoolTests(unittest.TestCase):
         # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0, at 2.15.0, at 2.17.0 and at 2.21.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Ozymandias',
+            (_RANDOM_ANY, 0): 'Other Mother',
             (_RANDOM_ANY, 1): 'Dream of the Endless',
             (_RANDOM_ANY, 2): 'Blackheart',
             (_RANDOM_ANY, 3): 'Jin Sakai',
             (_RANDOM_ANY, 4): 'Jessie (Toy Story)',
-            (_RANDOM_FEMALE, 0): 'Origami Tobiichi',
+            (_RANDOM_FEMALE, 0): 'Orchid',
             (_RANDOM_FEMALE, 1): 'Ellie Williams',
             (_RANDOM_FEMALE, 2): 'Black Mamba',
             (_RANDOM_FEMALE, 3): 'Katniss Everdeen',

@@ -1527,6 +1527,7 @@ ADDED_IN: dict[str, dict[str, str]] = {
         'Meiko Shiraki': "0.79.0",
         'Mel Medarda': "0.81.0",
         'Melina': "0.76.0",
+        'Melinoe': "2.21.0",
         'Meliodas': "0.77.0",
         'Melisandre': "0.90.0",
         'Menat': "0.58.0",

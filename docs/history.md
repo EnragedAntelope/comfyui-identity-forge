@@ -2572,15 +2572,26 @@ large the roster can grow". The picker's search index was the only budget nearly
 
 ### Looks and characters
 
-26 well-known characters gained their first alternate look (weights 2 to 1, so the main look still leads
-the per-seed roll). Workflows that roll the look by seed can now draw it, as in 2.20.0. Nine characters were added:
+27 well-known characters gained their first alternate look (weights 2 to 1, so the main look still leads
+the per-seed roll). Workflows that roll the look by seed can now draw it, as in 2.20.0. Ten characters were added:
 Karl Heisenberg, Plain Doll, Obanai Iguro, Gyomei Himejima, Okarun, Dolores Umbridge, Thranduil,
-Gabrielle and Pomni.
+Gabrielle, Melinoe and Pomni.
 
-**Not checked against reference art.** The character wikis were unreachable when these were written, so
-the text rests on search summaries and general knowledge. Compare the first renders with the source, above
-all Aerith's dress, Tiana's uniform, mirror Uhura, Doc Brown in 2015 and the Plain Doll. Han Solo's
-parka is navy as it looks on screen; the real garment was brown.
+**Checked against the character wikis, then corrected.** The first draft was written while the wikis
+were unreachable, and the pictures showed how far a search summary can be trusted: 26 of the
+35 new texts changed, some wrong and some only thin. The ones that would have rendered as someone else: Doc Brown's
+2015 coat goes with yellow trousers and a red shirt, Dolores Umbridge wears a tweed dress with a
+burgundy velvet bow, Tiana's collar is yellow, the Plain Doll's neck scarf is red, transformed Okarun is
+barefoot in a ragged red-lined coat, Katara's Painted Lady robe is maroon, and Katniss's breastplate is
+blue-black. **Look at pictures before writing a costume.** Two looks were swapped for ones a picture
+confirms: Loki wears the prison jumpsuit, and Cersei the crimson gown with the brass breastplate.
+
+Han Solo's parka is dark brown (maintainer's note): the garment is brown and only the blue lighting on
+set makes it look navy. No picture was found for Rapunzel's short hair in her purple dress (the wiki
+text confirms it) or for Eowyn's white gown.
+
+The same check cleared two parked candidates: Melinoe (Hades II), and Nico Robin after the timeskip as an
+alternate look. Eleven's season 3 clothes are plaid shirts and plain tees, so that one was declined.
 
 Nothing was added to the archetypes or creatures: the candidates all fell under an existing
 "Decided against" bar.

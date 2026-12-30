@@ -154,7 +154,7 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Scarlett O'Hara", "Guybrush Threepwood",
         "Shermie", "B. Jenet",
         "Yuki Mori",
-        "Gabrielle", "Obanai Iguro",
+        "Gabrielle", "Obanai Iguro", "Melinoe",
     ),
     # Middle-aged in the source.
     "MATURE": (

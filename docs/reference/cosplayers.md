@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2375 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2376 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
 ## Anime & Manga (472)
 
@@ -554,7 +554,7 @@
 - **Franky** (M)
 - **Monkey D. Luffy** (M, looks: Gear 5)
 - **Nami** (F, looks: Post-timeskip / Wano kunoichi / Whole Cake Island, prop)
-- **Nico Robin** (F)
+- **Nico Robin** (F, looks: After the timeskip)
 - **Perona** (F, prop)
 - **Portgas D. Ace** (M)
 - **Roronoa Zoro** (M, looks: Post-timeskip, prop)
@@ -2015,7 +2015,7 @@
 ### Game of Thrones
 
 - **Brienne of Tarth** (F, prop)
-- **Cersei Lannister** (F, looks: Red Lannister gown)
+- **Cersei Lannister** (F, looks: Blackwater gown)
 - **Daenerys Targaryen** (F, looks: Winter coat)
 - **Drogon** (M, giant, beast)
 - **Ghost the Direwolf** (M, beast)
@@ -3189,7 +3189,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (599)
+## Video Games (600)
 
 ### A Certain Scientific Railgun
 
@@ -3558,6 +3558,7 @@
 ### Hades
 
 - **Megaera** (F)
+- **Melinoe** (F)
 - **Zagreus** (M, prop)
 
 ### Half-Life
