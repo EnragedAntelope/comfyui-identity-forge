@@ -223,11 +223,11 @@ class RosterJsonSizeTests(unittest.TestCase):
     roster pass from quietly ballooning the file every ComfyUI picker has to fetch.
     """
 
-    #: ~1.5 MB ceiling (0.97 MB at introduction across 1977 cosplayers, 251
-    #: archetypes, 253 creatures) -- generous headroom for roster growth, tight
-    #: enough to fail loudly on an accidental per-entry bloat (e.g. a stray raw
-    #: field dump instead of just the haystack).
-    _MAX_BYTES = 1_500_000
+    #: 2 MB ceiling: room for about 850 more characters, tight enough to fail loudly on an
+    #: accidental per-entry bloat (e.g. a stray raw field dump instead of just the haystack).
+    #: 1.5 MB until 2.21.0, when 2,520 cosplayers reached it; the picker still opens in
+    #: about 0.2 s (docs/architecture.md -> "How large the roster can grow").
+    _MAX_BYTES = 2_000_000
 
     def test_roster_json_stays_under_the_size_ceiling(self):
         path = ROOT / "js" / "identity_forge_roster.json"

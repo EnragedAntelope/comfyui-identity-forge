@@ -3625,6 +3625,8 @@ not positions. Tested by multiplying the roster:
   0.1 s and about 19 MB; 3,000 runs in a row grew memory by nothing.
 - **Picker (the first to slow down):** opens in about 0.2 s now, 0.4 s at twice the roster, 0.8 s at
   four times. Past that it needs a virtualized list.
+- **Index file:** `js/identity_forge_roster.json` is about 1.5 MB (0.35 MB compressed), read only when
+  the picker opens. Each character adds about 0.6 KB.
 - **Gallery:** about 105 KB per image, roughly 320 MB on `gh-pages`. This is the real long-term
   ceiling, since the host limits the size of a published site.
 
@@ -3662,7 +3664,8 @@ the cards now appear only on the "All" tab, since every other tab is single-kind
 The generator reads the data modules with `ast.parse` only, never
 by importing them, for the same reason `stamp_versions.py` does: importing runs
 `apply_user_*` and would bake a maintainer's private `user_options.json` entries into a committed,
-published file. The file sits under a **~1.5 MB budget** (`tests/test_js_sync.py`), and ships as
+published file. The file sits under a **2 MB budget** (`tests/test_js_sync.py`; a test limit against bloat, not a
+technical one), and ships as
 `.json`, never `.js` — a startup-tax rule that applies to any future generated frontend data file
 (see the memory note of the same name): `.js` is parsed and executed by every ComfyUI page load
 regardless of whether the picker ever opens, while `.json` is only fetched, and only lazily, the

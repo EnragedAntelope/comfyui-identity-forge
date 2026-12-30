@@ -1771,6 +1771,12 @@ _HAND_PROP_RE = re.compile(
     r"(?<=, )(?:holding|carrying|swirling|presenting|raising))\b",
     re.IGNORECASE)
 
+#: 2.21.0: a power drawn at the hands ("flames burning in both palms") needs them in view:
+#: one Jogo in six had clasped or pocketed hands.
+_HAND_POWER_RE = re.compile(
+    r"\b(?:glow(?:ing)?|flames?|fire|frost|ice|lightning|energy|magic|sand|starlight)\b[^,]*"
+    r"\b(?:hands?|fists?|palms?|both gloves|fingertips)\b|\bfists? glowing\b", re.IGNORECASE)
+
 #: 2.4.0: a held prop that fills both hands (twin pistols, a book in both hands).
 _BOTH_HANDS_PROP_RE = re.compile(
     r"\b(?:in each hand|in either hand|in the other(?: hand)?|in both hands|"
@@ -1844,7 +1850,7 @@ def _performable_poses(
     if garmentless:
         excluded |= GARMENT_DEPENDENT_POSES
     if ((held and not _is_absent(held)) or resolved.get("shot_type") == _SELFIE_SHOT_TYPE
-            or _HAND_PROP_RE.search(outfit)):
+            or _HAND_PROP_RE.search(outfit) or _HAND_POWER_RE.search(outfit)):
         excluded |= HAND_OCCUPIED_POSES
     # 2.4.0: a prop in each hand leaves none free ("adjusting one cuff" drew a third hand).
     if held and _BOTH_HANDS_PROP_RE.search(held):

@@ -2661,6 +2661,23 @@ Red Tornado) has nobody underneath and records no face.
 
 `DC (Teen Titans)` held three characters while the other Titans sat in `DC`; the two are one franchise now.
 
+### Props, powers and builds
+
+A second pass over the roster asked three things of each character:
+
+- **Is the object they are known for a `prop`?** Added for Toji, Choso, Mayuri, Batman Beyond, Carrie Kelley,
+  Spider-Ham, Lady Deadpool, Jason and Lucia. Lady Deadpool wears her katanas, so she has a `prop_costume` without them.
+- **Is the power in the picture?** A light effect, as the last words of the costume, for Isla, Claudio, Azwel, Geras,
+  Kolin, Kashimo, Jogo, Captain Atom, Red Tornado, Havok, Clea and Wiccan. **A power at the hands lost them to "hands
+  clasped" or "hands in pockets" in about one picture in six**, older characters included; `_HAND_POWER_RE` now drops
+  those poses (tests/test_revision_151.py). Some cosplayers' poses move for it.
+- **Is the build right?** Power Girl, Big Barda, Mandy, Blue Mary, Vanessa, Mature, Luong, Eliza and Lucia Morgan. Of the older
+  adults, Lady Dimitrescu, Poison, Crimson Viper, Rose, Christie, Baiken, Selvaria Bles, Ragyo Kiryuin and EVE were
+  "slender"; Laura Matsuda and Rainbow Mika had no bust. The Street Fighter wiki lists official measurements.
+
+The two Real Dimez wear their outfits from the official art; Bae-Luxe keeps the studio jacket as the main look. The
+picker index passed the 1.5 MB its test allowed, so the limit is 2 MB (architecture.md -> "How large the roster can grow").
+
 ### Looks that had been parked for a picture
 
 The maintainer supplied pictures for most of the parked looks: Mr. Knight, Elektra as Daredevil, Ryu and Ken in

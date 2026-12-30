@@ -169,6 +169,22 @@ class HandPropPoseTests(unittest.TestCase):
             pose = _flat(out.args[1]).get("pose")
             self.assertNotIn(pose, HAND_OCCUPIED_POSES, seed)
 
+    def test_a_power_at_the_hands_keeps_them_in_view(self):
+        from data.fields import HAND_OCCUPIED_POSES
+        from nodes.identity_forge import _HAND_POWER_RE
+        from nodes.identity_forge_cosplayer import build_cosplayer_json
+        for text in ("with flames burning in both palms", "with one fist glowing white-gold",
+                     "with frost mist curling from both gloves"):
+            self.assertRegex(text, _HAND_POWER_RE)
+        for text in ("with red flame patterns and spiked fighting gloves",
+                     "a glowing green gem, and white gloves"):
+            self.assertNotRegex(text, _HAND_POWER_RE)
+        from nodes import identity_forge as IF
+        for seed in range(30):
+            out = IF.IdentityForge.execute(
+                seed=seed, archetype_json=build_cosplayer_json("Jogo", seed, "Full character"))
+            self.assertNotIn(_flat(out.args[1]).get("pose"), HAND_OCCUPIED_POSES, seed)
+
 
 class BodyIsTheLookTests(unittest.TestCase):
     """Essentials keeps the build when the costume states it (a slim sumo wrestler)."""
