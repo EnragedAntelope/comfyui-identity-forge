@@ -2270,7 +2270,7 @@
 - **Ironheart** (F, masked)
 - **J. Jonah Jameson** (M)
 - **Jane Foster Thor** (F, masked, prop)
-- **Jean Grey** (F, looks: Dark Phoenix / Marvel Girl)
+- **Jean Grey** (F, looks: Dark Phoenix / Marvel Girl / Phoenix, no fire / Dark Phoenix, no fire)
 - **Jubilee** (F)
 - **Juggernaut** (M, large, masked)
 - **Justice (New Warriors)** (M)

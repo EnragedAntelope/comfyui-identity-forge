@@ -1094,7 +1094,9 @@ def validate() -> list[str]:
                         ("FIELD_DEFINITIONS", FIELD_DEFINITIONS),
                         ("SCALE_PLACES", SCALE_PLACES)):
         for path, text in _strings(data, where):
-            hit = _SMOKING_RE.search(text) or _DRINK_RE.search(text)
+            hit = _SMOKING_RE.search(text)
+            if not hit and not path.startswith(_DRINK_ALLOWED):
+                hit = _DRINK_RE.search(text)
             if hit:
                 errors.append(f"{path}: names {hit.group(0)!r} - no tobacco, alcohol or drug items")
 
@@ -1125,6 +1127,9 @@ _DRINK_RE = re.compile(
     r"cocktail over ice|(?:glass|bottle|goblet|cup|jug) of (?:\w+ )?(?:wine|champagne|ale)|"
     r"red wine|(?:wine|champagne) (?:glass|bottle|flute|goblet)(?:es|s)?|"
     r"pills?|syringes?|lit \w* ?lighter)\b", re.IGNORECASE)
+
+#: The maintainer's only exceptions: the drink is what these two archetypes do.
+_DRINK_ALLOWED = ("ARCHETYPES['Sommelier']", "ARCHETYPES['Bartender']")
 
 
 def _strings(value, path: str):

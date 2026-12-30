@@ -2734,21 +2734,28 @@ COSPLAYERS: dict[str, dict] = {
     "Jean Grey": {
         "franchise": "Marvel",
         "gender": "Female",
-        "costume_back": "a plain green Phoenix bodysuit covering the body and legs, with a gold sash knotted at the hip, long gold gloves and tall gold boots",
-        "costume": "a green Phoenix bodysuit covering the body and legs, with a gold flaming bird emblem on the chest, a gold sash knotted at the hip, long gold gloves and tall gold boots",
+        "costume_back": "a plain green Phoenix bodysuit covering the body and legs, with a gold sash knotted at the hip, long gold gloves and tall gold boots, with golden flames burning around both hands",
+        "costume": "a green Phoenix bodysuit covering the body and legs, with a gold flaming bird emblem on the chest, a gold sash knotted at the hip, long gold gloves and tall gold boots, with golden flames burning around both hands and a huge bird of fire spreading its wings behind",
         "costumes": [
             {"costume": "a dark crimson bodysuit with a large golden phoenix emblem on "
                         "the chest, long gold gloves, a knotted gold sash at the hip, and "
-                        "tall gold boots"},
+                        "tall gold boots, with orange flames burning around both hands and "
+                        "a huge bird of fire spreading its wings behind"},
             {  # X-Men (1967) and House of X
                 "costume": "a dark green long-sleeved mini dress with a V neckline and a short "
                            "flared skirt, a yellow belt with a round red X buckle, yellow gloves, "
                            "tall yellow boots, and a pointed yellow mask that sweeps up into two "
                            "wing-like points around the eyes",
             },
+            {"costume": "a green Phoenix bodysuit covering the body and legs, with a gold flaming "
+                        "bird emblem on the chest, a gold sash knotted at the hip, long gold "
+                        "gloves and tall gold boots"},
+            {"costume": "a dark crimson bodysuit with a large golden phoenix emblem on the chest, "
+                        "long gold gloves, a knotted gold sash at the hip, and tall gold boots"},
         ],
-        "costume_names": ["Dark Phoenix", "Marvel Girl"],
-        "costume_weights": [2, 1, 1],
+        "costume_names": ["Dark Phoenix", "Marvel Girl", "Phoenix, no fire",
+                          "Dark Phoenix, no fire"],
+        "costume_weights": [2, 1, 2, 2, 1],
         "signature": {"hair_color": "bright red", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "green"},
         "physique": {"body_type": "slender", "height": "average height", "skin_tone": "fair"},

@@ -2694,7 +2694,8 @@ The same three questions, put to the 2,366 characters that were already here:
   and nor did Boba Fett, the Punisher, Loki, four of the Demon Slayer swordsmen or the Survey Corps. Reaper and Soldier 76
   had theirs written into the clothes. A look the prop does not suit switches it off (`prop: ""`).
 - **Powers** at the hands of 23: Scarlet Witch, Doctor Strange, Starfire, Captain Marvel, Shego, Elsa, Katara,
-  Palpatine, Natsu, Azula and others. Jean Grey, Magneto and Raven were left as they are.
+  Palpatine, Natsu, Azula and others. Jean Grey as Phoenix and Dark Phoenix has the firebird
+  behind her, and a "no fire" look of each; Marvel Girl, Magneto and Raven stay plain on purpose.
 - **Builds**: a bust for 49 adult women drawn or measured that way (the Dead or Alive and One Piece wikis list official
   figures; characters who may be minors were left alone), and `muscular` for 17 men such as Hulk, Broly and Zangief.
 - **A pair of pistols, a rifle, a bow or a launcher fills both hands**, but the engine only knew it from the words "in
@@ -2702,9 +2703,10 @@ The same three questions, put to the 2,366 characters that were already here:
   the pose of some characters who already had such a prop.
 
 **No alcohol either.** The rule was "no tobacco, alcohol or drugs", but the check knew only tobacco and drugs. Gone:
-Malory Archer's scotch, the Sommelier's wine, the Bartender's shaker, Haohmaru's sake gourd (now a plain gourd), and the
-beer mug, wine glasses, cocktail glasses and pill bottle that showed the size of a tiny person. The bars, pubs, nightclub
-and vineyard among the locations are still there.
+Malory Archer's scotch, Haohmaru's sake gourd (now a plain gourd), and the
+beer mug, wine glasses, cocktail glasses and pill bottle that showed the size of a tiny person. The maintainer kept
+the Sommelier's wine and the Bartender's shaker (`_DRINK_ALLOWED`) and the bars, pubs, nightclub and vineyard among the
+locations.
 
 ### What to render first
 
@@ -2718,11 +2720,11 @@ python scripts/render_gallery.py --kind cosplay --save-originals \
   --entry "Tracer" --entry "Zarya" --entry "Junkrat" --entry "Inosuke Hashibira" --entry "Renji Abarai" \
   --entry "Kurumi Tokisaki" --entry "Venti" --entry "Tintin" --entry "Pyra" --entry "Kurapika" --entry "Quan Chi" \
   --entry "Power Girl" --entry "Mandy (GTA VI)" --entry "Big Barda" --entry "Boa Hancock" --entry "Hulk" \
-  --entry "Bae-Luxe" --entry "Roxy Rashad" --entry "Doomsday" --entry "Mikasa Ackerman"
+  --entry "Bae-Luxe" --entry "Roxy Rashad" --entry "Doomsday" --entry "Mikasa Ackerman" --entry "Jean Grey"
 python scripts/render_gallery.py --kind people --stale --save-originals
 ```
 
-The first is 36 characters: powers at the hands, hard-to-hold props, builds. The second is the 23 people, which carry the
+The first is 37 characters: powers at the hands, hard-to-hold props, builds. The second is the 23 people, which carry the
 new makeup, patterns and garments.
 
 ### Looks that had been parked for a picture
