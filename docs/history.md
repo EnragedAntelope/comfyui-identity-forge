@@ -2596,6 +2596,12 @@ alternate look. Eleven's season 3 clothes are plaid shirts and plain tees, so th
 Nothing was added to the archetypes or creatures: the candidates all fell under an existing
 "Decided against" bar.
 
+### More cuts and cloths in random outfits
+
+46 more outfit phrases carry a slot, so one phrase now comes in several cuts or cloths ("a floor-length
+satin gown", "... velvet gown"). Measured over 5,000 seeds: 4,507 characters are identical, 489 change only
+the cut or cloth, 4 change something that follows from it (a pose or a tattoo placement).
+
 ### The second batch: 141 characters, and 37 looks for characters already here
 
 Asked for by the maintainer, by name for Grand Theft Auto, Jujutsu Kaisen, the fighting games, the Absolute

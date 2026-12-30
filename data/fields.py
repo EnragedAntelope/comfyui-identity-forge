@@ -1726,52 +1726,52 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
         'female': [
             'cropped hoodie with high-waisted joggers',
             'fitted ribbed tank with mom jeans',
-            'oversized wool sweater with high-waisted straight-leg jeans',
+            'oversized wool sweater with high-waisted {jean_cut} jeans',
             'flowy cotton sundress under a denim jacket',
-            'cropped cardigan over a camisole with wide-leg jeans',
+            'cropped {knit_weight} cardigan over a camisole with wide-leg jeans',
             'boatneck jersey tee with cuffed chinos',
             'slouchy linen shirt knotted over leggings',
             'waffle-knit henley with corduroy trousers',
             'fleece quarter-zip over a tank with track pants',
             'cotton poplin shirtdress with a woven belt',
-            'brushed-cotton flannel over a fitted long sleeve with jeans',
+            'brushed-cotton flannel over a fitted long sleeve with {jean_cut} jeans',
             'boxy crewneck sweatshirt with cargo trousers',
             'jersey t-shirt dress with a knotted hem',  # 1.5.0
             'utility jumpsuit with rolled sleeves',  # 1.5.0
-            'denim midi skirt with a tucked cotton tee',  # 1.5.0
+            'denim {skirt_length} skirt with a tucked {tee_neck} tee',  # 1.5.0
             'knee-length linen sundress with thin straps',  # 1.5.0 round 2
             'denim skirt with a tucked-in tee',  # 1.5.1 wildcard review
             'ribbed knit sweater dress',  # 1.5.1 wildcard review
             'off-shoulder ribbed Bardot top with high-waisted jeans',  # 1.6.0
-            'square-neck ruffled blouse with a denim midi skirt',  # 1.6.0
-            'boned corset top with straight-leg jeans',  # 1.6.0
+            'square-neck ruffled blouse with a denim {skirt_length} skirt',  # 1.6.0
+            'boned corset top with {jean_cut} jeans',  # 1.6.0
         ],
         'male': [
-            'brushed flannel shirt with straight-leg jeans',
+            'brushed flannel shirt with {jean_cut} jeans',
             'long-sleeve jersey tee with chinos',
             'relaxed linen button-up with cotton shorts',
             'henley shirt with corduroy pants',
-            'crewneck sweatshirt with slim jeans',
+            'crewneck sweatshirt with {jean_cut} jeans',
             'zip-up fleece over a plain tee with tapered joggers',
             'waffle-knit thermal with washed denim',
             'cotton overshirt over a pocket tee with work trousers',
-            'lightweight merino crewneck with straight chinos',
-            'short-sleeve camp-collar shirt with relaxed jeans',
+            'lightweight merino crewneck with {chino_cut} chinos',
+            'short-sleeve camp-collar shirt with {jean_cut} jeans',
             'hooded sweatshirt under a quilted vest with jeans',
             'jersey polo with cuffed twill trousers',
-            'chambray shirt with slim chinos',  # 1.5.0
-            'knitted cardigan over a crewneck tee with straight jeans',  # 1.5.0
+            'chambray shirt with {chino_cut} chinos',  # 1.5.0
+            '{knit_weight} cardigan over a crewneck tee with {jean_cut} jeans',  # 1.5.0
             'cargo shorts with a crewneck tee',  # 1.5.1 wildcard review
             'western pearl-snap shirt with bootcut jeans',  # 1.5.1 wildcard review
-            'raglan baseball tee with relaxed jeans',  # 1.5.1 wildcard review
+            'raglan baseball tee with {jean_cut} jeans',  # 1.5.1 wildcard review
         ],
         'unisex': [
             'fitted cotton tee with jeans under a denim jacket',
-            'plain jersey tee with distressed jeans',
+            'plain {tee_fit} jersey tee with distressed jeans',
             'vintage-wash tee with cutoff shorts',
             'denim overalls over a fitted long sleeve',
             'oversized rugby shirt with loose-fit jeans',
-            'cotton chore jacket over a tee with straight jeans',
+            '{work_canvas} chore jacket over a tee with {jean_cut} jeans',
             'sweatshirt with drawstring cotton shorts',
             'linen popover with rolled sleeves and loose trousers',
         ],
@@ -1782,15 +1782,15 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'midi shirtdress with a slim leather belt',
             'cropped blazer over a fine-knit shell with cigarette pants',
             'wrap blouse with a bias-cut midi skirt',
-            'fine-knit turtleneck with pleated trousers',
+            'fine-knit turtleneck with {trouser_cut} trousers',
             'soft-shouldered jacket over a camisole with wide-leg trousers',
             'knitted polo shirt with tailored shorts',
             'sleeveless shift dress with a cropped cardigan',
             'tucked satin camisole with high-waisted twill trousers',
             'longline waistcoat over a poplin shirt with slim trousers',
-            'cashmere crewneck with wide-leg wool trousers',  # 1.5.0
+            'cashmere crewneck with {trouser_cut} wool trousers',  # 1.5.0
             'knit polo with a satin midi skirt',  # 1.5.0
-            'puff-sleeve silk blouse with a pleated midi skirt',  # 1.6.0
+            'puff-sleeve {blouse_cloth} blouse with a pleated midi skirt',  # 1.6.0
             'bow-neck chiffon blouse with tailored trousers',  # 1.6.0
         ],
         'male': [
@@ -1798,7 +1798,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'oxford shirt with rolled sleeves and chinos',
             'knitted polo with ankle-length tailored trousers',  # 1.5.0 round 4
             'fine-gauge crewneck over a collared shirt with wool trousers',
-            'knitted polo with pleated trousers',
+            'knitted polo with {trouser_cut} trousers',
             'linen sport coat over a tee with tailored chinos',
             'brushed-twill overshirt over a henley with straight trousers',
             'merino quarter-zip with flat-front chinos',
@@ -1811,20 +1811,20 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'suede overshirt over a fine-gauge roll-neck with tailored trousers',  # 1.6.0
         ],
         'unisex': [
-            'lightweight knit over a collared shirt with tapered trousers',
+            'lightweight knit over a collared shirt with {trouser_cut} trousers',
             'unlined linen jacket over a fine-knit tee with drawstring tailored trousers',
             'fine merino crewneck with pleated wide-leg trousers',
-            'cotton twill blazer over a jersey tee with chinos',
+            'cotton twill blazer over a jersey tee with {chino_cut} chinos',
             'mock-neck knit with tailored trousers',  # 1.5.1 wildcard review
         ],
     },
     'business casual': {
         'female': [
             'fitted sheath dress with a thin belt',
-            'cardigan over a silk blouse with a knee-length pencil skirt',
+            'cardigan over a {blouse_cloth} blouse with a knee-length pencil skirt',
             'poplin blouse tucked into an A-line {skirt_length} skirt',  # 2.0.0 slots
             'shift dress under a cropped jacket',
-            'crepe blouse with straight-leg tailored trousers',
+            '{blouse_cloth} blouse with {trouser_cut} tailored trousers',
             'soft blazer over a shell top with cropped wool trousers',
             'belted wrap dress in fine jersey',
             'knitted twinset with a bias midi skirt',
@@ -1842,7 +1842,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'poplin shirt with a fine-gauge cardigan and wool trousers',
             'twill blazer with a button-down shirt and pressed chinos',
             'brushed-cotton shirt with pleated wool trousers',
-            'sweater vest over a poplin shirt with tapered trousers',
+            'sweater vest over a poplin shirt with {trouser_cut} trousers',
             'unlined wool jacket over a jersey polo with straight trousers',
             'linen-blend shirt with tailored trousers and a leather belt',
             'chore-style blazer over a knitted tee with wool trousers',  # 1.5.0
@@ -1851,7 +1851,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'ponte blazer over a fine-knit crewneck with matching tailored trousers',
             'fine-knit crewneck with a collared shirt and wool trousers',
             'unstructured jacket over a jersey top with pressed chinos',
-            'tailored waistcoat over a poplin shirt with straight trousers',
+            'tailored waistcoat over a poplin shirt with {trouser_cut} trousers',
         ],
     },
     'business formal': {
@@ -1860,10 +1860,10 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'tailored skirt suit with a silk shell',
             'single-breasted trouser suit with a poplin shirt',
             'sheath dress under a structured tailored jacket',
-            'peak-lapel jacket with a pencil skirt and a crepe blouse',
+            'peak-lapel jacket with a pencil skirt and a {blouse_cloth} blouse',
             'three-piece trouser suit with a fine-knit shell',
             'wool crepe dress with a matching tailored coat',
-            'collarless tailored jacket with straight trousers and a silk blouse',
+            'collarless tailored jacket with {trouser_cut} trousers and a {blouse_cloth} blouse',
             'belted wool suit dress with sharp shoulders',
             'long-line blazer with pressed wide trousers and a camisole',
         ],
@@ -1891,8 +1891,8 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
     },
     'evening formal': {
         'female': [
-            'floor-length velvet gown with delicate straps',
-            'floor-length crepe dress with a deep v back',
+            'floor-length {gown_cloth} gown with delicate straps',
+            'floor-length {gown_cloth} dress with a deep v back',
             'ball gown with a structured bodice and a full skirt',
             'off-shoulder mermaid gown with long satin gloves',
             'sequined evening gown with a satin wrap',
@@ -1903,9 +1903,9 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'lined high-neck lace gown with a sweeping train',
             'silk-faille gown with an asymmetric neckline',
             'liquid-satin slip gown with a bias-cut skirt',
-            'long-sleeved velvet column gown with a high neck and an open back',  # 1.5.0 round 2
-            'strapless satin gown with a sweetheart neckline and a full skirt',  # 1.5.0 round 2
-            'cap-sleeve crepe sheath gown with a keyhole back',  # 1.5.0 round 2
+            'long-sleeved {gown_cloth} column gown with a high neck and an open back',  # 1.5.0 round 2
+            'strapless {gown_cloth} gown with a sweetheart neckline and a full skirt',  # 1.5.0 round 2
+            'cap-sleeve {gown_cloth} sheath gown with a keyhole back',  # 1.5.0 round 2
             'long-sleeved sequined gown with a plunging back',  # 1.5.0 round 2
             'puff-sleeve taffeta gown with a square neckline',  # 1.6.0
             'ruffled tiered tulle gown with an off-shoulder neckline',  # 1.6.0
@@ -1934,10 +1934,10 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
     },
     'cocktail semi-formal': {
         'female': [
-            'velvet wrap dress with a draped neckline',
+            '{gown_cloth} wrap dress with a draped neckline',
             'metallic midi dress with a draped neckline',
             'sequined top with high-waisted tailored trousers',
-            'fit-and-flare crepe cocktail dress',
+            'fit-and-flare {gown_cloth} cocktail dress',
             'bodice-seamed satin midi dress',
             'lined pleated chiffon midi dress with a sash waist',
             'beaded shell top with a bias satin skirt',
@@ -1949,7 +1949,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'fitted blazer with a silk camisole and leather trousers',  # moved from unisex (1.5.0): men drew it
             'sharply cut jumpsuit in fluid crepe',  # moved from unisex (1.5.0): men drew it
             'cowl-neck satin slip dress',  # 1.6.0
-            'puff-sleeve satin mini dress with a square neckline',  # 1.6.0
+            'puff-sleeve {gown_cloth} mini dress with a square neckline',  # 1.6.0
         ],
         'male': [
             'tailored suit over a fine-knit shirt open at the collar',
@@ -2082,7 +2082,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'quarter-zip thermal with brushed-back joggers',
         ],
         'unisex': [
-            'moisture-wicking tee with training shorts',
+            'moisture-wicking {tee_fit} tee with training shorts',
             'full tracksuit in brushed technical jersey',
             'hooded shell over a base layer with training tights',
             'sleeveless training top with woven joggers',
@@ -2178,21 +2178,21 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'cable-knit sweater over a poplin shirt with tailored shorts',
             'sleeveless polo dress with a knitted trim',
             'quilted jacket over a rugby shirt with slim chinos',
-            'lambswool vest over a poplin shirt with a pleated skirt',
+            'lambswool vest over a poplin shirt with a pleated {skirt_length} skirt',
             'blazer over a crisp shirt with a pleated tennis skirt and knee socks',
-            'shetland crewneck with straight chinos and a webbing belt',
+            'shetland crewneck with {chino_cut} chinos and a webbing belt',
             'poplin shirtdress with a rope belt',
             'knitted polo with a box-pleated midi skirt',
             'cricket-trim cardigan over a shell top with tailored trousers',
-            'cable-knit cardigan over a boatneck tee with cuffed chinos',  # 1.5.0
+            '{knit_weight} cardigan over a {tee_neck} tee with cuffed chinos',  # 1.5.0
         ],
         'male': [
             '{knit_weight} sweater over an oxford shirt with {chino_cut} chinos',  # 2.0.0 slots
             'quarter-zip lambswool sweater with pressed chinos',
-            'rugby shirt with straight-leg chinos and a webbing belt',
+            'rugby shirt with {chino_cut} chinos and a webbing belt',
             'blazer over a button-down shirt with cotton trousers',
             'shetland crewneck over an oxford shirt with corduroys',
-            'quilted vest over a fine-knit sweater with chinos',
+            'quilted vest over a fine-knit sweater with {chino_cut} chinos',
             'cricket sweater with pleated cotton trousers',
             'cotton camp shirt with tailored shorts',
             'lambswool vest over a button-down with wool trousers',
@@ -2251,11 +2251,11 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'oversized waffle-knit sweatshirt with matching joggers',
             'brushed-jersey nightdress with a wrap robe',
             'cashmere-blend lounge set with wide-leg trousers',
-            'slouchy knitted cardigan over a rib tank with lounge shorts',
-            'modal pyjama set with a piped collar',
+            'slouchy {knit_weight} cardigan over a rib tank with lounge shorts',
+            '{pyjama_cloth} pyjama set with a piped collar',
             'fleece-lined hoodie with brushed jersey joggers',
             'linen-blend lounge shirt with matching drawstring trousers',
-            'satin pyjama set with a button-up top and trousers',  # 1.5.0
+            '{pyjama_cloth} pyjama set with a button-up top and trousers',  # 1.5.0
             'cotton shortie pyjama set with a camp collar',  # 1.6.0
             'button-front cotton nightshirt',  # 1.6.0
         ],
@@ -2291,7 +2291,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
             'twill coveralls with the sleeves rolled to the elbow',
             'heavyweight work shirt with double-knee work trousers',
             'bib overalls over a thermal long sleeve',
-            'quilted work vest over a flannel shirt with straight-leg work jeans',
+            'quilted work vest over a flannel shirt with {jean_cut} work jeans',
             'fitted utility shirt with ripstop cargo trousers',
             'duck-canvas work jacket over a ribbed tank with work jeans',
             'short-sleeve boilersuit with rolled cuffs',
@@ -2300,7 +2300,7 @@ OUTFIT_DESCRIPTIONS: dict[str, dict[str, list[str]]] = {
         ],
         'male': [
             '{work_canvas} chore coat over a thermal henley with double-knee work trousers',  # 2.0.0 slots
-            'heavyweight pocket tee with carpenter jeans',
+            '{tee_fit} heavyweight pocket tee with carpenter jeans',
             'twill work shirt with rugged cargo work trousers',
             'insulated work vest over a flannel shirt with work jeans',
             'duck-canvas bib overalls over a long-sleeve tee',

@@ -3783,7 +3783,8 @@ the gaze block if such a value is ever added.
 An `OUTFIT_DESCRIPTIONS` phrase may carry `{slot}` placeholders drawn from `COSTUME_SLOTS`
 (`data/templates.py`), reusing the cosplayer `fill_costume` machinery, so one phrase covers
 several cuts or weights without growing the corpus or adding a widget. The first users are
-the thinnest style x gender cells (preppy, business casual, athletic, utility workwear).
+the thinnest style x gender cells (preppy, business casual, athletic, utility workwear);
+2.21.0 added jean, trouser and neckline cuts and gown, blouse and pyjama cloths across 46 more phrases.
 
 - **Own seed stream.** `_resolve_outfit_description` fills slots from
   `random.Random(f"{seed}:garment-slots")`, so a phrase gaining a slot in a later release
