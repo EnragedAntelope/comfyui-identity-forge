@@ -1609,10 +1609,19 @@ COSPLAYERS: dict[str, dict] = {
                            "golden tiara with a red star, and tall red boots with white trim",
                 "prop": "",
             },
+            {
+                "costume": "a red short-sleeved blouse with a star patch, high-waisted navy "
+                           "blue shorts, a wide black belt with a gold buckle, silver arm "
+                           "cuffs, a yellow bandanna tied in the hair, and red boots",
+                "prop": "a coiled golden lasso",
+                "signature": {"hair_color": "raven black", "hair_length": "shoulder length",
+                              "hair_texture": "softly curled", "hair_style": "worn down",
+                              "eye_color": "bright blue"},
+            },
         ],
         "costume_names": ["Golden Eagle armor", "Rebirth battle skirt", "Absolute",
-                          "Kingdom Come"],
-        "costume_weights": [2, 1, 1, 1, 1],
+                          "Kingdom Come", "Bombshells"],
+        "costume_weights": [2, 1, 1, 1, 1, 1],
         "costume_back": "a red bustier, blue star-spangled briefs, red mid-calf boots, golden forearm bracers, and a golden tiara",
         "signature": {"hair_color": "raven black", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "bright blue"},
@@ -1677,9 +1686,17 @@ COSPLAYERS: dict[str, dict] = {
                 "signature": {"eye_color": "bright blue"},
                 "prop": "a pair of short black batons, one in each hand",
             },
+            {
+                "costume": "a brown leather bomber jacket pinned with military medals over a "
+                           "cropped black-and-red top, high-waisted black-and-red sailor "
+                           "shorts with buttons, aviator goggles pushed up on the forehead, "
+                           "red leather gloves, a black choker, over-the-knee socks, and "
+                           "black combat boots",
+                "prop": "a huge wooden mallet",
+            },
         ],
-        "costume_names": ["Classic jester", "Comics corset", "Arkham Asylum nurse", "Arkham City",
-                          "Absolute"],
+        "costume_names": ["Classic jester", "Comics corset", "Arkham Asylum nurse",
+                          "Arkham City", "Absolute", "Bombshells"],
         "signature": {"hair_color": "platinum blonde", "hair_length": "shoulder length",
                       "hair_style": "pigtails", "eye_color": "bright blue",
                       "makeup_style": "club makeup", "eye_makeup": "colorful bold eyeshadow",
@@ -1893,8 +1910,17 @@ COSPLAYERS: dict[str, dict] = {
                 "mask": "a smooth silver-blue helmet with two pointed cat ears and a black "
                         "mirrored visor over the eyes, leaving the mouth bare",
             },
+            {
+                "costume": "a fitted black 1950s pencil dress with cap sleeves, long black "
+                           "gloves, a double strand of pearls and pearl earrings, a small "
+                           "veiled black hat with two cat ears, sheer black stockings, and "
+                           "black stiletto heels",
+                "covers_face": False,
+                "prop": "a coiled black whip",
+            },
         ],
-        "costume_names": ["Purple catsuit", "Batman Returns", "Golden Age", "Absolute"],
+        "costume_names": ["Purple catsuit", "Batman Returns", "Golden Age", "Absolute",
+                          "Bombshells"],
         "signature": {"hair_color": "near black", "hair_length": "chin length bob",
                       "hair_style": "worn down", "eye_color": "green"},
         "physique": {"body_type": "lean", "height": "average height", "skin_tone": "olive"},
@@ -1956,9 +1982,17 @@ COSPLAYERS: dict[str, dict] = {
                              "eye_color": "dark brown"},
                 "prop": "a massive heavy shotgun",
             },
+            {
+                "costume": "a structured corset top with a yellow bat emblem across the "
+                           "chest, slightly ballooned purple flying trousers, a yellow "
+                           "utility belt, long purple gauntlets, brown leather parachute "
+                           "straps over the shoulders, a purple scarf, a short yellow cape, "
+                           "tall yellow boots, and a black pointed bat-eared cowl with "
+                           "aviator goggles pushed up on the brow",
+            },
         ],
-        "costume_names": ["Batgirl of Burnside", "Absolute"],
-        "costume_weights": [2, 1, 1],
+        "costume_names": ["Batgirl of Burnside", "Absolute", "Bombshells"],
+        "costume_weights": [2, 1, 1, 1],
     },
     "Starfire": {
         "franchise": "DC (Teen Titans)",
@@ -2934,6 +2968,18 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"eye_color": "green", "hair_color": "bright red", "hair_length": "long",
                       "hair_style": "worn down"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a black 1940s short-skirted baseball dress with a red bat emblem "
+                           "on the chest and a red belt, a black baseball cap with two small "
+                           "pointed bat ears, a black domino mask, red gloves, red knee "
+                           "socks, and black shoes",
+                "covers_face": False,
+                "prop": "a wooden baseball bat",
+            },
+        ],
+        "costume_names": ["Bombshells"],
+        "costume_weights": [2, 1],
     },
     "Black Canary": {
         "franchise": "DC",
@@ -3404,11 +3450,28 @@ COSPLAYERS: dict[str, dict] = {
     "Big Barda": {
         "franchise": "DC",
         "gender": "Female",
-        "costume": "metallic blue and gold high-tech armor with massive golden shoulder "
-                   "pauldrons, armored boots, and a cape with cosmic designs",
+        "costume": "blue scale-mail armor covering the arms and legs, a burnished gold "
+                   "breastplate with wide curved shoulder guards, a short skirt of gold plates, "
+                   "gold gauntlets, tall gold-trimmed boots, a long red cape, and a tall winged "
+                   "gold-and-blue helmet with a pointed red crest framing the face",
+        "costume_back": "a long red cape hanging from wide gold shoulder guards over blue "
+                        "scale-mail armor, and a tall winged gold-and-blue helmet",
+        "costumes": [
+            {
+                "costume": "a fitted short-sleeved blue jacket, a wide corset belt, high-waisted "
+                           "yellow shorts, sturdy lace-up boots, and a peaked military cap with a "
+                           "pointed red-and-gold crest on the front",
+                "signature": {"hair_color": "raven black", "hair_length": "long",
+                              "hair_texture": "wavy", "hair_style": "worn down",
+                              "eye_color": "bright blue"},
+            },
+        ],
+        "costume_names": ["Bombshells"],
+        "costume_weights": [2, 1],
         "signature": {"hair_color": "raven black", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "bright blue"},
-        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair"},
+        "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
+                     "fitness_level": "muscular"},
         "prop": "a Mega Rod - a long dark metal staff banded with gold and crackling with "
                 "energy at the tip",
     },

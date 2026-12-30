@@ -2611,3 +2611,15 @@ DC cast and Kingdom Come. Every costume was written from pictures on the charact
   replace `subject` or `physique`. Without that the unmasked look still said "faceless", kept the hidden hair of
   the masked one, or stayed 33 years old at school.
 - **Uraume (Jujutsu Kaisen) was left out**: their gender is not stated in canon and an entry needs one.
+
+### Big Barda, and the DC Bombshells looks
+
+Barda's main text ("a cape with cosmic designs", no helmet) matched no version of her. It now has the blue
+scale mail on the arms and legs, the gold plate, the red cape and the winged helmet with a red crest.
+
+**DC Bombshells** is DC's 1940s pin-up line (statues from 2013, variant covers, a comic). Its designs are
+full redesigns, so Wonder Woman, Batwoman, Batgirl, Harley Quinn, Catwoman and Big Barda each gained one. These
+six were written from published costume guides and statue reviews, not pictures: the wikis had stopped answering
+by then. **Check these first when rendering.** Barda's jacket and shorts colours rest on one source.
+Batgirl is the aviator with ballooned trousers and yellow boots that every review describes, not a black
+skirt and bolero.
