@@ -73,7 +73,8 @@ Three sibling galleries — `cosplay/`, `archetypes/`, `creatures/` — each pub
 sample render per roster entry to GitHub Pages, plus `people/` (2.7.0): fixed seeds on the
 plain node at its defaults, each card showing its seed and prompt. The people samples take
 no gallery pins (not even the front-facing shot), because a card's seed and gender must
-reproduce its prompt on a fresh node; pick a seed that draws a usable shot instead. Full detail in
+reproduce its prompt on a fresh node; pick a seed that draws a usable shot instead. `looks/`
+(2.21.0) holds one image per alternate cosplay look; those renders are optional. Full detail in
 [gallery/README.md](../gallery/README.md); the parts that constrain future work:
 
 - **Images live only on `gh-pages`.** `gallery/.gitignore` blocks `images/` on `main`, so
@@ -87,7 +88,7 @@ reproduce its prompt on a fresh node; pick a seed that draws a usable shot inste
 - **Publishing uses `git worktree`, not `stash` + `checkout`.** The current working tree
   is never touched. Deletion requires an explicit `--prune-orphans`, and even then only
   removes images matching no roster entry at all.
-- **The four copies are byte-identical outside their docstring and `GALLERY CONFIG`
+- **The copies (one per gallery folder) are byte-identical outside their docstring and `GALLERY CONFIG`
   block.** This is copy-and-adapt by design (independently-published sites, no
   shared package), so **an improvement to one script must be ported to the others** -
   `tests/test_gallery.py::CopiesStayInSyncTests` fails until it is. `BatchLauncherTests`
@@ -1237,6 +1238,11 @@ that removed the entry), and prints a real runnable remediation command. It is m
 design: `gallery/.render_out` is scratch and never reaches a clone, so testing for a file on
 disk would report every entry missing in CI. **Accepted cost:** editing an entry's text while
 ComfyUI is off turns CI red until it is re-rendered. That is the enforcement, not a bug.
+
+**`looks` is an optional kind (2.21.0).** `OPTIONAL_KINDS` in `scripts/render_gallery.py`: a
+missing look is reported without failing, because hundreds existed before the gallery did and a
+new look must not block a release. Stale, unpublished and orphaned look images still fail. A look
+renders with its character's seed and pins, so the person stays the same across outfits.
 
 **Order of operations, once:** `--seed-manifest` must be run and committed **before** new
 content lands, or seeding silently blesses unrendered entries as `"pre-existing"`.
@@ -3610,6 +3616,18 @@ that only one of which can win.
 (`All characters`) omits the note entirely, so a pre-1.1.0 announcement string is unchanged
 byte-for-byte — the new widget is additive to the message surface, never a rewording of it.
 
+### How large the roster can grow (measured 2.21.0)
+
+At about 2,370 cosplayers no node is near a limit, and nothing can corrupt: a workflow stores names,
+not positions. Tested by multiplying the roster:
+
+- **Nodes:** a random pick takes 0.6 ms now and 2 ms at four times the roster; loading the data takes
+  0.1 s and about 19 MB; 3,000 runs in a row grew memory by nothing.
+- **Picker (the first to slow down):** opens in about 0.2 s now, 0.4 s at twice the roster, 0.8 s at
+  four times. Past that it needs a virtualized list.
+- **Gallery:** about 105 KB per image, roughly 320 MB on `gh-pages`. This is the real long-term
+  ceiling, since the host limits the size of a published site.
+
 ### The roster picker: text-first cards, sprite atlases rejected (1.1.0)
 
 The picker (`js/identity_forge_picker.js` / `.css`) is a searchable modal over the whole roster —
@@ -3649,6 +3667,22 @@ published file. The file sits under a **~1.5 MB budget** (`tests/test_js_sync.py
 (see the memory note of the same name): `.js` is parsed and executed by every ComfyUI page load
 regardless of whether the picker ever opens, while `.json` is only fetched, and only lazily, the
 first time a user actually opens the dialog.
+
+**Keeping the place (2.21.0).** The grid used to be rebuilt and the current pick focused on every
+open, star and preview toggle, and focusing a card scrolls the list. After **Queue all looks** the
+list jumped by up to a few hundred pixels, and a reopen went back to the top. Now:
+
+- `placeNow()` / `goTo()` save and restore the scroll offset around every rebuild. `close()` saves
+  it too; a reopen returns there unless the node's pick changed meanwhile, in which case it shows
+  the pick.
+- A highlight that comes from the mouse never scrolls. The browser also fires `mouseenter` when the
+  list moves under a still pointer, so an event at the same screen position is ignored.
+- The place lives on the node's picker object, so a page reload or a reopened workflow starts fresh.
+
+**The looks view (2.21.0).** `showLooks()` swaps the grid for one card per look. The outfit text comes
+from `js/identity_forge_looks.json` (written by the same generator, fetched on first use), kept
+apart from the search index so that file stays under its budget. The index no longer repeats an entry's own
+name, franchise, category or gender in `haystack`; `searchText()` adds them back in the browser.
 
 **Why sprite atlases were rejected — the Registry-zip-size argument.** An atlas image (or a
 per-entry thumbnail set) bundled into the pack would ship inside every Registry download and

@@ -316,7 +316,7 @@ appears under `character` (2.13.0). It lists only that character's looks:
 The dropdown is hidden for a character with one outfit and for the `Random` entries, which
 always roll the outfit too. With `character` wired in from another node it offers just the
 first two. Switching to a character that lacks the chosen look returns to the
-main one. In the picker, a card marked `+3 looks` has alternates (hover for their names), the
+main one. In the picker, a card marked `See 3 looks` has alternates (click it to see them), the
 *Has alternate looks* filter lists them all, and a search that names one look (`hoth snowsuit`)
 picks the character wearing it. Every name is in [the reference list](reference/cosplayers.md).
 
@@ -340,7 +340,13 @@ picks the character wearing it. Every name is in [the reference list](reference/
   Trek; picking a suggestion, or typing a full name, keeps that franchise only. Trait, gender
   and franchise filters only appear on nodes where they can narrow something.
 - **Your place is kept.** Reopening the picker scrolls to the character the node holds (outlined),
-  with the same search and filters, so you can pick, queue, and come back to the next one.
+  with the same search and filters, so you can pick, queue, and come back to the next one. If you
+  close it without picking (2.21.0), or after queueing, it reopens exactly where you were looking.
+  Reloading the page or the workflow starts fresh.
+- **See looks (2.21.0).** Click `See 3 looks` on a card (or press V on the focused card) to see
+  everything that character can wear: each look with its outfit text and, when previews are on, its
+  picture if one has been rendered. From there use one look, queue just that one, or queue them all.
+  Back or Escape returns to your place in the list.
 - **Queue each (N)** appears while you are filtering: it queues one run per matching entry the
   node can take, then puts your original pick back. Each run uses the rest of the workflow as it
   stands, so a seed set to randomize gives each one a new person. **Queue random** (2.8.0), beside

@@ -2541,3 +2541,46 @@ gate ran the same jobs on the same commit.
 character, so the diff cannot say which sweeps are safe to skip. Sharing generated characters between
 tests: over half the calls repeat, but several tests patch the data tables, and a stale shared result
 would hide a real failure.
+
+## 2.21.0 - the picker keeps your place, a view of every look, more looks
+
+### The picker lost its place
+
+Reported: after **Queue all looks** the list scrolled by itself, and closing and reopening the picker
+sometimes went back to the start. Reproduced in Chromium against the old code:
+
+- **The jump on queueing** came from focus. Re-highlighting the card, or a `mouseenter` fired because
+  the list moved under a still pointer, scrolled that card fully into view: 60 to 240 px on the button,
+  up to about 100 px on a plain hover near an edge.
+- **The reset on reopening** was the grid being rebuilt from the top and then scrolled only if the node's
+  current pick was in the filtered list. 8,000 to 13,800 px went to 0.
+- The preview toggle and the star had the same cause.
+
+After the fix all of these measure 0 px. How it works is in docs/architecture.md -> "Keeping the place".
+
+### Seeing a look before rendering it
+
+The picker's **See looks** view and the `gallery/looks/` page show every alternate look with its outfit
+text, and its picture once rendered. The renders are optional (`OPTIONAL_KINDS`): 292 looks predated the
+gallery, and a red build until all were rendered would have blocked every release.
+
+### Size limits
+
+Asked and measured: nothing in the nodes is near a limit. Numbers are in docs/architecture.md -> "How
+large the roster can grow". The picker's search index was the only budget nearly used up (99.7% of
+1.5 MB); dropping the text it repeated brought it to 1.39 MB before this release's additions.
+
+### Looks and characters
+
+26 well-known characters gained their first alternate look (weights 2 to 1, so the main look still leads
+the per-seed roll). Workflows that roll the look by seed can now draw it, as in 2.20.0. Nine characters were added:
+Karl Heisenberg, Plain Doll, Obanai Iguro, Gyomei Himejima, Okarun, Dolores Umbridge, Thranduil,
+Gabrielle and Pomni.
+
+**Not checked against reference art.** The character wikis were unreachable when these were written, so
+the text rests on search summaries and general knowledge. Compare the first renders with the source, above
+all Aerith's dress, Tiana's uniform, mirror Uhura, Doc Brown in 2015 and the Plain Doll. Han Solo's
+parka is navy as it looks on screen; the real garment was brown.
+
+Nothing was added to the archetypes or creatures: the candidates all fell under an existing
+"Decided against" bar.

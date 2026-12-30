@@ -33,6 +33,9 @@ The gaze field and the noun-expression article both shipped in 2.0.0; the two it
 The fighting-game candidates parked at 2.9.0 shipped in 2.10.0 (King, Chizuru Kagura,
 Setsuka, Pai Chan, Sarah Bryant), settled from reference images; Kage-Maru is declined below.
 
+**Parked at 2.21.0, waiting for reference images:** Melinoe (Hades II), Nico Robin after the timeskip and
+Eleven's season 3 outfit. Each is distinct, but the details could not be confirmed.
+
 **Researched and skipped — do not re-survey.** Valorant, Apex Legends,
 Monster Hunter, Skyrim, Splatoon, FNAF, Among Us, Minecraft, Mortal Shell. Each is an armoured,
 abstract or mascot silhouette
@@ -208,6 +211,7 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Skuld, Keiichi Morisato (Oh My Goddess!) | **Declined at 2.11.0, again at 2.14.0.** Skuld is a fourth goddess in the same marked-face robe; Keiichi wears ordinary modern dress. Belldandy, Urd, Peorth, Lind, Hild and Mara carry the franchise. |
 | Loona, Vaggie (Helluva Boss / Hazbin Hotel) | **Declined at 2.11.0.** Loona is a funny-animal hellhound (the furry class the Creature node's anthro route already covers); Vaggie's look could not be settled from a reference worth trusting. Lucifer joined Charlie, Alastor and Angel Dust. |
 | Proxima the Broodseeker, and the Mortal Shell / Mortal Shell 2 shells | Full-plate knights under closed or horned helmets -- the armoured silhouette the "Researched and skipped" list closes against -- from a niche soulslike series. |
+| Kokushibo (Demon Slayer) | **Declined at 2.21.0.** Six eyes stacked in three pairs are the whole look, and extra eyes have failed the render bar before (The Corinthian). Without them he is a samurai in a purple kimono. |
 
 ### Whole classes
 

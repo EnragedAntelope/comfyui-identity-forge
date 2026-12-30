@@ -1,10 +1,12 @@
 # Sample galleries
 
-Four sibling galleries, one per preset node plus one for the plain node:
+Five sibling galleries: one per preset node, one for the cosplayers' alternate looks and one for
+the plain node:
 
 | Folder | Entries from | Live page |
 | --- | --- | --- |
 | [`cosplay/`](cosplay/) | `data/cosplayers.py` | [cosplay gallery](https://enragedantelope.github.io/comfyui-identity-forge/gallery/cosplay/) |
+| [`looks/`](looks/) | `costumes` in `data/cosplayers.py` (one image per alternate look) | [alternate looks gallery](https://enragedantelope.github.io/comfyui-identity-forge/gallery/looks/) |
 | [`archetypes/`](archetypes/) | `data/templates.py` (`ARCHETYPES`) | [archetype gallery](https://enragedantelope.github.io/comfyui-identity-forge/gallery/archetypes/) |
 | [`creatures/`](creatures/) | `data/creatures.py` (`CREATURES`) | [creature gallery](https://enragedantelope.github.io/comfyui-identity-forge/gallery/creatures/) |
 | [`people/`](people/) | `PEOPLE` in `scripts/render_gallery.py` | [people gallery](https://enragedantelope.github.io/comfyui-identity-forge/gallery/people/) |
@@ -39,6 +41,27 @@ them in-process, hashes the prose, and `--check` reports a sample stale when an 
 change moves what its seed draws. Re-render it, or pick a new seed if the spread suffers.
 The page needs no release stamps (a seed is not a roster entry; the sort controls stay
 hidden) and ships no cycle workflow (the card carries everything needed).
+
+---
+
+## The alternate looks gallery (2.21.0)
+
+One card per look a character can wear besides the main one, named `Batman - Batman Beyond`.
+Each image uses its character's own seed and pins, so it is the same person in different
+clothes. The cards print the outfit text, so the page is useful before anything is rendered. On
+the cosplay page a character with looks carries a badge, and its enlarged view shows a strip of
+them. The in-node picker uses the same images in its **See looks** view.
+
+These renders are **optional** (`OPTIONAL_KINDS` in `scripts/render_gallery.py`): a look with no
+image is reported but never fails `--check`, and a plain `--missing` skips them. An image that no
+longer matches its text, or was never published, does fail.
+
+```bash
+python gallery/looks/publish.py --pages-only                                  # the page, before any render
+python gallery/cosplay/publish.py --pages-only                                # its link and badges
+python scripts/render_gallery.py --kind looks --entry "Batman" --publish      # every look of one character
+python scripts/render_gallery.py --kind looks --missing --publish             # all that are left
+```
 
 ---
 
@@ -132,13 +155,13 @@ python gallery/cosplay/cross_reference.py     # what still needs an image, what 
 
 ---
 
-## Four copies, deliberately
+## One copy per gallery, deliberately
 
 Each gallery owns its scripts rather than importing a shared package. The four Python
 files are **byte-identical outside their docstring and their `GALLERY CONFIG` block** —
 that block is where the data module, the roster accessor and the page file list live.
 
-**If you fix a bug or make an improvement in one, port it to the other three.**
+**If you fix a bug or make an improvement in one, port it to the others.**
 `tests/test_gallery.py::CopiesStayInSyncTests` enforces this: it strips the docstring
 and config block, neutralises the gallery name, and fails if the remaining code differs.
 You cannot land a one-gallery fix by accident.

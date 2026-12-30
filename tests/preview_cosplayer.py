@@ -30,17 +30,18 @@ from nodes.identity_forge import (
     _SPECIES_KEY, _ANATOMY_NOTE_KEY, _SUBJECT_NOUN_KEY,
 )
 from nodes.identity_forge_cosplayer import (
-    build_cosplayer_json, _MASK_DEFAULT, _MASK_OFF,
+    build_cosplayer_json, _LOOK_RANDOM, _MASK_DEFAULT, _MASK_OFF,
 )
 
 
 def render(
     character: str, gender: str, look_level: str, seed: int, mask_mode: str = _MASK_DEFAULT,
-    include_prop: bool = False,
+    include_prop: bool = False, look: str = _LOOK_RANDOM,
 ) -> tuple[str, str]:
     """Build the cosplay JSON and run it through the IdentityForge engine."""
     flat = _parse_archetype_json(
-        build_cosplayer_json(character, seed, look_level, mask_mode, include_prop)
+        build_cosplayer_json(character, seed, look_level, mask_mode, include_prop,
+                             look=look)
     )
     if not flat:
         raise SystemExit(f"No output for {character!r} — unknown name or empty Random pool.")

@@ -7,6 +7,7 @@
 Identity Forge turns menu choices into clean, natural-language character descriptions that feed directly into your image model. Queue once and get a fully-realized person. Queue again and meet someone completely new.
 
 Browse the galleries: [cosplay](https://enragedantelope.github.io/comfyui-identity-forge/gallery/cosplay/) ·
+[alternate looks](https://enragedantelope.github.io/comfyui-identity-forge/gallery/looks/) ·
 [archetypes](https://enragedantelope.github.io/comfyui-identity-forge/gallery/archetypes/) ·
 [creatures](https://enragedantelope.github.io/comfyui-identity-forge/gallery/creatures/) — every roster
 entry with a sample render, searchable by name and franchise, each linked to the exact workflow it was made with.
@@ -31,7 +32,7 @@ The Cosplayer node is where Identity Forge really shines. Most character wildcar
 
 Ask a plain wildcard for Chun-Li and your prompt says `Chun-Li`. Ask this Cosplayer node and you get: *the blue qipao with gold trim, brown tights, white cross-laced boots, and spiked bracelets.* The look renders even on checkpoints that have never heard of the character.
 
-**Find one fast:** open the in-node picker to browse and search the whole roster without leaving the node - trait facets (Giant, Masked, Mascot/full-suit, Beast), Female/Male and a type-to-filter franchise box, a **Queue each** button that runs every match in turn (or **Queue random** for one of them), starred favourites, and optional thumbnail previews (fetched once by your ComfyUI server and cached on disk, so they still show when ComfyUI runs with `--offline`). The picker remembers your search, tab and facet while the workflow is open, so you can pick, close and come back to the same filtered view, scrolled to your current pick; reloading starts fresh. Search rules are in [docs/usage.md](docs/usage.md#searching-the-picker).
+**Find one fast:** open the in-node picker to browse and search the whole roster without leaving the node - trait facets (Giant, Masked, Mascot/full-suit, Beast), Female/Male and a type-to-filter franchise box, a **Queue each** button that runs every match in turn (or **Queue random** for one of them), starred favourites, a **See looks** view of everything a character can wear, and optional thumbnail previews (fetched once by your ComfyUI server and cached on disk, so they still show when ComfyUI runs with `--offline`). The picker remembers your search, tab and facet while the workflow is open, so you can pick, close and come back to the same filtered view, scrolled to your current pick; reloading starts fresh. Search rules are in [docs/usage.md](docs/usage.md#searching-the-picker).
 
 **Characters from every major franchise:** Marvel, DC, Star Wars, anime, video games, fantasy, sci-fi, horror. Each one with multiple costume variants where applicable (Harley Quinn's three iconic looks, Catwoman's different suits, etc.). Characters rotate between variants by seed, so the same name yields a different signature costume each roll.
 
