@@ -63,6 +63,9 @@ python scripts/render_gallery.py --kind looks --entry "Batman" --publish      # 
 python scripts/render_gallery.py --kind looks --missing --publish             # all that are left
 ```
 
+For hundreds of images add `--limit 200` and repeat the command: each batch is published before the
+next one starts, and finished images are skipped.
+
 ---
 
 ## Publishing

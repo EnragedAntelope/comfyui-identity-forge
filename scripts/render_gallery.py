@@ -81,6 +81,10 @@ SEED_FORMULA = "int(sha256(name)[:15], 16)"
 #: ``--save-originals`` only. Mirrors the filename prefix the maintainer's own
 #: workflow uses, so originals land beside their hand-run renders.
 ORIGINALS_PREFIX = "identityforge"
+#: 2.21.0, for long unattended runs: how long to wait for a ComfyUI that stopped
+#: answering, and how many entries may fail back to back before the run stops.
+COMFY_BACK_SECONDS = 600
+MAX_FAILED_IN_A_ROW = 5
 
 KINDS = ("cosplay", "archetypes", "creatures", "people", "looks")
 #: 2.21.0: a look without an image is reported but is no failure, and a plain
@@ -480,8 +484,10 @@ def load_manifest() -> dict:
         return _blank_manifest()
     try:
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    except ValueError:
-        return _blank_manifest()
+    except ValueError as error:
+        # Never blank: the next save would then drop every record (2.21.0).
+        raise RenderError(f"{MANIFEST.name} is not valid JSON ({error}). "
+                          f"Restore it from git before rendering.") from error
     if data.get("schema_version") != MANIFEST_VERSION:
         return _blank_manifest()
     data.setdefault("entries", {})
@@ -494,11 +500,14 @@ def save_manifest(manifest: dict) -> None:
     manifest["generated"] = _datetime.datetime.now().isoformat(timespec="seconds")
     manifest["seed_formula"] = SEED_FORMULA
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    MANIFEST.write_text(
+    # Saved after every image, so a crash mid-write must leave the old file whole.
+    partial = MANIFEST.with_suffix(".json.part")
+    partial.write_text(
         json.dumps(manifest, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
         encoding="utf-8",
         newline="\n",
     )
+    partial.replace(MANIFEST)
 
 
 def survey(kinds: tuple[str, ...] = KINDS) -> dict[str, dict[str, list[str]]]:
@@ -829,14 +838,33 @@ class ComfyClient:
             print(f"    queue failed: {error}")
         return None
 
+    def back_within(self, seconds: float) -> bool:
+        """Wait for a ComfyUI that stopped answering (a restart, a crash)."""
+        deadline = time.monotonic() + seconds
+        while not self.reachable():
+            if time.monotonic() >= deadline:
+                return False
+            time.sleep(5)
+        return True
+
+    def _knows(self, prompt_id: str) -> bool:
+        queue = self._get_json("/queue")
+        return any(prompt_id in item[:2] for key in ("queue_running", "queue_pending")
+                   for item in queue.get(key, []))
+
     def wait(self, prompt_id: str) -> dict | None:
         deadline = time.monotonic() + self.timeout
+        lost = 0  # a restarted ComfyUI forgets its queue; do not sit out the whole timeout
         while time.monotonic() < deadline:
             try:
                 history = self._get_json(f"/history/{prompt_id}")
                 entry = history.get(prompt_id)
                 if entry is not None:
                     return entry
+                lost = 0 if self._knows(prompt_id) else lost + 1
+                if lost >= 3:
+                    print("    ComfyUI no longer has this render")
+                    return None
             except (urllib.error.URLError, OSError, ValueError, TypeError):
                 pass
             time.sleep(2)
@@ -925,7 +953,7 @@ def render_one(client: ComfyClient, kind: str, name: str, settings: dict[str, An
         return False
     history = client.wait(prompt_id)
     if history is None:
-        print("    timed out waiting for the render")
+        print("    gave up waiting for the render")
         return False
 
     image_type = "output" if save_originals else "temp"
@@ -1250,13 +1278,27 @@ def main(argv: list[str] | None = None) -> int:
              "scheduler", "width", "height", "enhancer_text_scale")
         }
         today = _datetime.date.today().isoformat()
-        done = failed = 0
+        done = failed = in_a_row = 0
         touched: dict[str, list[str]] = {}
         for position, (kind, name) in enumerate(targets, 1):
-            print(f"[{position}/{len(targets)}] {kind} / {name}")
-            if render_one(client, kind, name, settings, normalize_name,
-                          front=not args.back, save_originals=args.save_originals,
-                          reroll=args.reroll):
+            print(f"[{position}/{len(targets)}] {kind} / {name}", flush=True)
+
+            def render(kind: str = kind, name: str = name) -> bool:
+                return render_one(client, kind, name, settings, normalize_name,
+                                  front=not args.back, save_originals=args.save_originals,
+                                  reroll=args.reroll)
+
+            rendered = render()
+            if not rendered:
+                if not client.reachable():
+                    print(f"    ComfyUI stopped answering; waiting up to "
+                          f"{COMFY_BACK_SECONDS // 60} minutes for it", flush=True)
+                    if not client.back_within(COMFY_BACK_SECONDS):
+                        failed += 1
+                        break
+                rendered = render()  # once more: a restart loses the job, not the entry
+            if rendered:
+                in_a_row = 0
                 record = {"hash": entry_hash(kind, name, args.reroll), "rendered": today,
                           "published": False}
                 if args.reroll:
@@ -1271,11 +1313,21 @@ def main(argv: list[str] | None = None) -> int:
                 done += 1
             else:
                 failed += 1
+                in_a_row += 1
+                if in_a_row >= MAX_FAILED_IN_A_ROW:
+                    break
             # Save after every success so a long run survives a Ctrl-C.
             save_manifest(manifest)
 
         print(f"\nRendered {done}, failed {failed}.")
         if failed:
+            left = len(targets) - done - failed
+            if left:
+                print(f"Stopped with {left} not tried.")
+            print("Run the same command again to do the rest; finished ones are skipped.")
+            if done:
+                print("The finished ones are not published yet:\n"
+                      "  python scripts/render_gallery.py --publish-pending")
             return 1
         if args.publish:
             print("\nPublishing:")

@@ -226,7 +226,7 @@ class RosterJsonSizeTests(unittest.TestCase):
     #: 2 MB ceiling: room for about 850 more characters, tight enough to fail loudly on an
     #: accidental per-entry bloat (e.g. a stray raw field dump instead of just the haystack).
     #: 1.5 MB until 2.21.0, when 2,520 cosplayers reached it; the picker still opens in
-    #: about 0.2 s (docs/architecture.md -> "How large the roster can grow").
+    #: about 0.15 s (docs/architecture.md -> "How large the roster can grow").
     _MAX_BYTES = 2_000_000
 
     def test_roster_json_stays_under_the_size_ceiling(self):

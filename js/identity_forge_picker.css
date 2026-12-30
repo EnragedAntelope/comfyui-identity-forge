@@ -189,9 +189,15 @@
     gap: 10px;
     padding: 12px 16px;
     align-content: start;
+    /* 2.21.0: cards off screen are not laid out (content-visibility below), which more than
+       halves the time to open. That needs every row to be one height: a guessed height is
+       corrected as a card scrolls in, and the grid then loses its place. So the line heights
+       are set here, not inherited, and the tags stay on one line. */
+    grid-auto-rows: 232px;
 }
 
 .if-picker-tile {
+    content-visibility: auto;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -258,6 +264,7 @@
        cover`'s default center object-position -- confirmed visually across
        ~20 different cosplayer entries. More vertical room means less of the
        image has to be discarded to fill the box at all. */
+    flex: none;
     height: 150px;
     border-radius: 6px;
     background: rgba(128, 128, 128, 0.15);
@@ -286,6 +293,8 @@
 .if-picker-name {
     font-weight: 600;
     font-size: 13px;
+    line-height: 18px;
+    flex: none;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -293,6 +302,8 @@
 
 .if-picker-sub {
     font-size: 11px;
+    line-height: 15px;
+    flex: none;
     opacity: 0.75;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -301,12 +312,16 @@
 
 .if-picker-chips {
     display: flex;
-    flex-wrap: wrap;
     gap: 4px;
 }
 
 .if-picker-chip {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: 10px;
+    line-height: 14px;
     padding: 1px 6px;
     border-radius: 999px;
     background: rgba(128, 128, 128, 0.25);
@@ -314,6 +329,7 @@
 }
 
 .if-picker-chip-btn {
+    flex: none;
     border: 1px solid currentColor;
     color: inherit;
     font-family: inherit;

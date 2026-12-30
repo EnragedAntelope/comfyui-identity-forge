@@ -2678,6 +2678,14 @@ A second pass over the roster asked three things of each character:
 The two Real Dimez wear their outfits from the official art; Bae-Luxe keeps the studio jacket as the main look. The
 picker index passed the 1.5 MB its test allowed, so the limit is 2 MB (architecture.md -> "How large the roster can grow").
 
+### Back views, the picker's speed, and long render runs
+
+- 127 more costumes say what their back looks like (`costume_back`), and 19 masks (`mask_back`): the chest emblems, badges
+  and long coats left on the list. A costume whose emblem is on a belt, a shoulder or a hat was left alone.
+- The picker skips cards that are off screen (architecture.md -> "Off-screen cards are not laid out").
+- `render_gallery.py` was run against a stand-in ComfyUI that died and came back. It lost the job, raced through the rest
+  of the list as failures, and a half-written manifest read as empty; architecture.md -> "A long run looks after itself".
+
 ### Looks that had been parked for a picture
 
 The maintainer supplied pictures for most of the parked looks: Mr. Knight, Elektra as Daredevil, Ryu and Ken in

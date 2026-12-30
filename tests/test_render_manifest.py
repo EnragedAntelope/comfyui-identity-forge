@@ -20,6 +20,7 @@ import json
 import subprocess
 import sys
 import re
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -128,6 +129,54 @@ class PublishPendingDryRunTests(unittest.TestCase):
             self.assertIn("would publish X", buffer.getvalue())
         finally:
             render_gallery.survey, render_gallery.publish_kind = original_survey, original_publish
+
+
+class LongRunTests(unittest.TestCase):
+    """2.21.0: what a long unattended run must survive."""
+
+    def test_a_broken_manifest_stops_the_run_instead_of_reading_as_empty(self) -> None:
+        # Read as empty, the next save would have dropped every record.
+        with tempfile.TemporaryDirectory() as folder:
+            broken = Path(folder) / "render_manifest.json"
+            broken.write_text('{"entries": {"cosplay"', encoding="utf-8")
+            with mock.patch.object(render_gallery, "MANIFEST", broken):
+                self.assertRaises(render_gallery.RenderError, render_gallery.load_manifest)
+
+    def test_saving_leaves_no_partial_file(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "render_manifest.json"
+            with mock.patch.object(render_gallery, "MANIFEST", target):
+                render_gallery.save_manifest(render_gallery._blank_manifest())
+                render_gallery.load_manifest()
+            self.assertEqual([p.name for p in Path(folder).iterdir()], [target.name])
+
+    def _run(self, answers: bool, renders: list[bool]) -> tuple[int, str, int]:
+        client = mock.Mock(**{"reachable.side_effect": [True] + [answers] * 99,
+                              "back_within.return_value": False,
+                              "queue_depth.return_value": (0, 0)})
+        buffer = io.StringIO()
+        with mock.patch.multiple(
+                render_gallery, ComfyClient=mock.Mock(return_value=client),
+                preflight=mock.Mock(return_value=True), save_manifest=mock.Mock(),
+                _targets=mock.Mock(return_value=[("creatures", "lion")] * 20),
+                render_one=mock.Mock(side_effect=renders + [False] * 99)) as _, \
+                redirect_stdout(buffer):
+            code = render_gallery.main(["--missing"])
+            return code, buffer.getvalue(), render_gallery.render_one.call_count
+
+    def test_a_failed_render_is_tried_once_more(self) -> None:
+        _, out, _ = self._run(True, [False, True])
+        self.assertIn("Rendered 1, failed 5.", out)
+
+    def test_repeated_failures_stop_the_run(self) -> None:
+        code, out, calls = self._run(True, [])
+        self.assertEqual((code, calls), (1, 2 * render_gallery.MAX_FAILED_IN_A_ROW))
+        self.assertIn("Stopped with 15 not tried.", out)
+
+    def test_a_comfyui_that_stays_away_stops_the_run(self) -> None:
+        code, out, calls = self._run(False, [])
+        self.assertEqual((code, calls), (1, 1))
+        self.assertIn("Stopped with 19 not tried.", out)
 
 
 class EntryHashTests(unittest.TestCase):

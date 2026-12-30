@@ -1244,6 +1244,12 @@ missing look is reported without failing, because hundreds existed before the ga
 new look must not block a release. Stale, unpublished and orphaned look images still fail. A look
 renders with its character's seed and pins, so the person stays the same across outfits.
 
+**A long run looks after itself (2.21.0).** The manifest is saved after every image, by writing a
+second file and swapping it in, and an unreadable manifest stops the script: it used to read as empty,
+and the next save would have dropped every record. A failed image is tried once more; if ComfyUI has
+stopped answering the run waits up to ten minutes for it; five failures in a row end the run. Running
+the same command again does the rest.
+
 **Order of operations, once:** `--seed-manifest` must be run and committed **before** new
 content lands, or seeding silently blesses unrendered entries as `"pre-existing"`.
 
@@ -3623,8 +3629,8 @@ not positions. Tested by multiplying the roster:
 
 - **Nodes:** a random pick takes 0.6 ms now and 2 ms at four times the roster; loading the data takes
   0.1 s and about 19 MB; 3,000 runs in a row grew memory by nothing.
-- **Picker (the first to slow down):** opens in about 0.2 s now, 0.4 s at twice the roster, 0.8 s at
-  four times. Past that it needs a virtualized list.
+- **Picker (the first to slow down):** opens in about 0.15 s, 0.3 s at twice the roster (three times slower before
+  off-screen cards were skipped). Past four times it needs a virtualized list.
 - **Index file:** `js/identity_forge_roster.json` is about 1.5 MB (0.35 MB compressed), read only when
   the picker opens. Each character adds about 0.6 KB.
 - **Gallery:** about 105 KB per image, roughly 320 MB on `gh-pages`. This is the real long-term
@@ -3670,6 +3676,12 @@ technical one), and ships as
 (see the memory note of the same name): `.js` is parsed and executed by every ComfyUI page load
 regardless of whether the picker ever opens, while `.json` is only fetched, and only lazily, the
 first time a user actually opens the dialog.
+
+**Off-screen cards are not laid out (2.21.0).** `content-visibility: auto` on the cards cut opening
+from 0.41 s to 0.15 s, measured in Chromium with the real stylesheet and 2,520 cards. It works only
+because every row has one fixed height (`grid-auto-rows`, set line heights, tags on one line): with a
+guessed height the grid shifted by up to a row after opening and broke the kept place. A change that
+makes a card taller must change `grid-auto-rows` with it.
 
 **Keeping the place (2.21.0).** The grid used to be rebuilt and the current pick focused on every
 open, star and preview toggle, and focusing a card scrolls the list. After **Queue all looks** the
