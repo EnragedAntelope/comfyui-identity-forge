@@ -2966,8 +2966,8 @@ COSPLAYERS: dict[str, dict] = {
         "franchise": "DC",
         "gender": "Female",
         "costume": "a white long-sleeved bodysuit with an oval keyhole at the chest, a red "
-                   "cape draped from one shoulder with a gold clasp, a blue belt with a gold "
-                   "buckle, blue gloves, and blue cuffed boots",
+                   "cape draped from one shoulder and held by a gold clasp and cord, a red "
+                   "belt with a round gold buckle, blue gloves, and blue cuffed boots",
         "signature": {"hair_color": "golden blonde", "hair_length": "shoulder length",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "curvy", "height": "tall", "skin_tone": "fair"},

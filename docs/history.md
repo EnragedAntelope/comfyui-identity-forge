@@ -2642,6 +2642,6 @@ costume guides and statue reviews only: **check those three first when rendering
 ballooned trousers that every review describes, not a black skirt and bolero. Big Barda's is the roller derby
 statue; the jacket and shorts first written for it rested on one source and are gone.
 
-The same pictures showed two main costumes were wrong: Power Girl's cape is red and her belt blue (the text had
-them the other way round), and Zatanna's waistcoat is gold, not red. Power Girl also gained four earlier outfits
+The same pictures showed two main costumes were wrong: Power Girl's cape is red, not blue (her belt is drawn
+red or blue; the text keeps red), and Zatanna's waistcoat is gold, not red. Power Girl also gained four earlier outfits
 and Big Barda her red training two-piece.
