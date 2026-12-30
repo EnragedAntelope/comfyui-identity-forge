@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2524 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2520 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
 ## Anime & Manga (488)
 
@@ -1530,6 +1530,7 @@
 - **Batman** (M, masked, looks: Classic blue and grey / Absolute / Gotham by Gaslight / Zur-En-Arrh / Kingdom Come)
 - **Batman Beyond** (M, masked)
 - **Batwoman** (F, looks: Bombshells)
+- **Beast Boy** (M)
 - **Big Barda** (F, looks: Bombshells / Training two-piece / Kingdom Come, prop)
 - **Bizarro** (M)
 - **Black Adam** (M)
@@ -1655,6 +1656,7 @@
 - **Punchline** (F)
 - **Ra's al Ghul** (M)
 - **Ratcatcher 2** (F, prop)
+- **Raven** (F, looks: White cloak)
 - **Red Claw** (F)
 - **Red Hood** (M, masked)
 - **Red Robin** (M, masked, prop)
@@ -1673,6 +1675,7 @@
 - **Solomon Grundy** (M, large)
 - **Spoiler** (F, prop)
 - **Star Sapphire** (F)
+- **Starfire** (F)
 - **Stargirl** (F, prop)
 - **Starman (Ted Knight)** (M, prop)
 - **Starro** (M, masked)
@@ -1706,12 +1709,6 @@
 - **Wonder Woman** (F, looks: Golden Eagle armor / Rebirth battle skirt / Absolute / Kingdom Come / Bombshells, prop)
 - **Zatanna Zatara** (F, looks: Absolute / Bombshells)
 - **Zatara** (M)
-
-### DC (Teen Titans)
-
-- **Beast Boy** (M)
-- **Raven** (F, looks: White cloak)
-- **Starfire** (F)
 
 ### Fables
 
@@ -3275,7 +3272,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (662)
+## Video Games (658)
 
 ### A Certain Scientific Railgun
 
@@ -3631,14 +3628,10 @@
 
 - **Bae-Luxe** (F)
 - **Boobie Ike** (M, looks: Knit shirt)
-- **Brian Heder** (M, looks: Red shirt)
-- **Cal Hampton** (M, looks: Backwards cap)
 - **Carl Johnson** (M, looks: Grey work shirt)
-- **Dre'Quan Priest** (M, looks: Baseball jersey)
 - **Jason Duval** (M, looks: Leather jacket / Palm-print shirt / Store robbery)
 - **Lucia Caminos** (F, looks: Biker jacket / Prison uniform / Red blazer / Store robbery)
 - **Mandy (GTA VI)** (F)
-- **Raul Bautista** (M, looks: Light suit)
 - **Roxy Rashad** (F)
 - **Tommy Vercetti** (M)
 - **Trevor Philips** (M)

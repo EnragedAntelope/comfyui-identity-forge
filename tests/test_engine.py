@@ -6638,21 +6638,21 @@ class RandomPoolTests(unittest.TestCase):
         # cosplayers, one folded duplicate), at 1.9.0, at 1.11.0, at 2.1.0, at 2.2.0, at 2.7.0, at 2.9.0, at 2.10.0, at 2.11.0, at 2.12.0, at 2.14.0, at 2.15.0, at 2.17.0 and at 2.21.0 to
         # the new ground truth. It is expected to need refreshing every time the roster grows.
         expected = {
-            (_RANDOM_ANY, 0): 'Nana Osaki',
-            (_RANDOM_ANY, 1): 'Doctor Mid-Nite',
+            (_RANDOM_ANY, 0): 'Nancy Drew',
+            (_RANDOM_ANY, 1): 'Doctor Strange',
             (_RANDOM_ANY, 2): 'Bizarro',
-            (_RANDOM_ANY, 3): 'Ithorian',
-            (_RANDOM_ANY, 4): 'Isabela',
+            (_RANDOM_ANY, 3): 'Jabba the Hutt',
+            (_RANDOM_ANY, 4): 'Ishtar',
             (_RANDOM_FEMALE, 0): 'Nezuko Kamado',
             (_RANDOM_FEMALE, 1): 'Eliza',
             (_RANDOM_FEMALE, 2): 'Black Canary',
             (_RANDOM_FEMALE, 3): 'Kairi',
             (_RANDOM_FEMALE, 4): 'Kaguya',
-            (_RANDOM_MALE, 0): "Mother's Milk",
-            (_RANDOM_MALE, 1): 'Demoman (Team Fortress 2)',
+            (_RANDOM_MALE, 0): 'Mr. Freeze',
+            (_RANDOM_MALE, 1): 'Denji',
             (_RANDOM_MALE, 2): 'Bishop',
-            (_RANDOM_MALE, 3): 'Hannibal Lecter',
-            (_RANDOM_MALE, 4): 'Hal Jordan',
+            (_RANDOM_MALE, 3): 'Harry Potter',
+            (_RANDOM_MALE, 4): 'Handsome Jack',
         }
         for (character, seed), name in expected.items():
             doc = json.loads(build_cosplayer_json(character, seed))

@@ -2587,8 +2587,8 @@ blue-black. **Look at pictures before writing a costume.** Two looks were swappe
 confirms: Loki wears the prison jumpsuit, and Cersei the crimson gown with the brass breastplate.
 
 Han Solo's parka is dark brown (maintainer's note): the garment is brown and only the blue lighting on
-set makes it look navy. No picture was found for Rapunzel's short hair in her purple dress (the wiki
-text confirms it) or for Eowyn's white gown.
+set makes it look navy. Pictures from the maintainer settled Rapunzel's short hair (a pale lavender-pink gown and a
+tiara, not the purple dress a summary gave) and Eowyn's white gown.
 
 The same check cleared two parked candidates: Melinoe (Hades II), and Nico Robin after the timeskip as an
 alternate look. Eleven's season 3 clothes are plaid shirts and plain tees, so that one was declined.
@@ -2604,9 +2604,11 @@ the cut or cloth, 4 change something that follows from it (a pose or a tattoo pl
 
 ### New makeup, colour pairs and patterns, and prints kept off leather
 
-Four colour pairs, three patterns, five eyeshadows, four lip colours and fourteen garments joined the main node,
+Four colour pairs, three patterns, five eyeshadows, three lip colours and fourteen garments joined the main node,
 weighted so the everyday values stay the common ones (each new colour pair about 3%, black lipstick 0.4% of
-women). Black lipstick is left to the gothic, editorial and club looks. **Every seed from before this release
+women). Black lipstick needs a gothic, editorial or club makeup look **and** streetwear, edgy, cocktail or evening
+clothes: with the makeup rule alone, 38 of 53 landed on everyday clothes (a cashmere crewneck, mom jeans). A `wine`
+lipstick was dropped before release as too close to `berry` and `deep red`. **Every seed from before this release
 draws a different random character**, and most gallery images of archetypes, creatures and people no longer
 match their text.
 
@@ -2616,15 +2618,15 @@ tropical prints and colour blocks on garments that come in them (herringbone mom
 were drawn), and a colour block names two colours. A locked pattern still goes on anything. Jeans take no print either. The Outfit Sheet stood a character up in the back seat of a
 taxi; where a kept place refuses the pinned pose they now keep their own.
 
-### The second batch: 147 characters, and 37 looks for characters already here
+### The second batch: 143 characters, and 37 looks for characters already here
 
 Asked for by the maintainer, by name for Grand Theft Auto, Jujutsu Kaisen, the fighting games, the Absolute
 DC cast and Kingdom Come. Every costume was written from pictures on the character wikis, not from a summary.
 
 - **Grand Theft Auto is a new franchise.** Its cast wears everyday clothes, which the roster's usual bar
-  (Jessica Jones) turns away; the maintainer asked for them. The Grand Theft Auto VI cast (Jason, Lucia, Mandy, Cal,
-  Boobie Ike, Dre'Quan Priest, Bae-Luxe, Roxy Rashad, Raul Bautista, Brian Heder) comes from the official
-  artwork and screenshots on the wiki.
+  (Jessica Jones) turns away; the maintainer asked for them. The Grand Theft Auto VI cast (Jason, Lucia, Mandy,
+  Boobie Ike, Bae-Luxe, Roxy Rashad) comes from the official artwork and screenshots on the wiki. Four supporting
+  men in plain shirts (Cal Hampton, Dre'Quan Priest, Raul Bautista, Brian Heder) were drafted and dropped.
 - **Two declines were reversed.** Rain wears his purple-and-gold hooded court dress, not the 1990s recoloured
   ninja. Superman's Kingdom Come look carries his age and grey hair since a look may set its own
   `physique` (2.20.0), which is what made it a repeat of the main look before.
@@ -2646,6 +2648,18 @@ Quinn and Catwoman first rested on costume guides, and the 2014 covers showed al
 The same pictures showed two main costumes were wrong: Power Girl's cape is red, not blue (her belt is drawn
 red or blue; the text keeps red), and Zatanna's waistcoat is gold, not red. Power Girl also gained four earlier outfits
 and Big Barda her red training two-piece.
+
+### The person, not only the costume
+
+Every new character's body, eyes, hair and ethnicity was compared with the wiki's fact box, and each masked one was
+read with the mask off in `Full character`. Nineteen had no eye colour, hair or scar recorded under the mask (Black Mask's
+burned skull, Mayuri's blue hair and gold ear cones, Spider-Man 2099's red eyes, The Lizard's Curt Connors). Also wrong:
+Wiccan, Havok and Elsa Bloodstone's eyes, Ocean Master and Red Guardian's hair, the heights of Superboy, Lucia and Carl
+Johnson, and the Absolute Catwoman, who is a brown-skinned Cuban woman with short black curls. **A face under a mask is invisible
+in every default render, so nothing but this check finds it.** A head that is the character (Doomsday, Dormammu, Jogo,
+Red Tornado) has nobody underneath and records no face.
+
+`DC (Teen Titans)` held three characters while the other Titans sat in `DC`; the two are one franchise now.
 
 ### Looks that had been parked for a picture
 

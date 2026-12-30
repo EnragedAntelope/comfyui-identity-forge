@@ -2569,12 +2569,12 @@ _MAKEUP_DETAIL: dict[str, dict[str, list[str]]] = {
                      "barely there", "thin subtle liner"],
         "lips_makeup": ["tinted lip balm", "nude lipstick", "glossy clear", "brown nude",
                         "dark brown", "MLBB lipstick", "ombre lip", "high shine gloss",
-                        "wine", "black"],
+                        "black"],
         "highlight": ["glitter highlight", "strobing"],
     },
     "mod 1960s eye makeup": {
         "eyeliner": ["smudged kohl", "barely there", "thin subtle liner", "tight-lined waterline"],
-        "lips_makeup": ["deep red", "plum", "dark brown", "berry", "wine", "brick red", "black"],
+        "lips_makeup": ["deep red", "plum", "dark brown", "berry", "brick red", "black"],
         "eye_makeup": ["smoky black", "glittery", "olive green", "burgundy wine",
                        "sunset orange and gold"],
     },
@@ -2608,7 +2608,7 @@ for _look in _NATURAL_MAKEUP:
         "highlight": ["glitter highlight", "strobing"],
         "blush": ["heavy editorial blush", "monochromatic blush and eyeshadow"],
         "lips_makeup": ["deep red", "plum", "dark brown", "ombre lip", "brick red", "hot pink",
-                        "wine", "black"],
+                        "black"],
         "eyebrow_makeup": ["bold sculpted"],
     }
 # Black lipstick belongs to the gothic, editorial and club looks only (2.21.0).
@@ -2620,6 +2620,12 @@ for _look, _by_field in _MAKEUP_DETAIL.items():
             "type": "exclusion", "field": "makeup_style", "value": _look,
             "excludes_field": _field, "excludes_values": list(_values),
             "reason": f"'{_look}' does not wear that {_field.replace('_', ' ')}"})
+# ...and to clothes made for it: it clashed with a cashmere crewneck or mom jeans.
+for _style in ("casual", "smart casual", "bohemian", "vintage retro"):
+    CONSTRAINT_RULES.append({
+        "type": "exclusion", "field": "outfit_style", "value": _style,
+        "excludes_field": "lips_makeup", "excludes_values": ["black"],
+        "reason": f"black lipstick clashes with {_style} clothing"})
 _STAGE_MAKEUP = ["full glam", "bold glam", "heavy glam", "editorial makeup", "gothic dark makeup",
                  "club makeup", "vintage 1950s pin-up makeup", "mod 1960s eye makeup"]
 for _style, _looks in (

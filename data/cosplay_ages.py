@@ -213,11 +213,10 @@ AGE_GROUPS: dict[str, tuple[str, ...]] = {
         "Mayuri Kurotsuchi", "The Batman Who Laughs", "Black Mask", "Professor Pyg",
         "Steel", "General Zod", "Jonah Hex", "Phantom Stranger", "Mister Mxyzptlk",
         "Solomon Grundy", "Hobgoblin", "Shocker", "Prowler", "Mephisto", "Red Guardian",
-        "Omega Red", "Heimdall", "Cal Hampton",
+        "Omega Red", "Heimdall",
     ),
     # Old in the source.
     "ELDER": (
-        "Brian Heder",
         "Magneto", "Zilean", "Gandalf", "Iroh", "Yoda", "Frollo",
         "Heihachi Mishima", "Ana", "Reinhardt", "Saruman", "Albus Dumbledore",
         "Count Dooku", "Granny Goodness", "Vulture",

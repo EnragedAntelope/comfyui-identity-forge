@@ -535,6 +535,7 @@ const COSPLAYER_FRANCHISES = {
     "Batman",
     "Batman Beyond",
     "Batwoman",
+    "Beast Boy",
     "Big Barda",
     "Bizarro",
     "Black Adam",
@@ -660,6 +661,7 @@ const COSPLAYER_FRANCHISES = {
     "Punchline",
     "Ra's al Ghul",
     "Ratcatcher 2",
+    "Raven",
     "Red Claw",
     "Red Hood",
     "Red Robin",
@@ -678,6 +680,7 @@ const COSPLAYER_FRANCHISES = {
     "Solomon Grundy",
     "Spoiler",
     "Star Sapphire",
+    "Starfire",
     "Stargirl",
     "Starman (Ted Knight)",
     "Starro",
@@ -711,11 +714,6 @@ const COSPLAYER_FRANCHISES = {
     "Wonder Woman",
     "Zatanna Zatara",
     "Zatara"
-  ],
-  "DC (Teen Titans)": [
-    "Beast Boy",
-    "Raven",
-    "Starfire"
   ],
   "Dandadan": [
     "Momo Ayase",
@@ -1309,14 +1307,10 @@ const COSPLAYER_FRANCHISES = {
   "Grand Theft Auto": [
     "Bae-Luxe",
     "Boobie Ike",
-    "Brian Heder",
-    "Cal Hampton",
     "Carl Johnson",
-    "Dre'Quan Priest",
     "Jason Duval",
     "Lucia Caminos",
     "Mandy (GTA VI)",
-    "Raul Bautista",
     "Roxy Rashad",
     "Tommy Vercetti",
     "Trevor Philips"
