@@ -63,8 +63,17 @@ python scripts/render_gallery.py --kind looks --entry "Batman" --publish      # 
 python scripts/render_gallery.py --kind looks --missing --publish             # all that are left
 ```
 
-For hundreds of images add `--limit 200` and repeat the command: each batch is published before the
-next one starts, and finished images are skipped.
+### Pausing a long run
+
+- **Stop:** press Ctrl+C at any time. Every finished image is already on disk (`gallery/.render_out/`) and
+  recorded; only the one being drawn is lost.
+- **Continue:** run the same command again, also after a restart of ComfyUI or the computer. It does what is left.
+- **Restart ComfyUI only:** no need to stop. The script waits up to ten minutes for it and redoes the lost image.
+- **Publish:** leave `--publish` off to look at the images first. `python scripts/render_gallery.py --publish-pending`
+  publishes everything finished so far, whichever run made it.
+- With `--publish`, add `--limit 200` and repeat: a run publishes at its end, so this publishes batch by batch.
+
+Do not delete `gallery/.render_out/` before publishing: it holds the only copies the publish step reads.
 
 ---
 

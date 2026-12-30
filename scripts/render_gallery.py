@@ -1280,53 +1280,57 @@ def main(argv: list[str] | None = None) -> int:
         today = _datetime.date.today().isoformat()
         done = failed = in_a_row = 0
         touched: dict[str, list[str]] = {}
-        for position, (kind, name) in enumerate(targets, 1):
-            print(f"[{position}/{len(targets)}] {kind} / {name}", flush=True)
+        stopped = False
+        try:
+            for position, (kind, name) in enumerate(targets, 1):
+                print(f"[{position}/{len(targets)}] {kind} / {name}", flush=True)
 
-            def render(kind: str = kind, name: str = name) -> bool:
-                return render_one(client, kind, name, settings, normalize_name,
-                                  front=not args.back, save_originals=args.save_originals,
-                                  reroll=args.reroll)
+                def render(kind: str = kind, name: str = name) -> bool:
+                    return render_one(client, kind, name, settings, normalize_name,
+                                      front=not args.back, save_originals=args.save_originals,
+                                      reroll=args.reroll)
 
-            rendered = render()
-            if not rendered:
-                if not client.reachable():
-                    print(f"    ComfyUI stopped answering; waiting up to "
-                          f"{COMFY_BACK_SECONDS // 60} minutes for it", flush=True)
-                    if not client.back_within(COMFY_BACK_SECONDS):
-                        failed += 1
+                rendered = render()
+                if not rendered:
+                    if not client.reachable():
+                        print(f"    ComfyUI stopped answering; waiting up to "
+                              f"{COMFY_BACK_SECONDS // 60} minutes for it", flush=True)
+                        if not client.back_within(COMFY_BACK_SECONDS):
+                            failed += 1
+                            break
+                    rendered = render()  # once more: a restart loses the job, not the entry
+                if rendered:
+                    in_a_row = 0
+                    record = {"hash": entry_hash(kind, name, args.reroll), "rendered": today,
+                              "published": False}
+                    if args.reroll:
+                        record["seed"] = entry_seed(kind, name, args.reroll)
+                    # Reload first: another run may have saved since this one started, and
+                    # writing back a stale copy would drop its records (2.4.0).
+                    fresh = load_manifest()
+                    fresh["render"] = manifest["render"]
+                    manifest = fresh
+                    manifest["entries"].setdefault(kind, {})[name] = record
+                    touched.setdefault(kind, []).append(name)
+                    done += 1
+                else:
+                    failed += 1
+                    in_a_row += 1
+                    if in_a_row >= MAX_FAILED_IN_A_ROW:
                         break
-                rendered = render()  # once more: a restart loses the job, not the entry
-            if rendered:
-                in_a_row = 0
-                record = {"hash": entry_hash(kind, name, args.reroll), "rendered": today,
-                          "published": False}
-                if args.reroll:
-                    record["seed"] = entry_seed(kind, name, args.reroll)
-                # Reload first: another run may have saved since this one started, and
-                # writing back a stale copy would drop its records (2.4.0).
-                fresh = load_manifest()
-                fresh["render"] = manifest["render"]
-                manifest = fresh
-                manifest["entries"].setdefault(kind, {})[name] = record
-                touched.setdefault(kind, []).append(name)
-                done += 1
-            else:
-                failed += 1
-                in_a_row += 1
-                if in_a_row >= MAX_FAILED_IN_A_ROW:
-                    break
-            # Save after every success so a long run survives a Ctrl-C.
-            save_manifest(manifest)
+                # Save after every success so a long run survives a Ctrl-C.
+                save_manifest(manifest)
+        except KeyboardInterrupt:  # Ctrl+C is the pause button: all finished work is saved
+            stopped = True
 
         print(f"\nRendered {done}, failed {failed}.")
-        if failed:
+        if failed or stopped:
             left = len(targets) - done - failed
             if left:
                 print(f"Stopped with {left} not tried.")
             print("Run the same command again to do the rest; finished ones are skipped.")
             if done:
-                print("The finished ones are not published yet:\n"
+                print("The finished ones are kept, and not published yet. To publish them:\n"
                       "  python scripts/render_gallery.py --publish-pending")
             return 1
         if args.publish:
@@ -1335,6 +1339,10 @@ def main(argv: list[str] | None = None) -> int:
                 if not publish_kind(kind, touched[kind]):
                     return 1
                 _mark_published(kind, touched[kind])
+        earlier = sum(len(b["unpublished"]) for b in survey(kinds).values()) - (
+            0 if args.publish else done)
+        if earlier > 0:
+            print(f"\n{earlier} from earlier runs are not published yet: --publish-pending")
         return 0
 
     except RenderError as error:

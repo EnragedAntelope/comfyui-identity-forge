@@ -173,6 +173,13 @@ class LongRunTests(unittest.TestCase):
         self.assertEqual((code, calls), (1, 2 * render_gallery.MAX_FAILED_IN_A_ROW))
         self.assertIn("Stopped with 15 not tried.", out)
 
+    def test_ctrl_c_stops_cleanly_and_says_how_to_go_on(self) -> None:
+        code, out, _ = self._run(True, [True, True, KeyboardInterrupt()])
+        self.assertEqual(code, 1)
+        self.assertIn("Rendered 2, failed 0.", out)
+        self.assertIn("Stopped with 18 not tried.", out)
+        self.assertIn("--publish-pending", out)
+
     def test_a_comfyui_that_stays_away_stops_the_run(self) -> None:
         code, out, calls = self._run(False, [])
         self.assertEqual((code, calls), (1, 1))

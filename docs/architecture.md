@@ -1247,8 +1247,8 @@ renders with its character's seed and pins, so the person stays the same across 
 **A long run looks after itself (2.21.0).** The manifest is saved after every image, by writing a
 second file and swapping it in, and an unreadable manifest stops the script: it used to read as empty,
 and the next save would have dropped every record. A failed image is tried once more; if ComfyUI has
-stopped answering the run waits up to ten minutes for it; five failures in a row end the run. Running
-the same command again does the rest.
+stopped answering the run waits up to ten minutes for it; five failures in a row end the run. Ctrl+C
+stops it cleanly, and running the same command again does the rest (gallery/README.md -> "Pausing a long run").
 
 **Order of operations, once:** `--seed-manifest` must be run and committed **before** new
 content lands, or seeding silently blesses unrendered entries as `"pre-existing"`.
