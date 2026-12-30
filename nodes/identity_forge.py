@@ -50,7 +50,7 @@ try:
         WARM_ONLY_GARMENT_RE, BARE_TOP_RE, LAYER_WORD_RE, COLD_ONLY_GARMENT_RE,
         OUTER_LAYER_RE, LIGHT_LAYER_RE, MASCULINE_FAMILY_WEIGHTS, PALETTE_HUES,
         PALETTE_HUES_MASCULINE,
-        FABRIC_WORD_RE, PATTERN_ADJECTIVES, PRINTLESS_LEAD_RE,
+        FABRIC_WORD_RE, PATTERN_ADJECTIVES, PATTERN_LEAD_RES, PRINTLESS_LEAD_RE,
     )
     from ..data.constraints import (
         CONSTRAINT_RULES, RULES_BY_FIELD, RULES_BY_TARGET, RULES_BY_TRIGGER,
@@ -77,7 +77,7 @@ except ImportError:  # pragma: no cover — standalone/test context
         WARM_ONLY_GARMENT_RE, BARE_TOP_RE, LAYER_WORD_RE, COLD_ONLY_GARMENT_RE,
         OUTER_LAYER_RE, LIGHT_LAYER_RE, MASCULINE_FAMILY_WEIGHTS, PALETTE_HUES,
         PALETTE_HUES_MASCULINE,
-        FABRIC_WORD_RE, PATTERN_ADJECTIVES, PRINTLESS_LEAD_RE,
+        FABRIC_WORD_RE, PATTERN_ADJECTIVES, PATTERN_LEAD_RES, PRINTLESS_LEAD_RE,
     )
     from data.constraints import (
         CONSTRAINT_RULES, RULES_BY_FIELD, RULES_BY_TARGET, RULES_BY_TRIGGER,
@@ -539,7 +539,7 @@ _FINGERLESS_RE = re.compile(r"fingerless", re.IGNORECASE)
 #: A pulled-down mask ("face mask pulled down around the neck") and an upper-face half
 #: mask do not match: neither covers the mouth.
 _LOWER_FACE_COVER_RE = re.compile(
-    r"\b(?:mask|veil|scarf|bandana|respirator|rebreather|muzzle|cloth|gaiter|balaclava)\b"
+    r"\b(?:mask|veil|scarf|bandana|respirator|rebreather|muzzle|cloth|gaiter|balaclava|collar)\b"
     r"[^,;]{0,40}?\b(?:covering|over|across|up over)\s+(?:the\s+|her\s+|his\s+)?"
     r"(?:mouth|nose|lower\s+(?:half\s+of\s+the\s+)?face)",
     re.IGNORECASE,
@@ -3315,7 +3315,7 @@ def _compose_outfit_clause(
         resolved.get("clothing_color") in ("mixed prints", "gradient ombre")
         and bool(_KNIT_LEAD_RE.search(_LEAD_SPLIT_RE.split(garment, 1)[0])
                  or PRINTLESS_LEAD_RE.search(_LEAD_SPLIT_RE.split(garment, 1)[0]))))
-    colour_word = ""
+    colour_word, second_hue = "", ""
     if colour:
         hues = ((PALETTE_HUES_MASCULINE.get(colour) if presentation == "Masculine" else None)
                 or PALETTE_HUES.get(colour))
@@ -3330,6 +3330,7 @@ def _compose_outfit_clause(
                 phrase = _colour_the_rest(phrase, colour, adjective, hues, rng)
             phrase = f"{adjective} {phrase}"
             colour_word = adjective
+            second_hue = next((h for h in hues or () if h != adjective), "")
             if voiced is not None:
                 voiced["clothing_color"] = adjective
         else:                    # unmapped value: say nothing rather than guess
@@ -3341,7 +3342,12 @@ def _compose_outfit_clause(
     # guard reads the lead garment only: "pleated cotton trousers in denim" was the round
     # 3 case (a named fabric cannot also be denim), and a denim tee is not a garment.
     lead = _LEAD_SPLIT_RE.split(garment, 1)[0]
+    drawn = resolved.get("clothing_pattern")
+    fits = PATTERN_LEAD_RES.get(drawn or "")
     pattern = _wanted("clothing_pattern", bool(PATTERN_WORD_RE.search(phrase))
+                      or (fits is not None and not fits.search(lead))
+                      # One colour cannot be a colour block ("an all-white color-block hoodie").
+                      or (drawn == "color block" and bool(colour_word) and not second_hue)
                       or bool(_PLAIN_GARMENT_RE.search(phrase))
                       or bool(_SET_LEAD_RE.search(lead))
                       or bool(PRINTLESS_LEAD_RE.search(lead))
@@ -3354,6 +3360,12 @@ def _compose_outfit_clause(
     if pattern:
         adjective = PATTERN_ADJECTIVES.get(pattern)
         if adjective:
+            if pattern == "color block" and second_hue:
+                pair = f"{colour_word}-and-{second_hue}".replace(" ", "-")
+                phrase = pair + phrase[len(colour_word):]
+                colour_word = pair
+                if voiced is not None:
+                    voiced["clothing_color"] = pair
             phrase = _insert_after_hue(phrase, adjective, colour_word)
             if voiced is not None:
                 voiced["clothing_pattern"] = adjective

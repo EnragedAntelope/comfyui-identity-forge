@@ -6661,6 +6661,47 @@ class RandomPoolTests(unittest.TestCase):
                 f"{character!r} seed {seed} drifted from its 1.1.0 pick")
 
 
+class PatternFitsGarmentTests(unittest.TestCase):
+    """2.21.0: herringbone, colour block and tropical prints go on garments that come in them."""
+
+    @staticmethod
+    def _wear(garment, pattern, colour, locked=()):
+        import random
+        from nodes.identity_forge import _compose_outfit_clause
+        resolved = {"clothing_pattern": pattern, "clothing_color": colour}
+        return _compose_outfit_clause(garment, resolved, set(locked), random.Random(3)), resolved
+
+    def test_pattern_only_on_a_garment_that_takes_it(self):
+        for garment, pattern, word in (
+            ("high-waisted mom jeans with a tee", "herringbone", "herringbone"),
+            ("hooded sweatshirt with jeans", "tropical print", "tropical"),
+            ("western pearl-snap shirt with jeans", "tropical print", "tropical"),
+            ("sleeveless mod dress", "color block", "color-block"),
+            ("barrel-leg jeans with a fitted jersey tee", "floral", "floral"),
+            ("textured cocktail jacket over a shirt", "subtle texture", "subtly textured"),
+        ):
+            with self.subTest(garment=garment):
+                text, resolved = self._wear(garment, pattern, "neutral tones")
+                self.assertNotIn(word, text)
+                self.assertNotIn("clothing_pattern", resolved)
+        self.assertIn("herringbone", self._wear(
+            "twill blazer with trousers", "herringbone", "neutral tones")[0])
+        self.assertIn("tropical-print", self._wear(
+            "short-sleeve resort shirt with shorts", "tropical print", "navy and white")[0])
+
+    def test_a_lock_still_wins(self):
+        self.assertIn("herringbone", self._wear(
+            "high-waisted mom jeans with a tee", "herringbone", "neutral tones",
+            locked=("clothing_pattern",))[0])
+
+    def test_colour_block_names_two_colours(self):
+        text, _ = self._wear("windbreaker with joggers", "color block", "rust and navy")
+        self.assertRegex(text, r"\b(?:rust-and-navy|navy-and-rust) color-block windbreaker")
+        text, resolved = self._wear("windbreaker with joggers", "color block", "all white")
+        self.assertNotIn("color-block", text)
+        self.assertNotIn("clothing_pattern", resolved)
+
+
 class FullCostumeSkinEthnicityTests(unittest.TestCase):
     """2.18.0: head-to-toe masked suits hide human skin_tone and ethnicity."""
 

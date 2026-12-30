@@ -2920,17 +2920,35 @@ COLOUR_WORD_RE = re.compile(
     r"midnight|wine|oxblood|cognac|slate|taupe)\b",
     re.IGNORECASE,
 )
-#: Hides and corduroy take no print: "a plaid leather biker jacket", "a polka-dot corduroy
+#: Hides, corduroy and jeans take no print: "a plaid leather biker jacket", "a polka-dot corduroy
 #: pinafore" (2.21.0). Read on the lead garment only: leather trousers under a striped
 #: sweater are fine.
-PRINTLESS_LEAD_RE = re.compile(r"\b(?:leather|suede|vinyl|corduroy)\b", re.IGNORECASE)
+PRINTLESS_LEAD_RE = re.compile(r"\b(?:leather|suede|vinyl|corduroy|jeans)\b", re.IGNORECASE)
+
+#: Patterns that belong to a few garments only -> the lead garments that take them
+#: (2.21.0). The style table alone allowed herringbone mom jeans and a tropical-print
+#: hoodie. A pattern with no entry goes on anything the other guards accept.
+PATTERN_LEAD_RES: dict[str, re.Pattern[str]] = {
+    'herringbone': re.compile(
+        r"^(?!.*\b(?:denim|jeans|quilted|harrington|field|chore|gabardine|safari-cut|sailor|"
+        r"palazzo|jersey|satin)\b).*\b(?:blazer|sport coat|coat|waistcoat|jacket|trousers|"
+        r"pencil skirt|sheath dress|shift dress|sleeveless shift)\b", re.IGNORECASE),
+    'color block': re.compile(
+        r"\b(?:windbreaker|anorak|puffer|bomber|fleece|hoodie|sweatshirt|quarter-zip|half-zip|"
+        r"rugby shirt|baseball jersey|sports jersey|track jacket|coach jacket|shell|"
+        r"training (?:top|jacket)|gilet|tee dress|mod shift dress)\b", re.IGNORECASE),
+    'tropical print': re.compile(
+        r"^(?!.*\b(?:denim|seersucker|crochet|open-knit|broderie-anglaise)\b).*\b(?:camp-collar|"
+        r"resort shirt|linen shirt|linen button-up|sundress|kaftan|sarong|playsuit|maxi skirt|"
+        r"swim shorts|shirtdress)\b", re.IGNORECASE),
+}
 
 #: Pattern / fabric-pattern words that mean the garment phrase already states its own.
 PATTERN_WORD_RE = re.compile(
     r"\b(?:striped?|stripes|pinstripe[ds]?|plaid|tartan|check(?:ed|s)?|houndstooth|"
     r"floral|paisley|polka[- ]dot(?:ted|s)?|animal print|leopard|zebra|snakeskin|"
     r"camo(?:uflage)?|geometric|abstract|argyle|herringbone|tie-dye|spiral-dyed|denim|graphic|"
-    r"patterned|printed|sequined|sequin|"
+    r"patterned|printed|sequined|sequin|textured|"
     # 1.5.1: fabrics that ARE a pattern -- a "geometric-print flannel overshirt" rendered
     # pixel camo over plaid (#00598); seersucker is a stripe, gingham a check.
     r"flannel|seersucker|gingham|colou?r-block|tropical)\b",

@@ -2611,7 +2611,9 @@ draws a different random character**, and most gallery images of archetypes, cre
 match their text.
 
 Found on the way: a print landed on leather, suede, vinyl or corduroy in 63 of 5,000 characters ("a plaid
-leather biker jacket"); `PRINTLESS_LEAD_RE` stops it. The Outfit Sheet stood a character up in the back seat of a
+leather biker jacket"); `PRINTLESS_LEAD_RE` stops it. `PATTERN_LEAD_RES` keeps herringbone,
+tropical prints and colour blocks on garments that come in them (herringbone mom jeans and a tropical-print hoodie
+were drawn), and a colour block names two colours. A locked pattern still goes on anything. Jeans take no print either. The Outfit Sheet stood a character up in the back seat of a
 taxi; where a kept place refuses the pinned pose they now keep their own.
 
 ### The second batch: 147 characters, and 37 looks for characters already here

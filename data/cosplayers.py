@@ -5448,9 +5448,9 @@ COSPLAYERS: dict[str, dict] = {
                            "porcelain fox mask with red and black markings pushed up to "
                            "the side of the head, a grey armored flak vest over a "
                            "sleeveless black high-necked top, grey metal guards over long "
-                           "black gloves, a red spiral tattoo on the upper left arm, dark "
-                           "trousers with a white bandage around one thigh, and open-toed "
-                           "ninja sandals",
+                           "black gloves, dark trousers with a white bandage around one "
+                           "thigh, and open-toed ninja sandals",
+                "anatomy_note": "a red spiral tattoo on the upper left arm",
                 "prop": "a short straight sword with a plain dark hilt",
             },
         ],
@@ -14215,9 +14215,9 @@ COSPLAYERS: dict[str, dict] = {
         "costumes": [
             {
                 "costume": "a faded grey-blue denim button-up shirt with torn-off short "
-                           "sleeves over a dark t-shirt, a fern-and-moth tattoo covering "
-                           "the right forearm, worn blue jeans, a scuffed backpack, and "
-                           "canvas sneakers",
+                           "sleeves over a dark t-shirt, worn blue jeans, a scuffed "
+                           "backpack, and canvas sneakers",
+                "anatomy_note": "a fern-and-moth tattoo covering the right forearm",
                 "signature": {"hair_color": "medium brown", "hair_length": "chin length bob",
                               "hair_style": "half-up bun", "hair_texture": "slightly wavy",
                               "eye_color": "green"},
