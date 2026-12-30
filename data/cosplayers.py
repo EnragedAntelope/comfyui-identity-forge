@@ -1610,9 +1610,11 @@ COSPLAYERS: dict[str, dict] = {
                 "prop": "",
             },
             {
-                "costume": "a red short-sleeved blouse with a star patch, high-waisted navy "
-                           "blue shorts, a wide black belt with a gold buckle, silver arm "
-                           "cuffs, a yellow bandanna tied in the hair, and red boots",
+                "costume": "a red short-sleeved blouse with a white collar and white cuffs, "
+                           "high-waisted navy blue shorts, a wide black belt with a gold "
+                           "buckle, dark metal arm cuffs, red gloves, a yellow headscarf with "
+                           "a red star knotted on top of the head, and red ankle boots with a "
+                           "white star on the cuff",
                 "prop": "a coiled golden lasso",
                 "signature": {"hair_color": "raven black", "hair_length": "shoulder length",
                               "hair_texture": "softly curled", "hair_style": "worn down",
@@ -1930,23 +1932,36 @@ COSPLAYERS: dict[str, dict] = {
         "franchise": "DC",
         "gender": "Female",
         "costume": "a black tuxedo tailcoat, a white dress shirt with a black bow tie, a "
-                   "red vest, fishnet stockings, black high-heeled shoes, and a black top "
-                   "hat",
+                   "short gold waistcoat, high-cut black satin shorts, fishnet stockings, "
+                   "black high-heeled shoes, and a black silk top hat",
         "signature": {"hair_color": "raven black", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "curvy", "height": "average height", "skin_tone": "fair"},
         "costumes": [
             {
-                "costume": "a sleeveless blue denim jacket with studded shoulders and gold chains,"
-                           " a black crop top over a long-sleeved fishnet shirt, tight black "
-                           "shorts, a thick gold chain belt, and dark blue lace-up thigh-high "
-                           "boots, with glowing blue-white magic swirling around the hands",
+                "costume": "a sleeveless blue denim jacket with studded shoulders and gold "
+                           "chains, a black crop top over a long-sleeved fishnet shirt, tight "
+                           "black shorts, a thick gold chain belt, and dark blue lace-up "
+                           "thigh-high boots, with glowing blue-white magic swirling around "
+                           "the hands",
                 "signature": {"hair_color": "raven black", "hair_length": "ear length",
                               "hair_texture": "tightly curled", "eye_color": "bright blue"},
             },
+            {
+                "costume": "a black brocade corset with three rows of silver chain across the "
+                           "front and a large white bow at the neckline, high-waisted white "
+                           "shorts with black buttons, a black tailcoat skirt lined in purple "
+                           "at the back, long black opera gloves with purple bands, a white "
+                           "choker with a white rose, black pinstriped over-the-knee "
+                           "stockings, black heels, and a small black top hat with a purple "
+                           "band",
+                "signature": {"hair_color": "raven black", "hair_length": "shoulder length",
+                              "hair_style": "updo", "eye_color": "bright blue"},
+                "prop": "a black magic wand with a white tip",
+            },
         ],
-        "costume_names": ["Absolute"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Absolute", "Bombshells"],
+        "costume_weights": [2, 1, 1],
     },
     "Batgirl": {
         "franchise": "DC",
@@ -2950,11 +2965,46 @@ COSPLAYERS: dict[str, dict] = {
     "Power Girl": {
         "franchise": "DC",
         "gender": "Female",
-        "costume": "a white bodysuit with a circular chest cutout, a blue cape, blue "
-                   "gloves and boots, and a red belt",
+        "costume": "a white long-sleeved bodysuit with an oval keyhole at the chest, a red "
+                   "cape draped from one shoulder with a gold clasp, a blue belt with a gold "
+                   "buckle, blue gloves, and blue cuffed boots",
         "signature": {"hair_color": "golden blonde", "hair_length": "shoulder length",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "curvy", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a blue-and-white full-length bodysuit with a keyhole at the "
+                           "chest, silver-white padded shoulders, blue sleeves and gloves, "
+                           "white thighs edged with a red band above blue leggings and boots, "
+                           "and a blue headband",
+                "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                              "hair_style": "worn down", "eye_color": "bright blue"},
+            },
+            {
+                "costume": "a white full-length bodysuit with a gold torso panel that dips to "
+                           "a deep V, a high gold funnel collar, gold wristbands, and pointed "
+                           "gold boots, with no cape",
+                "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                              "hair_texture": "softly curled", "eye_color": "bright blue"},
+            },
+            {
+                "costume": "a sky-blue long-sleeved leotard with a gold collar and gold "
+                           "shoulders, a red sash tied at the waist, gold gauntlets, gold "
+                           "knee-high boots, and a red headband",
+                "signature": {"hair_color": "golden blonde", "hair_length": "long",
+                              "hair_style": "worn down", "eye_color": "bright blue"},
+            },
+            {
+                "costume": "a white full-length bodysuit with a red yoke and high red collar, "
+                           "a yellow letter P emblem on the chest, blue stripes down the "
+                           "sides of the legs, red cuffs, a red half-cape hanging from one "
+                           "shoulder, and white-and-blue boots",
+                "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
+                              "hair_style": "worn down", "eye_color": "bright blue"},
+            },
+        ],
+        "costume_names": ["Justice League Europe", "White and gold", "Blue with red sash", "New 52"],
+        "costume_weights": [2, 1, 1, 1, 1],
     },
     "Batwoman": {
         "franchise": "DC",
@@ -2970,10 +3020,11 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
         "costumes": [
             {
-                "costume": "a black 1940s short-skirted baseball dress with a red bat emblem "
-                           "on the chest and a red belt, a black baseball cap with two small "
-                           "pointed bat ears, a black domino mask, red gloves, red knee "
-                           "socks, and black shoes",
+                "costume": "a black short-sleeved 1940s baseball dress with a red bat emblem "
+                           "on the chest, a red belt and a short flared skirt lined in red, a "
+                           "black baseball cap with two small pointed bat ears, a black "
+                           "domino mask, red gloves, red knee socks with black stripes, and "
+                           "black lace-up shoes",
                 "covers_face": False,
                 "prop": "a wooden baseball bat",
             },
@@ -2998,9 +3049,22 @@ COSPLAYERS: dict[str, dict] = {
                            "side stripes, utility belt pouches, fingerless black gloves, "
                            "and tall lace-up combat boots",
             },
+            {
+                "costume": "a grey-and-black plaid blouse with short puffed sleeves over a "
+                           "teal camisole, a high-waisted black pencil skirt with gold "
+                           "buttons, a teal lining and a side slit, a wide black belt with a "
+                           "gold buckle, short black gloves, a black choker, fishnet "
+                           "stockings, black heeled shoes, and a red rose in the hair",
+                "anatomy_note": "a small tattoo of a flaming heart and arrow on one forearm",
+                "signature": {"hair_color": "golden blonde",
+                              "hair_length": "slightly past shoulders",
+                              "hair_texture": "softly curled", "hair_style": "worn down",
+                              "eye_color": "bright blue"},
+                "prop": "a vintage silver microphone on a stand",
+            },
         ],
-        "costume_names": ["Classic Justice League", "Rebirth tactical"],
-        "costume_weights": [2, 1, 1],
+        "costume_names": ["Classic Justice League", "Rebirth tactical", "Bombshells"],
+        "costume_weights": [2, 1, 1, 1],
         "signature": {"hair_color": "golden blonde", "hair_length": "slightly past shoulders",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "fair"},
@@ -3458,16 +3522,25 @@ COSPLAYERS: dict[str, dict] = {
                         "scale-mail armor, and a tall winged gold-and-blue helmet",
         "costumes": [
             {
-                "costume": "a fitted short-sleeved blue jacket, a wide corset belt, high-waisted "
-                           "yellow shorts, sturdy lace-up boots, and a peaked military cap with a "
-                           "pointed red-and-gold crest on the front",
+                "costume": "a teal sleeveless roller derby dress with a gold collar, a red "
+                           "stripe down the front and a short pleated skirt with gold pleats, "
+                           "a black belt with a red gem buckle, black elbow pads and "
+                           "fingerless gloves, fishnet stockings, black-and-red knee pads, "
+                           "gold knee socks with red stripes, black-and-red roller skates, "
+                           "and a teal-and-gold winged helmet with a red front",
                 "signature": {"hair_color": "raven black", "hair_length": "long",
-                              "hair_texture": "wavy", "hair_style": "worn down",
-                              "eye_color": "bright blue"},
+                              "hair_style": "braided pigtails", "eye_color": "bright blue"},
+                "prop": "a wooden baseball bat",
+            },
+            {
+                "costume": "a red two-piece battle outfit with broad armored shoulder straps, "
+                           "a black belt set with gold discs, black armbands, black forearm "
+                           "bracers over fingerless black gloves, and a gold disc circlet "
+                           "across the forehead",
             },
         ],
-        "costume_names": ["Bombshells"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Bombshells", "Training two-piece"],
+        "costume_weights": [2, 1, 1],
         "signature": {"hair_color": "raven black", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
@@ -3496,6 +3569,18 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "bright red", "hair_length": "long",
                       "hair_texture": "wavy", "eye_color": "emerald"},
         "physique": {"body_type": "curvy", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a cropped green fish-scale sailor blouse with short puffed "
+                           "sleeves and a gold-edged collar, high-waisted white flared sailor "
+                           "trousers with green fish-scale side panels, a gold belt, gold "
+                           "bracers, green open-toed platform shoes, and a white sailor cap "
+                           "with a gold emblem",
+                "prop": "a tall golden trident",
+            },
+        ],
+        "costume_names": ["Bombshells"],
+        "costume_weights": [2, 1],
     },
 
     # --- Additional women (other franchises) ------------------------------
@@ -17831,9 +17916,18 @@ COSPLAYERS: dict[str, dict] = {
                 "signature": {"hair_color": "jet black", "hair_length": "short pixie",
                               "hair_style": "worn down", "eye_color": "dark brown"},
             },
+            {
+                "costume": "a floor-length black halter evening gown with bronze side panels, "
+                           "a high leg slit and a short train, a gold fox-head brooch at the "
+                           "neckline, long gold gloves, a grey fur stole draped over the "
+                           "arms, a pearl choker, dangling earrings, and black-and-gold "
+                           "ankle-strap heels",
+                "signature": {"hair_color": "auburn", "hair_length": "ear length",
+                              "hair_texture": "wavy", "eye_color": "dark brown"},
+            },
         ],
-        "costume_names": ["Justice League Detroit"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Justice League Detroit", "Bombshells"],
+        "costume_weights": [2, 1, 1],
         "signature": {"hair_color": "jet black", "hair_length": "long", "hair_style": "worn down",
                       "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "brown"},

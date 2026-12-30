@@ -2623,9 +2623,13 @@ DC cast and Kingdom Come. Every costume was written from pictures on the charact
 Barda's main text ("a cape with cosmic designs", no helmet) matched no version of her. It now has the blue
 scale mail on the arms and legs, the gold plate, the red cape and the winged helmet with a red crest.
 
-**DC Bombshells** is DC's 1940s pin-up line (statues from 2013, variant covers, a comic). Its designs are
-full redesigns, so Wonder Woman, Batwoman, Batgirl, Harley Quinn, Catwoman and Big Barda each gained one. These
-six were written from published costume guides and statue reviews, not pictures: the wikis had stopped answering
-by then. **Check these first when rendering.** Barda's jacket and shorts colours rest on one source.
-Batgirl is the aviator with ballooned trousers and yellow boots that every review describes, not a black
-skirt and bolero.
+**DC Bombshells** is DC's 1940s pin-up line (statues from 2013, variant covers, a comic). Its designs are full
+redesigns, so ten characters gained one. Wonder Woman, Batwoman, Big Barda, Zatanna, Mera, Black Canary and
+Vixen were written from pictures the maintainer supplied. Batgirl, Harley Quinn and Catwoman rest on published
+costume guides and statue reviews only: **check those three first when rendering.** Batgirl is the aviator with
+ballooned trousers that every review describes, not a black skirt and bolero. Big Barda's is the roller derby
+statue; the jacket and shorts first written for it rested on one source and are gone.
+
+The same pictures showed two main costumes were wrong: Power Girl's cape is red and her belt blue (the text had
+them the other way round), and Zatanna's waistcoat is gold, not red. Power Girl also gained four earlier outfits
+and Big Barda her red training two-piece.
