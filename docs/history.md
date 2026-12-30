@@ -2614,14 +2614,15 @@ Found on the way: a print landed on leather, suede, vinyl or corduroy in 63 of 5
 leather biker jacket"); `PRINTLESS_LEAD_RE` stops it. The Outfit Sheet stood a character up in the back seat of a
 taxi; where a kept place refuses the pinned pose they now keep their own.
 
-### The second batch: 141 characters, and 37 looks for characters already here
+### The second batch: 147 characters, and 37 looks for characters already here
 
 Asked for by the maintainer, by name for Grand Theft Auto, Jujutsu Kaisen, the fighting games, the Absolute
 DC cast and Kingdom Come. Every costume was written from pictures on the character wikis, not from a summary.
 
 - **Grand Theft Auto is a new franchise.** Its cast wears everyday clothes, which the roster's usual bar
-  (Jessica Jones) turns away; the maintainer asked for them. Jason, Lucia, Mandy and Cal come from
-  the published trailers and character art, so their looks may change when the game ships.
+  (Jessica Jones) turns away; the maintainer asked for them. The Grand Theft Auto VI cast (Jason, Lucia, Mandy, Cal,
+  Boobie Ike, Dre'Quan Priest, Bae-Luxe, Roxy Rashad, Raul Bautista, Brian Heder) comes from the official
+  artwork and screenshots on the wiki.
 - **Two declines were reversed.** Rain wears his purple-and-gold hooded court dress, not the 1990s recoloured
   ninja. Superman's Kingdom Come look carries his age and grey hair since a look may set its own
   `physique` (2.20.0), which is what made it a repeat of the main look before.
@@ -2636,12 +2637,22 @@ Barda's main text ("a cape with cosmic designs", no helmet) matched no version o
 scale mail on the arms and legs, the gold plate, the red cape and the winged helmet with a red crest.
 
 **DC Bombshells** is DC's 1940s pin-up line (statues from 2013, variant covers, a comic). Its designs are full
-redesigns, so ten characters gained one. Wonder Woman, Batwoman, Big Barda, Zatanna, Mera, Black Canary and
-Vixen were written from pictures the maintainer supplied. Batgirl, Harley Quinn and Catwoman rest on published
-costume guides and statue reviews only: **check those three first when rendering.** Batgirl is the aviator with
-ballooned trousers that every review describes, not a black skirt and bolero. Big Barda's is the roller derby
-statue; the jacket and shorts first written for it rested on one source and are gone.
+redesigns, so thirteen characters gained one. All were written from pictures. Batgirl, Harley
+Quinn and Catwoman first rested on costume guides, and the 2014 covers showed all three texts partly wrong
+(Batgirl's yellow is a bust panel, Harley wears green denim shorts).
 
 The same pictures showed two main costumes were wrong: Power Girl's cape is red, not blue (her belt is drawn
 red or blue; the text keeps red), and Zatanna's waistcoat is gold, not red. Power Girl also gained four earlier outfits
 and Big Barda her red training two-piece.
+
+### Looks that had been parked for a picture
+
+The maintainer supplied pictures for most of the parked looks: Mr. Knight, Elektra as Daredevil, Ryu and Ken in
+Street Fighter 6, and Kazuya in Tekken 8 and Tekken 6. Robbie Reyes is an entry of his own, being a different
+person from Johnny Blaze.
+
+- The "Malice" picture is Polaris possessed by Malice, whose hosts wear a cameo choker, so the look is on Polaris.
+- The Tekken 6 picture sent for Nina shows Anna, in her leopard coat.
+- The Invisible Woman's own Malice, Nina in Tekken 8, and Jason and Lucia's store robbery come from the wikis.
+- Big Barda does wear an eyepatch in Kingdom Come. The one panel found shows her from the shoulders up, so the look
+  names nothing below the breastplate.

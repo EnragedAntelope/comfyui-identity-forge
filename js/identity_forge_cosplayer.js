@@ -1307,11 +1307,17 @@ const COSPLAYER_FRANCHISES = {
     "Scarlett O'Hara"
   ],
   "Grand Theft Auto": [
+    "Bae-Luxe",
+    "Boobie Ike",
+    "Brian Heder",
     "Cal Hampton",
     "Carl Johnson",
+    "Dre'Quan Priest",
     "Jason Duval",
     "Lucia Caminos",
     "Mandy (GTA VI)",
+    "Raul Bautista",
+    "Roxy Rashad",
     "Tommy Vercetti",
     "Trevor Philips"
   ],
@@ -1870,6 +1876,7 @@ const COSPLAYER_FRANCHISES = {
     "Gambit",
     "Gamora",
     "Ghost Rider",
+    "Ghost Rider (Robbie Reyes)",
     "Giant-Man",
     "Gilgamesh (Marvel)",
     "Gorgon",

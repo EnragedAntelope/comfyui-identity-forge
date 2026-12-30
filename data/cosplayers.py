@@ -1689,11 +1689,12 @@ COSPLAYERS: dict[str, dict] = {
                 "prop": "a pair of short black batons, one in each hand",
             },
             {
-                "costume": "a brown leather bomber jacket pinned with military medals over a "
-                           "cropped black-and-red top, high-waisted black-and-red sailor "
-                           "shorts with buttons, aviator goggles pushed up on the forehead, "
-                           "red leather gloves, a black choker, over-the-knee socks, and "
-                           "black combat boots",
+                "costume": "a cropped brown leather bomber jacket with a cream shearling "
+                           "collar and pinned medals, worn open over a black-and-red cropped "
+                           "top, dark green denim shorts, a belt of yellow ammunition "
+                           "pouches, red leather gloves, a black choker, aviator goggles "
+                           "pushed up on the forehead, one red and one black thigh-high "
+                           "stocking with red diamonds, and brown lace-up boots",
                 "prop": "a huge wooden mallet",
             },
         ],
@@ -1913,10 +1914,10 @@ COSPLAYERS: dict[str, dict] = {
                         "mirrored visor over the eyes, leaving the mouth bare",
             },
             {
-                "costume": "a fitted black 1950s pencil dress with cap sleeves, long black "
-                           "gloves, a double strand of pearls and pearl earrings, a small "
-                           "veiled black hat with two cat ears, sheer black stockings, and "
-                           "black stiletto heels",
+                "costume": "a short fitted black 1950s cocktail dress with cap sleeves, long "
+                           "black gloves, a string of pearls and pearl earrings, a small "
+                           "veiled black hat with two cat ears, dark cat-eye sunglasses, "
+                           "sheer black stockings, and black peep-toe heels",
                 "covers_face": False,
                 "prop": "a coiled black whip",
             },
@@ -1998,12 +1999,12 @@ COSPLAYERS: dict[str, dict] = {
                 "prop": "a massive heavy shotgun",
             },
             {
-                "costume": "a structured corset top with a yellow bat emblem across the "
-                           "chest, slightly ballooned purple flying trousers, a yellow "
-                           "utility belt, long purple gauntlets, brown leather parachute "
-                           "straps over the shoulders, a purple scarf, a short yellow cape, "
-                           "tall yellow boots, and a black pointed bat-eared cowl with "
-                           "aviator goggles pushed up on the brow",
+                "costume": "a black corset with a yellow scalloped bust panel that leaves the "
+                           "midriff bare, fitted dark plum flying trousers, a yellow utility "
+                           "belt with a black oval bat buckle, long dark plum gloves, brown "
+                           "leather parachute straps and pack, a purple neck scarf, a black "
+                           "cape lined in yellow with a scalloped edge, a black bat-eared "
+                           "cowl, and round aviator goggles over the eyes",
             },
         ],
         "costume_names": ["Batgirl of Burnside", "Absolute", "Bombshells"],
@@ -2926,6 +2927,19 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "olive",
                      "ethnicity": "Greek"},
         "prop": "a pair of steel three-pronged sai, one spun in each hand",
+        "costumes": [
+            {
+                "costume": "a black long-sleeved bodysuit with a red chest panel bearing a "
+                           "black DD monogram, a long flowing red scarf, a red sash belt with "
+                           "a trailing end, loose black trousers, and red cloth wraps on the "
+                           "forearms and shins",
+                "mask": "a red cowl with two short devil horns and blank white eyes over the "
+                        "upper face, with a red cloth covering the nose and mouth",
+                "covers_face": True,
+            },
+        ],
+        "costume_names": ["Daredevil"],
+        "costume_weights": [2, 1],
     },
     "Invisible Woman": {
         "franchise": "Marvel",
@@ -2937,6 +2951,19 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "golden blonde", "hair_length": "slightly past shoulders",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "slender", "height": "average height", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a black leather strapped top and high-cut black bottoms joined by "
+                           "a cutout waistband with a long front panel, long black gloves, "
+                           "tall thigh-high black boots, a spiked black collar, a black "
+                           "leather cowl hiding the hair and covering the upper face, crowned "
+                           "with long metal spikes, and a tattered black cape lined in red "
+                           "with a tall pointed red collar",
+                "covers_hair": True,
+            },
+        ],
+        "costume_names": ["Malice"],
+        "costume_weights": [2, 1],
     },
 
     # --- More DC ----------------------------------------------------------
@@ -3002,9 +3029,19 @@ COSPLAYERS: dict[str, dict] = {
                 "signature": {"hair_color": "golden blonde", "hair_length": "ear length",
                               "hair_style": "worn down", "eye_color": "bright blue"},
             },
+            {
+                "costume": "a white sleeveless high-necked crop top with a small keyhole at "
+                           "the chest, high-waisted white shorts, a blue belt with a round "
+                           "gold buckle, blue fingerless gloves with white wrist wraps, tall "
+                           "blue lace-up boxing boots wrapped with white tape, and a red "
+                           "ribbon tied in the hair",
+                "signature": {"hair_color": "golden blonde", "hair_length": "short pixie",
+                              "hair_texture": "softly curled", "eye_color": "bright blue"},
+            },
         ],
-        "costume_names": ["Justice League Europe", "White and gold", "Blue with red sash", "New 52"],
-        "costume_weights": [2, 1, 1, 1, 1],
+        "costume_names": ["Justice League Europe", "White and gold", "Blue with red sash",
+                          "New 52", "Bombshells"],
+        "costume_weights": [2, 1, 1, 1, 1, 1],
     },
     "Batwoman": {
         "franchise": "DC",
@@ -3083,6 +3120,24 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "bright red", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "green"},
         "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "golden tan"},
+        "costumes": [
+            {
+                "costume": "a yellow scoop-necked tank top, olive green flight suit trousers "
+                           "with black side stripes and the top half tied around the waist, a "
+                           "black leather harness with a gold hawk badge, a silver rocket "
+                           "jetpack with folded metal wings on the back, long black gloves, "
+                           "red-lensed goggles hanging around the neck, a black winged "
+                           "aviator helmet with a silver hawk-beak crest and a red brim, and "
+                           "knee-high dark red lace-up boots",
+                "anatomy_note": "two short red war-paint stripes on each cheek",
+                "signature": {"hair_color": "bright red", "hair_length": "shoulder length",
+                              "hair_texture": "softly curled", "hair_style": "worn down",
+                              "eye_color": "green"},
+                "prop": "a pair of black hand throttles joined to the jetpack",
+            },
+        ],
+        "costume_names": ["Bombshells"],
+        "costume_weights": [2, 1],
     },
     "Vampirella": {
         "franchise": "Vampirella",
@@ -3507,9 +3562,20 @@ COSPLAYERS: dict[str, dict] = {
                            "shoulders over a black high-necked crop top, a green wrap skirt "
                            "slit at the side, black tights, and green shoes",
             },
+            {
+                "costume": "a violet full-length bodysuit with dark shaded side panels, wide "
+                           "pointed shoulder flares, white V-shaped trim at the collar and "
+                           "waist, dark blue scale-textured sleeves, light blue gloves and "
+                           "tall light blue boots with jagged fin edges, a violet domino "
+                           "mask, and a white choker with a red cameo",
+                "signature": {"hair_color": "emerald green", "hair_length": "long",
+                              "eye_color": "green"},
+                "anatomy_note": "hair teased up into a tall spiky crest, with long locks "
+                                "falling at each side of the face",
+            },
         ],
-        "costume_names": ["Green jacket"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Green jacket", "Malice"],
+        "costume_weights": [2, 1, 1],
     },
     "Big Barda": {
         "franchise": "DC",
@@ -3538,9 +3604,14 @@ COSPLAYERS: dict[str, dict] = {
                            "bracers over fingerless black gloves, and a gold disc circlet "
                            "across the forehead",
             },
+            {
+                "costume": "dark blue plate armor with heavy polished shoulder guards banded "
+                           "in white over a dark red breastplate, a black eyepatch strapped "
+                           "over one eye, and a gold disc circlet across the forehead",
+            },
         ],
-        "costume_names": ["Bombshells", "Training two-piece"],
-        "costume_weights": [2, 1, 1],
+        "costume_names": ["Bombshells", "Training two-piece", "Kingdom Come"],
+        "costume_weights": [2, 1, 1, 1],
         "signature": {"hair_color": "raven black", "hair_length": "long",
                       "hair_style": "worn down", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
@@ -4949,8 +5020,16 @@ COSPLAYERS: dict[str, dict] = {
                         "aura of ki, barefoot",
              "signature": {"hair_color": "jet black", "hair_length": "very short"},
              "eyes": "glowing red"},
+            {
+                "costume": "a ragged dark red monk's robe draped over one shoulder and "
+                           "wrapped around the waist, leaving the muscular chest bare, white "
+                           "karate trousers with torn hems tied with a cloth belt, a red "
+                           "headband, brown leather hand wraps, and worn sandals",
+                "signature": {"hair_color": "jet black", "hair_length": "very short",
+                              "facial_hair": "full beard", "eye_color": "dark brown"},
+            },
         ],
-        "costume_names": ["Evil Ryu"],
+        "costume_names": ["Evil Ryu", "Street Fighter 6"],
         "signature": {"hair_color": "jet black", "hair_length": "very short",
                       "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "fitness_level": "muscular", "height": "average height", "skin_tone": "fair"},
@@ -4964,6 +5043,20 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"facial_hair": "clean shaven", "hair_color": "golden blonde", "hair_length": "jaw length",
                       "hair_style": "windswept", "eye_color": "bright blue"},
         "physique": {"body_type": "athletic", "height": "average height", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "an open olive-brown hooded parka with a cream lining and "
+                           "pushed-up sleeves, a black belt knotted around the upper left "
+                           "sleeve, a navy tank top, a silver pendant on a chain, loose red "
+                           "sweatpants with a black drawstring, mustard-and-navy fingerless "
+                           "fighting gloves, and mustard high-top sneakers",
+                "signature": {"hair_color": "golden blonde", "hair_length": "jaw length",
+                              "hair_style": "windswept", "facial_hair": "stubble",
+                              "eye_color": "bright blue"},
+            },
+        ],
+        "costume_names": ["Street Fighter 6"],
+        "costume_weights": [2, 1],
     },
     "Akuma": {
         "franchise": "Street Fighter",
@@ -7010,10 +7103,25 @@ COSPLAYERS: dict[str, dict] = {
                            "heavy red-and-black spiked leather fighting gloves, with smooth, "
                            "flawless deep-purple skin",
                 "eyes": "glowing crimson",
-            }
+            },
+            {
+                "costume": "a long dark blue crocodile-textured leather coat with a high "
+                           "turned-up collar, a dark grey pinstriped waistcoat, a grey shirt "
+                           "and tie, black trousers, and red fingerless gloves studded with "
+                           "metal",
+                "signature": {"hair_color": "jet black", "hair_length": "very short",
+                              "hair_style": "slicked back", "eye_color": "dark brown"},
+                "anatomy_note": "hair swept up and back into a single sharp point",
+            },
+            {
+                "costume": "a dark purple business suit with a red waistcoat and a red tie "
+                           "over a grey shirt, black dress shoes, and red fingerless gloves "
+                           "studded with metal",
+                "anatomy_note": "hair swept up and back into a single sharp point",
+            },
         ],
-        "costume_names": ["Devil Kazuya"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Devil Kazuya", "Tekken 8", "Tekken 6"],
+        "costume_weights": [2, 1, 1, 1],
         "signature": {"hair_color": "jet black", "hair_length": "very short",
                       "hair_style": "slicked back", "eye_color": "dark brown"},
         "physique": {"body_type": "athletic", "fitness_level": "muscular", "height": "tall", "skin_tone": "light"},
@@ -7030,10 +7138,20 @@ COSPLAYERS: dict[str, dict] = {
                            "skirt hem showing one leg, fingerless white lace bridal gloves, "
                            "a black leather thigh holster strapped beneath the lace, and "
                            "white heeled combat boots",
-            }
+            },
+            {
+                "costume": "a black leather jacket worn open over a purple halter-neck dress "
+                           "with a keyhole neckline, a high side slit and a long fringed hem, "
+                           "a gold clasp at the waist, black leather gloves, a black thigh "
+                           "holster, sheer black stockings, purple open-toed heels with gold "
+                           "ankle chains, and dark sunglasses",
+                "signature": {"hair_color": "light blonde", "hair_length": "chin length bob",
+                              "hair_texture": "slightly wavy", "hair_style": "worn down",
+                              "eye_color": "ice blue"},
+            },
         ],
-        "costume_names": ["Assassin bride"],
-        "costume_weights": [2, 1],
+        "costume_names": ["Assassin bride", "Tekken 8"],
+        "costume_weights": [2, 1, 1],
         "signature": {"hair_color": "light blonde", "hair_length": "long",
                       "hair_style": "low ponytail", "eye_color": "ice blue"},
         "physique": {"body_type": "athletic", "bust": "large", "height": "tall", "skin_tone": "fair"},
@@ -11342,6 +11460,19 @@ COSPLAYERS: dict[str, dict] = {
                      "hair_color": "dark brown", "hair_length": "very short",
                      "eye_color": "dark brown"},
         "prop": "a silver crescent-moon throwing dart",
+        "costumes": [
+            {
+                "costume": "a crisp all-white three-piece suit with a double-breasted "
+                           "waistcoat, a white dress shirt, a white tie, white gloves, and "
+                           "white leather shoes",
+                "mask": "a close-fitting white cloth mask covering the whole head, with a "
+                        "crescent moon curving across the forehead, and two blank glowing "
+                        "white eyes, with no skin showing",
+                "prop": "a pair of silver truncheons",
+            },
+        ],
+        "costume_names": ["Mr. Knight"],
+        "costume_weights": [2, 1],
     },
     "Iron Fist": {
         "franchise": "Marvel",
@@ -14852,6 +14983,21 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "near black", "hair_length": "very long",
                       "hair_texture": "wavy", "hair_style": "natural and unstyled"},
         "physique": {"body_type": "slender", "height": "tall", "skin_tone": "very pale"},
+        "costumes": [
+            {
+                "costume": "a fitted green long-sleeved coat with a jagged pale-green collar "
+                           "and long ragged tails, a green laced corset belt trimmed in gold, "
+                           "green shorts, one green-striped and one black-striped "
+                           "over-the-knee stocking, black heeled shoes, and a crooked pointed "
+                           "green witch's hat",
+                "signature": {"hair_color": "jet black", "hair_length": "long",
+                              "hair_texture": "curly", "hair_style": "worn down",
+                              "eye_color": "green"},
+                "physique": {"body_type": "slender", "height": "tall", "skin_tone": "brown"},
+            },
+        ],
+        "costume_names": ["Bombshells"],
+        "costume_weights": [2, 1],
     },
     "Medusa": {
         "franchise": "Marvel",
@@ -18190,6 +18336,19 @@ COSPLAYERS: dict[str, dict] = {
         "signature": {"hair_color": "near black", "hair_length": "long",
                       "hair_texture": "sleek straight", "eye_color": "bright blue"},
         "physique": {"body_type": "hourglass", "height": "tall", "skin_tone": "fair"},
+        "costumes": [
+            {
+                "costume": "a leopard-print jacket with thick cream fur trim at the collar "
+                           "and cuffs, worn open over a black leather mini dress strung with "
+                           "thin chains at the hips, a fine silver necklace, black lace "
+                           "stockings, and black high heels",
+                "signature": {"hair_color": "dark brown", "hair_length": "chin length bob",
+                              "hair_texture": "sleek straight", "hair_style": "blunt bangs",
+                              "eye_color": "bright blue"},
+            },
+        ],
+        "costume_names": ["Tekken 6"],
+        "costume_weights": [2, 1],
     },
 
     # --- Added batch 3b: Kim Possible (villains) ----------------------------
@@ -34770,9 +34929,13 @@ COSPLAYERS: dict[str, dict] = {
                 "costume": "a black short-sleeved button-up shirt printed all over with tan "
                            "palm leaves, open at the neck, a steel wristwatch, and dark jeans",
             },
+            {
+                "costume": "a plain white T-shirt, a dark green paisley bandana tied over the "
+                           "nose and mouth, and blue jeans",
+            },
         ],
-        "costume_names": ["Leather jacket", "Palm-print shirt"],
-        "costume_weights": [2, 1, 1],
+        "costume_names": ["Leather jacket", "Palm-print shirt", "Store robbery"],
+        "costume_weights": [2, 1, 1, 1],
     },
     "Lucia Caminos": {
         "franchise": "Grand Theft Auto",
@@ -34804,16 +34967,24 @@ COSPLAYERS: dict[str, dict] = {
                 "signature": {"hair_color": "honey blonde", "hair_length": "mid back",
                               "hair_style": "dutch braids", "eye_color": "dark brown"},
             },
+            {
+                "costume": "a black scoop-necked tank top, cuffed denim shorts with a black "
+                           "belt, a raspberry-red paisley bandana tied over the nose and "
+                           "mouth, and gold hoop earrings",
+                "signature": {"hair_color": "dark brown", "hair_length": "mid back",
+                              "hair_texture": "wavy", "hair_style": "low ponytail",
+                              "eye_color": "dark brown"},
+            },
         ],
-        "costume_names": ["Biker jacket", "Prison uniform", "Red blazer"],
-        "costume_weights": [2, 1, 1, 1],
+        "costume_names": ["Biker jacket", "Prison uniform", "Red blazer", "Store robbery"],
+        "costume_weights": [2, 1, 1, 1, 1],
     },
     "Mandy (GTA VI)": {
         "franchise": "Grand Theft Auto",
         "gender": "Female",
-        "costume": "a snug white cropped tank top with a black-edged low neckline, cuffed "
-                   "high-waisted denim shorts, a layered thin gold necklace, gold bangles, "
-                   "and white slide sandals",
+        "costume": "a snug white cropped tank top with a black-edged low neckline, knotted at "
+                   "the front, cuffed high-waisted denim shorts, a layered thin gold "
+                   "necklace, gold bangles, and white slide sandals",
         "signature": {"hair_color": "dirty blonde", "hair_length": "slightly past shoulders",
                       "hair_texture": "beachy waves", "hair_style": "worn down"},
         "physique": {"body_type": "curvy", "height": "average height",
@@ -36572,6 +36743,123 @@ COSPLAYERS: dict[str, dict] = {
         "physique": {"body_type": "athletic", "height": "very tall", "skin_tone": "fair",
                      "hair_color": "golden blonde", "hair_length": "very short",
                      "eye_color": "bright blue", "facial_hair": "clean shaven"},
+    },
+    "Ghost Rider (Robbie Reyes)": {
+        "franchise": "Marvel",
+        "gender": "Male",
+        "covers_face": True,
+        "costume": "a glossy black leather racing jacket with a white stripe across the chest "
+                   "and a broad white stripe running down the front, matching black leather "
+                   "trousers, black gloves, and black boots",
+        "mask": "a smooth chrome-white skull with angular metal plates, glowing orange eyes "
+                "and bared teeth in place of a head, with orange flames bursting from the "
+                "crown and licking from the jaw",
+        "physique": {"body_type": "lean", "height": "average height", "skin_tone": "warm tan",
+                     "hair_color": "jet black", "hair_length": "ear length",
+                     "eye_color": "dark brown"},
+        "prop": "a pair of long steel blades on heavy chains",
+        "covers_skin": True,
+    },
+    "Boobie Ike": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "a silky orange-and-gold patterned bomber jacket worn open over a black "
+                   "T-shirt, black trousers, two heavy gold chains with a round pendant, dark "
+                   "square sunglasses, and a gold wristwatch",
+        "signature": {"hair_color": "near black", "hair_length": "buzzed very short",
+                      "facial_hair": "full beard"},
+        "physique": {"body_type": "stocky", "height": "tall", "skin_tone": "dark brown",
+                     "eye_color": "dark brown"},
+        "costume_names": ["Knit shirt"],
+        "costume_weights": [2, 1],
+        "costumes": [
+            {
+                "costume": "an open-necked cream ribbed-knit short-sleeved shirt over a black "
+                           "tank top, dark trousers, a heavy gold chain, a gold bracelet, and "
+                           "dark square sunglasses",
+            },
+        ],
+    },
+    "Dre'Quan Priest": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "a blue satin blazer with black lapels worn open over a white T-shirt, "
+                   "dark trousers, a thin gold chain, and amber-tinted sunglasses",
+        "signature": {"hair_color": "near black", "hair_length": "ear length",
+                      "hair_style": "box braids", "facial_hair": "stubble"},
+        "physique": {"body_type": "lean", "height": "tall", "skin_tone": "dark brown",
+                     "eye_color": "dark brown"},
+        "costume_names": ["Baseball jersey"],
+        "costume_weights": [2, 1],
+        "costumes": [
+            {
+                "costume": "an oversized teal baseball jersey with orange trim, a dark "
+                           "baseball cap, loose dark jeans, a gold chain, and a gold "
+                           "wristwatch",
+            },
+        ],
+    },
+    "Bae-Luxe": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Female",
+        "costume": "a magenta satin bomber jacket with green sleeves covered in gold floral "
+                   "embroidery, worn open over a black bandeau top, denim shorts, black "
+                   "fishnet stockings, a string of pearls with a gold letter pendant, and "
+                   "gold hoop earrings",
+        "anatomy_note": "a script tattoo on the upper chest",
+        "signature": {"hair_color": "near black", "hair_length": "very long",
+                      "hair_style": "braided ponytail", "eye_color": "dark brown"},
+        "physique": {"body_type": "toned", "height": "average height", "skin_tone": "brown"},
+    },
+    "Roxy Rashad": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Female",
+        "costume": "a huge shaggy yellow-green faux-fur coat with a pink fur collar worn open "
+                   "over a dark crop top, high-waisted denim shorts, and thick silver chains "
+                   "with a glittering pendant that reads 'ROXY'",
+        "signature": {"hair_color": "near black", "hair_length": "mid back",
+                      "hair_texture": "tightly curled", "hair_style": "worn down",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "curvy", "height": "average height", "skin_tone": "deep"},
+    },
+    "Raul Bautista": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "a white linen shirt with the top buttons open and the sleeves rolled, "
+                   "dark tailored trousers, a small dark pendant on a cord, a leather cord "
+                   "bracelet, and browline sunglasses",
+        "signature": {"hair_color": "dark brown", "hair_length": "shoulder length",
+                      "hair_style": "slicked back", "facial_hair": "goatee",
+                      "eye_color": "dark brown"},
+        "physique": {"body_type": "athletic", "height": "tall", "skin_tone": "olive",
+                     "age": "45"},
+        "costume_names": ["Light suit"],
+        "costume_weights": [2, 1],
+        "costumes": [
+            {
+                "costume": "a pale grey-blue suit over an open-necked dark shirt, black "
+                           "leather gloves, and browline sunglasses",
+                "prop": "a brown leather holdall slung from one shoulder",
+            },
+        ],
+    },
+    "Brian Heder": {
+        "franchise": "Grand Theft Auto",
+        "gender": "Male",
+        "costume": "a loose white short-sleeved shirt printed with green palm trees and small "
+                   "islands, a gold chain, a gold bracelet, and dark wraparound sunglasses",
+        "signature": {"hair_color": "silver", "hair_length": "ear length",
+                      "hair_style": "slicked back", "facial_hair": "goatee"},
+        "physique": {"body_type": "stocky", "height": "tall", "skin_tone": "fair"},
+        "costume_names": ["Red shirt"],
+        "costume_weights": [2, 1],
+        "costumes": [
+            {
+                "costume": "a loose rust-red short-sleeved shirt printed with golden fern "
+                           "leaves, a gold chain, a gold wristwatch, and sunglasses pushed up "
+                           "on the head",
+            },
+        ],
     },
 }
 

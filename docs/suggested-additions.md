@@ -97,13 +97,11 @@ Closed with a reason. Reopen only with a **new** argument, not a repeat of the r
 | Absolute Green Arrow | **Declined as a look at 2.20.0.** He is a different person; a new entry would need its own case. |
 | Batman (Flashpoint), Captain America (Nomad) | **Declined at 2.20.0 (looks).** The first repeats the main look with a longer coat; no clear reference was found for the second. (Superman's Kingdom Come look, declined here too, shipped at 2.21.0 with his older face.) |
 | Absolute Cheetah, Brainiac, Mr. Freeze, Alan Scott, Guy Gardner, Jessica Cruz, Ra's al Ghul, Firefly | **Declined at 2.21.0.** Plain clothes, a monster with nothing worn, or no full picture found. |
-| Big Barda, Kingdom Come | **Parked at 2.21.0 (looks).** No source found for the eyepatch often given to her there (that is the Ame-Comi pirate figure). Reopen with a picture. |
 | Big Barda in the Birds of Prey, New 52 and Dawn of DC armor | **Declined at 2.21.0 (looks).** Each is her main armor with small changes. |
 | Bombshells Supergirl, Stargirl, Raven | **Declined at 2.21.0 (looks).** Pin-up and burlesque outfits on characters this roster lists as teenagers. Not a sourcing problem. |
-| Bombshells Enchantress, Hawkgirl, Power Girl, Poison Ivy | **Parked at 2.21.0 (looks).** Real designs with thin sources; Poison Ivy's is lingerie. Reopen with a picture. |
+| Bombshells Poison Ivy | **Declined at 2.21.0 (looks).** The design is lingerie, and she already has seven looks. |
 | Power Girl: chained armor, S-shield leotard, grey armor, red leather jacket; Tanya Spears | **Parked at 2.21.0.** Seen in one line-up drawing; the first four sit close to her main or New 52 look, and Tanya is a character of her own. |
 | Kingdom Come Shazam, Power Girl, Aquaman, Spectre | **Declined at 2.21.0 (looks).** Too close to the main look, or no clear full-body picture. |
-| Mr. Knight, Elektra as Daredevil, Malice, Robbie Reyes, Ryu and Ken in Street Fighter 6, Nina and Kazuya in Tekken 8 | **Parked at 2.21.0 (looks).** Good candidates, but no full-body picture could be checked. Reopen with one. |
 | Druuna, Princess Teegra (Fire and Ice) | **Declined at 2.18.0.** Defined by nudity / tattered scraps or a minimal fur string-bikini with no stable SFW worn look; same bar as Naga the Serpent, Cutie Honey and Record of Ragnarok. |
 | Kate (Inner Workings), Zhalia Moon (Huntik: Secrets & Seekers), Alex Wilder, Gertrude Yorkes, Molly Hayes, Chase Stein (Marvel Runaways) | **Declined at 2.18.0.** Ordinary modern streetwear / casual teen dress once the name is gone (the Jessica Jones bar). `Nico Minoru` and `Karolina Dean` carry the Runaways. |
 | Masane Amaha (Witchblade) | **Declined at 2.18.0.** Bio-mechanical Witchblade armor spiraling from a right-arm gauntlet with a red eye gem duplicates the shipped `Sara Pezzini` silhouette in different colours. |

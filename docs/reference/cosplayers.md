@@ -3,7 +3,7 @@
 
 # Cosplayer reference
 
-**2517 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
+**2524 characters.** Flags: `F`/`M` = source gender, `giant`/`large`/`tiny` = size scale, `masked` = full-face covering, `beast` = rendered as the animal itself (`body_plan: feral`), `looks:` = the other outfits its `costume` dropdown offers, `prop` = signature held item.
 
 ## Anime & Manga (488)
 
@@ -1530,7 +1530,7 @@
 - **Batman** (M, masked, looks: Classic blue and grey / Absolute / Gotham by Gaslight / Zur-En-Arrh / Kingdom Come)
 - **Batman Beyond** (M, masked)
 - **Batwoman** (F, looks: Bombshells)
-- **Big Barda** (F, looks: Bombshells / Training two-piece, prop)
+- **Big Barda** (F, looks: Bombshells / Training two-piece / Kingdom Come, prop)
 - **Bizarro** (M)
 - **Black Adam** (M)
 - **Black Canary** (F, looks: Classic Justice League / Rebirth tactical / Bombshells)
@@ -1572,7 +1572,7 @@
 - **Donna Troy** (F, looks: Darkstar)
 - **Doomsday** (M, large, masked)
 - **Dove** (F)
-- **Enchantress (Suicide Squad)** (F)
+- **Enchantress (Suicide Squad)** (F, looks: Bombshells)
 - **Etrigan the Demon** (M, masked)
 - **Fatality** (F)
 - **Fire** (F)
@@ -1591,7 +1591,7 @@
 - **Hal Jordan** (M, looks: Parallax)
 - **Harley Quinn** (F, looks: Classic jester / Comics corset / Arkham Asylum nurse / Arkham City / Absolute / Bombshells, prop)
 - **Hawk (DC)** (M)
-- **Hawkgirl** (F, prop)
+- **Hawkgirl** (F, looks: Bombshells, prop)
 - **Hawkman** (M, masked, looks: Kingdom Come / Absolute, prop)
 - **Hippolyta** (F)
 - **Hourman** (M)
@@ -1650,7 +1650,7 @@
 - **Plastic Man** (M)
 - **Poison Ivy** (F, looks: Classic leaf leotard / Arkham / Silver Age / New 52 / Queen Ivy / Road trip / Absolute)
 - **Polka-Dot Man** (M)
-- **Power Girl** (F, looks: Justice League Europe / White and gold / Blue with red sash / New 52)
+- **Power Girl** (F, looks: Justice League Europe / White and gold / Blue with red sash / New 52 / Bombshells)
 - **Professor Pyg** (M, masked)
 - **Punchline** (F)
 - **Ra's al Ghul** (M)
@@ -2184,7 +2184,7 @@
 
 - **Zorro** (M, prop)
 
-## Marvel (237)
+## Marvel (238)
 
 ### Marvel
 
@@ -2240,7 +2240,7 @@
 - **Drax** (M)
 - **Druig** (M)
 - **Electro** (M, masked)
-- **Elektra** (F, prop)
+- **Elektra** (F, looks: Daredevil, prop)
 - **Elsa Bloodstone** (F, prop)
 - **Emma Frost** (F, looks: White Queen (Hellfire Club) / Diamond form)
 - **Enchantress (Marvel)** (F)
@@ -2250,6 +2250,7 @@
 - **Gambit** (M, prop)
 - **Gamora** (F, looks: White Guardians armor / Classic hooded, prop)
 - **Ghost Rider** (M, masked)
+- **Ghost Rider (Robbie Reyes)** (M, masked, prop)
 - **Giant-Man** (M, giant, masked)
 - **Gilgamesh (Marvel)** (M)
 - **Gorgon** (M)
@@ -2266,7 +2267,7 @@
 - **Human Torch** (M, masked)
 - **Iceman** (M)
 - **Ikaris** (M)
-- **Invisible Woman** (F)
+- **Invisible Woman** (F, looks: Malice)
 - **Iron Fist** (M)
 - **Iron Man** (M, masked, looks: Mark I / Silver Centurion)
 - **Ironheart** (F, masked)
@@ -2313,7 +2314,7 @@
 - **Mistress Death** (F)
 - **Misty Knight** (F)
 - **Mockingbird** (F, prop)
-- **Moon Knight** (M, masked, prop)
+- **Moon Knight** (M, masked, looks: Mr. Knight, prop)
 - **Moondragon** (F)
 - **Moonstone** (F)
 - **Morbius** (M)
@@ -2340,7 +2341,7 @@
 - **Peggy Carter** (F)
 - **Peni Parker** (F)
 - **Photon (Monica Rambeau)** (F)
-- **Polaris** (F, looks: Green jacket)
+- **Polaris** (F, looks: Green jacket / Malice)
 - **Professor X** (M, looks: Krakoa)
 - **Prowler** (M, masked)
 - **Psylocke** (F, looks: Ninja leotard / Captain Britain / Outback armor, prop)
@@ -3274,7 +3275,7 @@
 - **Zorii Bliss** (F, masked, prop)
 - **Zuckuss** (M, masked)
 
-## Video Games (656)
+## Video Games (662)
 
 ### A Certain Scientific Railgun
 
@@ -3628,11 +3629,17 @@
 
 ### Grand Theft Auto
 
+- **Bae-Luxe** (F)
+- **Boobie Ike** (M, looks: Knit shirt)
+- **Brian Heder** (M, looks: Red shirt)
 - **Cal Hampton** (M, looks: Backwards cap)
 - **Carl Johnson** (M, looks: Grey work shirt)
-- **Jason Duval** (M, looks: Leather jacket / Palm-print shirt)
-- **Lucia Caminos** (F, looks: Biker jacket / Prison uniform / Red blazer)
+- **Dre'Quan Priest** (M, looks: Baseball jersey)
+- **Jason Duval** (M, looks: Leather jacket / Palm-print shirt / Store robbery)
+- **Lucia Caminos** (F, looks: Biker jacket / Prison uniform / Red blazer / Store robbery)
 - **Mandy (GTA VI)** (F)
+- **Raul Bautista** (M, looks: Light suit)
+- **Roxy Rashad** (F)
 - **Tommy Vercetti** (M)
 - **Trevor Philips** (M)
 
@@ -4110,7 +4117,7 @@
 - **Jamie** (M)
 - **Juri Han** (F)
 - **Karin Kanzuki** (F)
-- **Ken Masters** (M)
+- **Ken Masters** (M, looks: Street Fighter 6)
 - **Kimberly Jackson** (F, prop)
 - **Kolin** (F)
 - **Laura Matsuda** (F)
@@ -4126,7 +4133,7 @@
 - **Rainbow Mika** (F)
 - **Rolento** (M, prop)
 - **Rose (Street Fighter)** (F)
-- **Ryu** (M, looks: Evil Ryu)
+- **Ryu** (M, looks: Evil Ryu / Street Fighter 6)
 - **Sagat** (M)
 - **Sakura Kasugano** (F)
 - **T. Hawk** (M, large)
@@ -4179,7 +4186,7 @@
 ### Tekken
 
 - **Alisa Bosconovitch** (F)
-- **Anna Williams** (F)
+- **Anna Williams** (F, looks: Tekken 6)
 - **Asuka Kazama** (F)
 - **Azucena Ortiz** (F)
 - **Christie Monteiro** (F)
@@ -4189,13 +4196,13 @@
 - **Hwoarang** (M)
 - **Jin Kazama** (M, looks: Devil Jin / Tekken 8)
 - **Jun Kazama** (F)
-- **Kazuya Mishima** (M, looks: Devil Kazuya)
+- **Kazuya Mishima** (M, looks: Devil Kazuya / Tekken 8 / Tekken 6)
 - **King** (M, masked)
 - **Kunimitsu** (F, masked, prop)
 - **Leroy Smith** (M, prop)
 - **Lili** (F)
 - **Ling Xiaoyu** (F)
-- **Nina Williams** (F, looks: Assassin bride)
+- **Nina Williams** (F, looks: Assassin bride / Tekken 8)
 - **Paul Phoenix** (M)
 - **Raven (Tekken)** (M, prop)
 - **Sergei Dragunov** (M, looks: Tekken 8)
