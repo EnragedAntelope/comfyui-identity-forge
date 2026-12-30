@@ -381,7 +381,7 @@
 
 ### Jujutsu Kaisen
 
-- **Gojo Satoru** (M)
+- **Gojo Satoru** (M, looks: Student years)
 - **Maki Zenin** (F, prop)
 - **Megumi Fushiguro** (M)
 - **Nanami Kento** (M)
@@ -505,7 +505,7 @@
 - **Ino Yamanaka** (F)
 - **Itachi Uchiha** (M)
 - **Jiraiya** (M)
-- **Kakashi Hatake** (M, prop)
+- **Kakashi Hatake** (M, looks: Anbu uniform, prop)
 - **Konan** (F)
 - **Madara Uchiha** (M, prop)
 - **Mei Terumi** (F)
@@ -900,14 +900,14 @@
 - **Appa** (M, giant, beast)
 - **Azula** (F)
 - **Iroh** (M, prop)
-- **Katara** (F)
+- **Katara** (F, looks: Painted Lady)
 - **Mai (Avatar)** (F)
 - **Momo** (M, tiny, beast)
 - **Sokka** (M, prop)
 - **Suki** (F, prop)
 - **Toph Beifong** (F)
 - **Ty Lee** (F)
-- **Zuko** (M)
+- **Zuko** (M, looks: Blue Spirit)
 
 ### Ben 10
 
@@ -1501,7 +1501,7 @@
 - **Atom Smasher** (M, giant)
 - **Atrocitus** (M, large)
 - **Bane** (M, masked, looks: Absolute)
-- **Batgirl** (F)
+- **Batgirl** (F, looks: Batgirl of Burnside)
 - **Batman** (M, masked, looks: Classic blue and grey / Absolute / Gotham by Gaslight / Zur-En-Arrh)
 - **Batwoman** (F)
 - **Big Barda** (F, prop)
@@ -1637,7 +1637,7 @@
 - **The Atom** (M, tiny, looks: Classic comics)
 - **The Flash** (M, masked)
 - **The Penguin** (M, prop)
-- **The Riddler** (M, prop)
+- **The Riddler** (M, looks: Question mark bodysuit, prop)
 - **The Spectre** (M, masked)
 - **Thorn** (F)
 - **Thunder (Anissa Pierce)** (F)
@@ -1745,7 +1745,7 @@
 
 ### Cinderella
 
-- **Cinderella** (F)
+- **Cinderella** (F, looks: Servant dress)
 - **Fairy Godmother** (F, prop)
 - **Lady Tremaine** (F)
 
@@ -1771,7 +1771,7 @@
 
 ### Frozen
 
-- **Anna** (F)
+- **Anna** (F, looks: Coronation gown)
 - **Elsa** (F, looks: Snow Queen (Frozen 2))
 - **Kristoff** (M)
 - **Olaf** (M, masked)
@@ -1876,7 +1876,7 @@
 ### Tangled
 
 - **Flynn Rider** (M)
-- **Rapunzel** (F, prop)
+- **Rapunzel** (F, looks: Short brown hair, prop)
 
 ### Tarzan
 
@@ -1920,7 +1920,7 @@
 ### The Princess and the Frog
 
 - **Dr. Facilier** (M)
-- **Tiana** (F)
+- **Tiana** (F, looks: Waitress uniform)
 
 ### Toy Story
 
@@ -2008,7 +2008,7 @@
 ### Game of Thrones
 
 - **Brienne of Tarth** (F, prop)
-- **Cersei Lannister** (F)
+- **Cersei Lannister** (F, looks: Red Lannister gown)
 - **Daenerys Targaryen** (F, looks: Winter coat)
 - **Drogon** (M, giant, beast)
 - **Ghost the Direwolf** (M, beast)
@@ -2075,7 +2075,7 @@
 ### The Hunger Games
 
 - **Effie Trinket** (F, looks: Quarter Quell gold)
-- **Katniss Everdeen** (F, prop)
+- **Katniss Everdeen** (F, looks: Mockingjay armor, prop)
 
 ### The Lord of the Rings
 
@@ -2083,7 +2083,7 @@
 - **Arwen** (F)
 - **Bilbo Baggins** (M)
 - **Boromir** (M, prop)
-- **Eowyn** (F, prop)
+- **Eowyn** (F, looks: White gown, prop)
 - **Fell Beast** (M, giant, beast)
 - **Frodo Baggins** (M)
 - **Galadriel** (F)
@@ -2157,7 +2157,7 @@
 - **Blink** (F, prop)
 - **Bullseye** (M, masked)
 - **Cable** (M, prop)
-- **Captain America** (M, prop)
+- **Captain America** (M, looks: World War II, prop)
 - **Captain Carter** (F, prop)
 - **Captain Marvel** (F, looks: Classic black leotard / 1977 Ms. Marvel / Cosmic power-up)
 - **Carnage** (M, masked)
@@ -2218,7 +2218,7 @@
 - **Lady Sif** (F, prop)
 - **Lascivious** (F)
 - **Lockjaw** (M, giant, beast)
-- **Loki** (M)
+- **Loki** (M, looks: TVA variant)
 - **Lorelei (Asgardian)** (F)
 - **Luke Cage** (M)
 - **Magik** (F, looks: Darkchylde, prop)
@@ -2275,7 +2275,7 @@
 - **Sabretooth** (M)
 - **Sandman (Spider-Man)** (M)
 - **Satana** (F)
-- **Scarlet Witch** (F)
+- **Scarlet Witch** (F, looks: Classic comics)
 - **Sebastian Shaw** (M)
 - **Selene Gallio (Black Queen)** (F)
 - **Sersi** (F)
@@ -2380,8 +2380,8 @@
 
 ### Back to the Future
 
-- **Doc Brown** (M, prop)
-- **Marty McFly** (M)
+- **Doc Brown** (M, looks: 2015 future, prop)
+- **Marty McFly** (M, looks: 2015 future)
 
 ### Barbarella
 
@@ -2399,7 +2399,7 @@
 
 ### Beetlejuice
 
-- **Beetlejuice** (M)
+- **Beetlejuice** (M, looks: Wedding tuxedo)
 - **Lydia Deetz** (F, looks: Red wedding gown)
 
 ### Big Boy
@@ -2432,7 +2432,7 @@
 
 ### Buffy the Vampire Slayer
 
-- **Buffy Summers** (F, prop)
+- **Buffy Summers** (F, looks: Prophecy Girl gown, prop)
 
 ### Burger King
 
@@ -2830,7 +2830,7 @@
 - **Borg Drone** (M)
 - **Captain Janeway** (F)
 - **Captain Kirk** (M)
-- **Captain Picard** (M)
+- **Captain Picard** (M, looks: Locutus of Borg)
 - **Cardassian** (M)
 - **Data** (M)
 - **Deanna Troi** (F)
@@ -2844,7 +2844,7 @@
 - **Orion** (F, looks: Starfleet cadet)
 - **Seven of Nine** (F, looks: Brown biosuit / Blue biosuit / Plum biosuit)
 - **Tellarite** (M, masked)
-- **Uhura** (F)
+- **Uhura** (F, looks: Mirror universe)
 - **Vulcan** (M)
 - **Worf** (M, prop)
 
@@ -3112,7 +3112,7 @@
 - **Greedo** (M, masked)
 - **Greez Dritus** (M, masked, prop)
 - **Grogu** (M, tiny, masked, prop)
-- **Han Solo** (M, prop)
+- **Han Solo** (M, looks: Hoth parka, prop)
 - **Hera Syndulla** (F)
 - **Hondo Ohnaka** (M)
 - **IG-88** (M, masked)
@@ -3453,7 +3453,7 @@
 
 ### Final Fantasy
 
-- **Aerith Gainsborough** (F, prop)
+- **Aerith Gainsborough** (F, looks: Wall Market dress, prop)
 - **Auron** (M, prop)
 - **Barret Wallace** (M)
 - **Beatrix (Final Fantasy)** (F, prop)
@@ -3486,7 +3486,7 @@
 - **Vivi Ornitier** (M, masked)
 - **Y'shtola Rhul** (F)
 - **Yuffie Kisaragi** (F, prop)
-- **Yuna** (F, prop)
+- **Yuna** (F, looks: X-2 Gunner, prop)
 - **Zidane** (M)
 
 ### Fire Emblem
@@ -4082,7 +4082,7 @@
 
 ### The Last of Us
 
-- **Ellie Williams** (F)
+- **Ellie Williams** (F, looks: Part II)
 - **Joel Miller** (M, prop)
 
 ### The Legend of Zelda
