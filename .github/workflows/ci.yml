@@ -129,7 +129,7 @@ jobs:
       - name: Set up Node
         # Pinned to an immutable commit SHA (v7.1.0). Re-verify and bump when
         # updating: git ls-remote https://github.com/actions/setup-node refs/tags/v7
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           # registerHooks (tests/frontend/hooks.mjs) needs >=22.15.0 / >=23.5.0.
           node-version: "24"
