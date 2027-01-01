@@ -286,6 +286,24 @@ class EntryHashTests(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 self.assertTrue(render_gallery._report(render_gallery.survey(("looks",))))
 
+    def test_named_entries_with_missing_or_stale_skip_the_finished_ones(self) -> None:
+        """So a paused run of named entries can go on with the same command."""
+        import argparse
+
+        manifest = {"entries": {"cosplay": {
+            "Batman": {"hash": render_gallery.entry_hash("cosplay", "Batman")},
+            "Superman": {"hash": "old"}}}}
+        args = argparse.Namespace(entry=["Batman", "Superman", "Isla"], kind="cosplay",
+                                  missing=False, stale=False)
+        with mock.patch.object(render_gallery, "load_manifest", lambda: manifest):
+            def names() -> list[str]:
+                return [name for _, name in render_gallery._targets(args, ("cosplay",))]
+            self.assertEqual(names(), args.entry)  # named outright: always rendered
+            args.missing = args.stale = True
+            self.assertEqual(names(), ["Superman", "Isla"])
+            args.stale = False
+            self.assertEqual(names(), ["Isla"])
+
     def test_seed_is_deterministic_and_matches_the_recorded_formula(self) -> None:
         import hashlib
 

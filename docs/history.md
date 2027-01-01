@@ -2703,7 +2703,8 @@ The same three questions, put to the 2,366 characters that were already here:
   the pose of some characters who already had such a prop.
 
 **No alcohol either.** The rule was "no tobacco, alcohol or drugs", but the check knew only tobacco and drugs. Gone:
-Malory Archer's scotch, Haohmaru's sake gourd (now a plain gourd), and the
+Malory Archer's scotch, the Sea Captain's pipe (now a spyglass), the Winemaker's tasting glass (now grapes), the Tribal
+Shaman's smoking herbs (now a rattle), Haohmaru's sake gourd (now a plain gourd), and the
 beer mug, wine glasses, cocktail glasses and pill bottle that showed the size of a tiny person. The maintainer kept
 the Sommelier's wine and the Bartender's shaker (`_DRINK_ALLOWED`) and the bars, pubs, nightclub and vineyard among the
 locations.
@@ -2713,7 +2714,7 @@ locations.
 The riskiest new wording. If these come out well, start the long run:
 
 ```bash
-python scripts/render_gallery.py --kind cosplay --save-originals \
+python scripts/render_gallery.py --kind cosplay --missing --stale --save-originals \
   --entry "Isla" --entry "Azwel" --entry "Geras" --entry "Kolin" --entry "Jogo" --entry "Hajime Kashimo" \
   --entry "Captain Atom" --entry "Red Tornado" --entry "Clea" --entry "Wiccan" --entry "Doctor Strange" \
   --entry "Elsa" --entry "Katara" --entry "Shoto Todoroki" --entry "Emperor Palpatine" --entry "Yusuke Urameshi" \

@@ -35938,7 +35938,7 @@ COSPLAYERS: dict[str, dict] = {
         "gender": "Male",
         "costume": "a cropped golden-yellow long-sleeved kung fu jacket with white cuffs open "
                    "over the bare midriff, baggy yellow patterned silk trousers, a red "
-                   "braided cord belt with long tassels, a drinking gourd at the hip, and "
+                   "braided cord belt with long tassels, a brown gourd at the hip, and "
                    "black sneakers",
         "signature": {"hair_color": "jet black", "hair_length": "waist length",
                       "hair_style": "braided ponytail", "eye_color": "medium brown",

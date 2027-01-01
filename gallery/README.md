@@ -68,6 +68,7 @@ python scripts/render_gallery.py --kind looks --missing --publish             # 
 - **Stop:** press Ctrl+C at any time. Every finished image is already on disk (`gallery/.render_out/`) and
   recorded; only the one being drawn is lost.
 - **Continue:** run the same command again, also after a restart of ComfyUI or the computer. It does what is left.
+  A list of `--entry` names needs `--missing --stale` for that; without them it renders every name again.
 - **Restart ComfyUI only:** no need to stop. The script waits up to ten minutes for it and redoes the lost image.
 - **Publish:** leave `--publish` off to look at the images first. `python scripts/render_gallery.py --publish-pending`
   publishes everything finished so far, whichever run made it.

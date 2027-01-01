@@ -6069,7 +6069,8 @@ class ValidatorGuardTests(unittest.TestCase):
     def test_drink_guard_catches_items_but_not_colours_or_rooms(self):
         from tests.validate_data import _DRINK_RE
         for bad in ("a golden goblet of red wine", "a beer mug", "a tumbler of scotch",
-                    "a cocktail shaker in hand", "one red pill", "a small sake gourd"):
+                    "a cocktail shaker in hand", "one red pill", "a small sake gourd",
+                    "a stemmed tasting glass in hand", "a drinking gourd at the hip"):
             self.assertRegex(bad, _DRINK_RE)
         for ok in ("burgundy wine", "cocktail semi-formal", "a leather tote in cognac",
                    "champagne shimmer", "rooftop cocktail bar", "a pillbox hat"):
@@ -6077,7 +6078,8 @@ class ValidatorGuardTests(unittest.TestCase):
 
     def test_tobacco_guard_catches_smoking_items_but_not_garment_cuts(self):
         from tests.validate_data import _SMOKING_RE
-        for bad in ("a thick lit cigar", "a corncob pipe", "a calabash pipe", "a hookah"):
+        for bad in ("a thick lit cigar", "a corncob pipe", "a calabash pipe", "a hookah",
+                    "a wooden pipe held in one hand", "a smoking herb bundle"):
             self.assertTrue(_SMOKING_RE.search(bad), bad)
         for ok in ("cigarette trousers", "a rusted lead pipe", "a blowdart pipe",
                    "barbecue joint", "jointed limbs", "a bagpipe"):

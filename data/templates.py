@@ -6788,7 +6788,7 @@ _COSTUMES: dict[str, str | list[str]] = {
      "a deep black hood pulled up over the head and shadowing the face, on a heavy black robe cinched with a frayed rope belt, wide sleeves swallowing the hands, and a long wooden scythe held upright"],
     "Snow Queen": "a shimmering pale-blue ice gown with a high crystalline collar, a {metal} snowflake crown, and a sheer frosted cape",
     "Sea Captain": ["a navy double-breasted captain's coat with brass buttons, gold cuffs, and a peaked captain's cap",
-     "a chunky cream fisherman's sweater under a navy peacoat with a weathered captain's cap and a wooden pipe held in one hand"],
+     "a chunky cream fisherman's sweater under a navy peacoat with a weathered captain's cap and a brass spyglass held in one hand"],
     "Wasteland Survivor": ["patched {earth_tone} scavenger leathers with mismatched armor plates, goggles, and a tattered scarf",
      "a dust-caked {earth_tone} duster over layered rags with a gas mask slung at the neck, fingerless gloves, and improvised shin guards"],
     "Luchador": "a {color} lucha libre singlet with contrasting trim, lace-up boots, and a brightly colored lucha mask held at the side",
@@ -6868,8 +6868,8 @@ _COSTUMES: dict[str, str | list[str]] = {
      "shirt sleeves held by sleeve garters under a pinned {dark_color} waistcoat, with tailor's chalk in hand and a measuring tape around the neck"],
     "Stonemason": ["a dusty leather work apron over a rough {earth_tone} shirt with heavy gloves and a mallet and chisel at the belt",
      "a canvas work jacket over a dust-caked shirt with a leather tool belt, and a chisel and wooden mallet in hand"],
-    "Winemaker": ["a {earth_tone} quilted vest over a checked shirt with dark trousers, leather boots, and a stemmed tasting glass in hand",
-     "a linen shirt with rolled sleeves under a wine-stained {dark_color} cellar apron, dark trousers, and a bunch of grapes held up to the light"],
+    "Winemaker": ["a {earth_tone} quilted vest over a checked shirt with dark trousers, leather boots, and a wicker basket of grapes in one hand",
+     "a linen shirt with rolled sleeves under a grape-stained {dark_color} canvas apron, dark trousers, and a bunch of grapes held up to the light"],
     # 0.96.0: the second alternate used to be a tagelmust look, which the new Tuareg
     # archetype now owns properly (veiled face, Agadez cross, Berber ethnicity). Two
     # names for one look is the duplication the curation rules forbid, so it is
@@ -6878,7 +6878,7 @@ _COSTUMES: dict[str, str | list[str]] = {
     "Desert Nomad": ["flowing layered {earth_tone} desert robes with a wrapped head scarf trailing loose ends, a braided belt, and worn leather sandals",
      "a hooded {earth_tone} burnous cloak over a long belted tunic, a coiled cord headband holding a loose head cloth, a slung waterskin, and dusty leather boots"],
     "Tribal Shaman": ["layered hide and woven-cloth garments with a feathered mantle, bone-and-bead necklaces, and a carved staff",
-     "woven {earth_tone} ceremonial robes with feather-and-bead adornments, painted markings on the arms, and a smoking herb bundle in hand"],
+     "woven {earth_tone} ceremonial robes with feather-and-bead adornments, painted markings on the arms, and a carved wooden rattle in hand"],
     "Trapeze Artist": ["a shimmering {jewel_tone} sequined leotard with sheer sleeves, tights, and wrapped wrist guards",
      "a {color} sequined circus leotard with a sheer skirt panel, glittering tights, and chalk-dusted hand wraps"],
     "Deep Sea Diver": ["a vintage brass-and-canvas deep-sea diving suit with a bolted chest plate, weighted boots, and the brass helmet held under one arm",

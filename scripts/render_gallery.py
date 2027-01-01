@@ -1072,6 +1072,11 @@ def _targets(args: argparse.Namespace, kinds: tuple[str, ...]) -> list[tuple[str
                     f"narrow it with --kind."
                 )
             chosen.extend(hits)
+        if args.missing or args.stale:  # only those of them that still need it
+            results = survey(tuple({kind for kind, _ in chosen}))
+            buckets = [b for b in ("missing", "stale") if getattr(args, b)]
+            chosen = [(kind, name) for kind, name in chosen
+                      if any(name in results[kind][b] for b in buckets)]
         return chosen
 
     results = survey(kinds)
@@ -1100,7 +1105,8 @@ def main(argv: list[str] | None = None) -> int:
                              "Renders and publishes nothing.")
     parser.add_argument("--kind", choices=(*KINDS, "all"), default="all")
     parser.add_argument("--entry", action="append", default=[], metavar="NAME",
-                        help="Render one entry by exact name. Repeatable.")
+                        help="Render one entry by exact name. Repeatable. With --missing "
+                             "and/or --stale: only if it still needs it.")
     parser.add_argument("--missing", action="store_true",
                         help="Render everything --check calls missing.")
     parser.add_argument("--stale", action="store_true",
@@ -1328,7 +1334,9 @@ def main(argv: list[str] | None = None) -> int:
             left = len(targets) - done - failed
             if left:
                 print(f"Stopped with {left} not tried.")
-            print("Run the same command again to do the rest; finished ones are skipped.")
+            print("Run the same command again to do the rest; finished ones are skipped."
+                  if args.missing or args.stale or not args.entry else
+                  "Add --missing --stale to the same command to do only the rest.")
             if done:
                 print("The finished ones are kept, and not published yet. To publish them:\n"
                       "  python scripts/render_gallery.py --publish-pending")

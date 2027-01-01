@@ -1116,7 +1116,7 @@ def validate() -> list[str]:
 _SMOKING_RE = re.compile(
     r"\b(?:cigars?|cigarillos?|cheroots?|cigarettes?(?! (?:trousers|pants|jeans|skirts?))|"
     r"tobacco|vapes?|vaping|hookahs?|bongs?|marijuana|cannabis|opium|narcotics?|"
-    r"(?:corncob|calabash|briar|clay|tobacco|smoking) pipes?)\b", re.IGNORECASE)
+    r"smoking herbs?|(?:corncob|calabash|briar|clay|wooden|tobacco|smoking) pipes?)\b", re.IGNORECASE)
 
 
 #: Drinks and pills as OBJECTS (2.21.0). Colours ("cognac", "burgundy wine"), "cocktail
@@ -1124,7 +1124,7 @@ _SMOKING_RE = re.compile(
 _DRINK_RE = re.compile(
     r"\b(?:beers?|whisk(?:e)?ys?|scotch|bourbon|rum|vodka|tequila|sake|martinis?|liquors?|"
     r"liqueurs?|brandy|absinthe|mead|grog|tankards?|hip flasks?|cocktail (?:glass|shaker)(?:es|s)?|"
-    r"cocktail over ice|(?:glass|bottle|goblet|cup|jug) of (?:\w+ )?(?:wine|champagne|ale)|"
+    r"cocktail over ice|tasting glass(?:es)?|wine-stained|drinking (?:gourd|horn)s?|(?:glass|bottle|goblet|cup|jug) of (?:\w+ )?(?:wine|champagne|ale)|"
     r"red wine|(?:wine|champagne) (?:glass|bottle|flute|goblet)(?:es|s)?|"
     r"pills?|syringes?|lit \w* ?lighter)\b", re.IGNORECASE)
 
