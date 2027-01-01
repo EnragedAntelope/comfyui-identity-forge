@@ -1820,9 +1820,9 @@ def _performable_poses(
     :data:`HAND_OCCUPIED_POSES` drops for the same reason, reusing the existing set
     rather than hand-listing a selfie-specific subset.
 
-    Reads ``hair_length``, ``outfit_description`` and ``held_item`` straight out of
-    ``resolved`` rather than taking more parameters: ``pose`` is drawn after all three
-    (field indices 24/46 vs 67, and ``held_item`` is a preset-only lock present from the
+    Reads ``hair_length``, ``outfit_description``, ``accessories`` and ``held_item`` out of
+    ``resolved`` rather than taking more parameters: ``pose`` is drawn after all four
+    (field indices 24/46/48 vs 67, and ``held_item`` is a preset-only lock present from the
     first line of :func:`_randomize_fields`), so their final values — locked *or*
     randomized — are already in hand. That also means an auto-detected shell (a randomly
     drawn plate-armour outfit) is caught without the caller having to flag it.
@@ -1838,11 +1838,13 @@ def _performable_poses(
     nothing applies, and never returns empty.
     """
     hair_length = resolved.get("hair_length")
+    outfit = resolved.get("outfit_description") or ""
     hair_hidden = (
         covers_face or covers_hair
         or hair_length == "bald" or _is_absent(hair_length)
+        # 2.21.0: a hat is in the way (Sherlock Holmes, a hard hat, a drawn flat cap).
+        or _HAT_RE.search(outfit) or resolved.get("accessories") in _HAT_ACCESSORY_VALUES
     )
-    outfit = resolved.get("outfit_description") or ""
     # A hard shell OR a pocketless/collarless garment (swimwear, leotard, gown, toga)
     # leaves nothing for the garment gestures to reach for.
     garmentless = (

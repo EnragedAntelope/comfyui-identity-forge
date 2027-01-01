@@ -4590,6 +4590,14 @@ class PerformablePoseTests(unittest.TestCase):
         got = _performable_poses(self._pool(), {"hair_length": "None"}, False, False, False)
         self.assertFalse(HAIR_DEPENDENT_POSES & set(got))
 
+    def test_headwear_drops_hair_pose(self):
+        for worn in ({"outfit_description": "a tweed cape and a deerstalker cap"},
+                     {"outfit_description": "a work vest and a yellow hard hat"},
+                     {"outfit_description": "a wool coat", "accessories": "flat cap"}):
+            got = _performable_poses(self._pool(), {"hair_length": "short", **worn},
+                                     False, False, False)
+            self.assertFalse(HAIR_DEPENDENT_POSES & set(got), worn)
+
     def test_covers_body_drops_garment_poses(self):
         got = _performable_poses(
             self._pool(), {"hair_length": "long"}, False, True, False

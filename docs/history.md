@@ -2702,6 +2702,9 @@ The same three questions, put to the 2,366 characters that were already here:
   each hand", so Pharah could draw "making a finger heart". `_TWO_HANDED_PROP_RE` drops the one-handed poses. This moves
   the pose of some characters who already had such a prop.
 
+**A hat is in the way of the hair.** Sherlock Holmes, Ness and the Construction Worker drew "running one hand through the
+hair" in a cap or a hard hat. `_performable_poses` now reads headwear in the outfit and the accessories as hidden hair.
+
 **No alcohol either.** The rule was "no tobacco, alcohol or drugs", but the check knew only tobacco and drugs. Gone:
 Malory Archer's scotch, the Sea Captain's pipe (now a spyglass), the Winemaker's tasting glass (now grapes), the Tribal
 Shaman's smoking herbs (now a rattle), Haohmaru's sake gourd (now a plain gourd), and the
